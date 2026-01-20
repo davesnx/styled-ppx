@@ -1,5 +1,3 @@
-type t = Parser.token;
-
 [@deriving show({ with_path: false })]
 type token =
   | EOF
@@ -53,85 +51,45 @@ let show_error =
   | Eof => "Unexpected end"
   | New_line => "New line";
 
-let humanize_local_token =
+let humanize: token => string =
   fun
   | EOF => "the end"
-  | WS => "whitespace"
-  | IDENT(s) => "ident " ++ s
-  | FUNCTION(f) => "function " ++ f ++ "("
-  | NTH_FUNCTION(f) => "function " ++ f ++ "("
-  | AT_RULE(s) => "@" ++ s
-  | AT_RULE_STATEMENT(s) => "@" ++ s
-  | AT_KEYFRAMES(s) => "@" ++ s
-  | HASH(h) => "hash: #" ++ h
-  | STRING(s) => {|string "|} ++ s ++ {|"|}
+  | IDENT(str) => str
+  | TAG(str) => str
+  | FUNCTION(f) => f ++ "("
+  | NTH_FUNCTION(f) => f ++ "("
+  | AT_KEYFRAMES(at)
+  | AT_RULE(at)
+  | AT_RULE_STATEMENT(at) => "@" ++ at
+  | HASH(h) => "#" ++ h
+  | STRING(s) => "\"" ++ s ++ "\""
   | URL(u) => "url(" ++ u ++ ")"
-  | DELIM(d) => "delimiter " ++ d
-  | NUMBER(n) => "number: " ++ n
-  | FLOAT_DIMENSION((n, u)) => "dimension: " ++ n ++ u
-  | DIMENSION((n, u)) => "dimension: " ++ n ++ u
-  | UNICODE_RANGE(r) => "unicode-range: " ++ r
-  | TAG(t) => t
-  | OPERATOR(o) => o
-  | COMBINATOR(c) => c
-  | INTERPOLATION(parts) => "$(" ++ String.concat(".", parts) ++ ")"
+  | DELIM(d) => d
+  | NUMBER(s)
+  | UNICODE_RANGE(s) => s
+  | FLOAT_DIMENSION((num, unit)) => num ++ unit
+  | DIMENSION((num, unit)) => num ++ unit
+  | WS => "whitespace"
   | COLON => ":"
   | SEMI_COLON => ";"
   | COMMA => ","
-  | DOT => "."
-  | DOUBLE_COLON => "::"
   | LEFT_BRACKET => "["
   | RIGHT_BRACKET => "]"
   | LEFT_PAREN => "("
   | RIGHT_PAREN => ")"
   | LEFT_BRACE => "{"
   | RIGHT_BRACE => "}"
-  | PERCENT => "%"
-  | AMPERSAND => "&"
   | ASTERISK => "*"
+  | DOUBLE_COLON => "::"
+  | DOT => "."
+  | COMBINATOR(s)
+  | OPERATOR(s) => s
+  | AMPERSAND => "&"
   | IMPORTANT => "!important"
+  | INTERPOLATION(parts) => String.concat(".", parts)
+  | PERCENT => "%"
   | GTE => ">="
   | LTE => "<=";
-
-let humanize: t => string =
-  fun
-  | Parser.EOF => "the end"
-  | Parser.IDENT(str) => str
-  | Parser.TAG(str) => str
-  | Parser.BAD_IDENT => "bad ident"
-  | Parser.FUNCTION(f) => f ++ "("
-  | Parser.NTH_FUNCTION(f) => f ++ "("
-  | Parser.AT_KEYFRAMES(at)
-  | Parser.AT_RULE(at)
-  | Parser.AT_RULE_STATEMENT(at) => "@" ++ at
-  | Parser.HASH(h) => "#" ++ h
-  | Parser.STRING(s) => "\"" ++ s ++ "\""
-  | Parser.URL(u) => "url(" ++ u ++ ")"
-  | Parser.BAD_URL => "bad url"
-  | Parser.DELIM(d) => d
-  | Parser.NUMBER(s)
-  | Parser.UNICODE_RANGE(s) => s
-  | Parser.FLOAT_DIMENSION((num, unit)) => num ++ unit
-  | Parser.DIMENSION((num, unit)) => num ++ unit
-  | Parser.WS => "whitespace"
-  | Parser.COLON => ":"
-  | Parser.SEMI_COLON => ";"
-  | Parser.COMMA => ","
-  | Parser.LEFT_BRACKET => "["
-  | Parser.RIGHT_BRACKET => "]"
-  | Parser.LEFT_PAREN => "("
-  | Parser.RIGHT_PAREN => ")"
-  | Parser.LEFT_BRACE => "{"
-  | Parser.RIGHT_BRACE => "}"
-  | Parser.ASTERISK => "*"
-  | Parser.DOUBLE_COLON => "::"
-  | Parser.DOT => "."
-  | Parser.COMBINATOR(s)
-  | Parser.OPERATOR(s) => s
-  | Parser.AMPERSAND => "&"
-  | Parser.IMPORTANT => "!important"
-  | Parser.INTERPOLATION(parts) => String.concat(".", parts)
-  | Parser.PERCENT => "%";
 
 let to_string =
   fun
