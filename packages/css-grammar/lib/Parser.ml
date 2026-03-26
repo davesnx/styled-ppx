@@ -6029,6 +6029,83 @@ and attr_type =
 and x = float
 and y = float
 
+let string_of_css_number (n : float) : string =
+  let s = Float.to_string n in
+  let len = String.length s in
+  if len > 0 && s.[len - 1] = '.' then String.sub s 0 (len - 1) else s
+
+let quote_css_string (value : string) : string =
+  "\"" ^ String.escaped value ^ "\""
+
+let string_of_interpolation (parts : string list) : string =
+  "$(" ^ String.concat "." parts ^ ")"
+
+let string_of_url_no_interp (value : string) : string =
+  "url(" ^ quote_css_string value ^ ")"
+
+let string_of_length : length -> string = function
+  | `Cap n -> string_of_css_number n ^ "cap"
+  | `Ch n -> string_of_css_number n ^ "ch"
+  | `Em n -> string_of_css_number n ^ "em"
+  | `Ex n -> string_of_css_number n ^ "ex"
+  | `Ic n -> string_of_css_number n ^ "ic"
+  | `Lh n -> string_of_css_number n ^ "lh"
+  | `Rcap n -> string_of_css_number n ^ "rcap"
+  | `Rch n -> string_of_css_number n ^ "rch"
+  | `Rem n -> string_of_css_number n ^ "rem"
+  | `Rex n -> string_of_css_number n ^ "rex"
+  | `Ric n -> string_of_css_number n ^ "ric"
+  | `Rlh n -> string_of_css_number n ^ "rlh"
+  | `Vh n -> string_of_css_number n ^ "vh"
+  | `Vw n -> string_of_css_number n ^ "vw"
+  | `Vmax n -> string_of_css_number n ^ "vmax"
+  | `Vmin n -> string_of_css_number n ^ "vmin"
+  | `Vb n -> string_of_css_number n ^ "vb"
+  | `Vi n -> string_of_css_number n ^ "vi"
+  | `Cqw n -> string_of_css_number n ^ "cqw"
+  | `Cqh n -> string_of_css_number n ^ "cqh"
+  | `Cqi n -> string_of_css_number n ^ "cqi"
+  | `Cqb n -> string_of_css_number n ^ "cqb"
+  | `Cqmin n -> string_of_css_number n ^ "cqmin"
+  | `Cqmax n -> string_of_css_number n ^ "cqmax"
+  | `Px n -> string_of_css_number n ^ "px"
+  | `Cm n -> string_of_css_number n ^ "cm"
+  | `Mm n -> string_of_css_number n ^ "mm"
+  | `Q n -> string_of_css_number n ^ "Q"
+  | `In n -> string_of_css_number n ^ "in"
+  | `Pc n -> string_of_css_number n ^ "pc"
+  | `Pt n -> string_of_css_number n ^ "pt"
+  | `Zero -> "0"
+
+let string_of_angle : angle -> string = function
+  | `Deg n -> string_of_css_number n ^ "deg"
+  | `Grad n -> string_of_css_number n ^ "grad"
+  | `Rad n -> string_of_css_number n ^ "rad"
+  | `Turn n -> string_of_css_number n ^ "turn"
+
+let string_of_time : time -> string = function
+  | `S n -> string_of_css_number n ^ "s"
+  | `Ms n -> string_of_css_number n ^ "ms"
+
+let string_of_frequency : frequency -> string = function
+  | `Hz n -> string_of_css_number n ^ "Hz"
+  | `KHz n -> string_of_css_number n ^ "kHz"
+
+let string_of_resolution : resolution -> string = function
+  | `Dpi n -> string_of_css_number n ^ "dpi"
+  | `Dppx n -> string_of_css_number n ^ "dppx"
+  | `Dpcm n -> string_of_css_number n ^ "dpcm"
+
+let string_of_flex_value : flex_value -> string = function
+  | `Fr n -> string_of_css_number n ^ "fr"
+
+let string_of_css_wide_keywords : css_wide_keywords -> string = function
+  | `Initial -> "initial"
+  | `Inherit -> "inherit"
+  | `Unset -> "unset"
+  | `Revert -> "revert"
+  | `RevertLayer -> "revert-layer"
+
 type kind =
   | Property of string
   | Value of string
@@ -6040,6 +6117,7 @@ type packed_rule =
       rule : 'a Rule.rule;
       validate : string -> (unit, string) result;
       runtime_module_path : string option;
+      to_string_from_ast : Obj.t -> string;
       extract_interpolations : string -> (string * string) list;
       extract_interpolations_from_ast : Obj.t -> (string * string) list;
     }
@@ -6074,6 +6152,12 @@ let extract_from_registry_ast (type_name : string) (ast_obj : Obj.t) :
     extract_interpolations_from_ast ast_obj
   | None -> []
 
+let to_string_from_registry_ast (type_name : string) (ast_obj : Obj.t) : string
+    =
+  match Hashtbl.find_opt registry_tbl type_name with
+  | Some (_, Pack_rule { to_string_from_ast; _ }) -> to_string_from_ast ast_obj
+  | None -> failwith ("No serializer found in registry for: " ^ type_name)
+
 let pack_rule (type a) (rule : a Rule.rule)
   ?(runtime_module_path : string option) () : packed_rule =
   let validate input =
@@ -6084,6 +6168,9 @@ let pack_rule (type a) (rule : a Rule.rule)
   let extract_interpolations =
     detect_whole_value_interpolation ~runtime_module_path
   in
+  let to_string_from_ast (_obj : Obj.t) : string =
+    failwith "No serializer available for pack_rule"
+  in
   let extract_interpolations_from_ast (_obj : Obj.t) : (string * string) list =
     []
   in
@@ -6092,6 +6179,7 @@ let pack_rule (type a) (rule : a Rule.rule)
       rule;
       validate;
       runtime_module_path;
+      to_string_from_ast;
       extract_interpolations;
       extract_interpolations_from_ast;
     }
@@ -6122,11 +6210,15 @@ let pack_module (module M : RULE) : packed_rule =
   let extract_interpolations_from_ast (obj : Obj.t) : (string * string) list =
     M.extract_interpolations (Obj.obj obj : M.t)
   in
+  let to_string_from_ast (obj : Obj.t) : string =
+    M.to_string (Obj.obj obj : M.t)
+  in
   Pack_rule
     {
       rule = M.rule;
       validate;
       runtime_module_path = M.runtime_module_path;
+      to_string_from_ast;
       extract_interpolations;
       extract_interpolations_from_ast;
     }

@@ -36,7 +36,7 @@ const ocamlGrammar = {
 const styledPpxCssGrammar = {
   ...JSON.parse(
     Fs.readFileSync(
-      Path.join(editors, "vscode/syntaxes/css.styled-ppx.json"),
+      Path.join(editors, "vscode/syntaxes/css-styled-ppx.json"),
       "utf8"
   )),
   injectTo: ["source.ocaml", "source.reason", "source.rescript"],

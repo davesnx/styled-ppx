@@ -643,17 +643,13 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
     |> String.concat("");
   };
 
-  /* Generate a type-safe module path expression using [%module_path].
-     This generates: [%module_path Css_types.ModuleName]
-     which expands to a string but with compile-time verification that the module exists. */
+  /* Generate a runtime module path string.
+     We keep Parser.ml upstream of the runtime library, so the real existence
+     checks for Css_types modules happen in dedicated compile tests instead of
+     by embedding direct module references here. */
   let make_module_path_expr = (css_type_name: string): Parsetree.expression => {
     let pascal_name = kebab_to_pascal_case(css_type_name);
-    let lid = Longident.Ldot(Longident.Lident("Css_types"), pascal_name);
-    let construct_expr = pexp_construct(txt(lid), None);
-    pexp_extension((
-      txt("module_path"),
-      PStr([pstr_eval(construct_expr, [])]),
-    ));
+    estring("Css_types." ++ pascal_name);
   };
 
   /* Extract the module name from a full path like "Css_types.BoxShadow" -> Some("BoxShadow")
@@ -668,23 +664,7 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
       };
     };
 
-  /* Create a type expression - either type-safe via [%module_path] or fallback to string.
-     If we can parse the path as Css_types.X, we use the type-safe version. */
-  let make_type_path_expr = (path: string): Parsetree.expression => {
-    switch (extract_module_name_from_path(path)) {
-    | Some(module_name) =>
-      /* Convert PascalCase back to kebab for make_module_path_expr */
-      let lid = Longident.Ldot(Longident.Lident("Css_types"), module_name);
-      let construct_expr = pexp_construct(txt(lid), None);
-      pexp_extension((
-        txt("module_path"),
-        PStr([pstr_eval(construct_expr, [])]),
-      ));
-    | None =>
-      /* Fallback to plain string for non-standard paths */
-      estring(path)
-    };
-  };
+  let make_type_path_expr = (path: string): Parsetree.expression => estring(path);
 
   /* Check if a type name is a primitive type without a runtime module.
      These types are CSS grammar primitives that don't have corresponding
@@ -737,10 +717,7 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
 
   /* Map CSS type names to their extraction module names.
      Strips the "extended-" prefix from types that don't have their own Css_types
-     module but whose base types do. E.g., extended-length -> length -> Css_types.Length.
-     This is generic: any new extended-* type in Css_value_types.re is handled
-     automatically, and make_module_path_expr provides compile-time verification
-     that the resulting Css_types module exists. */
+     module but whose base types do. E.g., extended-length -> length -> Css_types.Length. */
   let type_name_for_extraction = (name: string): string => {
     let prefix = "extended-";
     let prefix_len = String.length(prefix);
@@ -784,8 +761,7 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
 
   /* Generate extract_interpolations function from spec.
      Returns (variable_name, type_path) pairs for partial interpolation support.
-     The type_path is determined by looking at sibling types in Xor combinators.
-     Uses [%module_path] for type-safe compile-time verification of module paths. */
+     The type_path is determined by looking at sibling types in Xor combinators. */
   let generate_extract_interpolations_function =
       (
         spec: Css_spec_parser.value,
@@ -918,7 +894,7 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
             values,
           );
 
-        /* Use type-safe module path for sibling-derived types */
+        /* Use sibling-derived runtime type paths when available. */
         let effective_context_expr =
           switch (sibling_type) {
           | Some(t) => make_module_path_expr(type_name_for_extraction(t))
@@ -1023,7 +999,7 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
             (i, inner_spec) =>
               if (spec_may_contain_interpolation(inner_spec)) {
                 let var_name = "v" ++ string_of_int(i);
-                /* Use type-safe module path */
+                /* Use runtime type paths when available. */
                 let pos_type_expr =
                   switch (get_type_name_from_spec(inner_spec)) {
                   | Some(t) => make_module_path_expr(type_name_for_extraction(t))
@@ -1083,24 +1059,235 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
     pexp_fun(Nolabel, None, pvar("value"), body);
   };
 
+  let singleton_string_list = expr => elist([expr]);
+
+  let join_string_list = (~sep, expr) =>
+    eapply(evar("String.concat"), [estring(sep), expr]);
+
+  let concat_segment_lists = exprs =>
+    List.fold_right(
+      (expr, acc) => [%expr [%e expr] @ [%e acc]],
+      exprs,
+      [%expr []],
+    );
+
+  let call_global_to_string = (fn_name, value_expr) =>
+    eapply(evar(fn_name), [value_expr]);
+
+  let call_registry_to_string = (key, value_expr) => [%expr
+    to_string_from_registry_ast([%e estring(key)], Obj.repr([%e value_expr]))
+  ];
+
+  let primitive_to_string_expr = (snake_name, value_expr) => {
+    switch (snake_name) {
+    | "integer" => call_global_to_string("string_of_int", value_expr)
+    | "number" => call_global_to_string("string_of_css_number", value_expr)
+    | "percentage" => [%expr string_of_css_number([%e value_expr]) ++ "%"]
+    | "ident"
+    | "custom_ident"
+    | "dashed_ident"
+    | "custom_ident_without_span_or_auto"
+    | "media_type"
+    | "container_name"
+    | "ident_token" => value_expr
+    | "string_token"
+    | "string" => call_global_to_string("quote_css_string", value_expr)
+    | "url_no_interp" =>
+      call_global_to_string("string_of_url_no_interp", value_expr)
+    | "hex_color" => [%expr "#" ++ [%e value_expr]]
+    | "interpolation" =>
+      call_global_to_string("string_of_interpolation", value_expr)
+    | _ =>
+      eapply(
+        evar("failwith"),
+        [estring("Unknown primitive serializer for " ++ snake_name)],
+      )
+    };
+  };
+
+  let standard_to_string_expr = (snake_name, value_expr) => {
+    switch (snake_name) {
+    | "length" => call_global_to_string("string_of_length", value_expr)
+    | "angle" => call_global_to_string("string_of_angle", value_expr)
+    | "time" => call_global_to_string("string_of_time", value_expr)
+    | "frequency" => call_global_to_string("string_of_frequency", value_expr)
+    | "resolution" =>
+      call_global_to_string("string_of_resolution", value_expr)
+    | "flex_value" => call_global_to_string("string_of_flex_value", value_expr)
+    | "css_wide_keywords" =>
+      call_global_to_string("string_of_css_wide_keywords", value_expr)
+    | _ =>
+      eapply(
+        evar("failwith"),
+        [estring("Unknown standard serializer for " ++ snake_name)],
+      )
+    };
+  };
+
+  let terminal_to_string_expr = (kind, value_expr) => {
+    switch (kind) {
+    | Delim(value)
+    | Keyword(value) => estring(value)
+    | Data_type(name, _) =>
+      let snake_name = value_name_of_css(name);
+      if (is_invalid_type(snake_name)) {
+        eapply(
+          evar("failwith"),
+          [estring("Cannot serialize invalid CSS type <" ++ name ++ ">")],
+        );
+      } else if (is_primitive_wrapper_type(snake_name)) {
+        primitive_to_string_expr(snake_name, value_expr);
+      } else if (is_standard_spec(name)) {
+        standard_to_string_expr(snake_name, value_expr);
+      } else {
+        call_registry_to_string(name, value_expr);
+      }
+    | Property_type(name) =>
+      call_registry_to_string("property_" ++ name, value_expr)
+    };
+  };
+
   /* Generate to_string function from spec */
   let generate_to_string_function =
       (spec: Css_spec_parser.value, ~loc as _: Location.t)
       : Parsetree.expression => {
-    /* For now, generate simple placeholder to_string */
-    let collect_cases = (_spec: Css_spec_parser.value): list(Parsetree.case) => {
-      [
-        /* Placeholder: generate a wildcard case that returns "TODO" */
-        case(~lhs=ppat_any, ~guard=None, ~rhs=estring("TODO: to_string")),
-      ];
+    let rec generate_to_string_segments =
+            (spec: Css_spec_parser.value, var_expr: Parsetree.expression)
+            : Parsetree.expression => {
+      switch (spec) {
+      | Terminal(kind, modifier) =>
+        let atom = value_expr => terminal_to_string_expr(kind, value_expr);
+        switch (modifier) {
+        | One => singleton_string_list(atom(var_expr))
+        | Optional =>
+          switch%expr ([%e var_expr]) {
+          | None => []
+          | Some(value) => [[%e atom(evar("value"))]]
+          }
+        | Zero_or_more
+        | One_or_more
+        | At_least_one
+        | Repeat(_, _) => [%expr
+           List.map(value => [%e atom(evar("value"))], [%e var_expr])
+          ]
+        | Repeat_by_comma(_, _) =>
+          let values = [%expr
+            List.map(value => [%e atom(evar("value"))], [%e var_expr])
+          ];
+          singleton_string_list(join_string_list(~sep=", ", values))
+        }
+
+      | Group(inner, modifier) =>
+        switch (modifier) {
+        | One => generate_to_string_segments(inner, var_expr)
+        | Optional =>
+          switch%expr ([%e var_expr]) {
+          | None => []
+          | Some(value) => [%e generate_to_string_segments(inner, evar("value"))]
+          }
+        | Zero_or_more
+        | One_or_more
+        | At_least_one
+        | Repeat(_, _) => [%expr
+           List.concat_map(
+             value => [%e generate_to_string_segments(inner, evar("value"))],
+             [%e var_expr],
+           )
+          ]
+        | Repeat_by_comma(_, _) =>
+          let values = [%expr
+            List.map(
+              value => [%e generate_to_string(inner, evar("value"))],
+              [%e var_expr],
+            )
+          ];
+          singleton_string_list(join_string_list(~sep=", ", values))
+        }
+
+      | Combinator(Xor, values) =>
+        let names = variant_names(values);
+        let pairs = List.combine(names, values);
+        let cases =
+          List.map(
+            ((name, inner_spec)) => {
+              let has_content =
+                switch (inner_spec) {
+                | Terminal(Keyword(_), _) => false
+                | _ => true
+                };
+              if (has_content) {
+                case(
+                  ~lhs=ppat_variant(name, Some(pvar("inner"))),
+                  ~guard=None,
+                  ~rhs=generate_to_string_segments(inner_spec, evar("inner")),
+                );
+              } else {
+                let rhs =
+                  switch (inner_spec) {
+                  | Terminal(Keyword(value), _) => singleton_string_list(estring(value))
+                  | _ => [%expr []]
+                  };
+                case(~lhs=ppat_variant(name, None), ~guard=None, ~rhs);
+              };
+            },
+            pairs,
+          );
+        pexp_match(var_expr, cases)
+
+      | Combinator(Static, values)
+      | Combinator(And, values) =>
+        let segments =
+          List.mapi(
+            (i, inner_spec) =>
+              generate_to_string_segments(inner_spec, evar("v" ++ string_of_int(i))),
+            values,
+          );
+        let tuple_pat =
+          ppat_tuple(List.mapi((i, _) => pvar("v" ++ string_of_int(i)), values));
+        pexp_let(
+          Nonrecursive,
+          [Ast_helper.Vb.mk(tuple_pat, var_expr)],
+          concat_segment_lists(segments),
+        )
+
+      | Combinator(Or, values) =>
+        let segments =
+          List.mapi(
+            (i, inner_spec) =>
+              switch%expr ([%e evar("v" ++ string_of_int(i))]) {
+              | None => []
+              | Some(value) =>
+                [%e generate_to_string_segments(inner_spec, evar("value"))]
+              },
+            values,
+          );
+        let tuple_pat =
+          ppat_tuple(List.mapi((i, _) => pvar("v" ++ string_of_int(i)), values));
+        pexp_let(
+          Nonrecursive,
+          [Ast_helper.Vb.mk(tuple_pat, var_expr)],
+          concat_segment_lists(segments),
+        )
+
+      | Function_call(name, inner) =>
+        let inner_string = generate_to_string(inner, var_expr);
+        singleton_string_list(
+          [%expr ([%e estring(name ++ "(")] ++ [%e inner_string]) ++ ")"],
+        )
+      }
+    }
+
+    and generate_to_string =
+        (spec: Css_spec_parser.value, var_expr: Parsetree.expression)
+        : Parsetree.expression => {
+      join_string_list(~sep=" ", generate_to_string_segments(spec, var_expr));
     };
 
-    let cases = collect_cases(spec);
     pexp_fun(
       Nolabel,
       None,
       pvar("value"),
-      pexp_match(evar("value"), cases),
+      generate_to_string(spec, evar("value")),
     );
   };
 
@@ -1219,7 +1406,10 @@ module Make = (Builder: Ppxlib.Ast_builder.S) => {
             Ast_helper.Vb.mk(
               ~loc,
               pvar("runtime_module_path"),
-              pexp_construct(txt(Lident("Some")), Some(estring(path))),
+              pexp_construct(
+                txt(Lident("Some")),
+                Some(make_type_path_expr(path)),
+              ),
             ),
           ],
         )

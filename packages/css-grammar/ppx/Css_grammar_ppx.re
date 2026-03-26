@@ -124,7 +124,9 @@ let module_path_expander =
 
   let lid = lid_loc.txt;
   let path_string = longident_to_string(lid);
-  estring(path_string);
+  let anonymous_module = {loc: exprLoc, txt: None};
+  let module_expr = pmod_ident(lid_loc);
+  pexp_letmodule(anonymous_module, module_expr, estring(path_string));
 };
 
 let module_path_extension =

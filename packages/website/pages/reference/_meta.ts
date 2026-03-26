@@ -4,6 +4,7 @@ export default {
   "dynamic-components": "Dynamic components",
   "classname": "className (%cx)",
   "css": "Rule (%css)",
+  "syntax": "CSS syntax",
   "array": "Array API",
   "keyframe": "Keyframe",
   "globals": "Inject global styles",

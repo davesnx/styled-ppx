@@ -5869,3 +5869,24805 @@ end
 module PaddingInline = struct
   include Padding
 end
+
+(* BEGIN generated witness modules *)
+
+module Witness_generated = struct
+
+  [@@@ocaml.warning "-26-27-39-53"]
+
+  type length =
+    [ `Cap of float
+    | `Ch of float
+    | `Em of float
+    | `Ex of float
+    | `Ic of float
+    | `Lh of float
+    | `Rcap of float
+    | `Rch of float
+    | `Rem of float
+    | `Rex of float
+    | `Ric of float
+    | `Rlh of float
+    | `Vh of float
+    | `Vw of float
+    | `Vmax of float
+    | `Vmin of float
+    | `Vb of float
+    | `Vi of float
+    | `Cqw of float
+    | `Cqh of float
+    | `Cqi of float
+    | `Cqb of float
+    | `Cqmin of float
+    | `Cqmax of float
+    | `Px of float
+    | `Cm of float
+    | `Mm of float
+    | `Q of float
+    | `In of float
+    | `Pc of float
+    | `Pt of float
+    | `Zero
+    ]
+
+  and angle =
+    [ `Deg of float
+    | `Grad of float
+    | `Rad of float
+    | `Turn of float
+    ]
+
+  and time =
+    [ `S of float
+    | `Ms of float
+    ]
+
+  and frequency =
+    [ `Hz of float
+    | `KHz of float
+    ]
+
+  and resolution =
+    [ `Dpi of float
+    | `Dppx of float
+    | `Dpcm of float
+    ]
+
+  and flex_value = [ `Fr of float ]
+
+  and css_wide_keywords =
+    [ `Initial
+    | `Inherit
+    | `Unset
+    | `Revert
+    | `RevertLayer
+    ]
+
+  and extended_frequency =
+    [ `Frequency of frequency
+    | `Function_calc of calc_sum
+    | `Interpolation of string list
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and extended_time =
+    [ `Time of time
+    | `Function_calc of calc_sum
+    | `Interpolation of string list
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and extended_percentage =
+    [ `Percentage of float
+    | `Function_calc of calc_sum
+    | `Interpolation of string list
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and extended_angle =
+    [ `Angle of angle
+    | `Function_calc of calc_sum
+    | `Interpolation of string list
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and extended_length =
+    [ `Length of length
+    | `Function_calc of calc_sum
+    | `Interpolation of string list
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and calc_sum =
+    calc_product * ([ `Cross of unit | `Dash of unit ] * calc_product) list
+
+  and calc_product =
+    calc_value
+    * [ `Static_0 of unit * calc_value | `Static_1 of unit * float ] list
+
+  and calc_value =
+    [ `Number of float
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Extended_angle of extended_angle
+    | `Extended_time of extended_time
+    | `Static of unit * calc_sum * unit
+    ]
+
+  and extended_time_no_interp =
+    [ `Time of time
+    | `Function_calc of calc_sum
+    | `Function_min of calc_sum list
+    | `Function_max of calc_sum list
+    ]
+
+  and one_bg_size =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+    * [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      | `Auto
+      ]
+      option
+
+  and ratio =
+    [ `Static of int * unit * int
+    | `Number of float
+    | `Interpolation of string list
+    ]
+
+  and legacy_linear_gradient_arguments =
+    [ `Extended_angle of extended_angle | `Side_or_corner of side_or_corner ]
+    option
+    * unit
+    * color_stop_list
+
+  and legacy_radial_gradient_shape =
+    [ `Circle
+    | `Ellipse
+    ]
+
+  and legacy_radial_gradient_size =
+    [ `Closest_side
+    | `Closest_corner
+    | `Farthest_side
+    | `Farthest_corner
+    | `Contain
+    | `Cover
+    ]
+
+  and legacy_radial_gradient_arguments =
+    (position * unit) option
+    * ([ `Or of
+         legacy_radial_gradient_shape option * legacy_radial_gradient_size option
+       | `Xor of
+         [ `Extended_length of extended_length
+         | `Extended_percentage of extended_percentage
+         ]
+         list
+       ]
+      * unit)
+      option
+    * color_stop_list
+
+  and legacy_linear_gradient =
+    [ `Moz_linear_gradient of legacy_linear_gradient_arguments
+    | `Webkit_linear_gradient of legacy_linear_gradient_arguments
+    | `O_linear_gradient of legacy_linear_gradient_arguments
+    ]
+
+  and legacy_radial_gradient =
+    [ `Moz_radial_gradient of legacy_radial_gradient_arguments
+    | `Webkit_radial_gradient of legacy_radial_gradient_arguments
+    | `O_radial_gradient of legacy_radial_gradient_arguments
+    ]
+
+  and legacy_repeating_linear_gradient =
+    [ `Moz_repeating_linear_gradient of legacy_linear_gradient_arguments
+    | `Webkit_repeating_linear_gradient of legacy_linear_gradient_arguments
+    | `O_repeating_linear_gradient of legacy_linear_gradient_arguments
+    ]
+
+  and legacy_repeating_radial_gradient =
+    [ `Moz_repeating_radial_gradient of legacy_radial_gradient_arguments
+    | `Webkit_repeating_radial_gradient of legacy_radial_gradient_arguments
+    | `O_repeating_radial_gradient of legacy_radial_gradient_arguments
+    ]
+
+  and legacy_gradient =
+    [ `Function__webkit_gradient of function__webkit_gradient
+    | `Legacy_linear_gradient of legacy_linear_gradient
+    | `Legacy_repeating_linear_gradient of legacy_repeating_linear_gradient
+    | `Legacy_radial_gradient of legacy_radial_gradient
+    | `Legacy_repeating_radial_gradient of legacy_repeating_radial_gradient
+    ]
+
+  and non_standard_color =
+    [ `Moz_ButtonDefault
+    | `Moz_ButtonHoverFace
+    | `Moz_ButtonHoverText
+    | `Moz_CellHighlight
+    | `Moz_CellHighlightText
+    | `Moz_Combobox
+    | `Moz_ComboboxText
+    | `Moz_Dialog
+    | `Moz_DialogText
+    | `Moz_dragtargetzone
+    | `Moz_EvenTreeRow
+    | `Moz_Field
+    | `Moz_FieldText
+    | `Moz_html_CellHighlight
+    | `Moz_html_CellHighlightText
+    | `Moz_mac_accentdarkestshadow
+    | `Moz_mac_accentdarkshadow
+    | `Moz_mac_accentface
+    | `Moz_mac_accentlightesthighlight
+    | `Moz_mac_accentlightshadow
+    | `Moz_mac_accentregularhighlight
+    | `Moz_mac_accentregularshadow
+    | `Moz_mac_chrome_active
+    | `Moz_mac_chrome_inactive
+    | `Moz_mac_focusring
+    | `Moz_mac_menuselect
+    | `Moz_mac_menushadow
+    | `Moz_mac_menutextselect
+    | `Moz_MenuHover
+    | `Moz_MenuHoverText
+    | `Moz_MenuBarText
+    | `Moz_MenuBarHoverText
+    | `Moz_nativehyperlinktext
+    | `Moz_OddTreeRow
+    | `Moz_win_communicationstext
+    | `Moz_win_mediatext
+    | `Moz_activehyperlinktext
+    | `Moz_default_background_color
+    | `Moz_default_color
+    | `Moz_hyperlinktext
+    | `Moz_visitedhyperlinktext
+    | `Webkit_activelink
+    | `Webkit_focus_ring_color
+    | `Webkit_link
+    | `Webkit_text
+    ]
+
+  and non_standard_font =
+    [ `Apple_system_body
+    | `Apple_system_headline
+    | `Apple_system_subheadline
+    | `Apple_system_caption1
+    | `Apple_system_caption2
+    | `Apple_system_footnote
+    | `Apple_system_short_body
+    | `Apple_system_short_headline
+    | `Apple_system_short_subheadline
+    | `Apple_system_short_caption1
+    | `Apple_system_short_footnote
+    | `Apple_system_tall_body
+    ]
+
+  and non_standard_image_rendering =
+    [ `Optimize_contrast
+    | `Moz_crisp_edges
+    | `O_crisp_edges
+    | `Webkit_optimize_contrast
+    ]
+
+  and non_standard_overflow =
+    [ `Moz_scrollbars_none
+    | `Moz_scrollbars_horizontal
+    | `Moz_scrollbars_vertical
+    | `Moz_hidden_unscrollable
+    ]
+
+  and non_standard_width =
+    [ `Min_intrinsic
+    | `Intrinsic
+    | `Moz_min_content
+    | `Moz_max_content
+    | `Webkit_min_content
+    | `Webkit_max_content
+    ]
+
+  and webkit_gradient_color_stop =
+    [ `From of color
+    | `Color_stop of
+      [ `Alpha_value of alpha_value
+      | `Extended_percentage of extended_percentage
+      ]
+      * unit
+      * color
+    | `To of color
+    ]
+
+  and webkit_gradient_point =
+    [ `Left
+    | `Center
+    | `Right
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    * [ `Top
+      | `Center
+      | `Bottom
+      | `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+
+  and webkit_gradient_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and webkit_gradient_type =
+    [ `Linear
+    | `Radial
+    ]
+
+  and webkit_mask_box_repeat =
+    [ `Repeat
+    | `Stretch
+    | `Round
+    ]
+
+  and webkit_mask_clip_style =
+    [ `Border
+    | `Border_box
+    | `Padding
+    | `Padding_box
+    | `Content
+    | `Content_box
+    | `Text
+    ]
+
+  and absolute_size =
+    [ `Xx_small
+    | `X_small
+    | `Small
+    | `Medium
+    | `Large
+    | `X_large
+    | `Xx_large
+    | `Xxx_large
+    ]
+
+  and age =
+    [ `Child
+    | `Young
+    | `Old
+    ]
+
+  and alpha_value =
+    [ `Number of float
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and angular_color_hint =
+    [ `Extended_angle of extended_angle
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and angular_color_stop = color * color_stop_angle option
+
+  and angular_color_stop_list =
+    (angular_color_stop * (unit * angular_color_hint) option) list
+    * unit
+    * angular_color_stop
+
+  and animateable_feature =
+    [ `Scroll_position
+    | `Contents
+    | `Custom_ident of string
+    ]
+
+  and attachment =
+    [ `Scroll
+    | `Fixed
+    | `Local
+    ]
+
+  and attr_fallback = unit
+
+  and attr_matcher =
+    [ `Tilde of unit
+    | `Vbar of unit
+    | `Caret of unit
+    | `Dollar of unit
+    | `Asterisk of unit
+    ]
+    option
+    * unit
+
+  and attr_modifier =
+    [ `I
+    | `S
+    ]
+
+  and attribute_selector =
+    [ `Static_0 of unit * wq_name * unit
+    | `Static_1 of
+      unit
+      * wq_name
+      * attr_matcher
+      * [ `String_token of string | `Ident_token of string ]
+      * attr_modifier option
+      * unit
+    ]
+
+  and auto_repeat =
+    [ `Auto_fill | `Auto_fit ]
+    * unit
+    * (line_names option * fixed_size) list
+    * line_names option
+
+  and auto_track_list =
+    (line_names option
+    * [ `Fixed_size of fixed_size | `Fixed_repeat of fixed_repeat ])
+    list
+    * line_names option
+    * auto_repeat
+    * (line_names option
+      * [ `Fixed_size of fixed_size | `Fixed_repeat of fixed_repeat ])
+      list
+    * line_names option
+
+  and baseline_position = [ `First | `Last ] option * unit
+
+  and basic_shape =
+    [ `Function_inset of function_inset
+    | `Function_circle of function_circle
+    | `Function_ellipse of function_ellipse
+    | `Function_polygon of function_polygon
+    | `Function_path of function_path
+    ]
+
+  and bg_image =
+    [ `None
+    | `Image of image
+    ]
+
+  and bg_layer =
+    bg_image option
+    * (bg_position * (unit * bg_size) option) option
+    * repeat_style option
+    * attachment option
+    * box option
+    * box option
+
+  and bg_position =
+    [ `Xor of
+      [ `Left
+      | `Center
+      | `Right
+      | `Top
+      | `Bottom
+      | `Length_percentage of length_percentage
+      ]
+    | `Static of
+      [ `Left | `Center | `Right | `Length_percentage of length_percentage ]
+      * [ `Top | `Center | `Bottom | `Length_percentage of length_percentage ]
+    | `And of
+      [ `Center | `Static of [ `Left | `Right ] * length_percentage option ]
+      * [ `Center | `Static of [ `Top | `Bottom ] * length_percentage option ]
+    ]
+
+  and bg_size =
+    [ `One_bg_size of one_bg_size
+    | `Cover
+    | `Contain
+    ]
+
+  and blend_mode =
+    [ `Normal
+    | `Multiply
+    | `Screen
+    | `Overlay
+    | `Darken
+    | `Lighten
+    | `Color_dodge
+    | `Color_burn
+    | `Hard_light
+    | `Soft_light
+    | `Difference
+    | `Exclusion
+    | `Hue
+    | `Saturation
+    | `Color
+    | `Luminosity
+    ]
+
+  and border_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+    * (unit
+      * [ `Extended_length of extended_length
+        | `Extended_percentage of extended_percentage
+        ]
+        list)
+      option
+
+  and bottom =
+    [ `Extended_length of extended_length
+    | `Auto
+    ]
+
+  and box =
+    [ `Border_box
+    | `Padding_box
+    | `Content_box
+    ]
+
+  and dimension =
+    [ `Extended_length of extended_length
+    | `Extended_time of extended_time
+    | `Extended_frequency of extended_frequency
+    | `Resolution of resolution
+    ]
+
+  and cf_final_image =
+    [ `Image of image
+    | `Color of color
+    ]
+
+  and cf_mixing_image = extended_percentage option * image
+  and class_selector = unit * string
+  and clip_source = url
+
+  and color =
+    [ `Function_rgb of function_rgb
+    | `Function_rgba of function_rgba
+    | `Function_hsl of function_hsl
+    | `Function_hsla of function_hsla
+    | `Function_hwb of function_hwb
+    | `Function_lab of function_lab
+    | `Function_lch of function_lch
+    | `Function_oklab of function_oklab
+    | `Function_oklch of function_oklch
+    | `Function_color of function_color
+    | `Function_light_dark of function_light_dark
+    | `Hex_color of string
+    | `Named_color of named_color
+    | `CurrentColor
+    | `Deprecated_system_color of deprecated_system_color
+    | `Interpolation of string list
+    | `Function_var of function_var
+    | `Function_color_mix of function_color_mix
+    ]
+
+  and color_stop =
+    [ `Color_stop_length of color_stop_length
+    | `Color_stop_angle of color_stop_angle
+    ]
+
+  and color_stop_angle = extended_angle list
+
+  and color_stop_length =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and color_stop_list =
+    [ `Static_0 of color option * length_percentage
+    | `Static_1 of color * length_percentage option
+    ]
+    list
+
+  and hue_interpolation_method =
+    [ `Shorter | `Longer | `Increasing | `Decreasing ] * unit
+
+  and polar_color_space =
+    [ `Hsl
+    | `Hwb
+    | `Lch
+    | `Oklch
+    ]
+
+  and rectangular_color_space =
+    [ `Srgb
+    | `Srgb_linear
+    | `Display_p3
+    | `A98_rgb
+    | `Prophoto_rgb
+    | `Rec2020
+    | `Lab
+    | `Oklab
+    | `Xyz
+    | `Xyz_d50
+    | `Xyz_d65
+    ]
+
+  and color_interpolation_method =
+    unit
+    * [ `Rectangular_color_space of rectangular_color_space
+      | `Static of polar_color_space * hue_interpolation_method option
+      ]
+
+  and function_color_mix =
+    color_interpolation_method
+    * unit
+    * (color * float option)
+    * unit
+    * (color * float option)
+
+  and combinator =
+    [ `Biggerthan of unit
+    | `Cross of unit
+    | `Tilde of unit
+    | `Doublevbar
+    ]
+
+  and common_lig_values =
+    [ `Common_ligatures
+    | `No_common_ligatures
+    ]
+
+  and compat_auto =
+    [ `Searchfield
+    | `Textarea
+    | `Push_button
+    | `Slider_horizontal
+    | `Checkbox
+    | `Radio
+    | `Square_button
+    | `Menulist
+    | `Listbox
+    | `Meter
+    | `Progress_bar
+    ]
+
+  and complex_selector =
+    compound_selector * (combinator option * compound_selector) list
+
+  and complex_selector_list = complex_selector list
+
+  and composite_style =
+    [ `Clear
+    | `Copy
+    | `Source_over
+    | `Source_in
+    | `Source_out
+    | `Source_atop
+    | `Destination_over
+    | `Destination_in
+    | `Destination_out
+    | `Destination_atop
+    | `Xor
+    ]
+
+  and compositing_operator =
+    [ `Add
+    | `Subtract
+    | `Intersect
+    | `Exclude
+    ]
+
+  and compound_selector =
+    type_selector option
+    * subclass_selector list
+    * (pseudo_element_selector * pseudo_class_selector list) list
+
+  and compound_selector_list = compound_selector list
+
+  and content_distribution =
+    [ `Space_between
+    | `Space_around
+    | `Space_evenly
+    | `Stretch
+    ]
+
+  and content_list =
+    [ `String of string
+    | `Contents
+    | `Url of url
+    | `Quote of quote
+    | `Function_attr of function_attr
+    | `Counter of string * unit * property_list_style_type option
+    ]
+    list
+
+  and content_position =
+    [ `Center
+    | `Start
+    | `End
+    | `Flex_start
+    | `Flex_end
+    ]
+
+  and content_replacement = image
+
+  and contextual_alt_values =
+    [ `Contextual
+    | `No_contextual
+    ]
+
+  and counter_style =
+    [ `Counter_style_name of counter_style_name
+    | `Function_symbols of function_symbols
+    ]
+
+  and counter_style_name = string
+  and counter_name = string
+
+  and cubic_bezier_timing_function =
+    [ `Ease
+    | `Ease_in
+    | `Ease_out
+    | `Ease_in_out
+    | `Cubic_bezier of float * unit * float * unit * float * unit * float
+    ]
+
+  and declaration = string * unit * unit option * (unit * unit) option
+  and declaration_list = (declaration option * unit) list * declaration option
+
+  and deprecated_system_color =
+    [ `ActiveBorder
+    | `ActiveCaption
+    | `AppWorkspace
+    | `Background
+    | `ButtonFace
+    | `ButtonHighlight
+    | `ButtonShadow
+    | `ButtonText
+    | `CaptionText
+    | `GrayText
+    | `Highlight
+    | `HighlightText
+    | `InactiveBorder
+    | `InactiveCaption
+    | `InactiveCaptionText
+    | `InfoBackground
+    | `InfoText
+    | `Menu
+    | `MenuText
+    | `Scrollbar
+    | `ThreeDDarkShadow
+    | `ThreeDFace
+    | `ThreeDHighlight
+    | `ThreeDLightShadow
+    | `ThreeDShadow
+    | `Window
+    | `WindowFrame
+    | `WindowText
+    ]
+
+  and discretionary_lig_values =
+    [ `Discretionary_ligatures
+    | `No_discretionary_ligatures
+    ]
+
+  and display_box =
+    [ `Contents
+    | `None
+    ]
+
+  and display_inside =
+    [ `Flow
+    | `Flow_root
+    | `Table
+    | `Flex
+    | `Grid
+    | `Ruby
+    ]
+
+  and display_internal =
+    [ `Table_row_group
+    | `Table_header_group
+    | `Table_footer_group
+    | `Table_row
+    | `Table_cell
+    | `Table_column_group
+    | `Table_column
+    | `Table_caption
+    | `Ruby_base
+    | `Ruby_text
+    | `Ruby_base_container
+    | `Ruby_text_container
+    ]
+
+  and display_legacy =
+    [ `Inline_block
+    | `Inline_list_item
+    | `Inline_table
+    | `Inline_flex
+    | `Inline_grid
+    ]
+
+  and display_listitem =
+    display_outside option * [ `Flow | `Flow_root ] option * unit
+
+  and display_outside =
+    [ `Block
+    | `Inline
+    | `Run_in
+    ]
+
+  and east_asian_variant_values =
+    [ `Jis78
+    | `Jis83
+    | `Jis90
+    | `Jis04
+    | `Simplified
+    | `Traditional
+    ]
+
+  and east_asian_width_values =
+    [ `Full_width
+    | `Proportional_width
+    ]
+
+  and ending_shape =
+    [ `Circle
+    | `Ellipse
+    ]
+
+  and explicit_track_list =
+    (line_names option * track_size) list * line_names option
+
+  and family_name =
+    [ `String of string
+    | `Custom_ident of string
+    ]
+
+  and feature_tag_value = string * [ `Integer of int | `On | `Off ] option
+
+  and feature_type =
+    [ `At_stylistic
+    | `At_historical_forms
+    | `At_styleset
+    | `At_character_variant
+    | `At_swash
+    | `At_ornaments
+    | `At_annotation
+    ]
+
+  and feature_value_block =
+    feature_type * unit * feature_value_declaration_list * unit
+
+  and feature_value_block_list = feature_value_block list
+  and feature_value_declaration = string * unit * int list * unit
+  and feature_value_declaration_list = feature_value_declaration
+  and feature_value_name = string
+  and zero = unit
+
+  and fill_rule =
+    [ `Nonzero
+    | `Evenodd
+    ]
+
+  and filter_function =
+    [ `Function_blur of function_blur
+    | `Function_brightness of function_brightness
+    | `Function_contrast of function_contrast
+    | `Function_drop_shadow of function_drop_shadow
+    | `Function_grayscale of function_grayscale
+    | `Function_hue_rotate of function_hue_rotate
+    | `Function_invert of function_invert
+    | `Function_opacity of function_opacity
+    | `Function_saturate of function_saturate
+    | `Function_sepia of function_sepia
+    ]
+
+  and filter_function_list =
+    [ `Filter_function of filter_function | `Url of url ] list
+
+  and final_bg_layer =
+    property_background_color option
+    * bg_image option
+    * (bg_position * (unit * bg_size) option) option
+    * repeat_style option
+    * attachment option
+    * box option
+    * box option
+
+  and line_names = unit * string list * unit
+
+  and fixed_breadth =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and fixed_repeat =
+    positive_integer
+    * unit
+    * (line_names option * fixed_size) list
+    * line_names option
+
+  and fixed_size =
+    [ `Fixed_breadth of fixed_breadth
+    | `Minmax_0 of fixed_breadth * unit * track_breadth
+    | `Minmax_1 of inflexible_breadth * unit * fixed_breadth
+    ]
+
+  and font_stretch_absolute =
+    [ `Normal
+    | `Ultra_condensed
+    | `Extra_condensed
+    | `Condensed
+    | `Semi_condensed
+    | `Semi_expanded
+    | `Expanded
+    | `Extra_expanded
+    | `Ultra_expanded
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and font_variant_css21 =
+    [ `Normal
+    | `Small_caps
+    ]
+
+  and font_weight_absolute =
+    [ `Normal
+    | `Bold
+    | `Integer of int
+    ]
+
+  and function__webkit_gradient =
+    webkit_gradient_type
+    * unit
+    * webkit_gradient_point
+    * [ `Static_0 of unit * webkit_gradient_point
+      | `Static_1 of unit * webkit_gradient_radius * unit * webkit_gradient_point
+      ]
+    * (unit * webkit_gradient_radius) option
+    * (unit * webkit_gradient_color_stop) list
+
+  and function_attr = attr_name * attr_type option
+  and function_blur = extended_length
+  and function_brightness = number_percentage
+  and function_calc = calc_sum
+  and function_circle = shape_radius option * (unit * position) option
+  and function_clamp = calc_sum list
+
+  and function_conic_gradient =
+    (unit * extended_angle) option
+    * (unit * position) option
+    * unit
+    * angular_color_stop_list
+
+  and function_contrast = number_percentage
+  and function_counter = counter_name * unit * counter_style option
+  and function_counters = string * unit * string * unit * counter_style option
+  and function_cross_fade = cf_mixing_image * unit * cf_final_image option
+
+  and function_drop_shadow =
+    extended_length * extended_length * extended_length * color option
+
+  and function_element = id_selector
+  and function_ellipse = shape_radius list option * (unit * position) option
+  and function_env = string * unit * unit option
+
+  and function_fit_content =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and function_grayscale = number_percentage
+
+  and function_hsl =
+    [ `Hsl_0 of
+      hue
+      * extended_percentage
+      * extended_percentage
+      * (unit * alpha_value) option
+    | `Hsl_1 of
+      hue
+      * unit
+      * extended_percentage
+      * unit
+      * extended_percentage
+      * (unit * alpha_value) option
+    ]
+
+  and function_hsla =
+    [ `Hsla_0 of
+      hue
+      * extended_percentage
+      * extended_percentage
+      * (unit * alpha_value) option
+    | `Hsla_1 of
+      hue
+      * unit
+      * extended_percentage
+      * unit
+      * extended_percentage
+      * unit
+      * alpha_value option
+    ]
+
+  and function_hwb =
+    hue * extended_percentage * extended_percentage * (unit * alpha_value) option
+
+  and function_hue_rotate = extended_angle
+  and function_image = image_tags option * image_src option * unit * color option
+  and function_image_set = image_set_option list
+
+  and function_inset =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+    * (unit * property_border_radius) option
+
+  and function_invert = number_percentage
+  and function_leader = leader_type
+
+  and function_lab =
+    extended_percentage * float * float * (unit * alpha_value) option
+
+  and function_lch =
+    extended_percentage * float * hue * (unit * alpha_value) option
+
+  and function_light_dark = color * unit * color
+
+  and predefined_color_space =
+    [ `Srgb
+    | `Srgb_linear
+    | `Display_p3
+    | `A98_rgb
+    | `Prophoto_rgb
+    | `Rec2020
+    | `Xyz
+    | `Xyz_d50
+    | `Xyz_d65
+    ]
+
+  and function_color =
+    predefined_color_space
+    * number_percentage
+    * number_percentage
+    * number_percentage
+    * (unit * alpha_value) option
+
+  and function_linear_gradient =
+    [ `Static_0 of extended_angle * unit
+    | `Static_1 of unit * side_or_corner * unit
+    ]
+    option
+    * color_stop_list
+
+  and function_matrix = float list
+  and function_matrix3d = float list
+  and function_max = calc_sum list
+  and function_min = calc_sum list
+
+  and function_minmax =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Auto
+    ]
+    * unit
+    * [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      | `Flex_value of flex_value
+      | `Min_content
+      | `Max_content
+      | `Auto
+      ]
+
+  and function_oklab =
+    extended_percentage * float * float * (unit * alpha_value) option
+
+  and function_oklch =
+    extended_percentage * float * hue * (unit * alpha_value) option
+
+  and function_opacity = number_percentage
+  and function_paint = string * unit * unit option
+  and function_path = string
+  and function_perspective = property_perspective
+
+  and function_polygon =
+    (fill_rule * unit) option * (length_percentage * length_percentage) list
+
+  and function_radial_gradient =
+    ending_shape option
+    * radial_size option
+    * (unit * position) option
+    * unit option
+    * color_stop_list
+
+  and function_repeating_linear_gradient =
+    [ `Extended_angle of extended_angle | `Static of unit * side_or_corner ]
+    option
+    * unit
+    * color_stop_list
+
+  and function_repeating_radial_gradient =
+    (ending_shape option * size option) option
+    * (unit * position) option
+    * unit
+    * color_stop_list
+
+  and function_rgb =
+    [ `Rgb_0 of extended_percentage list * (unit * alpha_value) option
+    | `Rgb_1 of float list * (unit * alpha_value) option
+    | `Rgb_2 of extended_percentage list * (unit * alpha_value) option
+    | `Rgb_3 of float list * (unit * alpha_value) option
+    ]
+
+  and function_rgba =
+    [ `Rgba_0 of extended_percentage list * (unit * alpha_value) option
+    | `Rgba_1 of float list * (unit * alpha_value) option
+    | `Rgba_2 of extended_percentage list * (unit * alpha_value) option
+    | `Rgba_3 of float list * (unit * alpha_value) option
+    ]
+
+  and function_rotate =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_rotate3d =
+    float
+    * unit
+    * float
+    * unit
+    * float
+    * unit
+    * [ `Extended_angle of extended_angle | `Zero of zero ]
+
+  and function_rotateX =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_rotateY =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_rotateZ =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_saturate = number_percentage
+  and function_scale = float * (unit * float) option
+  and function_scale3d = float * unit * float * unit * float
+  and function_scaleX = float
+  and function_scaleY = float
+  and function_scaleZ = float
+  and function_sepia = number_percentage
+
+  and function_skew =
+    [ `Extended_angle of extended_angle | `Zero of zero ]
+    * (unit * [ `Extended_angle of extended_angle | `Zero of zero ]) option
+
+  and function_skewX =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_skewY =
+    [ `Extended_angle of extended_angle
+    | `Zero of zero
+    ]
+
+  and function_symbols =
+    symbols_type option * [ `String of string | `Image of image ] list
+
+  and function_target_counter =
+    [ `String of string | `Url of url ]
+    * unit
+    * string
+    * unit
+    * counter_style option
+
+  and function_target_counters =
+    [ `String of string | `Url of url ]
+    * unit
+    * string
+    * unit
+    * string
+    * unit
+    * counter_style option
+
+  and function_target_text =
+    [ `String of string | `Url of url ]
+    * unit
+    * [ `Content | `Before | `After | `First_letter ] option
+
+  and function_translate =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    * (unit
+      * [ `Extended_length of extended_length
+        | `Extended_percentage of extended_percentage
+        ])
+      option
+
+  and function_translate3d =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    * unit
+    * [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    * unit
+    * extended_length
+
+  and function_translateX =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and function_translateY =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and function_translateZ = extended_length
+  and function_var = string
+
+  and gender =
+    [ `Male
+    | `Female
+    | `Neutral
+    ]
+
+  and general_enclosed =
+    [ `Static_0 of unit * unit * unit
+    | `Static_1 of unit * string * unit * unit
+    ]
+
+  and generic_family =
+    [ `Serif
+    | `Sans_serif
+    | `Cursive
+    | `Fantasy
+    | `Monospace
+    | `Apple_system
+    ]
+
+  and generic_name =
+    [ `Serif
+    | `Sans_serif
+    | `Cursive
+    | `Fantasy
+    | `Monospace
+    ]
+
+  and generic_voice = age option * gender * int option
+
+  and geometry_box =
+    [ `Shape_box of shape_box
+    | `Fill_box
+    | `Stroke_box
+    | `View_box
+    ]
+
+  and gradient =
+    [ `Function_linear_gradient of function_linear_gradient
+    | `Function_repeating_linear_gradient of function_repeating_linear_gradient
+    | `Function_radial_gradient of function_radial_gradient
+    | `Function_repeating_radial_gradient of function_repeating_radial_gradient
+    | `Function_conic_gradient of function_conic_gradient
+    | `Legacy_gradient of legacy_gradient
+    ]
+
+  and grid_line =
+    [ `Custom_ident_without_span_or_auto of string
+    | `And_0 of int * string option
+    | `And_1 of unit * (int option * string option)
+    | `Auto
+    | `Interpolation of string list
+    ]
+
+  and historical_lig_values =
+    [ `Historical_ligatures
+    | `No_historical_ligatures
+    ]
+
+  and hue =
+    [ `Number of float
+    | `Extended_angle of extended_angle
+    ]
+
+  and id_selector = unit
+
+  and image =
+    [ `Url of url
+    | `Function_image of function_image
+    | `Function_image_set of function_image_set
+    | `Function_element of function_element
+    | `Function_paint of function_paint
+    | `Function_cross_fade of function_cross_fade
+    | `Gradient of gradient
+    | `Interpolation of string list
+    ]
+
+  and image_set_option = [ `Image of image | `String of string ] * resolution
+
+  and image_src =
+    [ `Url of url
+    | `String of string
+    ]
+
+  and image_tags =
+    [ `Ltr
+    | `Rtl
+    ]
+
+  and inflexible_breadth =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Auto
+    ]
+
+  and keyframe_block = keyframe_selector list * unit * declaration_list * unit
+  and keyframe_block_list = keyframe_block list
+
+  and keyframe_selector =
+    [ `From
+    | `To
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and keyframes_name =
+    [ `Custom_ident of string
+    | `String of string
+    ]
+
+  and leader_type =
+    [ `Dotted
+    | `Solid
+    | `Space
+    | `String of string
+    ]
+
+  and left =
+    [ `Extended_length of extended_length
+    | `Auto
+    ]
+
+  and line_name_list =
+    [ `Line_names of line_names | `Name_repeat of name_repeat ] list
+
+  and line_style =
+    [ `None
+    | `Hidden
+    | `Dotted
+    | `Dashed
+    | `Solid
+    | `Double
+    | `Groove
+    | `Ridge
+    | `Inset
+    | `Outset
+    ]
+
+  and line_width =
+    [ `Extended_length of extended_length
+    | `Thin
+    | `Medium
+    | `Thick
+    ]
+
+  and linear_color_hint =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and linear_color_stop = color * length_percentage option
+  and mask_image = mask_reference list
+
+  and mask_layer =
+    mask_reference option
+    * (position * (unit * bg_size) option) option
+    * repeat_style option
+    * geometry_box option
+    * [ `Geometry_box of geometry_box | `No_clip ] option
+    * compositing_operator option
+    * masking_mode option
+
+  and mask_position =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Left
+    | `Center
+    | `Right
+    ]
+    * [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      | `Top
+      | `Center
+      | `Bottom
+      ]
+      option
+
+  and mask_reference =
+    [ `None
+    | `Image of image
+    | `Mask_source of mask_source
+    ]
+
+  and mask_source = url
+
+  and masking_mode =
+    [ `Alpha
+    | `Luminance
+    | `Match_source
+    ]
+
+  and mf_comparison =
+    [ `Mf_lt of mf_lt
+    | `Mf_gt of mf_gt
+    | `Mf_eq of mf_eq
+    ]
+
+  and mf_eq = unit
+
+  and mf_gt =
+    [ `Biggerthan_equal
+    | `Biggerthan of unit
+    ]
+
+  and mf_lt =
+    [ `Lessthan_equal
+    | `Lessthan of unit
+    ]
+
+  and mf_value =
+    [ `Number of float
+    | `Dimension of dimension
+    | `Ident of string
+    | `Ratio of ratio
+    | `Interpolation of string list
+    | `Function_calc of function_calc
+    ]
+
+  and mf_name = string
+
+  and mf_range =
+    [ `Static_0 of mf_name * mf_comparison * mf_value
+    | `Static_1 of mf_value * mf_comparison * mf_name
+    | `Static_2 of mf_value * mf_lt * mf_name * mf_lt * mf_value
+    | `Static_3 of mf_value * mf_gt * mf_name * mf_gt * mf_value
+    ]
+
+  and mf_boolean = mf_name
+  and mf_plain = mf_name * unit * mf_value
+
+  and media_feature =
+    unit
+    * [ `Mf_plain of mf_plain
+      | `Mf_boolean of mf_boolean
+      | `Mf_range of mf_range
+      ]
+    * unit
+
+  and media_in_parens =
+    [ `Static of unit * media_condition * unit
+    | `Media_feature of media_feature
+    | `Interpolation of string list
+    ]
+
+  and media_and = unit * media_in_parens
+  and media_or = unit * media_in_parens
+  and media_not = unit * media_in_parens
+
+  and media_condition_without_or =
+    [ `Media_not of media_not
+    | `Static of media_in_parens * media_and list
+    ]
+
+  and media_condition =
+    [ `Media_not of media_not
+    | `Static of
+      media_in_parens
+      * [ `Media_and of media_and list | `Media_or of media_or list ]
+    ]
+
+  and media_query =
+    [ `Media_condition of media_condition
+    | `Static of
+      [ `Not | `Only ] option
+      * string
+      * (unit * media_condition_without_or) option
+    ]
+
+  and media_query_list =
+    [ `Media_query of media_query list
+    | `Interpolation of string list
+    ]
+
+  and container_condition_list = container_condition list
+  and container_condition = string option * container_query
+
+  and container_query =
+    [ `Static_0 of unit * query_in_parens
+    | `Static_1 of
+      query_in_parens
+      * [ `Static_0 of (unit * query_in_parens) list
+        | `Static_1 of (unit * query_in_parens) list
+        ]
+    ]
+
+  and query_in_parens =
+    [ `Static_0 of unit * container_query * unit
+    | `Static_1 of unit * size_feature * unit
+    | `Style of style_query
+    ]
+
+  and size_feature =
+    [ `Mf_plain of mf_plain
+    | `Mf_boolean of mf_boolean
+    | `Mf_range of mf_range
+    ]
+
+  and style_query =
+    [ `Static_0 of unit * style_in_parens
+    | `Static_1 of
+      style_in_parens
+      * [ `Static_0 of (unit * style_in_parens) list
+        | `Static_1 of (unit * style_in_parens) list
+        ]
+    | `Style_feature of style_feature
+    ]
+
+  and style_feature = string * unit * mf_value
+
+  and style_in_parens =
+    [ `Static_0 of unit * style_query * unit
+    | `Static_1 of unit * style_feature * unit
+    ]
+
+  and name_repeat =
+    [ `Positive_integer of positive_integer | `Auto_fill ]
+    * unit
+    * line_names list
+
+  and named_color =
+    [ `Transparent
+    | `Aliceblue
+    | `Antiquewhite
+    | `Aqua
+    | `Aquamarine
+    | `Azure
+    | `Beige
+    | `Bisque
+    | `Black
+    | `Blanchedalmond
+    | `Blue
+    | `Blueviolet
+    | `Brown
+    | `Burlywood
+    | `Cadetblue
+    | `Chartreuse
+    | `Chocolate
+    | `Coral
+    | `Cornflowerblue
+    | `Cornsilk
+    | `Crimson
+    | `Cyan
+    | `Darkblue
+    | `Darkcyan
+    | `Darkgoldenrod
+    | `Darkgray
+    | `Darkgreen
+    | `Darkgrey
+    | `Darkkhaki
+    | `Darkmagenta
+    | `Darkolivegreen
+    | `Darkorange
+    | `Darkorchid
+    | `Darkred
+    | `Darksalmon
+    | `Darkseagreen
+    | `Darkslateblue
+    | `Darkslategray
+    | `Darkslategrey
+    | `Darkturquoise
+    | `Darkviolet
+    | `Deeppink
+    | `Deepskyblue
+    | `Dimgray
+    | `Dimgrey
+    | `Dodgerblue
+    | `Firebrick
+    | `Floralwhite
+    | `Forestgreen
+    | `Fuchsia
+    | `Gainsboro
+    | `Ghostwhite
+    | `Gold
+    | `Goldenrod
+    | `Gray
+    | `Green
+    | `Greenyellow
+    | `Grey
+    | `Honeydew
+    | `Hotpink
+    | `Indianred
+    | `Indigo
+    | `Ivory
+    | `Khaki
+    | `Lavender
+    | `Lavenderblush
+    | `Lawngreen
+    | `Lemonchiffon
+    | `Lightblue
+    | `Lightcoral
+    | `Lightcyan
+    | `Lightgoldenrodyellow
+    | `Lightgray
+    | `Lightgreen
+    | `Lightgrey
+    | `Lightpink
+    | `Lightsalmon
+    | `Lightseagreen
+    | `Lightskyblue
+    | `Lightslategray
+    | `Lightslategrey
+    | `Lightsteelblue
+    | `Lightyellow
+    | `Lime
+    | `Limegreen
+    | `Linen
+    | `Magenta
+    | `Maroon
+    | `Mediumaquamarine
+    | `Mediumblue
+    | `Mediumorchid
+    | `Mediumpurple
+    | `Mediumseagreen
+    | `Mediumslateblue
+    | `Mediumspringgreen
+    | `Mediumturquoise
+    | `Mediumvioletred
+    | `Midnightblue
+    | `Mintcream
+    | `Mistyrose
+    | `Moccasin
+    | `Navajowhite
+    | `Navy
+    | `Oldlace
+    | `Olive
+    | `Olivedrab
+    | `Orange
+    | `Orangered
+    | `Orchid
+    | `Palegoldenrod
+    | `Palegreen
+    | `Paleturquoise
+    | `Palevioletred
+    | `Papayawhip
+    | `Peachpuff
+    | `Peru
+    | `Pink
+    | `Plum
+    | `Powderblue
+    | `Purple
+    | `Rebeccapurple
+    | `Red
+    | `Rosybrown
+    | `Royalblue
+    | `Saddlebrown
+    | `Salmon
+    | `Sandybrown
+    | `Seagreen
+    | `Seashell
+    | `Sienna
+    | `Silver
+    | `Skyblue
+    | `Slateblue
+    | `Slategray
+    | `Slategrey
+    | `Snow
+    | `Springgreen
+    | `Steelblue
+    | `Tan
+    | `Teal
+    | `Thistle
+    | `Tomato
+    | `Turquoise
+    | `Violet
+    | `Wheat
+    | `White
+    | `Whitesmoke
+    | `Yellow
+    | `Yellowgreen
+    | `Non_standard_color of non_standard_color
+    ]
+
+  and namespace_prefix = string
+  and ns_prefix = [ `Ident_token of string | `Asterisk of unit ] option * unit
+
+  and nth =
+    [ `An_plus_b of unit
+    | `Even
+    | `Odd
+    ]
+
+  and number_one_or_greater = float
+
+  and number_percentage =
+    [ `Number of float
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and number_zero_one = float
+
+  and numeric_figure_values =
+    [ `Lining_nums
+    | `Oldstyle_nums
+    ]
+
+  and numeric_fraction_values =
+    [ `Diagonal_fractions
+    | `Stacked_fractions
+    ]
+
+  and numeric_spacing_values =
+    [ `Proportional_nums
+    | `Tabular_nums
+    ]
+
+  and outline_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and overflow_position =
+    [ `Unsafe
+    | `Safe
+    ]
+
+  and page_body =
+    [ `Static_0 of declaration option * (unit * page_body) option
+    | `Static_1 of page_margin_box * page_body
+    ]
+
+  and page_margin_box = page_margin_box_type * unit * declaration_list * unit
+
+  and page_margin_box_type =
+    [ `At_top_left_corner
+    | `At_top_left
+    | `At_top_center
+    | `At_top_right
+    | `At_top_right_corner
+    | `At_bottom_left_corner
+    | `At_bottom_left
+    | `At_bottom_center
+    | `At_bottom_right
+    | `At_bottom_right_corner
+    | `At_left_top
+    | `At_left_middle
+    | `At_left_bottom
+    | `At_right_top
+    | `At_right_middle
+    | `At_right_bottom
+    ]
+
+  and page_selector =
+    [ `Pseudo_page of pseudo_page list
+    | `Static of string * pseudo_page list
+    ]
+
+  and page_selector_list = page_selector list option
+
+  and paint =
+    [ `None
+    | `Color of color
+    | `Static of url * [ `None | `Color of color ] option
+    | `Context_fill
+    | `Context_stroke
+    | `Interpolation of string list
+    ]
+
+  and position =
+    [ `Xor of
+      [ `Left
+      | `Center
+      | `Right
+      | `Top
+      | `Bottom
+      | `Length_percentage of length_percentage
+      ]
+    | `And_0 of [ `Left | `Center | `Right ] * [ `Top | `Center | `Bottom ]
+    | `Static of
+      [ `Left | `Center | `Right | `Length_percentage of length_percentage ]
+      * [ `Top | `Center | `Bottom | `Length_percentage of length_percentage ]
+    | `And_1 of
+      ([ `Left | `Right ] * length_percentage)
+      * ([ `Top | `Bottom ] * length_percentage)
+    ]
+
+  and positive_integer = int
+
+  and property__moz_appearance =
+    [ `None
+    | `Button
+    | `Button_arrow_down
+    | `Button_arrow_next
+    | `Button_arrow_previous
+    | `Button_arrow_up
+    | `Button_bevel
+    | `Button_focus
+    | `Caret
+    | `Checkbox
+    | `Checkbox_container
+    | `Checkbox_label
+    | `Checkmenuitem
+    | `Dualbutton
+    | `Groupbox
+    | `Listbox
+    | `Listitem
+    | `Menuarrow
+    | `Menubar
+    | `Menucheckbox
+    | `Menuimage
+    | `Menuitem
+    | `Menuitemtext
+    | `Menulist
+    | `Menulist_button
+    | `Menulist_text
+    | `Menulist_textfield
+    | `Menupopup
+    | `Menuradio
+    | `Menuseparator
+    | `Meterbar
+    | `Meterchunk
+    | `Progressbar
+    | `Progressbar_vertical
+    | `Progresschunk
+    | `Progresschunk_vertical
+    | `Radio
+    | `Radio_container
+    | `Radio_label
+    | `Radiomenuitem
+    | `Range
+    | `Range_thumb
+    | `Resizer
+    | `Resizerpanel
+    | `Scale_horizontal
+    | `Scalethumbend
+    | `Scalethumb_horizontal
+    | `Scalethumbstart
+    | `Scalethumbtick
+    | `Scalethumb_vertical
+    | `Scale_vertical
+    | `Scrollbarbutton_down
+    | `Scrollbarbutton_left
+    | `Scrollbarbutton_right
+    | `Scrollbarbutton_up
+    | `Scrollbarthumb_horizontal
+    | `Scrollbarthumb_vertical
+    | `Scrollbartrack_horizontal
+    | `Scrollbartrack_vertical
+    | `Searchfield
+    | `Separator
+    | `Sheet
+    | `Spinner
+    | `Spinner_downbutton
+    | `Spinner_textfield
+    | `Spinner_upbutton
+    | `Splitter
+    | `Statusbar
+    | `Statusbarpanel
+    | `Tab
+    | `Tabpanel
+    | `Tabpanels
+    | `Tab_scroll_arrow_back
+    | `Tab_scroll_arrow_forward
+    | `Textfield
+    | `Textfield_multiline
+    | `Toolbar
+    | `Toolbarbutton
+    | `Toolbarbutton_dropdown
+    | `Toolbargripper
+    | `Toolbox
+    | `Tooltip
+    | `Treeheader
+    | `Treeheadercell
+    | `Treeheadersortarrow
+    | `Treeitem
+    | `Treeline
+    | `Treetwisty
+    | `Treetwistyopen
+    | `Treeview
+    | `Moz_mac_unified_toolbar
+    | `Moz_win_borderless_glass
+    | `Moz_win_browsertabbar_toolbox
+    | `Moz_win_communicationstext
+    | `Moz_win_communications_toolbox
+    | `Moz_win_exclude_glass
+    | `Moz_win_glass
+    | `Moz_win_mediatext
+    | `Moz_win_media_toolbox
+    | `Moz_window_button_box
+    | `Moz_window_button_box_maximized
+    | `Moz_window_button_close
+    | `Moz_window_button_maximize
+    | `Moz_window_button_minimize
+    | `Moz_window_button_restore
+    | `Moz_window_frame_bottom
+    | `Moz_window_frame_left
+    | `Moz_window_frame_right
+    | `Moz_window_titlebar
+    | `Moz_window_titlebar_maximized
+    ]
+
+  and property__moz_background_clip =
+    [ `Padding
+    | `Border
+    ]
+
+  and property__moz_binding =
+    [ `Url of url
+    | `None
+    ]
+
+  and property__moz_border_bottom_colors =
+    [ `Color of color list
+    | `None
+    ]
+
+  and property__moz_border_left_colors =
+    [ `Color of color list
+    | `None
+    ]
+
+  and property__moz_border_radius_bottomleft = property_border_bottom_left_radius
+
+  and property__moz_border_radius_bottomright =
+    property_border_bottom_right_radius
+
+  and property__moz_border_radius_topleft = property_border_top_left_radius
+  and property__moz_border_radius_topright = property_border_bottom_right_radius
+
+  and property__moz_border_right_colors =
+    [ `Color of color list
+    | `None
+    ]
+
+  and property__moz_border_top_colors =
+    [ `Color of color list
+    | `None
+    ]
+
+  and property__moz_context_properties =
+    [ `None
+    | `Xor of [ `Fill | `Fill_opacity | `Stroke | `Stroke_opacity ] list
+    ]
+
+  and property__moz_control_character_visibility =
+    [ `Visible
+    | `Hidden
+    ]
+
+  and property__moz_float_edge =
+    [ `Border_box
+    | `Content_box
+    | `Margin_box
+    | `Padding_box
+    ]
+
+  and property__moz_force_broken_image_icon = int
+
+  and property__moz_image_region =
+    [ `Shape of shape
+    | `Auto
+    ]
+
+  and property__moz_orient =
+    [ `Inline
+    | `Block
+    | `Horizontal
+    | `Vertical
+    ]
+
+  and property__moz_osx_font_smoothing =
+    [ `Auto
+    | `Grayscale
+    ]
+
+  and property__moz_outline_radius =
+    outline_radius list * (unit * outline_radius list) option
+
+  and property__moz_outline_radius_bottomleft = outline_radius
+  and property__moz_outline_radius_bottomright = outline_radius
+  and property__moz_outline_radius_topleft = outline_radius
+  and property__moz_outline_radius_topright = outline_radius
+
+  and property__moz_stack_sizing =
+    [ `Ignore
+    | `Stretch_to_fit
+    ]
+
+  and property__moz_text_blink =
+    [ `None
+    | `Blink
+    ]
+
+  and property__moz_user_focus =
+    [ `Ignore
+    | `Normal
+    | `Select_after
+    | `Select_before
+    | `Select_menu
+    | `Select_same
+    | `Select_all
+    | `None
+    ]
+
+  and property__moz_user_input =
+    [ `Auto
+    | `None
+    | `Enabled
+    | `Disabled
+    ]
+
+  and property__moz_user_modify =
+    [ `Read_only
+    | `Read_write
+    | `Write_only
+    ]
+
+  and property__moz_user_select =
+    [ `None
+    | `Text
+    | `All
+    | `Moz_none
+    ]
+
+  and property__moz_window_dragging =
+    [ `Drag
+    | `No_drag
+    ]
+
+  and property__moz_window_shadow =
+    [ `Default
+    | `Menu
+    | `Tooltip
+    | `Sheet
+    | `None
+    ]
+
+  and property__webkit_appearance =
+    [ `None
+    | `Button
+    | `Button_bevel
+    | `Caps_lock_indicator
+    | `Caret
+    | `Checkbox
+    | `Default_button
+    | `Listbox
+    | `Listitem
+    | `Media_fullscreen_button
+    | `Media_mute_button
+    | `Media_play_button
+    | `Media_seek_back_button
+    | `Media_seek_forward_button
+    | `Media_slider
+    | `Media_sliderthumb
+    | `Menulist
+    | `Menulist_button
+    | `Menulist_text
+    | `Menulist_textfield
+    | `Push_button
+    | `Radio
+    | `Scrollbarbutton_down
+    | `Scrollbarbutton_left
+    | `Scrollbarbutton_right
+    | `Scrollbarbutton_up
+    | `Scrollbargripper_horizontal
+    | `Scrollbargripper_vertical
+    | `Scrollbarthumb_horizontal
+    | `Scrollbarthumb_vertical
+    | `Scrollbartrack_horizontal
+    | `Scrollbartrack_vertical
+    | `Searchfield
+    | `Searchfield_cancel_button
+    | `Searchfield_decoration
+    | `Searchfield_results_button
+    | `Searchfield_results_decoration
+    | `Slider_horizontal
+    | `Slider_vertical
+    | `Sliderthumb_horizontal
+    | `Sliderthumb_vertical
+    | `Square_button
+    | `Textarea
+    | `Textfield
+    ]
+
+  and property__webkit_background_clip =
+    [ `Box of box | `Border | `Padding | `Content | `Text ] list
+
+  and property__webkit_border_before =
+    property_border_width option
+    * property_border_style option
+    * property_color option
+
+  and property__webkit_border_before_color = property_color
+  and property__webkit_border_before_style = property_border_style
+  and property__webkit_border_before_width = property_border_width
+
+  and property__webkit_box_reflect =
+    [ `Above | `Below | `Right | `Left ] option
+    * extended_length option
+    * image option
+
+  and property__webkit_column_break_after =
+    [ `Always
+    | `Auto
+    | `Avoid
+    ]
+
+  and property__webkit_column_break_before =
+    [ `Always
+    | `Auto
+    | `Avoid
+    ]
+
+  and property__webkit_column_break_inside =
+    [ `Always
+    | `Auto
+    | `Avoid
+    ]
+
+  and property__webkit_font_smoothing =
+    [ `Auto
+    | `None
+    | `Antialiased
+    | `Subpixel_antialiased
+    ]
+
+  and property__webkit_line_clamp =
+    [ `None
+    | `Integer of int
+    ]
+
+  and property__webkit_mask =
+    (mask_reference option
+    * (position * (unit * bg_size) option) option
+    * repeat_style option
+    * [ `Box of box | `Border | `Padding | `Content | `Text ] option
+    * [ `Box of box | `Border | `Padding | `Content ] option)
+    list
+
+  and property__webkit_mask_attachment = attachment list
+
+  and property__webkit_mask_box_image =
+    [ `Url of url | `Gradient of gradient | `None ]
+    * ([ `Extended_length of extended_length
+       | `Extended_percentage of extended_percentage
+       ]
+       list
+      * webkit_mask_box_repeat list)
+      option
+
+  and property__webkit_mask_clip =
+    [ `Box of box | `Border | `Padding | `Content | `Text ] list
+
+  and property__webkit_mask_composite = composite_style list
+  and property__webkit_mask_image = mask_reference list
+
+  and property__webkit_mask_origin =
+    [ `Box of box | `Border | `Padding | `Content ] list
+
+  and property__webkit_mask_position = position list
+
+  and property__webkit_mask_position_x =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Left
+    | `Center
+    | `Right
+    ]
+    list
+
+  and property__webkit_mask_position_y =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Top
+    | `Center
+    | `Bottom
+    ]
+    list
+
+  and property__webkit_mask_repeat = repeat_style list
+
+  and property__webkit_mask_repeat_x =
+    [ `Repeat
+    | `No_repeat
+    | `Space
+    | `Round
+    ]
+
+  and property__webkit_mask_repeat_y =
+    [ `Repeat
+    | `No_repeat
+    | `Space
+    | `Round
+    ]
+
+  and property__webkit_mask_size = bg_size list
+
+  and property__webkit_overflow_scrolling =
+    [ `Auto
+    | `Touch
+    ]
+
+  and property__webkit_print_color_adjust =
+    [ `Economy
+    | `Exact
+    ]
+
+  and property__webkit_tap_highlight_color = color
+  and property__webkit_text_fill_color = color
+
+  and property__webkit_text_security =
+    [ `None
+    | `Circle
+    | `Disc
+    | `Square
+    ]
+
+  and property__webkit_text_stroke = extended_length option * color option
+  and property__webkit_text_stroke_color = color
+  and property__webkit_text_stroke_width = extended_length
+
+  and property__webkit_touch_callout =
+    [ `Default
+    | `None
+    ]
+
+  and property__webkit_user_drag =
+    [ `None
+    | `Element
+    | `Auto
+    ]
+
+  and property__webkit_user_modify =
+    [ `Read_only
+    | `Read_write
+    | `Read_write_plaintext_only
+    ]
+
+  and property__webkit_user_select =
+    [ `Auto
+    | `None
+    | `Text
+    | `All
+    ]
+
+  and property__ms_overflow_style =
+    [ `Auto
+    | `None
+    | `Scrollbar
+    | `Ms_autohiding_scrollbar
+    ]
+
+  and property_align_content =
+    [ `Normal
+    | `Baseline_position of baseline_position
+    | `Content_distribution of content_distribution
+    | `Static of overflow_position option * content_position
+    ]
+
+  and property_align_items =
+    [ `Normal
+    | `Stretch
+    | `Baseline_position of baseline_position
+    | `Static of overflow_position option * self_position
+    | `Interpolation of string list
+    ]
+
+  and property_align_self =
+    [ `Auto
+    | `Normal
+    | `Stretch
+    | `Baseline_position of baseline_position
+    | `Static of overflow_position option * self_position
+    | `Interpolation of string list
+    ]
+
+  and property_alignment_baseline =
+    [ `Auto
+    | `Baseline
+    | `Before_edge
+    | `Text_before_edge
+    | `Middle
+    | `Central
+    | `After_edge
+    | `Text_after_edge
+    | `Ideographic
+    | `Alphabetic
+    | `Hanging
+    | `Mathematical
+    ]
+
+  and property_all =
+    [ `Initial
+    | `Inherit
+    | `Unset
+    | `Revert
+    ]
+
+  and property_animation =
+    [ `Single_animation of single_animation
+    | `Single_animation_no_interp of single_animation_no_interp
+    ]
+    list
+
+  and property_animation_delay = extended_time list
+  and property_animation_direction = single_animation_direction list
+  and property_animation_duration = extended_time list
+  and property_animation_fill_mode = single_animation_fill_mode list
+  and property_animation_iteration_count = single_animation_iteration_count list
+
+  and property_animation_name =
+    [ `Keyframes_name of keyframes_name | `None | `Interpolation of string list ]
+    list
+
+  and property_animation_play_state = single_animation_play_state list
+  and property_animation_timing_function = timing_function list
+
+  and property_appearance =
+    [ `None
+    | `Auto
+    | `Button
+    | `Textfield
+    | `Menulist_button
+    | `Compat_auto of compat_auto
+    ]
+
+  and property_aspect_ratio =
+    [ `Auto
+    | `Ratio of ratio
+    ]
+
+  and property_azimuth =
+    [ `Extended_angle of extended_angle
+    | `Or of
+      [ `Left_side
+      | `Far_left
+      | `Left
+      | `Center_left
+      | `Center
+      | `Center_right
+      | `Right
+      | `Far_right
+      | `Right_side
+      ]
+      option
+      * unit option
+    | `Leftwards
+    | `Rightwards
+    ]
+
+  and property_backdrop_filter =
+    [ `None
+    | `Interpolation of string list
+    | `Filter_function_list of filter_function_list
+    ]
+
+  and property_backface_visibility =
+    [ `Visible
+    | `Hidden
+    ]
+
+  and property_background = (bg_layer * unit) list * final_bg_layer
+  and property_background_attachment = attachment list
+  and property_background_blend_mode = blend_mode list
+  and property_background_clip = [ `Box of box | `Text | `Border_area ] list
+  and property_background_color = color
+  and property_background_image = bg_image list
+  and property_background_origin = box list
+  and property_background_position = bg_position list
+
+  and property_background_position_x =
+    [ `Center
+    | `Static of
+      [ `Left | `Right | `X_start | `X_end ] option
+      * [ `Extended_length of extended_length
+        | `Extended_percentage of extended_percentage
+        ]
+        option
+    ]
+    list
+
+  and property_background_position_y =
+    [ `Center
+    | `Static of
+      [ `Top | `Bottom | `Y_start | `Y_end ] option
+      * [ `Extended_length of extended_length
+        | `Extended_percentage of extended_percentage
+        ]
+        option
+    ]
+    list
+
+  and property_background_repeat = repeat_style list
+  and property_background_size = bg_size list
+
+  and property_baseline_shift =
+    [ `Baseline
+    | `Sub
+    | `Super
+    | `Svg_length of svg_length
+    ]
+
+  and property_behavior = url list
+
+  and property_block_overflow =
+    [ `Clip
+    | `Ellipsis
+    | `String of string
+    ]
+
+  and property_block_size = property_width
+
+  and property_border =
+    [ `None
+    | `Xor of [ `Line_width of line_width | `Interpolation of string list ]
+    | `Static_0 of
+      [ `Line_width of line_width | `Interpolation of string list ]
+      * [ `Line_style of line_style | `Interpolation of string list ]
+    | `Static_1 of
+      [ `Line_width of line_width | `Interpolation of string list ]
+      * [ `Line_style of line_style | `Interpolation of string list ]
+      * [ `Color of color | `Interpolation of string list ]
+    ]
+
+  and property_border_block = property_border
+  and property_border_block_color = property_border_top_color list
+  and property_border_block_end = property_border
+  and property_border_block_end_color = property_border_top_color
+  and property_border_block_end_style = property_border_top_style
+  and property_border_block_end_width = property_border_top_width
+  and property_border_block_start = property_border
+  and property_border_block_start_color = property_border_top_color
+  and property_border_block_start_style = property_border_top_style
+  and property_border_block_start_width = property_border_top_width
+  and property_border_block_style = property_border_top_style
+  and property_border_block_width = property_border_top_width
+  and property_border_bottom = property_border
+  and property_border_bottom_color = property_border_top_color
+
+  and property_border_bottom_left_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_bottom_right_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_bottom_style = line_style
+  and property_border_bottom_width = line_width
+
+  and property_border_collapse =
+    [ `Collapse
+    | `Separate
+    ]
+
+  and property_border_color = color list
+
+  and property_border_end_end_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_end_start_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_image =
+    property_border_image_source option
+    * (property_border_image_slice
+      * [ `Static_0 of unit * property_border_image_width
+        | `Static_1 of
+          unit
+          * property_border_image_width option
+          * unit
+          * property_border_image_outset
+        ]
+        option)
+      option
+    * property_border_image_repeat option
+
+  and property_border_image_outset =
+    [ `Extended_length of extended_length | `Number of float ] list
+
+  and property_border_image_repeat = [ `Stretch | `Repeat | `Round | `Space ] list
+  and property_border_image_slice = number_percentage list * unit option
+
+  and property_border_image_source =
+    [ `None
+    | `Image of image
+    ]
+
+  and property_border_image_width =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Number of float
+    | `Auto
+    ]
+    list
+
+  and property_border_inline = property_border
+  and property_border_inline_color = property_border_top_color list
+  and property_border_inline_end = property_border
+  and property_border_inline_end_color = property_border_top_color
+  and property_border_inline_end_style = property_border_top_style
+  and property_border_inline_end_width = property_border_top_width
+  and property_border_inline_start = property_border
+  and property_border_inline_start_color = property_border_top_color
+  and property_border_inline_start_style = property_border_top_style
+  and property_border_inline_start_width = property_border_top_width
+  and property_border_inline_style = property_border_top_style
+  and property_border_inline_width = property_border_top_width
+  and property_border_left = property_border
+  and property_border_left_color = color
+  and property_border_left_style = line_style
+  and property_border_left_width = line_width
+
+  and property_border_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_border_right = property_border
+  and property_border_right_color = color
+  and property_border_right_style = line_style
+  and property_border_right_width = line_width
+  and property_border_spacing = extended_length * extended_length option
+
+  and property_border_start_end_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_start_start_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_style = line_style
+  and property_border_top = property_border
+  and property_border_top_color = color
+
+  and property_border_top_left_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_top_right_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_border_top_style = line_style
+  and property_border_top_width = line_width
+  and property_border_width = line_width list
+
+  and property_bottom =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_box_align =
+    [ `Start
+    | `Center
+    | `End
+    | `Baseline
+    | `Stretch
+    ]
+
+  and property_box_decoration_break =
+    [ `Slice
+    | `Clone
+    ]
+
+  and property_box_direction =
+    [ `Normal
+    | `Reverse
+    | `Inherit
+    ]
+
+  and property_box_flex = float
+  and property_box_flex_group = int
+
+  and property_box_lines =
+    [ `Single
+    | `Multiple
+    ]
+
+  and property_box_ordinal_group = int
+
+  and property_box_orient =
+    [ `Horizontal
+    | `Vertical
+    | `Inline_axis
+    | `Block_axis
+    | `Inherit
+    ]
+
+  and property_box_pack =
+    [ `Start
+    | `Center
+    | `End
+    | `Justify
+    ]
+
+  and property_box_shadow =
+    [ `None
+    | `Interpolation of string list
+    | `Shadow of shadow list
+    ]
+
+  and property_box_sizing =
+    [ `Content_box
+    | `Border_box
+    ]
+
+  and property_break_after =
+    [ `Auto
+    | `Avoid
+    | `Always
+    | `All
+    | `Avoid_page
+    | `Page
+    | `Left
+    | `Right
+    | `Recto
+    | `Verso
+    | `Avoid_column
+    | `Column
+    | `Avoid_region
+    | `Region
+    ]
+
+  and property_break_before =
+    [ `Auto
+    | `Avoid
+    | `Always
+    | `All
+    | `Avoid_page
+    | `Page
+    | `Left
+    | `Right
+    | `Recto
+    | `Verso
+    | `Avoid_column
+    | `Column
+    | `Avoid_region
+    | `Region
+    ]
+
+  and property_break_inside =
+    [ `Auto
+    | `Avoid
+    | `Avoid_page
+    | `Avoid_column
+    | `Avoid_region
+    ]
+
+  and property_caption_side =
+    [ `Top
+    | `Bottom
+    | `Block_start
+    | `Block_end
+    | `Inline_start
+    | `Inline_end
+    ]
+
+  and property_caret_color =
+    [ `Auto
+    | `Color of color
+    ]
+
+  and property_clear =
+    [ `None
+    | `Left
+    | `Right
+    | `Both
+    | `Inline_start
+    | `Inline_end
+    ]
+
+  and property_clip =
+    [ `Shape of shape
+    | `Auto
+    ]
+
+  and property_clip_path =
+    [ `Clip_source of clip_source
+    | `Or of basic_shape option * geometry_box option
+    | `None
+    ]
+
+  and property_clip_rule =
+    [ `Nonzero
+    | `Evenodd
+    ]
+
+  and property_color = color
+
+  and property_color_interpolation_filters =
+    [ `Auto
+    | `SRGB
+    | `LinearRGB
+    ]
+
+  and property_color_interpolation =
+    [ `Auto
+    | `SRGB
+    | `LinearRGB
+    ]
+
+  and property_color_adjust =
+    [ `Economy
+    | `Exact
+    ]
+
+  and property_column_count =
+    [ `Integer of int
+    | `Auto
+    ]
+
+  and property_column_fill =
+    [ `Auto
+    | `Balance
+    | `Balance_all
+    ]
+
+  and property_column_gap =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_column_rule =
+    property_column_rule_width option
+    * property_column_rule_style option
+    * property_column_rule_color option
+
+  and property_column_rule_color = color
+  and property_column_rule_style = property_border_style
+  and property_column_rule_width = property_border_width
+
+  and property_column_span =
+    [ `None
+    | `All
+    ]
+
+  and property_column_width =
+    [ `Extended_length of extended_length
+    | `Auto
+    ]
+
+  and property_columns =
+    property_column_width option * property_column_count option
+
+  and property_contain =
+    [ `None
+    | `Strict
+    | `Content
+    | `Or of unit option * unit option * unit option * unit option
+    ]
+
+  and property_content =
+    [ `Normal
+    | `None
+    | `String of string
+    | `Interpolation of string list
+    | `Static of
+      [ `Content_replacement of content_replacement
+      | `Content_list of content_list
+      ]
+      * (unit * string) option
+    ]
+
+  and property_content_visibility =
+    [ `Visible
+    | `Hidden
+    | `Auto
+    ]
+
+  and property_counter_increment =
+    [ `Static of (string * int option) list
+    | `None
+    ]
+
+  and property_counter_reset =
+    [ `Static of (string * int option) list
+    | `None
+    ]
+
+  and property_counter_set =
+    [ `Static of (string * int option) list
+    | `None
+    ]
+
+  and property_cue = property_cue_before * property_cue_after option
+
+  and property_cue_after =
+    [ `Static of url * unit option
+    | `None
+    ]
+
+  and property_cue_before =
+    [ `Static of url * unit option
+    | `None
+    ]
+
+  and property_cursor =
+    [ `Auto
+    | `Default
+    | `None
+    | `Context_menu
+    | `Help
+    | `Pointer
+    | `Progress
+    | `Wait
+    | `Cell
+    | `Crosshair
+    | `Text
+    | `Vertical_text
+    | `Alias
+    | `Copy
+    | `Move
+    | `No_drop
+    | `Not_allowed
+    | `E_resize
+    | `N_resize
+    | `Ne_resize
+    | `Nw_resize
+    | `S_resize
+    | `Se_resize
+    | `Sw_resize
+    | `W_resize
+    | `Ew_resize
+    | `Ns_resize
+    | `Nesw_resize
+    | `Nwse_resize
+    | `Col_resize
+    | `Row_resize
+    | `All_scroll
+    | `Zoom_in
+    | `Zoom_out
+    | `Grab
+    | `Grabbing
+    | `Hand
+    | `Webkit_grab
+    | `Webkit_grabbing
+    | `Webkit_zoom_in
+    | `Webkit_zoom_out
+    | `Moz_grab
+    | `Moz_grabbing
+    | `Moz_zoom_in
+    | `Moz_zoom_out
+    | `Interpolation of string list
+    ]
+
+  and property_direction =
+    [ `Ltr
+    | `Rtl
+    ]
+
+  and property_display =
+    [ `Block
+    | `Contents
+    | `Flex
+    | `Flow
+    | `Flow_root
+    | `Grid
+    | `Inline
+    | `Inline_block
+    | `Inline_flex
+    | `Inline_grid
+    | `Inline_list_item
+    | `Inline_table
+    | `List_item
+    | `None
+    | `Ruby
+    | `Ruby_base
+    | `Ruby_base_container
+    | `Ruby_text
+    | `Ruby_text_container
+    | `Run_in
+    | `Table
+    | `Table_caption
+    | `Table_cell
+    | `Table_column
+    | `Table_column_group
+    | `Table_footer_group
+    | `Table_header_group
+    | `Table_row
+    | `Table_row_group
+    | `Webkit_flex
+    | `Webkit_inline_flex
+    | `Webkit_box
+    | `Webkit_inline_box
+    | `Moz_inline_stack
+    | `Moz_box
+    | `Moz_inline_box
+    ]
+
+  and property_dominant_baseline =
+    [ `Auto
+    | `Use_script
+    | `No_change
+    | `Reset_size
+    | `Ideographic
+    | `Alphabetic
+    | `Hanging
+    | `Mathematical
+    | `Central
+    | `Middle
+    | `Text_after_edge
+    | `Text_before_edge
+    ]
+
+  and property_empty_cells =
+    [ `Show
+    | `Hide
+    ]
+
+  and property_fill = paint
+  and property_fill_opacity = alpha_value
+
+  and property_fill_rule =
+    [ `Nonzero
+    | `Evenodd
+    ]
+
+  and property_filter =
+    [ `None
+    | `Interpolation of string list
+    | `Filter_function_list of filter_function_list
+    ]
+
+  and property_flex =
+    [ `None
+    | `Or of
+      (property_flex_grow * property_flex_shrink option) option
+      * property_flex_basis option
+    | `Interpolation of string list
+    ]
+
+  and property_flex_basis =
+    [ `Content
+    | `Property_width of property_width
+    | `Interpolation of string list
+    ]
+
+  and property_flex_direction =
+    [ `Row
+    | `Row_reverse
+    | `Column
+    | `Column_reverse
+    ]
+
+  and property_flex_flow =
+    property_flex_direction option * property_flex_wrap option
+
+  and property_flex_grow =
+    [ `Number of float
+    | `Interpolation of string list
+    ]
+
+  and property_flex_shrink =
+    [ `Number of float
+    | `Interpolation of string list
+    ]
+
+  and property_flex_wrap =
+    [ `Nowrap
+    | `Wrap
+    | `Wrap_reverse
+    ]
+
+  and property_float =
+    [ `Left
+    | `Right
+    | `None
+    | `Inline_start
+    | `Inline_end
+    ]
+
+  and property_font =
+    [ `Static of
+      (property_font_style option
+      * font_variant_css21 option
+      * property_font_weight option
+      * property_font_stretch option)
+      option
+      * property_font_size
+      * (unit * property_line_height) option
+      * property_font_family
+    | `Caption
+    | `Icon
+    | `Menu
+    | `Message_box
+    | `Small_caption
+    | `Status_bar
+    ]
+
+  and font_families =
+    [ `Family_name of family_name
+    | `Generic_family of generic_family
+    | `Interpolation of string list
+    ]
+    list
+
+  and property_font_family =
+    [ `Font_families of font_families
+    | `Interpolation of string list
+    ]
+
+  and property_font_feature_settings =
+    [ `Normal
+    | `Feature_tag_value of feature_tag_value list
+    ]
+
+  and property_font_display =
+    [ `Auto
+    | `Block
+    | `Swap
+    | `Fallback
+    | `Optional
+    ]
+
+  and property_font_kerning =
+    [ `Auto
+    | `Normal
+    | `None
+    ]
+
+  and property_font_language_override =
+    [ `Normal
+    | `String of string
+    ]
+
+  and property_font_optical_sizing =
+    [ `Auto
+    | `None
+    ]
+
+  and property_font_palette =
+    [ `Normal
+    | `Light
+    | `Dark
+    ]
+
+  and property_font_size =
+    [ `Absolute_size of absolute_size
+    | `Relative_size of relative_size
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_font_size_adjust =
+    [ `None
+    | `Number of float
+    ]
+
+  and property_font_smooth =
+    [ `Auto
+    | `Never
+    | `Always
+    | `Absolute_size of absolute_size
+    | `Extended_length of extended_length
+    ]
+
+  and property_font_stretch = font_stretch_absolute
+
+  and property_font_style =
+    [ `Normal
+    | `Italic
+    | `Oblique
+    | `Interpolation of string list
+    | `Static of (unit * extended_angle) option
+    ]
+
+  and property_font_synthesis =
+    [ `None
+    | `Or of unit option * unit option * unit option * unit option
+    ]
+
+  and property_font_synthesis_weight =
+    [ `Auto
+    | `None
+    ]
+
+  and property_font_synthesis_style =
+    [ `Auto
+    | `None
+    ]
+
+  and property_font_synthesis_small_caps =
+    [ `Auto
+    | `None
+    ]
+
+  and property_font_synthesis_position =
+    [ `Auto
+    | `None
+    ]
+
+  and property_font_variant =
+    [ `Normal
+    | `None
+    | `Small_caps
+    | `Or of
+      common_lig_values option
+      * discretionary_lig_values option
+      * historical_lig_values option
+      * contextual_alt_values option
+      * feature_value_name option
+      * unit option
+      * feature_value_name list option
+      * feature_value_name list option
+      * feature_value_name option
+      * feature_value_name option
+      * feature_value_name option
+      * [ `Small_caps
+        | `All_small_caps
+        | `Petite_caps
+        | `All_petite_caps
+        | `Unicase
+        | `Titling_caps
+        ]
+        option
+      * numeric_figure_values option
+      * numeric_spacing_values option
+      * numeric_fraction_values option
+      * unit option
+      * unit option
+      * east_asian_variant_values option
+      * east_asian_width_values option
+      * unit option
+      * unit option
+      * unit option
+      * unit option
+      * unit option
+      * unit option
+    ]
+
+  and property_font_variant_alternates =
+    [ `Normal
+    | `Or of
+      feature_value_name option
+      * unit option
+      * feature_value_name list option
+      * feature_value_name list option
+      * feature_value_name option
+      * feature_value_name option
+      * feature_value_name option
+    ]
+
+  and property_font_variant_caps =
+    [ `Normal
+    | `Small_caps
+    | `All_small_caps
+    | `Petite_caps
+    | `All_petite_caps
+    | `Unicase
+    | `Titling_caps
+    ]
+
+  and property_font_variant_east_asian =
+    [ `Normal
+    | `Or of
+      east_asian_variant_values option
+      * east_asian_width_values option
+      * unit option
+    ]
+
+  and property_font_variant_ligatures =
+    [ `Normal
+    | `None
+    | `Or of
+      common_lig_values option
+      * discretionary_lig_values option
+      * historical_lig_values option
+      * contextual_alt_values option
+    ]
+
+  and property_font_variant_numeric =
+    [ `Normal
+    | `Or of
+      numeric_figure_values option
+      * numeric_spacing_values option
+      * numeric_fraction_values option
+      * unit option
+      * unit option
+    ]
+
+  and property_font_variant_position =
+    [ `Normal
+    | `Sub
+    | `Super
+    ]
+
+  and property_font_variation_settings =
+    [ `Normal
+    | `Static of (string * float) list
+    ]
+
+  and property_font_variant_emoji =
+    [ `Normal
+    | `Text
+    | `Emoji
+    | `Unicode
+    ]
+
+  and property_font_weight =
+    [ `Font_weight_absolute of font_weight_absolute
+    | `Bolder
+    | `Lighter
+    | `Interpolation of string list
+    ]
+
+  and property_gap = property_row_gap * property_column_gap option
+  and property_glyph_orientation_horizontal = extended_angle
+  and property_glyph_orientation_vertical = extended_angle
+
+  and property_grid =
+    [ `Property_grid_template of property_grid_template
+    | `Static_0 of
+      property_grid_template_rows
+      * unit
+      * (unit * unit option)
+      * property_grid_auto_columns option
+    | `Static_1 of
+      (unit * unit option)
+      * property_grid_auto_rows option
+      * unit
+      * property_grid_template_columns
+    ]
+
+  and property_grid_area = grid_line * (unit * grid_line) list
+  and property_grid_auto_columns = track_size list
+
+  and property_grid_auto_flow =
+    [ `Or of [ `Row | `Column ] option * unit option
+    | `Interpolation of string list
+    ]
+
+  and property_grid_auto_rows = track_size list
+  and property_grid_column = grid_line * (unit * grid_line) option
+  and property_grid_column_end = grid_line
+
+  and property_grid_column_gap =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_grid_column_start = grid_line
+  and property_grid_gap = property_grid_row_gap * property_grid_column_gap option
+  and property_grid_row = grid_line * (unit * grid_line) option
+  and property_grid_row_end = grid_line
+
+  and property_grid_row_gap =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_grid_row_start = grid_line
+
+  and property_grid_template =
+    [ `None
+    | `Static_0 of
+      property_grid_template_rows * unit * property_grid_template_columns
+    | `Static_1 of
+      (line_names option * string * track_size option * line_names option) list
+      * (unit * explicit_track_list) option
+    ]
+
+  and property_grid_template_areas =
+    [ `None
+    | `Xor of [ `String of string | `Interpolation of string list ] list
+    ]
+
+  and property_grid_template_columns =
+    [ `None
+    | `Track_list of track_list
+    | `Auto_track_list of auto_track_list
+    | `Static of unit * line_name_list option
+    | `Masonry
+    | `Interpolation of string list
+    ]
+
+  and property_grid_template_rows =
+    [ `None
+    | `Track_list of track_list
+    | `Auto_track_list of auto_track_list
+    | `Static of unit * line_name_list option
+    | `Masonry
+    | `Interpolation of string list
+    ]
+
+  and property_hanging_punctuation =
+    [ `None
+    | `Or of unit option * [ `Force_end | `Allow_end ] option * unit option
+    ]
+
+  and property_height =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_hyphens =
+    [ `None
+    | `Manual
+    | `Auto
+    ]
+
+  and property_hyphenate_character =
+    [ `Auto
+    | `String_token of string
+    ]
+
+  and property_hyphenate_limit_chars =
+    [ `Auto
+    | `Integer of int
+    ]
+
+  and property_hyphenate_limit_lines =
+    [ `No_limit
+    | `Integer of int
+    ]
+
+  and property_hyphenate_limit_zone =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_image_orientation =
+    [ `From_image
+    | `Extended_angle of extended_angle
+    | `Static of extended_angle option * unit
+    ]
+
+  and property_image_rendering =
+    [ `Auto
+    | `Smooth
+    | `High_quality
+    | `Crisp_edges
+    | `Pixelated
+    ]
+
+  and property_image_resolution = (unit option * resolution option) * unit option
+
+  and property_ime_mode =
+    [ `Auto
+    | `Normal
+    | `Active
+    | `Inactive
+    | `Disabled
+    ]
+
+  and property_initial_letter =
+    [ `Normal
+    | `Static of float * int option
+    ]
+
+  and property_initial_letter_align =
+    [ `Auto
+    | `Alphabetic
+    | `Hanging
+    | `Ideographic
+    ]
+
+  and property_inline_size = property_width
+  and property_inset = property_top list
+  and property_inset_block = property_top list
+  and property_inset_block_end = property_top
+  and property_inset_block_start = property_top
+  and property_inset_inline = property_top list
+  and property_inset_inline_end = property_top
+  and property_inset_inline_start = property_top
+
+  and property_isolation =
+    [ `Auto
+    | `Isolate
+    ]
+
+  and property_justify_content =
+    [ `Normal
+    | `Content_distribution of content_distribution
+    | `Static of
+      overflow_position option
+      * [ `Content_position of content_position | `Left | `Right ]
+    ]
+
+  and property_justify_items =
+    [ `Normal
+    | `Stretch
+    | `Baseline_position of baseline_position
+    | `Static of
+      overflow_position option
+      * [ `Self_position of self_position | `Left | `Right ]
+    | `Legacy
+    | `And of unit * [ `Left | `Right | `Center ]
+    ]
+
+  and property_justify_self =
+    [ `Auto
+    | `Normal
+    | `Stretch
+    | `Baseline_position of baseline_position
+    | `Static of
+      overflow_position option
+      * [ `Self_position of self_position | `Left | `Right ]
+    ]
+
+  and property_kerning =
+    [ `Auto
+    | `Svg_length of svg_length
+    ]
+
+  and property_layout_grid =
+    [ `Auto
+    | `Custom_ident of string
+    | `And of int * string option
+    ]
+
+  and property_layout_grid_char =
+    [ `Auto
+    | `Custom_ident of string
+    | `String of string
+    ]
+
+  and property_layout_grid_line =
+    [ `Auto
+    | `Custom_ident of string
+    | `String of string
+    ]
+
+  and property_layout_grid_mode =
+    [ `Auto
+    | `Custom_ident of string
+    | `String of string
+    ]
+
+  and property_layout_grid_type =
+    [ `Auto
+    | `Custom_ident of string
+    | `String of string
+    ]
+
+  and property_left =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_letter_spacing =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_line_break =
+    [ `Auto
+    | `Loose
+    | `Normal
+    | `Strict
+    | `Anywhere
+    | `Interpolation of string list
+    ]
+
+  and property_line_clamp =
+    [ `None
+    | `Integer of int
+    ]
+
+  and property_line_height =
+    [ `Normal
+    | `Number of float
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_line_height_step = extended_length
+
+  and property_list_style =
+    property_list_style_type option
+    * property_list_style_position option
+    * property_list_style_image option
+
+  and property_list_style_image =
+    [ `None
+    | `Image of image
+    ]
+
+  and property_list_style_position =
+    [ `Inside
+    | `Outside
+    ]
+
+  and property_list_style_type =
+    [ `Counter_style of counter_style
+    | `String of string
+    | `None
+    ]
+
+  and property_margin =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    | `Interpolation of string list
+    ]
+    list
+
+  and property_margin_block = property_margin_left list
+  and property_margin_block_end = property_margin_left
+  and property_margin_block_start = property_margin_left
+
+  and property_margin_bottom =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_margin_inline = property_margin_left list
+  and property_margin_inline_end = property_margin_left
+  and property_margin_inline_start = property_margin_left
+
+  and property_margin_left =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_margin_right =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_margin_top =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_margin_trim =
+    [ `None
+    | `In_flow
+    | `All
+    ]
+
+  and property_marker =
+    [ `None
+    | `Url of url
+    ]
+
+  and property_marker_end =
+    [ `None
+    | `Url of url
+    ]
+
+  and property_marker_mid =
+    [ `None
+    | `Url of url
+    ]
+
+  and property_marker_start =
+    [ `None
+    | `Url of url
+    ]
+
+  and property_mask = mask_layer list
+
+  and property_mask_border =
+    property_mask_border_source option
+    * (property_mask_border_slice
+      * (unit
+        * property_mask_border_width option
+        * (unit * property_mask_border_outset) option)
+        option)
+      option
+    * property_mask_border_repeat option
+    * property_mask_border_mode option
+
+  and property_mask_border_mode =
+    [ `Luminance
+    | `Alpha
+    ]
+
+  and property_mask_border_outset =
+    [ `Extended_length of extended_length | `Number of float ] list
+
+  and property_mask_border_repeat = [ `Stretch | `Repeat | `Round | `Space ] list
+  and property_mask_border_slice = number_percentage list * unit option
+
+  and property_mask_border_source =
+    [ `None
+    | `Image of image
+    ]
+
+  and property_mask_border_width =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Number of float
+    | `Auto
+    ]
+    list
+
+  and property_mask_clip = [ `Geometry_box of geometry_box | `No_clip ] list
+  and property_mask_composite = compositing_operator list
+  and property_mask_image = mask_reference list
+  and property_mask_mode = masking_mode list
+  and property_mask_origin = geometry_box list
+  and property_mask_position = position list
+  and property_mask_repeat = repeat_style list
+  and property_mask_size = bg_size list
+
+  and property_mask_type =
+    [ `Luminance
+    | `Alpha
+    ]
+
+  and property_masonry_auto_flow =
+    [ `Pack | `Next ] option * [ `Definite_first | `Ordered ] option
+
+  and property_max_block_size = property_max_width
+
+  and property_max_height =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_max_inline_size = property_max_width
+
+  and property_max_lines =
+    [ `None
+    | `Integer of int
+    ]
+
+  and property_max_width =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `None
+    | `Max_content
+    | `Min_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    | `Fill_available
+    | `Non_standard_width of non_standard_width
+    ]
+
+  and property_min_block_size = property_min_width
+
+  and property_min_height =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_min_inline_size = property_min_width
+
+  and property_min_width =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    | `Max_content
+    | `Min_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    | `Fill_available
+    | `Non_standard_width of non_standard_width
+    ]
+
+  and property_mix_blend_mode = blend_mode
+
+  and property_media_any_hover =
+    [ `None
+    | `Hover
+    ]
+
+  and property_media_any_pointer =
+    [ `None
+    | `Coarse
+    | `Fine
+    ]
+
+  and property_media_pointer =
+    [ `None
+    | `Coarse
+    | `Fine
+    ]
+
+  and property_media_max_aspect_ratio = ratio
+  and property_media_min_aspect_ratio = ratio
+  and property_media_min_color = int
+
+  and property_media_color_gamut =
+    [ `Srgb
+    | `P3
+    | `Rec2020
+    ]
+
+  and property_media_color_index = int
+  and property_media_min_color_index = int
+
+  and property_media_display_mode =
+    [ `Fullscreen
+    | `Standalone
+    | `Minimal_ui
+    | `Browser
+    ]
+
+  and property_media_forced_colors =
+    [ `None
+    | `Active
+    ]
+
+  and property_forced_color_adjust =
+    [ `Auto
+    | `None
+    | `Preserve_parent_color
+    ]
+
+  and property_media_grid = int
+
+  and property_media_hover =
+    [ `Hover
+    | `None
+    ]
+
+  and property_media_inverted_colors =
+    [ `Inverted
+    | `None
+    ]
+
+  and property_media_monochrome = int
+
+  and property_media_prefers_color_scheme =
+    [ `Dark
+    | `Light
+    ]
+
+  and property_color_scheme =
+    [ `Normal
+    | `And of [ `Dark | `Light | `Custom_ident of string ] list * unit option
+    ]
+
+  and property_media_prefers_contrast =
+    [ `No_preference
+    | `More
+    | `Less
+    ]
+
+  and property_media_prefers_reduced_motion =
+    [ `No_preference
+    | `Reduce
+    ]
+
+  and property_media_resolution = resolution
+  and property_media_min_resolution = resolution
+  and property_media_max_resolution = resolution
+
+  and property_media_scripting =
+    [ `None
+    | `Initial_only
+    | `Enabled
+    ]
+
+  and property_media_update =
+    [ `None
+    | `Slow
+    | `Fast
+    ]
+
+  and property_media_orientation =
+    [ `Portrait
+    | `Landscape
+    ]
+
+  and property_object_fit =
+    [ `Fill
+    | `Contain
+    | `Cover
+    | `None
+    | `Scale_down
+    ]
+
+  and property_object_position = position
+
+  and property_offset =
+    (property_offset_position option
+    * (property_offset_path
+      * (property_offset_distance option * property_offset_rotate option) option)
+      option)
+    option
+    * (unit * property_offset_anchor) option
+
+  and property_offset_anchor =
+    [ `Auto
+    | `Position of position
+    ]
+
+  and property_offset_distance =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_offset_path =
+    [ `None
+    | `Ray of extended_angle * ray_size option * unit option
+    | `Function_path of function_path
+    | `Url of url
+    | `Or of basic_shape option * geometry_box option
+    ]
+
+  and property_offset_position =
+    [ `Auto
+    | `Position of position
+    ]
+
+  and property_offset_rotate = [ `Auto | `Reverse ] option * extended_angle option
+  and property_opacity = alpha_value
+  and property_order = int
+  and property_orphans = int
+
+  and property_outline =
+    [ `None
+    | `Property_outline_width of property_outline_width
+    | `Static_0 of property_outline_width * property_outline_style
+    | `Static_1 of
+      property_outline_width
+      * property_outline_style
+      * [ `Color of color | `Interpolation of string list ]
+    ]
+
+  and property_outline_color = color
+  and property_outline_offset = extended_length
+
+  and property_outline_style =
+    [ `Auto
+    | `Line_style of line_style
+    | `Interpolation of string list
+    ]
+
+  and property_outline_width =
+    [ `Line_width of line_width
+    | `Interpolation of string list
+    ]
+
+  and property_overflow =
+    [ `Xor of [ `Visible | `Hidden | `Clip | `Scroll | `Auto ] list
+    | `Non_standard_overflow of non_standard_overflow
+    | `Interpolation of string list
+    ]
+
+  and property_overflow_anchor =
+    [ `Auto
+    | `None
+    ]
+
+  and property_overflow_block =
+    [ `Visible
+    | `Hidden
+    | `Clip
+    | `Scroll
+    | `Auto
+    | `Interpolation of string list
+    ]
+
+  and property_overflow_clip_margin = visual_box option * extended_length option
+
+  and property_overflow_inline =
+    [ `Visible
+    | `Hidden
+    | `Clip
+    | `Scroll
+    | `Auto
+    | `Interpolation of string list
+    ]
+
+  and property_overflow_wrap =
+    [ `Normal
+    | `Break_word
+    | `Anywhere
+    ]
+
+  and property_overflow_x =
+    [ `Visible
+    | `Hidden
+    | `Clip
+    | `Scroll
+    | `Auto
+    | `Interpolation of string list
+    ]
+
+  and property_overflow_y =
+    [ `Visible
+    | `Hidden
+    | `Clip
+    | `Scroll
+    | `Auto
+    | `Interpolation of string list
+    ]
+
+  and property_overscroll_behavior = [ `Contain | `None | `Auto ] list
+
+  and property_overscroll_behavior_block =
+    [ `Contain
+    | `None
+    | `Auto
+    ]
+
+  and property_overscroll_behavior_inline =
+    [ `Contain
+    | `None
+    | `Auto
+    ]
+
+  and property_overscroll_behavior_x =
+    [ `Contain
+    | `None
+    | `Auto
+    ]
+
+  and property_overscroll_behavior_y =
+    [ `Contain
+    | `None
+    | `Auto
+    ]
+
+  and property_padding =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Interpolation of string list
+    ]
+    list
+
+  and property_padding_block = property_padding_left list
+  and property_padding_block_end = property_padding_left
+  and property_padding_block_start = property_padding_left
+
+  and property_padding_bottom =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_padding_inline = property_padding_left list
+  and property_padding_inline_end = property_padding_left
+  and property_padding_inline_start = property_padding_left
+
+  and property_padding_left =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_padding_right =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_padding_top =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_page_break_after =
+    [ `Auto
+    | `Always
+    | `Avoid
+    | `Left
+    | `Right
+    | `Recto
+    | `Verso
+    ]
+
+  and property_page_break_before =
+    [ `Auto
+    | `Always
+    | `Avoid
+    | `Left
+    | `Right
+    | `Recto
+    | `Verso
+    ]
+
+  and property_page_break_inside =
+    [ `Auto
+    | `Avoid
+    ]
+
+  and property_paint_order =
+    [ `Normal
+    | `Or of unit option * unit option * unit option
+    ]
+
+  and property_pause = property_pause_before * property_pause_after option
+
+  and property_pause_after =
+    [ `Extended_time of extended_time
+    | `None
+    | `X_weak
+    | `Weak
+    | `Medium
+    | `Strong
+    | `X_strong
+    ]
+
+  and property_pause_before =
+    [ `Extended_time of extended_time
+    | `None
+    | `X_weak
+    | `Weak
+    | `Medium
+    | `Strong
+    | `X_strong
+    ]
+
+  and property_perspective =
+    [ `None
+    | `Extended_length of extended_length
+    ]
+
+  and property_perspective_origin = position
+
+  and property_place_content =
+    property_align_content * property_justify_content option
+
+  and property_place_items = property_align_items * property_justify_items option
+  and property_place_self = property_align_self * property_justify_self option
+
+  and property_pointer_events =
+    [ `Auto
+    | `None
+    | `VisiblePainted
+    | `VisibleFill
+    | `VisibleStroke
+    | `Visible
+    | `Painted
+    | `Fill
+    | `Stroke
+    | `All
+    | `Inherit
+    ]
+
+  and property_position =
+    [ `Static
+    | `Relative
+    | `Absolute
+    | `Sticky
+    | `Fixed
+    | `Webkit_sticky
+    ]
+
+  and property_quotes =
+    [ `None
+    | `Auto
+    | `Static of (string * string) list
+    ]
+
+  and property_resize =
+    [ `None
+    | `Both
+    | `Horizontal
+    | `Vertical
+    | `Block
+    | `Inline
+    ]
+
+  and property_rest = property_rest_before * property_rest_after option
+
+  and property_rest_after =
+    [ `Extended_time of extended_time
+    | `None
+    | `X_weak
+    | `Weak
+    | `Medium
+    | `Strong
+    | `X_strong
+    ]
+
+  and property_rest_before =
+    [ `Extended_time of extended_time
+    | `None
+    | `X_weak
+    | `Weak
+    | `Medium
+    | `Strong
+    | `X_strong
+    ]
+
+  and property_right =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_rotate =
+    [ `None
+    | `Extended_angle of extended_angle
+    | `And of [ `X | `Y | `Z | `Number of float list ] * extended_angle
+    ]
+
+  and property_row_gap =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_ruby_align =
+    [ `Start
+    | `Center
+    | `Space_between
+    | `Space_around
+    ]
+
+  and property_ruby_merge =
+    [ `Separate
+    | `Collapse
+    | `Auto
+    ]
+
+  and property_ruby_position =
+    [ `Over
+    | `Under
+    | `Inter_character
+    ]
+
+  and property_scale =
+    [ `None
+    | `Number_percentage of number_percentage list
+    ]
+
+  and property_scroll_behavior =
+    [ `Auto
+    | `Smooth
+    ]
+
+  and property_scroll_margin = extended_length list
+  and property_scroll_margin_block = extended_length list
+  and property_scroll_margin_block_end = extended_length
+  and property_scroll_margin_block_start = extended_length
+  and property_scroll_margin_bottom = extended_length
+  and property_scroll_margin_inline = extended_length list
+  and property_scroll_margin_inline_end = extended_length
+  and property_scroll_margin_inline_start = extended_length
+  and property_scroll_margin_left = extended_length
+  and property_scroll_margin_right = extended_length
+  and property_scroll_margin_top = extended_length
+
+  and property_scroll_padding =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_scroll_padding_block =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_scroll_padding_block_end =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_block_start =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_bottom =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_inline =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_scroll_padding_inline_end =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_inline_start =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_left =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_right =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_padding_top =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_snap_align = [ `None | `Start | `End | `Center ] list
+
+  and property_scroll_snap_coordinate =
+    [ `None
+    | `Position of position list
+    ]
+
+  and property_scroll_snap_destination = position
+
+  and property_scroll_snap_points_x =
+    [ `None
+    | `Repeat of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_scroll_snap_points_y =
+    [ `None
+    | `Repeat of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_scroll_snap_stop =
+    [ `Normal
+    | `Always
+    ]
+
+  and property_scroll_snap_type =
+    [ `None
+    | `Static of
+      [ `X | `Y | `Block | `Inline | `Both ] * [ `Mandatory | `Proximity ] option
+    ]
+
+  and property_scroll_snap_type_x =
+    [ `None
+    | `Mandatory
+    | `Proximity
+    ]
+
+  and property_scroll_snap_type_y =
+    [ `None
+    | `Mandatory
+    | `Proximity
+    ]
+
+  and property_scrollbar_color =
+    [ `Auto
+    | `Static of color * color
+    ]
+
+  and property_scrollbar_width =
+    [ `Auto
+    | `Thin
+    | `None
+    ]
+
+  and property_scrollbar_gutter =
+    [ `Auto
+    | `And of unit * unit option
+    ]
+
+  and property_scrollbar_3dlight_color = color
+  and property_scrollbar_arrow_color = color
+  and property_scrollbar_base_color = color
+  and property_scrollbar_darkshadow_color = color
+  and property_scrollbar_face_color = color
+  and property_scrollbar_highlight_color = color
+  and property_scrollbar_shadow_color = color
+  and property_scrollbar_track_color = color
+  and property_shape_image_threshold = alpha_value
+
+  and property_shape_margin =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_shape_outside =
+    [ `None
+    | `Or of shape_box option * basic_shape option
+    | `Image of image
+    ]
+
+  and property_shape_rendering =
+    [ `Auto
+    | `OptimizeSpeed
+    | `CrispEdges
+    | `GeometricPrecision
+    ]
+
+  and property_speak =
+    [ `Auto
+    | `None
+    | `Normal
+    ]
+
+  and property_speak_as =
+    [ `Normal
+    | `Or of
+      unit option
+      * unit option
+      * [ `Literal_punctuation | `No_punctuation ] option
+    ]
+
+  and property_src =
+    [ `Static of url * string list option | `Local of family_name ] list
+
+  and property_stroke = paint
+
+  and property_stroke_dasharray =
+    [ `None
+    | `Svg_length of svg_length list list
+    ]
+
+  and property_stroke_dashoffset = svg_length
+
+  and property_stroke_linecap =
+    [ `Butt
+    | `Round
+    | `Square
+    ]
+
+  and property_stroke_linejoin =
+    [ `Miter
+    | `Round
+    | `Bevel
+    ]
+
+  and property_stroke_miterlimit = number_one_or_greater
+  and property_stroke_opacity = alpha_value
+  and property_stroke_width = svg_length
+
+  and property_tab_size =
+    [ `Number of float
+    | `Extended_length of extended_length
+    ]
+
+  and property_table_layout =
+    [ `Auto
+    | `Fixed
+    ]
+
+  and property_text_autospace =
+    [ `None
+    | `Ideograph_alpha
+    | `Ideograph_numeric
+    | `Ideograph_parenthesis
+    | `Ideograph_space
+    ]
+
+  and property_text_blink =
+    [ `None
+    | `Blink
+    | `Blink_anywhere
+    ]
+
+  and property_text_align =
+    [ `Start
+    | `End
+    | `Left
+    | `Right
+    | `Center
+    | `Justify
+    | `Match_parent
+    | `Justify_all
+    ]
+
+  and property_text_align_all =
+    [ `Start
+    | `End
+    | `Left
+    | `Right
+    | `Center
+    | `Justify
+    | `Match_parent
+    ]
+
+  and property_text_align_last =
+    [ `Auto
+    | `Start
+    | `End
+    | `Left
+    | `Right
+    | `Center
+    | `Justify
+    | `Match_parent
+    ]
+
+  and property_text_anchor =
+    [ `Start
+    | `Middle
+    | `End
+    ]
+
+  and property_text_combine_upright =
+    [ `None
+    | `All
+    | `Static of unit * int option
+    ]
+
+  and property_text_decoration =
+    property_text_decoration_color option
+    * property_text_decoration_style option
+    * property_text_decoration_thickness option
+    * property_text_decoration_line option
+
+  and property_text_justify_trim =
+    [ `None
+    | `All
+    | `Auto
+    ]
+
+  and property_text_kashida =
+    [ `None
+    | `Horizontal
+    | `Vertical
+    | `Both
+    ]
+
+  and property_text_kashida_space =
+    [ `Normal
+    | `Pre
+    | `Post
+    ]
+
+  and property_text_decoration_color = color
+
+  and property_text_decoration_line =
+    [ `None
+    | `Interpolation of string list
+    | `Or of unit option * unit option * unit option * unit option
+    ]
+
+  and property_text_decoration_skip =
+    [ `None
+    | `Or of
+      unit option
+      * [ `Spaces | `Or of unit option * unit option ] option
+      * unit option
+      * unit option
+    ]
+
+  and property_text_decoration_skip_self =
+    [ `None
+    | `Or of
+      unit option
+      * [ `Spaces | `Or of unit option * unit option ] option
+      * unit option
+      * unit option
+    ]
+
+  and property_text_decoration_skip_ink =
+    [ `Auto
+    | `All
+    | `None
+    ]
+
+  and property_text_decoration_skip_box =
+    [ `None
+    | `All
+    ]
+
+  and property_text_decoration_skip_spaces =
+    [ `None
+    | `Or of
+      unit option
+      * [ `Spaces | `Or of unit option * unit option ] option
+      * unit option
+      * unit option
+    ]
+
+  and property_text_decoration_skip_inset =
+    [ `None
+    | `Auto
+    ]
+
+  and property_text_decoration_style =
+    [ `Solid
+    | `Double
+    | `Dotted
+    | `Dashed
+    | `Wavy
+    ]
+
+  and property_text_decoration_thickness =
+    [ `Auto
+    | `From_font
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_text_emphasis =
+    property_text_emphasis_style option * property_text_emphasis_color option
+
+  and property_text_emphasis_color = color
+
+  and property_text_emphasis_position =
+    [ `Over | `Under ] * [ `Right | `Left ] option
+
+  and property_text_emphasis_style =
+    [ `None
+    | `Or of
+      [ `Filled | `Open ] option
+      * [ `Dot | `Circle | `Double_circle | `Triangle | `Sesame ] option
+    | `String of string
+    ]
+
+  and property_text_indent =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    * unit option
+    * unit option
+
+  and property_text_justify =
+    [ `Auto
+    | `Inter_character
+    | `Inter_word
+    | `None
+    ]
+
+  and property_text_orientation =
+    [ `Mixed
+    | `Upright
+    | `Sideways
+    ]
+
+  and property_text_overflow = [ `Clip | `Ellipsis | `String of string ] list
+
+  and property_text_rendering =
+    [ `Auto
+    | `OptimizeSpeed
+    | `OptimizeLegibility
+    | `GeometricPrecision
+    ]
+
+  and property_text_shadow =
+    [ `None
+    | `Interpolation of string list
+    | `Shadow_t of shadow_t list
+    ]
+
+  and property_text_size_adjust =
+    [ `None
+    | `Auto
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_text_transform =
+    [ `None
+    | `Capitalize
+    | `Uppercase
+    | `Lowercase
+    | `Full_width
+    | `Full_size_kana
+    ]
+
+  and property_text_underline_offset =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_text_underline_position =
+    [ `Auto
+    | `From_font
+    | `Or of unit option * [ `Left | `Right ] option
+    ]
+
+  and property_top =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Auto
+    ]
+
+  and property_touch_action =
+    [ `Auto
+    | `None
+    | `Or of
+      [ `Pan_x | `Pan_left | `Pan_right ] option
+      * [ `Pan_y | `Pan_up | `Pan_down ] option
+      * unit option
+    | `Manipulation
+    ]
+
+  and property_transform =
+    [ `None
+    | `Transform_list of transform_list
+    ]
+
+  and property_transform_box =
+    [ `Content_box
+    | `Border_box
+    | `Fill_box
+    | `Stroke_box
+    | `View_box
+    ]
+
+  and property_transform_origin =
+    [ `Xor of
+      [ `Left
+      | `Center
+      | `Right
+      | `Top
+      | `Bottom
+      | `Length_percentage of length_percentage
+      ]
+    | `Static_0 of
+      [ `Left | `Center | `Right | `Length_percentage of length_percentage ]
+      * [ `Top | `Center | `Bottom | `Length_percentage of length_percentage ]
+      * length option
+    | `Static_1 of
+      ([ `Center | `Left | `Right ] * [ `Center | `Top | `Bottom ])
+      * length option
+    ]
+
+  and property_transform_style =
+    [ `Flat
+    | `Preserve_3d
+    ]
+
+  and property_transition =
+    [ `Single_transition of single_transition
+    | `Single_transition_no_interp of single_transition_no_interp
+    ]
+    list
+
+  and property_transition_behavior = transition_behavior_value list
+  and property_transition_delay = extended_time list
+  and property_transition_duration = extended_time list
+
+  and property_transition_property =
+    [ `Single_transition_property of single_transition_property list
+    | `None
+    ]
+
+  and property_transition_timing_function = timing_function list
+
+  and property_translate =
+    [ `None
+    | `Static of length_percentage * (length_percentage * length option) option
+    ]
+
+  and property_unicode_bidi =
+    [ `Normal
+    | `Embed
+    | `Isolate
+    | `Bidi_override
+    | `Isolate_override
+    | `Plaintext
+    | `Moz_isolate
+    | `Moz_isolate_override
+    | `Moz_plaintext
+    | `Webkit_isolate
+    ]
+
+  and property_unicode_range = unit list
+
+  and property_user_select =
+    [ `Auto
+    | `Text
+    | `None
+    | `Contain
+    | `All
+    | `Interpolation of string list
+    ]
+
+  and property_vertical_align =
+    [ `Baseline
+    | `Sub
+    | `Super
+    | `Text_top
+    | `Text_bottom
+    | `Middle
+    | `Top
+    | `Bottom
+    | `Extended_percentage of extended_percentage
+    | `Extended_length of extended_length
+    ]
+
+  and property_visibility =
+    [ `Visible
+    | `Hidden
+    | `Collapse
+    | `Interpolation of string list
+    ]
+
+  and property_voice_balance =
+    [ `Number of float
+    | `Left
+    | `Center
+    | `Right
+    | `Leftwards
+    | `Rightwards
+    ]
+
+  and property_voice_duration =
+    [ `Auto
+    | `Extended_time of extended_time
+    ]
+
+  and property_voice_family =
+    [ `Static of
+      ([ `Family_name of family_name | `Generic_voice of generic_voice ] * unit)
+      list
+      * [ `Family_name of family_name | `Generic_voice of generic_voice ]
+    | `Preserve
+    ]
+
+  and property_voice_pitch =
+    [ `And of extended_frequency * unit
+    | `Or of
+      [ `X_low | `Low | `Medium | `High | `X_high ] option
+      * [ `Extended_frequency of extended_frequency
+        | `Semitones of unit
+        | `Extended_percentage of extended_percentage
+        ]
+        option
+    ]
+
+  and property_voice_range =
+    [ `And of extended_frequency * unit
+    | `Or of
+      [ `X_low | `Low | `Medium | `High | `X_high ] option
+      * [ `Extended_frequency of extended_frequency
+        | `Semitones of unit
+        | `Extended_percentage of extended_percentage
+        ]
+        option
+    ]
+
+  and property_voice_rate =
+    [ `Normal | `X_slow | `Slow | `Medium | `Fast | `X_fast ] option
+    * extended_percentage option
+
+  and property_voice_stress =
+    [ `Normal
+    | `Strong
+    | `Moderate
+    | `None
+    | `Reduced
+    ]
+
+  and property_voice_volume =
+    [ `Silent
+    | `Or of [ `X_soft | `Soft | `Medium | `Loud | `X_loud ] option * unit option
+    ]
+
+  and property_white_space =
+    [ `Normal
+    | `Pre
+    | `Nowrap
+    | `Pre_wrap
+    | `Pre_line
+    | `Break_spaces
+    ]
+
+  and property_widows = int
+
+  and property_width =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Min_content
+    | `Max_content
+    | `Fit_content_0
+    | `Fit_content_1 of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and property_will_change =
+    [ `Auto
+    | `Animateable_feature of animateable_feature list
+    ]
+
+  and property_word_break =
+    [ `Normal
+    | `Break_all
+    | `Keep_all
+    | `Break_word
+    ]
+
+  and property_word_spacing =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_word_wrap =
+    [ `Normal
+    | `Break_word
+    | `Anywhere
+    ]
+
+  and property_writing_mode =
+    [ `Horizontal_tb
+    | `Vertical_rl
+    | `Vertical_lr
+    | `Sideways_rl
+    | `Sideways_lr
+    | `Svg_writing_mode of svg_writing_mode
+    ]
+
+  and property_z_index =
+    [ `Auto
+    | `Integer of int
+    | `Interpolation of string list
+    ]
+
+  and property_zoom =
+    [ `Normal
+    | `Reset
+    | `Number of float
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_container =
+    property_container_name * (unit * property_container_type) option
+
+  and property_container_name =
+    [ `Custom_ident of string list
+    | `None
+    ]
+
+  and property_container_type =
+    [ `Normal
+    | `Size
+    | `Inline_size
+    ]
+
+  and property_nav_down =
+    [ `Auto
+    | `Integer of int
+    | `Interpolation of string list
+    ]
+
+  and property_nav_left =
+    [ `Auto
+    | `Integer of int
+    | `Interpolation of string list
+    ]
+
+  and property_nav_right =
+    [ `Auto
+    | `Integer of int
+    | `Interpolation of string list
+    ]
+
+  and property_nav_up =
+    [ `Auto
+    | `Integer of int
+    | `Interpolation of string list
+    ]
+
+  and property_accent_color =
+    [ `Auto
+    | `Color of color
+    ]
+
+  and property_animation_composition = [ `Replace | `Add | `Accumulate ] list
+
+  and property_animation_range =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_animation_range_end =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_animation_range_start =
+    [ `Normal
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_animation_timeline = [ `None | `Custom_ident of string ] list
+
+  and property_field_sizing =
+    [ `Content
+    | `Fixed
+    ]
+
+  and property_interpolate_size =
+    [ `Numeric_only
+    | `Allow_keywords
+    ]
+
+  and property_media_type = string
+
+  and property_overlay =
+    [ `None
+    | `Auto
+    ]
+
+  and property_scroll_timeline =
+    [ `None | `Custom_ident of string ] list * [ `Block | `Inline | `X | `Y ] list
+
+  and property_scroll_timeline_axis = [ `Block | `Inline | `X | `Y ] list
+  and property_scroll_timeline_name = [ `None | `Custom_ident of string ] list
+
+  and property_text_wrap =
+    [ `Wrap
+    | `Nowrap
+    | `Balance
+    | `Stable
+    | `Pretty
+    ]
+
+  and property_view_timeline =
+    [ `None | `Custom_ident of string ] list * [ `Block | `Inline | `X | `Y ] list
+
+  and property_view_timeline_axis = [ `Block | `Inline | `X | `Y ] list
+
+  and property_view_timeline_inset =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+    list
+
+  and property_view_timeline_name = [ `None | `Custom_ident of string ] list
+
+  and property_view_transition_name =
+    [ `None
+    | `Custom_ident of string
+    ]
+
+  and property_anchor_name =
+    [ `None
+    | `Dashed_ident of string list
+    ]
+
+  and property_anchor_scope =
+    [ `None
+    | `All
+    | `Dashed_ident of string list
+    ]
+
+  and property_position_anchor =
+    [ `Auto
+    | `Dashed_ident of string
+    ]
+
+  and property_position_area =
+    [ `None
+    | `Xor of
+      [ `Top
+      | `Bottom
+      | `Left
+      | `Right
+      | `Center
+      | `Self_start
+      | `Self_end
+      | `Start
+      | `End
+      ]
+    ]
+
+  and property_position_try =
+    [ `None
+    | `Xor of [ `Dashed_ident of string | `Try_tactic of try_tactic ] list
+    ]
+
+  and property_position_try_fallbacks =
+    [ `None
+    | `Xor of [ `Dashed_ident of string | `Try_tactic of try_tactic ] list
+    ]
+
+  and property_position_try_options =
+    [ `None
+    | `Or of unit option * unit option * unit option
+    ]
+
+  and property_position_visibility =
+    [ `Always
+    | `Anchors_valid
+    | `Anchors_visible
+    | `No_overflow
+    ]
+
+  and property_inset_area =
+    [ `None
+    | `Xor of
+      [ `Top
+      | `Bottom
+      | `Left
+      | `Right
+      | `Center
+      | `Self_start
+      | `Self_end
+      | `Start
+      | `End
+      ]
+      list
+    ]
+
+  and property_scroll_start =
+    [ `Auto
+    | `Start
+    | `End
+    | `Center
+    | `Top
+    | `Bottom
+    | `Left
+    | `Right
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_start_block =
+    [ `Auto
+    | `Start
+    | `End
+    | `Center
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_start_inline =
+    [ `Auto
+    | `Start
+    | `End
+    | `Center
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_start_x =
+    [ `Auto
+    | `Start
+    | `End
+    | `Center
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_start_y =
+    [ `Auto
+    | `Start
+    | `End
+    | `Center
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_scroll_start_target =
+    [ `None
+    | `Auto
+    ]
+
+  and property_scroll_start_target_block =
+    [ `None
+    | `Auto
+    ]
+
+  and property_scroll_start_target_inline =
+    [ `None
+    | `Auto
+    ]
+
+  and property_scroll_start_target_x =
+    [ `None
+    | `Auto
+    ]
+
+  and property_scroll_start_target_y =
+    [ `None
+    | `Auto
+    ]
+
+  and property_text_spacing_trim =
+    [ `Normal
+    | `Space_all
+    | `Space_first
+    | `Trim_start
+    ]
+
+  and property_word_space_transform =
+    [ `None
+    | `Auto
+    | `Ideograph_alpha
+    | `Ideograph_numeric
+    ]
+
+  and property_reading_flow =
+    [ `Normal
+    | `Flex_visual
+    | `Flex_flow
+    | `Grid_rows
+    | `Grid_columns
+    | `Grid_order
+    ]
+
+  and property_math_depth =
+    [ `Auto_add
+    | `Static of unit * int * unit
+    | `Integer of int
+    ]
+
+  and property_math_shift =
+    [ `Normal
+    | `Compact
+    ]
+
+  and property_math_style =
+    [ `Normal
+    | `Compact
+    ]
+
+  and property_text_wrap_mode =
+    [ `Wrap
+    | `Nowrap
+    ]
+
+  and property_text_wrap_style =
+    [ `Auto
+    | `Balance
+    | `Stable
+    | `Pretty
+    ]
+
+  and property_white_space_collapse =
+    [ `Collapse
+    | `Preserve
+    | `Preserve_breaks
+    | `Preserve_spaces
+    | `Break_spaces
+    ]
+
+  and property_text_box_trim =
+    [ `None
+    | `Trim_start
+    | `Trim_end
+    | `Trim_both
+    ]
+
+  and property_text_box_edge =
+    [ `Leading
+    | `Text
+    | `Cap
+    | `Ex
+    | `Alphabetic
+    ]
+
+  and property_page =
+    [ `Auto
+    | `Custom_ident of string
+    ]
+
+  and property_size =
+    [ `Extended_length of extended_length list
+    | `Auto
+    | `Static of
+      [ `A5
+      | `A4
+      | `A3
+      | `B5
+      | `B4
+      | `JIS_B5
+      | `JIS_B4
+      | `Letter
+      | `Legal
+      | `Ledger
+      ]
+      * [ `Portrait | `Landscape ] option
+    ]
+
+  and property_marks =
+    [ `None
+    | `Or of unit option * unit option
+    ]
+
+  and property_bleed =
+    [ `Auto
+    | `Extended_length of extended_length
+    ]
+
+  and property_backdrop_blur = extended_length
+  and property_scrollbar_color_legacy = color
+  and property_stop_color = color
+  and property_stop_opacity = alpha_value
+  and property_flood_color = color
+  and property_flood_opacity = alpha_value
+  and property_lighting_color = color
+
+  and property_color_rendering =
+    [ `Auto
+    | `OptimizeSpeed
+    | `OptimizeQuality
+    ]
+
+  and property_vector_effect =
+    [ `None
+    | `Non_scaling_stroke
+    ]
+
+  and property_cx =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_cy =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_d =
+    [ `None
+    | `String of string
+    ]
+
+  and property_r =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_rx =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_ry =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_x =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_y =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and property_contain_intrinsic_size =
+    [ `None
+    | `Static of unit option * extended_length list
+    ]
+
+  and property_contain_intrinsic_width =
+    [ `None
+    | `Static of unit * extended_length
+    | `Extended_length of extended_length
+    ]
+
+  and property_contain_intrinsic_height =
+    [ `None
+    | `Static of unit * extended_length
+    | `Extended_length of extended_length
+    ]
+
+  and property_contain_intrinsic_block_size =
+    [ `None
+    | `Static of unit * extended_length
+    | `Extended_length of extended_length
+    ]
+
+  and property_contain_intrinsic_inline_size =
+    [ `None
+    | `Static of unit * extended_length
+    | `Extended_length of extended_length
+    ]
+
+  and property_print_color_adjust =
+    [ `Economy
+    | `Exact
+    ]
+
+  and property_ruby_overhang =
+    [ `Auto
+    | `None
+    ]
+
+  and property_timeline_scope =
+    [ `None | `Custom_ident of string | `Dashed_ident of string ] list
+
+  and property_animation_delay_end = extended_time list
+  and property_animation_delay_start = extended_time list
+  and property_syntax = string
+
+  and property_inherits =
+    [ `True
+    | `False
+    ]
+
+  and property_initial_value = string
+
+  and property_scroll_marker_group =
+    [ `None
+    | `Before
+    | `After
+    ]
+
+  and property_container_name_computed =
+    [ `None
+    | `Custom_ident of string list
+    ]
+
+  and property_text_edge =
+    [ `Leading | `Property_text_box_edge of property_text_box_edge ] list
+
+  and property_hyphenate_limit_last =
+    [ `None
+    | `Always
+    | `Column
+    | `Page
+    | `Spread
+    ]
+
+  and pseudo_class_selector =
+    [ `Static_0 of unit * string
+    | `Static_1 of unit * unit * unit * unit
+    ]
+
+  and pseudo_element_selector = unit * pseudo_class_selector
+  and pseudo_page = unit * [ `Left | `Right | `First | `Blank ]
+
+  and quote =
+    [ `Open_quote
+    | `Close_quote
+    | `No_open_quote
+    | `No_close_quote
+    ]
+
+  and relative_selector = combinator option * complex_selector
+  and relative_selector_list = relative_selector list
+
+  and relative_size =
+    [ `Larger
+    | `Smaller
+    ]
+
+  and repeat_style =
+    [ `Repeat_x
+    | `Repeat_y
+    | `Static of
+      [ `Repeat | `Space | `Round | `No_repeat ]
+      * [ `Repeat | `Space | `Round | `No_repeat ] option
+    ]
+
+  and right =
+    [ `Extended_length of extended_length
+    | `Auto
+    ]
+
+  and self_position =
+    [ `Center
+    | `Start
+    | `End
+    | `Self_start
+    | `Self_end
+    | `Flex_start
+    | `Flex_end
+    ]
+
+  and shadow = unit option * extended_length list * color option
+  and shadow_t = extended_length list * color option
+
+  and shape =
+    [ `Rect_0 of top * unit * right * unit * bottom * unit * left
+    | `Rect_1 of top * right * bottom * left
+    ]
+
+  and shape_box =
+    [ `Box of box
+    | `Margin_box
+    ]
+
+  and shape_radius =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Closest_side
+    | `Farthest_side
+    ]
+
+  and side_or_corner = [ `Left | `Right ] option * [ `Top | `Bottom ] option
+
+  and single_animation =
+    [ `Xor of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+    | `Static_0 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+    | `Static_1 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+    | `Static_2 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+      * extended_time
+    | `Static_3 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+      * extended_time
+      * single_animation_iteration_count
+    | `Static_4 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+      * extended_time
+      * single_animation_iteration_count
+      * single_animation_direction
+    | `Static_5 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+      * extended_time
+      * single_animation_iteration_count
+      * single_animation_direction
+      * single_animation_fill_mode
+    | `Static_6 of
+      [ `Keyframes_name of keyframes_name
+      | `None
+      | `Interpolation of string list
+      ]
+      * extended_time
+      * timing_function
+      * extended_time
+      * single_animation_iteration_count
+      * single_animation_direction
+      * single_animation_fill_mode
+      * single_animation_play_state
+    ]
+
+  and single_animation_no_interp =
+    [ `Keyframes_name of keyframes_name | `None ] option
+    * extended_time_no_interp option
+    * timing_function_no_interp option
+    * extended_time_no_interp option
+    * single_animation_iteration_count_no_interp option
+    * single_animation_direction_no_interp option
+    * single_animation_fill_mode_no_interp option
+    * single_animation_play_state_no_interp option
+
+  and single_animation_direction =
+    [ `Normal
+    | `Reverse
+    | `Alternate
+    | `Alternate_reverse
+    | `Interpolation of string list
+    ]
+
+  and single_animation_direction_no_interp =
+    [ `Normal
+    | `Reverse
+    | `Alternate
+    | `Alternate_reverse
+    ]
+
+  and single_animation_fill_mode =
+    [ `None
+    | `Forwards
+    | `Backwards
+    | `Both
+    | `Interpolation of string list
+    ]
+
+  and single_animation_fill_mode_no_interp =
+    [ `None
+    | `Forwards
+    | `Backwards
+    | `Both
+    ]
+
+  and single_animation_iteration_count =
+    [ `Infinite
+    | `Number of float
+    | `Interpolation of string list
+    ]
+
+  and single_animation_iteration_count_no_interp =
+    [ `Infinite
+    | `Number of float
+    ]
+
+  and single_animation_play_state =
+    [ `Running
+    | `Paused
+    | `Interpolation of string list
+    ]
+
+  and single_animation_play_state_no_interp =
+    [ `Running
+    | `Paused
+    ]
+
+  and single_transition_no_interp =
+    [ `Single_transition_property_no_interp of
+      single_transition_property_no_interp
+    | `None
+    ]
+    option
+    * extended_time_no_interp option
+    * timing_function_no_interp option
+    * extended_time_no_interp option
+    * transition_behavior_value_no_interp option
+
+  and single_transition =
+    [ `Xor of
+      [ `Single_transition_property of single_transition_property | `None ]
+    | `Static_0 of
+      [ `Single_transition_property of single_transition_property | `None ]
+      * extended_time
+    | `Static_1 of
+      [ `Single_transition_property of single_transition_property | `None ]
+      * extended_time
+      * timing_function
+    | `Static_2 of
+      [ `Single_transition_property of single_transition_property | `None ]
+      * extended_time
+      * timing_function
+      * extended_time
+    | `Static_3 of
+      [ `Single_transition_property of single_transition_property | `None ]
+      * extended_time
+      * timing_function
+      * extended_time
+      * transition_behavior_value
+    ]
+
+  and single_transition_property =
+    [ `Custom_ident of string
+    | `Interpolation of string list
+    | `All
+    ]
+
+  and single_transition_property_no_interp =
+    [ `Custom_ident of string
+    | `All
+    ]
+
+  and size =
+    [ `Closest_side
+    | `Farthest_side
+    | `Closest_corner
+    | `Farthest_corner
+    | `Extended_length of extended_length
+    | `Xor of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+      list
+    ]
+
+  and ray_size =
+    [ `Closest_side
+    | `Farthest_side
+    | `Closest_corner
+    | `Farthest_corner
+    | `Sides
+    ]
+
+  and radial_size =
+    [ `Closest_side
+    | `Farthest_side
+    | `Closest_corner
+    | `Farthest_corner
+    | `Extended_length of extended_length
+    | `Xor of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+      list
+    ]
+
+  and step_position =
+    [ `Jump_start
+    | `Jump_end
+    | `Jump_none
+    | `Jump_both
+    | `Start
+    | `End
+    ]
+
+  and step_timing_function =
+    [ `Step_start
+    | `Step_end
+    | `Steps of int * (unit * step_position) option
+    ]
+
+  and subclass_selector =
+    [ `Id_selector of id_selector
+    | `Class_selector of class_selector
+    | `Attribute_selector of attribute_selector
+    | `Pseudo_class_selector of pseudo_class_selector
+    ]
+
+  and supports_condition =
+    [ `Static_0 of unit * supports_in_parens
+    | `Static_1 of supports_in_parens * (unit * supports_in_parens) list
+    | `Static_2 of supports_in_parens * (unit * supports_in_parens) list
+    ]
+
+  and supports_decl = unit * declaration * unit
+
+  and supports_feature =
+    [ `Supports_decl of supports_decl
+    | `Supports_selector_fn of supports_selector_fn
+    ]
+
+  and supports_in_parens =
+    [ `Static of unit * supports_condition * unit
+    | `Supports_feature of supports_feature
+    ]
+
+  and supports_selector_fn = complex_selector
+
+  and svg_length =
+    [ `Extended_percentage of extended_percentage
+    | `Extended_length of extended_length
+    | `Number of float
+    ]
+
+  and svg_writing_mode =
+    [ `Lr_tb
+    | `Rl_tb
+    | `Tb_rl
+    | `Lr
+    | `Rl
+    | `Tb
+    ]
+
+  and symbol =
+    [ `String of string
+    | `Image of image
+    | `Custom_ident of string
+    ]
+
+  and symbols_type =
+    [ `Cyclic
+    | `Numeric
+    | `Alphabetic
+    | `Symbolic
+    | `Fixed
+    ]
+
+  and target =
+    [ `Function_target_counter of function_target_counter
+    | `Function_target_counters of function_target_counters
+    | `Function_target_text of function_target_text
+    ]
+
+  and url =
+    [ `Url_no_interp of string
+    | `Url of string list
+    ]
+
+  and length_percentage =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and timing_function =
+    [ `Linear
+    | `Cubic_bezier_timing_function of cubic_bezier_timing_function
+    | `Step_timing_function of step_timing_function
+    | `Interpolation of string list
+    ]
+
+  and timing_function_no_interp =
+    [ `Linear
+    | `Cubic_bezier_timing_function of cubic_bezier_timing_function
+    | `Step_timing_function of step_timing_function
+    ]
+
+  and top =
+    [ `Extended_length of extended_length
+    | `Auto
+    ]
+
+  and try_tactic =
+    [ `Flip_block
+    | `Flip_inline
+    | `Flip_start
+    ]
+
+  and track_breadth =
+    [ `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    | `Flex_value of flex_value
+    | `Min_content
+    | `Max_content
+    | `Auto
+    ]
+
+  and track_group =
+    [ `Static of
+      unit
+      * (string list * track_minmax * string list) list
+      * unit
+      * (unit * positive_integer * unit) option
+    | `Track_minmax of track_minmax
+    ]
+
+  and track_list =
+    (line_names option
+    * [ `Track_size of track_size | `Track_repeat of track_repeat ])
+    list
+    * line_names option
+
+  and track_list_v0 =
+    [ `Static of (string list * track_group * string list) list
+    | `None
+    ]
+
+  and track_minmax =
+    [ `Minmax of track_breadth * unit * track_breadth
+    | `Auto
+    | `Track_breadth of track_breadth
+    | `Fit_content of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and track_repeat =
+    positive_integer
+    * unit
+    * (line_names option * track_size) list
+    * line_names option
+
+  and track_size =
+    [ `Track_breadth of track_breadth
+    | `Minmax of inflexible_breadth * unit * track_breadth
+    | `Fit_content of
+      [ `Extended_length of extended_length
+      | `Extended_percentage of extended_percentage
+      ]
+    ]
+
+  and transform_function =
+    [ `Function_matrix of function_matrix
+    | `Function_translate of function_translate
+    | `Function_translateX of function_translateX
+    | `Function_translateY of function_translateY
+    | `Function_scale of function_scale
+    | `Function_scaleX of function_scaleX
+    | `Function_scaleY of function_scaleY
+    | `Function_rotate of function_rotate
+    | `Function_skew of function_skew
+    | `Function_skewX of function_skewX
+    | `Function_skewY of function_skewY
+    | `Function_matrix3d of function_matrix3d
+    | `Function_translate3d of function_translate3d
+    | `Function_translateZ of function_translateZ
+    | `Function_scale3d of function_scale3d
+    | `Function_scaleZ of function_scaleZ
+    | `Function_rotate3d of function_rotate3d
+    | `Function_rotateX of function_rotateX
+    | `Function_rotateY of function_rotateY
+    | `Function_rotateZ of function_rotateZ
+    | `Function_perspective of function_perspective
+    ]
+
+  and transform_list = transform_function list
+
+  and transition_behavior_value =
+    [ `Normal
+    | `Allow_discrete
+    | `Interpolation of string list
+    ]
+
+  and transition_behavior_value_no_interp =
+    [ `Normal
+    | `Allow_discrete
+    ]
+
+  and type_or_unit =
+    [ `String
+    | `Color
+    | `Url
+    | `Integer
+    | `Number
+    | `Length
+    | `Angle
+    | `Time
+    | `Frequency
+    | `Cap
+    | `Ch
+    | `Em
+    | `Ex
+    | `Ic
+    | `Lh
+    | `Rlh
+    | `Rem
+    | `Vb
+    | `Vi
+    | `Vw
+    | `Vh
+    | `Vmin
+    | `Vmax
+    | `Mm
+    | `Q
+    | `Cm
+    | `In
+    | `Pt
+    | `Pc
+    | `Px
+    | `Deg
+    | `Grad
+    | `Rad
+    | `Turn
+    | `Ms
+    | `S
+    | `Hz
+    | `KHz
+    | `Percent
+    ]
+
+  and type_selector =
+    [ `Wq_name of wq_name
+    | `Static of ns_prefix option * unit
+    ]
+
+  and viewport_length =
+    [ `Auto
+    | `Extended_length of extended_length
+    | `Extended_percentage of extended_percentage
+    ]
+
+  and visual_box =
+    [ `Content_box
+    | `Padding_box
+    | `Border_box
+    ]
+
+  and wq_name = ns_prefix option * string
+  and attr_name = (string option * unit) option * string
+
+  and attr_unit =
+    [ `Percent
+    | `Em
+    | `Ex
+    | `Ch
+    | `Rem
+    | `Vw
+    | `Vh
+    | `Vmin
+    | `Vmax
+    | `Cm
+    | `Mm
+    | `In
+    | `Px
+    | `Pt
+    | `Pc
+    | `Deg
+    | `Grad
+    | `Rad
+    | `Turn
+    | `Ms
+    | `S
+    | `Hz
+    | `KHz
+    ]
+
+  and syntax_type_name =
+    [ `Angle
+    | `Color
+    | `Custom_ident
+    | `Image
+    | `Integer
+    | `Length
+    | `Length_percentage
+    | `Number
+    | `Percentage
+    | `Resolution
+    | `String
+    | `Time
+    | `Url
+    | `Transform_function
+    ]
+
+  and syntax_multiplier =
+    [ `Hash
+    | `Cross of unit
+    ]
+
+  and syntax_single_component =
+    [ `Static of unit * syntax_type_name * unit
+    | `Ident of string
+    ]
+
+  and syntax_string = string
+  and syntax_combinator = unit
+
+  and syntax_component =
+    [ `Static_0 of syntax_single_component * syntax_multiplier option
+    | `Static_1 of unit * unit * unit
+    ]
+
+  and syntax =
+    [ `Asterisk of unit
+    | `Static of syntax_component * (syntax_combinator * syntax_component) list
+    | `Syntax_string of syntax_string
+    ]
+
+  and attr_type =
+    [ `Raw_string
+    | `Attr_unit of attr_unit
+    ]
+
+  and x = float
+  and y = float
+
+  let string_of_css_number (n : float) : string =
+    let s = Kloth.Float.to_string n in
+    let len = String.length s in
+    if len > 0 && s.[len - 1] = '.' then String.sub s 0 (len - 1) else s
+
+  let quote_css_string (value : string) : string =
+    "\"" ^ String.escaped value ^ "\""
+
+  let string_of_interpolation (parts : string list) : string =
+    "$(" ^ String.concat "." parts ^ ")"
+
+  let string_of_url_no_interp (value : string) : string =
+    "url(" ^ quote_css_string value ^ ")"
+
+  let string_of_length : length -> string = function
+    | `Cap n -> string_of_css_number n ^ "cap"
+    | `Ch n -> string_of_css_number n ^ "ch"
+    | `Em n -> string_of_css_number n ^ "em"
+    | `Ex n -> string_of_css_number n ^ "ex"
+    | `Ic n -> string_of_css_number n ^ "ic"
+    | `Lh n -> string_of_css_number n ^ "lh"
+    | `Rcap n -> string_of_css_number n ^ "rcap"
+    | `Rch n -> string_of_css_number n ^ "rch"
+    | `Rem n -> string_of_css_number n ^ "rem"
+    | `Rex n -> string_of_css_number n ^ "rex"
+    | `Ric n -> string_of_css_number n ^ "ric"
+    | `Rlh n -> string_of_css_number n ^ "rlh"
+    | `Vh n -> string_of_css_number n ^ "vh"
+    | `Vw n -> string_of_css_number n ^ "vw"
+    | `Vmax n -> string_of_css_number n ^ "vmax"
+    | `Vmin n -> string_of_css_number n ^ "vmin"
+    | `Vb n -> string_of_css_number n ^ "vb"
+    | `Vi n -> string_of_css_number n ^ "vi"
+    | `Cqw n -> string_of_css_number n ^ "cqw"
+    | `Cqh n -> string_of_css_number n ^ "cqh"
+    | `Cqi n -> string_of_css_number n ^ "cqi"
+    | `Cqb n -> string_of_css_number n ^ "cqb"
+    | `Cqmin n -> string_of_css_number n ^ "cqmin"
+    | `Cqmax n -> string_of_css_number n ^ "cqmax"
+    | `Px n -> string_of_css_number n ^ "px"
+    | `Cm n -> string_of_css_number n ^ "cm"
+    | `Mm n -> string_of_css_number n ^ "mm"
+    | `Q n -> string_of_css_number n ^ "Q"
+    | `In n -> string_of_css_number n ^ "in"
+    | `Pc n -> string_of_css_number n ^ "pc"
+    | `Pt n -> string_of_css_number n ^ "pt"
+    | `Zero -> "0"
+
+  let string_of_angle : angle -> string = function
+    | `Deg n -> string_of_css_number n ^ "deg"
+    | `Grad n -> string_of_css_number n ^ "grad"
+    | `Rad n -> string_of_css_number n ^ "rad"
+    | `Turn n -> string_of_css_number n ^ "turn"
+
+  let string_of_time : time -> string = function
+    | `S n -> string_of_css_number n ^ "s"
+    | `Ms n -> string_of_css_number n ^ "ms"
+
+  let string_of_frequency : frequency -> string = function
+    | `Hz n -> string_of_css_number n ^ "Hz"
+    | `KHz n -> string_of_css_number n ^ "kHz"
+
+  let string_of_resolution : resolution -> string = function
+    | `Dpi n -> string_of_css_number n ^ "dpi"
+    | `Dppx n -> string_of_css_number n ^ "dppx"
+    | `Dpcm n -> string_of_css_number n ^ "dpcm"
+
+  let string_of_flex_value : flex_value -> string = function
+    | `Fr n -> string_of_css_number n ^ "fr"
+
+  let string_of_css_wide_keywords : css_wide_keywords -> string = function
+    | `Initial -> "initial"
+    | `Inherit -> "inherit"
+    | `Unset -> "unset"
+    | `Revert -> "revert"
+    | `RevertLayer -> "revert-layer"
+
+
+
+  type packed_serializer =
+    | Pack_serializer : { to_string_from_ast : Obj.t -> string } -> packed_serializer
+
+  let registry_tbl : (string, packed_serializer) Hashtbl.t = Hashtbl.create 1200
+
+  let to_string_from_registry_ast (type_name : string) (ast_obj : Obj.t) : string =
+    match Hashtbl.find_opt registry_tbl type_name with
+    | Some (Pack_serializer { to_string_from_ast }) -> to_string_from_ast ast_obj
+    | None -> failwith ("No serializer found in generated registry for: " ^ type_name)
+
+
+
+
+  let rec string_of_property_display (value : property_display) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Block -> ["block"]
+           | `Contents -> ["contents"]
+           | `Flex -> ["flex"]
+           | `Flow -> ["flow"]
+           | `Flow_root -> ["flow-root"]
+           | `Grid -> ["grid"]
+           | `Inline -> ["inline"]
+           | `Inline_block -> ["inline-block"]
+           | `Inline_flex -> ["inline-flex"]
+           | `Inline_grid -> ["inline-grid"]
+           | `Inline_list_item -> ["inline-list-item"]
+           | `Inline_table -> ["inline-table"]
+           | `List_item -> ["list-item"]
+           | `None -> ["none"]
+           | `Ruby -> ["ruby"]
+           | `Ruby_base -> ["ruby-base"]
+           | `Ruby_base_container -> ["ruby-base-container"]
+           | `Ruby_text -> ["ruby-text"]
+           | `Ruby_text_container -> ["ruby-text-container"]
+           | `Run_in -> ["run-in"]
+           | `Table -> ["table"]
+           | `Table_caption -> ["table-caption"]
+           | `Table_cell -> ["table-cell"]
+           | `Table_column -> ["table-column"]
+           | `Table_column_group -> ["table-column-group"]
+           | `Table_footer_group -> ["table-footer-group"]
+           | `Table_header_group -> ["table-header-group"]
+           | `Table_row -> ["table-row"]
+           | `Table_row_group -> ["table-row-group"]
+           | `Webkit_flex -> ["-webkit-flex"]
+           | `Webkit_inline_flex -> ["-webkit-inline-flex"]
+           | `Webkit_box -> ["-webkit-box"]
+           | `Webkit_inline_box -> ["-webkit-inline-box"]
+           | `Moz_inline_stack -> ["-moz-inline-stack"]
+           | `Moz_box -> ["-moz-box"]
+           | `Moz_inline_box -> ["-moz-inline-box"])) value : string)
+
+  and string_of_property_overflow (value : property_overflow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               List.concat_map
+                 (fun value ->
+                    match value with
+                    | `Visible -> ["visible"]
+                    | `Hidden -> ["hidden"]
+                    | `Clip -> ["clip"]
+                    | `Scroll -> ["scroll"]
+                    | `Auto -> ["auto"]) inner
+           | `Non_standard_overflow inner ->
+               [to_string_from_registry_ast "-non-standard-overflow"
+                  (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_position (value : property_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static -> ["static"]
+           | `Relative -> ["relative"]
+           | `Absolute -> ["absolute"]
+           | `Sticky -> ["sticky"]
+           | `Fixed -> ["fixed"]
+           | `Webkit_sticky -> ["-webkit-sticky"])) value : string)
+
+  and string_of_property_visibility (value : property_visibility) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Collapse -> ["collapse"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_float (value : property_float) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `None -> ["none"]
+           | `Inline_start -> ["inline-start"]
+           | `Inline_end -> ["inline-end"])) value : string)
+
+  and string_of_property_clear (value : property_clear) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Both -> ["both"]
+           | `Inline_start -> ["inline-start"]
+           | `Inline_end -> ["inline-end"])) value : string)
+
+  and string_of_property_table_layout (value : property_table_layout) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `Fixed -> ["fixed"]))
+       value : string)
+
+  and string_of_property_border_collapse (value : property_border_collapse) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Collapse -> ["collapse"]
+           | `Separate -> ["separate"])) value : string)
+
+  and string_of_property_empty_cells (value : property_empty_cells) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Show -> ["show"] | `Hide -> ["hide"])) value : 
+    string)
+
+  and string_of_property_caption_side (value : property_caption_side) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Top -> ["top"]
+           | `Bottom -> ["bottom"]
+           | `Block_start -> ["block-start"]
+           | `Block_end -> ["block-end"]
+           | `Inline_start -> ["inline-start"]
+           | `Inline_end -> ["inline-end"])) value : string)
+
+  and string_of_property_direction (value : property_direction) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Ltr -> ["ltr"] | `Rtl -> ["rtl"])) value : 
+    string)
+
+  and string_of_property_unicode_bidi (value : property_unicode_bidi) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Embed -> ["embed"]
+           | `Isolate -> ["isolate"]
+           | `Bidi_override -> ["bidi-override"]
+           | `Isolate_override -> ["isolate-override"]
+           | `Plaintext -> ["plaintext"]
+           | `Moz_isolate -> ["-moz-isolate"]
+           | `Moz_isolate_override -> ["-moz-isolate-override"]
+           | `Moz_plaintext -> ["-moz-plaintext"]
+           | `Webkit_isolate -> ["-webkit-isolate"])) value : string)
+
+  and string_of_property_writing_mode (value : property_writing_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Horizontal_tb -> ["horizontal-tb"]
+           | `Vertical_rl -> ["vertical-rl"]
+           | `Vertical_lr -> ["vertical-lr"]
+           | `Sideways_rl -> ["sideways-rl"]
+           | `Sideways_lr -> ["sideways-lr"]
+           | `Svg_writing_mode inner ->
+               [to_string_from_registry_ast "svg-writing-mode"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_text_orientation (value : property_text_orientation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Mixed -> ["mixed"]
+           | `Upright -> ["upright"]
+           | `Sideways -> ["sideways"])) value : string)
+
+  and string_of_property_text_transform (value : property_text_transform) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Capitalize -> ["capitalize"]
+           | `Uppercase -> ["uppercase"]
+           | `Lowercase -> ["lowercase"]
+           | `Full_width -> ["full-width"]
+           | `Full_size_kana -> ["full-size-kana"])) value : string)
+
+  and string_of_property_white_space (value : property_white_space) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Pre -> ["pre"]
+           | `Nowrap -> ["nowrap"]
+           | `Pre_wrap -> ["pre-wrap"]
+           | `Pre_line -> ["pre-line"]
+           | `Break_spaces -> ["break-spaces"])) value : string)
+
+  and string_of_property_word_break (value : property_word_break) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Break_all -> ["break-all"]
+           | `Keep_all -> ["keep-all"]
+           | `Break_word -> ["break-word"])) value : string)
+
+  and string_of_property_overflow_wrap (value : property_overflow_wrap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Break_word -> ["break-word"]
+           | `Anywhere -> ["anywhere"])) value : string)
+
+  and string_of_property_text_align (value : property_text_align) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Center -> ["center"]
+           | `Justify -> ["justify"]
+           | `Match_parent -> ["match-parent"]
+           | `Justify_all -> ["justify-all"])) value : string)
+
+  and string_of_property_text_align_last (value : property_text_align_last) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Center -> ["center"]
+           | `Justify -> ["justify"]
+           | `Match_parent -> ["match-parent"])) value : string)
+
+  and string_of_property_text_justify (value : property_text_justify) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Inter_character -> ["inter-character"]
+           | `Inter_word -> ["inter-word"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_text_decoration_line (value : property_text_decoration_line) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["underline"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["overline"]) @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          ["line-through"])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) -> ["blink"])
+                          @ []))))) value : string)
+
+  and string_of_property_text_decoration_style (value : property_text_decoration_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Solid -> ["solid"]
+           | `Double -> ["double"]
+           | `Dotted -> ["dotted"]
+           | `Dashed -> ["dashed"]
+           | `Wavy -> ["wavy"])) value : string)
+
+  and string_of_property_text_decoration_skip_ink (value : property_text_decoration_skip_ink) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `All -> ["all"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_font_style (value : property_font_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Italic -> ["italic"]
+           | `Oblique -> ["oblique"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Static inner ->
+               (match inner with
+                | None -> []
+                | ((Some (value))) ->
+                    let (v0, v1) = value in
+                    ["oblique"] @
+                      ([to_string_from_registry_ast "extended-angle"
+                          (Obj.repr v1)]
+                         @ [])))) value : string)
+
+  and string_of_property_font_variant_caps (value : property_font_variant_caps) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Small_caps -> ["small-caps"]
+           | `All_small_caps -> ["all-small-caps"]
+           | `Petite_caps -> ["petite-caps"]
+           | `All_petite_caps -> ["all-petite-caps"]
+           | `Unicase -> ["unicase"]
+           | `Titling_caps -> ["titling-caps"])) value : string)
+
+  and string_of_property_font_stretch (value : property_font_stretch) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "font-stretch-absolute"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_font_kerning (value : property_font_kerning) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Normal -> ["normal"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_font_variant_position (value : property_font_variant_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Sub -> ["sub"]
+           | `Super -> ["super"])) value : string)
+
+  and string_of_property_list_style_position (value : property_list_style_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Inside -> ["inside"]
+           | `Outside -> ["outside"])) value : string)
+
+  and string_of_property_list_style_type (value : property_list_style_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Counter_style inner ->
+               [to_string_from_registry_ast "counter-style"
+                  (Obj.repr inner)]
+           | `String inner -> [quote_css_string inner]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_pointer_events (value : property_pointer_events) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `VisiblePainted -> ["visiblePainted"]
+           | `VisibleFill -> ["visibleFill"]
+           | `VisibleStroke -> ["visibleStroke"]
+           | `Visible -> ["visible"]
+           | `Painted -> ["painted"]
+           | `Fill -> ["fill"]
+           | `Stroke -> ["stroke"]
+           | `All -> ["all"]
+           | `Inherit -> ["inherit"])) value : string)
+
+  and string_of_property_user_select (value : property_user_select) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Text -> ["text"]
+           | `None -> ["none"]
+           | `Contain -> ["contain"]
+           | `All -> ["all"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_resize (value : property_resize) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Both -> ["both"]
+           | `Horizontal -> ["horizontal"]
+           | `Vertical -> ["vertical"]
+           | `Block -> ["block"]
+           | `Inline -> ["inline"])) value : string)
+
+  and string_of_property_box_sizing (value : property_box_sizing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Content_box -> ["content-box"]
+           | `Border_box -> ["border-box"])) value : string)
+
+  and string_of_property_object_fit (value : property_object_fit) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Fill -> ["fill"]
+           | `Contain -> ["contain"]
+           | `Cover -> ["cover"]
+           | `None -> ["none"]
+           | `Scale_down -> ["scale-down"])) value : string)
+
+  and string_of_property_isolation (value : property_isolation) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `Isolate -> ["isolate"]))
+       value : string)
+
+  and string_of_property_mix_blend_mode (value : property_mix_blend_mode) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "blend-mode" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_backface_visibility (value : property_backface_visibility) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"])) value : string)
+
+  and string_of_property_flex_direction (value : property_flex_direction) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Row -> ["row"]
+           | `Row_reverse -> ["row-reverse"]
+           | `Column -> ["column"]
+           | `Column_reverse -> ["column-reverse"])) value : string)
+
+  and string_of_property_flex_wrap (value : property_flex_wrap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Nowrap -> ["nowrap"]
+           | `Wrap -> ["wrap"]
+           | `Wrap_reverse -> ["wrap-reverse"])) value : string)
+
+  and string_of_property_justify_content (value : property_justify_content) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Content_distribution inner ->
+               [to_string_from_registry_ast "content-distribution"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | `Content_position inner ->
+                       [to_string_from_registry_ast "content-position"
+                          (Obj.repr inner)]
+                   | `Left -> ["left"]
+                   | `Right -> ["right"]) @ []))) value : string)
+
+  and string_of_property_align_items (value : property_align_items) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Stretch -> ["stretch"]
+           | `Baseline_position inner ->
+               [to_string_from_registry_ast "baseline-position"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ([to_string_from_registry_ast "self-position"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_align_content (value : property_align_content) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Baseline_position inner ->
+               [to_string_from_registry_ast "baseline-position"
+                  (Obj.repr inner)]
+           | `Content_distribution inner ->
+               [to_string_from_registry_ast "content-distribution"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ([to_string_from_registry_ast "content-position"
+                     (Obj.repr v1)]
+                    @ []))) value : string)
+
+  and string_of_property_align_self (value : property_align_self) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Normal -> ["normal"]
+           | `Stretch -> ["stretch"]
+           | `Baseline_position inner ->
+               [to_string_from_registry_ast "baseline-position"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ([to_string_from_registry_ast "self-position"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_justify_items (value : property_justify_items) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Stretch -> ["stretch"]
+           | `Baseline_position inner ->
+               [to_string_from_registry_ast "baseline-position"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | `Self_position inner ->
+                       [to_string_from_registry_ast "self-position"
+                          (Obj.repr inner)]
+                   | `Left -> ["left"]
+                   | `Right -> ["right"]) @ [])
+           | `Legacy -> ["legacy"]
+           | `And inner ->
+               let (v0, v1) = inner in
+               ["legacy"] @
+                 ((match v1 with
+                   | `Left -> ["left"]
+                   | `Right -> ["right"]
+                   | `Center -> ["center"]) @ []))) value : string)
+
+  and string_of_property_justify_self (value : property_justify_self) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Normal -> ["normal"]
+           | `Stretch -> ["stretch"]
+           | `Baseline_position inner ->
+               [to_string_from_registry_ast "baseline-position"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "overflow-position"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | `Self_position inner ->
+                       [to_string_from_registry_ast "self-position"
+                          (Obj.repr inner)]
+                   | `Left -> ["left"]
+                   | `Right -> ["right"]) @ []))) value : string)
+
+  and string_of_property_scroll_behavior (value : property_scroll_behavior) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `Smooth -> ["smooth"]))
+       value : string)
+
+  and string_of_property_overscroll_behavior (value : property_overscroll_behavior) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Contain -> ["contain"]
+                | `None -> ["none"]
+                | `Auto -> ["auto"]) value)) value : string)
+
+  and string_of_property_overflow_anchor (value : property_overflow_anchor) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_touch_action (value : property_touch_action) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `Pan_x -> ["pan-x"]
+                     | `Pan_left -> ["pan-left"]
+                     | `Pan_right -> ["pan-right"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Pan_y -> ["pan-y"]
+                        | `Pan_up -> ["pan-up"]
+                        | `Pan_down -> ["pan-down"]))
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          ["pinch-zoom"])
+                       @ []))
+           | `Manipulation -> ["manipulation"])) value : string)
+
+  and string_of_property_caret_color (value : property_caret_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Color inner ->
+               [to_string_from_registry_ast "color" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_appearance (value : property_appearance) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Auto -> ["auto"]
+           | `Button -> ["button"]
+           | `Textfield -> ["textfield"]
+           | `Menulist_button -> ["menulist-button"]
+           | `Compat_auto inner ->
+               [to_string_from_registry_ast "compat-auto" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_text_rendering (value : property_text_rendering) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `OptimizeSpeed -> ["optimizeSpeed"]
+           | `OptimizeLegibility -> ["optimizeLegibility"]
+           | `GeometricPrecision -> ["geometricPrecision"])) value : 
+    string)
+
+  and string_of_property_image_rendering (value : property_image_rendering) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Smooth -> ["smooth"]
+           | `High_quality -> ["high-quality"]
+           | `Crisp_edges -> ["crisp-edges"]
+           | `Pixelated -> ["pixelated"])) value : string)
+
+  and string_of_property_color_scheme (value : property_color_scheme) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `And inner ->
+               let (v0, v1) = inner in
+               (List.concat_map
+                  (fun value ->
+                     match value with
+                     | `Dark -> ["dark"]
+                     | `Light -> ["light"]
+                     | `Custom_ident inner -> [inner]) v0)
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["only"]) @ [])))
+       value : string)
+
+  and string_of_property_forced_color_adjust (value : property_forced_color_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Preserve_parent_color -> ["preserve-parent-color"])) value : 
+    string)
+
+  and string_of_property_print_color_adjust (value : property_print_color_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Economy -> ["economy"] | `Exact -> ["exact"]))
+       value : string)
+
+  and string_of_property_contain_intrinsic_size (value : property_contain_intrinsic_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["auto"]) @
+                 ((List.map
+                     (fun value ->
+                        to_string_from_registry_ast "extended-length"
+                          (Obj.repr value)) v1)
+                    @ []))) value : string)
+
+  and string_of_property_content_visibility (value : property_content_visibility) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_hyphens (value : property_hyphens) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Manual -> ["manual"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_column_fill (value : property_column_fill) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Balance -> ["balance"]
+           | `Balance_all -> ["balance-all"])) value : string)
+
+  and string_of_property_column_span (value : property_column_span) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `All -> ["all"])) value : 
+    string)
+
+  and string_of_property_clip_rule (value : property_clip_rule) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Nonzero -> ["nonzero"]
+           | `Evenodd -> ["evenodd"])) value : string)
+
+  and string_of_property_font_optical_sizing (value : property_font_optical_sizing) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_font_palette (value : property_font_palette) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Light -> ["light"]
+           | `Dark -> ["dark"])) value : string)
+
+  and string_of_property_font_synthesis_weight (value : property_font_synthesis_weight) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_font_synthesis_style (value : property_font_synthesis_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_font_synthesis_small_caps (value : property_font_synthesis_small_caps) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_font_synthesis_position (value : property_font_synthesis_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_mask_border_mode (value : property_mask_border_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Luminance -> ["luminance"]
+           | `Alpha -> ["alpha"])) value : string)
+
+  and string_of_property_mask_type (value : property_mask_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Luminance -> ["luminance"]
+           | `Alpha -> ["alpha"])) value : string)
+
+  and string_of_property_ruby_merge (value : property_ruby_merge) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Separate -> ["separate"]
+           | `Collapse -> ["collapse"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_ruby_position (value : property_ruby_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Over -> ["over"]
+           | `Under -> ["under"]
+           | `Inter_character -> ["inter-character"])) value : string)
+
+  and string_of_property_scroll_snap_stop (value : property_scroll_snap_stop) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Normal -> ["normal"] | `Always -> ["always"]))
+       value : string)
+
+  and string_of_property_scrollbar_width (value : property_scrollbar_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Thin -> ["thin"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_speak (value : property_speak) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Normal -> ["normal"])) value : string)
+
+  and string_of_property_stroke_linecap (value : property_stroke_linecap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Butt -> ["butt"]
+           | `Round -> ["round"]
+           | `Square -> ["square"])) value : string)
+
+  and string_of_property_box_decoration_break (value : property_box_decoration_break) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Slice -> ["slice"] | `Clone -> ["clone"]))
+       value : string)
+
+  and string_of_property_color_adjust (value : property_color_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Economy -> ["economy"] | `Exact -> ["exact"]))
+       value : string)
+
+  and string_of_property_text_decoration_thickness (value : property_text_decoration_thickness) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `From_font -> ["from-font"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_text_underline_position (value : property_text_underline_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `From_font -> ["from-font"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["under"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Left -> ["left"]
+                        | `Right -> ["right"]))
+                    @ []))) value : string)
+
+  and string_of_property_word_wrap (value : property_word_wrap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Break_word -> ["break-word"]
+           | `Anywhere -> ["anywhere"])) value : string)
+
+  and string_of_property_break_inside (value : property_break_inside) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"]
+           | `Avoid_page -> ["avoid-page"]
+           | `Avoid_column -> ["avoid-column"]
+           | `Avoid_region -> ["avoid-region"])) value : string)
+
+  and string_of_property_break_before (value : property_break_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"]
+           | `Always -> ["always"]
+           | `All -> ["all"]
+           | `Avoid_page -> ["avoid-page"]
+           | `Page -> ["page"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Recto -> ["recto"]
+           | `Verso -> ["verso"]
+           | `Avoid_column -> ["avoid-column"]
+           | `Column -> ["column"]
+           | `Avoid_region -> ["avoid-region"]
+           | `Region -> ["region"])) value : string)
+
+  and string_of_property_break_after (value : property_break_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"]
+           | `Always -> ["always"]
+           | `All -> ["all"]
+           | `Avoid_page -> ["avoid-page"]
+           | `Page -> ["page"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Recto -> ["recto"]
+           | `Verso -> ["verso"]
+           | `Avoid_column -> ["avoid-column"]
+           | `Column -> ["column"]
+           | `Avoid_region -> ["avoid-region"]
+           | `Region -> ["region"])) value : string)
+
+  and string_of_property_page_break_after (value : property_page_break_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Always -> ["always"]
+           | `Avoid -> ["avoid"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Recto -> ["recto"]
+           | `Verso -> ["verso"])) value : string)
+
+  and string_of_property_page_break_before (value : property_page_break_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Always -> ["always"]
+           | `Avoid -> ["avoid"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Recto -> ["recto"]
+           | `Verso -> ["verso"])) value : string)
+
+  and string_of_property_page_break_inside (value : property_page_break_inside) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `Avoid -> ["avoid"]))
+       value : string)
+
+  and string_of_property_border_image_repeat (value : property_border_image_repeat) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Stretch -> ["stretch"]
+                | `Repeat -> ["repeat"]
+                | `Round -> ["round"]
+                | `Space -> ["space"]) value)) value : string)
+
+  and string_of_property_transform_style (value : property_transform_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Flat -> ["flat"]
+           | `Preserve_3d -> ["preserve-3d"])) value : string)
+
+  and string_of_property_transform_box (value : property_transform_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Content_box -> ["content-box"]
+           | `Border_box -> ["border-box"]
+           | `Fill_box -> ["fill-box"]
+           | `Stroke_box -> ["stroke-box"]
+           | `View_box -> ["view-box"])) value : string)
+
+  and string_of_property_grid_auto_flow (value : property_grid_auto_flow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `Row -> ["row"]
+                     | `Column -> ["column"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["dense"]) @ [])
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_font_display (value : property_font_display) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Block -> ["block"]
+           | `Swap -> ["swap"]
+           | `Fallback -> ["fallback"]
+           | `Optional -> ["optional"])) value : string)
+
+  and string_of_property_will_change (value : property_will_change) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Animateable_feature inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast
+                             "animateable-feature" (Obj.repr value)]) inner)]))
+       value : string)
+
+  and string_of_property_contain (value : property_contain) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Strict -> ["strict"]
+           | `Content -> ["content"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["size"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["layout"]) @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["style"]) @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) -> ["paint"])
+                          @ []))))) value : string)
+
+  and string_of_property_all (value : property_all) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Initial -> ["initial"]
+           | `Inherit -> ["inherit"]
+           | `Unset -> ["unset"]
+           | `Revert -> ["revert"])) value : string)
+
+  and string_of_age (value : age) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Child -> ["child"]
+           | `Young -> ["young"]
+           | `Old -> ["old"])) value : string)
+
+  and string_of_attachment (value : attachment) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Scroll -> ["scroll"]
+           | `Fixed -> ["fixed"]
+           | `Local -> ["local"])) value : string)
+
+  and string_of_box (value : box) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Border_box -> ["border-box"]
+           | `Padding_box -> ["padding-box"]
+           | `Content_box -> ["content-box"])) value : string)
+
+  and string_of_display_box (value : display_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Contents -> ["contents"] | `None -> ["none"]))
+       value : string)
+
+  and string_of_display_outside (value : display_outside) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Block -> ["block"]
+           | `Inline -> ["inline"]
+           | `Run_in -> ["run-in"])) value : string)
+
+  and string_of_ending_shape (value : ending_shape) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Circle -> ["circle"]
+           | `Ellipse -> ["ellipse"])) value : string)
+
+  and string_of_fill_rule (value : fill_rule) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Nonzero -> ["nonzero"]
+           | `Evenodd -> ["evenodd"])) value : string)
+
+  and string_of_zero (value : zero) =
+    ((fun value -> String.concat " " ["0"]) value : string)
+
+  and string_of_gender (value : gender) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Male -> ["male"]
+           | `Female -> ["female"]
+           | `Neutral -> ["neutral"])) value : string)
+
+  and string_of_combinator (value : combinator) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Biggerthan inner -> [">"]
+           | `Cross inner -> ["+"]
+           | `Tilde inner -> ["~"]
+           | `Doublevbar -> ["||"])) value : string)
+
+  and string_of_contextual_alt_values (value : contextual_alt_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Contextual -> ["contextual"]
+           | `No_contextual -> ["no-contextual"])) value : string)
+
+  and string_of_east_asian_width_values (value : east_asian_width_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Full_width -> ["full-width"]
+           | `Proportional_width -> ["proportional-width"])) value : 
+    string)
+
+  and string_of_attr_modifier (value : attr_modifier) =
+    ((fun value ->
+        String.concat " " (match value with | `I -> ["i"] | `S -> ["s"]))
+       value : string)
+
+  and string_of_image_tags (value : image_tags) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Ltr -> ["ltr"] | `Rtl -> ["rtl"])) value : 
+    string)
+
+  and string_of_line_style (value : line_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Hidden -> ["hidden"]
+           | `Dotted -> ["dotted"]
+           | `Dashed -> ["dashed"]
+           | `Solid -> ["solid"]
+           | `Double -> ["double"]
+           | `Groove -> ["groove"]
+           | `Ridge -> ["ridge"]
+           | `Inset -> ["inset"]
+           | `Outset -> ["outset"])) value : string)
+
+  and string_of_line_width (value : line_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Thin -> ["thin"]
+           | `Medium -> ["medium"]
+           | `Thick -> ["thick"])) value : string)
+
+  and string_of_named_color (value : named_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Transparent -> ["transparent"]
+           | `Aliceblue -> ["aliceblue"]
+           | `Antiquewhite -> ["antiquewhite"]
+           | `Aqua -> ["aqua"]
+           | `Aquamarine -> ["aquamarine"]
+           | `Azure -> ["azure"]
+           | `Beige -> ["beige"]
+           | `Bisque -> ["bisque"]
+           | `Black -> ["black"]
+           | `Blanchedalmond -> ["blanchedalmond"]
+           | `Blue -> ["blue"]
+           | `Blueviolet -> ["blueviolet"]
+           | `Brown -> ["brown"]
+           | `Burlywood -> ["burlywood"]
+           | `Cadetblue -> ["cadetblue"]
+           | `Chartreuse -> ["chartreuse"]
+           | `Chocolate -> ["chocolate"]
+           | `Coral -> ["coral"]
+           | `Cornflowerblue -> ["cornflowerblue"]
+           | `Cornsilk -> ["cornsilk"]
+           | `Crimson -> ["crimson"]
+           | `Cyan -> ["cyan"]
+           | `Darkblue -> ["darkblue"]
+           | `Darkcyan -> ["darkcyan"]
+           | `Darkgoldenrod -> ["darkgoldenrod"]
+           | `Darkgray -> ["darkgray"]
+           | `Darkgreen -> ["darkgreen"]
+           | `Darkgrey -> ["darkgrey"]
+           | `Darkkhaki -> ["darkkhaki"]
+           | `Darkmagenta -> ["darkmagenta"]
+           | `Darkolivegreen -> ["darkolivegreen"]
+           | `Darkorange -> ["darkorange"]
+           | `Darkorchid -> ["darkorchid"]
+           | `Darkred -> ["darkred"]
+           | `Darksalmon -> ["darksalmon"]
+           | `Darkseagreen -> ["darkseagreen"]
+           | `Darkslateblue -> ["darkslateblue"]
+           | `Darkslategray -> ["darkslategray"]
+           | `Darkslategrey -> ["darkslategrey"]
+           | `Darkturquoise -> ["darkturquoise"]
+           | `Darkviolet -> ["darkviolet"]
+           | `Deeppink -> ["deeppink"]
+           | `Deepskyblue -> ["deepskyblue"]
+           | `Dimgray -> ["dimgray"]
+           | `Dimgrey -> ["dimgrey"]
+           | `Dodgerblue -> ["dodgerblue"]
+           | `Firebrick -> ["firebrick"]
+           | `Floralwhite -> ["floralwhite"]
+           | `Forestgreen -> ["forestgreen"]
+           | `Fuchsia -> ["fuchsia"]
+           | `Gainsboro -> ["gainsboro"]
+           | `Ghostwhite -> ["ghostwhite"]
+           | `Gold -> ["gold"]
+           | `Goldenrod -> ["goldenrod"]
+           | `Gray -> ["gray"]
+           | `Green -> ["green"]
+           | `Greenyellow -> ["greenyellow"]
+           | `Grey -> ["grey"]
+           | `Honeydew -> ["honeydew"]
+           | `Hotpink -> ["hotpink"]
+           | `Indianred -> ["indianred"]
+           | `Indigo -> ["indigo"]
+           | `Ivory -> ["ivory"]
+           | `Khaki -> ["khaki"]
+           | `Lavender -> ["lavender"]
+           | `Lavenderblush -> ["lavenderblush"]
+           | `Lawngreen -> ["lawngreen"]
+           | `Lemonchiffon -> ["lemonchiffon"]
+           | `Lightblue -> ["lightblue"]
+           | `Lightcoral -> ["lightcoral"]
+           | `Lightcyan -> ["lightcyan"]
+           | `Lightgoldenrodyellow -> ["lightgoldenrodyellow"]
+           | `Lightgray -> ["lightgray"]
+           | `Lightgreen -> ["lightgreen"]
+           | `Lightgrey -> ["lightgrey"]
+           | `Lightpink -> ["lightpink"]
+           | `Lightsalmon -> ["lightsalmon"]
+           | `Lightseagreen -> ["lightseagreen"]
+           | `Lightskyblue -> ["lightskyblue"]
+           | `Lightslategray -> ["lightslategray"]
+           | `Lightslategrey -> ["lightslategrey"]
+           | `Lightsteelblue -> ["lightsteelblue"]
+           | `Lightyellow -> ["lightyellow"]
+           | `Lime -> ["lime"]
+           | `Limegreen -> ["limegreen"]
+           | `Linen -> ["linen"]
+           | `Magenta -> ["magenta"]
+           | `Maroon -> ["maroon"]
+           | `Mediumaquamarine -> ["mediumaquamarine"]
+           | `Mediumblue -> ["mediumblue"]
+           | `Mediumorchid -> ["mediumorchid"]
+           | `Mediumpurple -> ["mediumpurple"]
+           | `Mediumseagreen -> ["mediumseagreen"]
+           | `Mediumslateblue -> ["mediumslateblue"]
+           | `Mediumspringgreen -> ["mediumspringgreen"]
+           | `Mediumturquoise -> ["mediumturquoise"]
+           | `Mediumvioletred -> ["mediumvioletred"]
+           | `Midnightblue -> ["midnightblue"]
+           | `Mintcream -> ["mintcream"]
+           | `Mistyrose -> ["mistyrose"]
+           | `Moccasin -> ["moccasin"]
+           | `Navajowhite -> ["navajowhite"]
+           | `Navy -> ["navy"]
+           | `Oldlace -> ["oldlace"]
+           | `Olive -> ["olive"]
+           | `Olivedrab -> ["olivedrab"]
+           | `Orange -> ["orange"]
+           | `Orangered -> ["orangered"]
+           | `Orchid -> ["orchid"]
+           | `Palegoldenrod -> ["palegoldenrod"]
+           | `Palegreen -> ["palegreen"]
+           | `Paleturquoise -> ["paleturquoise"]
+           | `Palevioletred -> ["palevioletred"]
+           | `Papayawhip -> ["papayawhip"]
+           | `Peachpuff -> ["peachpuff"]
+           | `Peru -> ["peru"]
+           | `Pink -> ["pink"]
+           | `Plum -> ["plum"]
+           | `Powderblue -> ["powderblue"]
+           | `Purple -> ["purple"]
+           | `Rebeccapurple -> ["rebeccapurple"]
+           | `Red -> ["red"]
+           | `Rosybrown -> ["rosybrown"]
+           | `Royalblue -> ["royalblue"]
+           | `Saddlebrown -> ["saddlebrown"]
+           | `Salmon -> ["salmon"]
+           | `Sandybrown -> ["sandybrown"]
+           | `Seagreen -> ["seagreen"]
+           | `Seashell -> ["seashell"]
+           | `Sienna -> ["sienna"]
+           | `Silver -> ["silver"]
+           | `Skyblue -> ["skyblue"]
+           | `Slateblue -> ["slateblue"]
+           | `Slategray -> ["slategray"]
+           | `Slategrey -> ["slategrey"]
+           | `Snow -> ["snow"]
+           | `Springgreen -> ["springgreen"]
+           | `Steelblue -> ["steelblue"]
+           | `Tan -> ["tan"]
+           | `Teal -> ["teal"]
+           | `Thistle -> ["thistle"]
+           | `Tomato -> ["tomato"]
+           | `Turquoise -> ["turquoise"]
+           | `Violet -> ["violet"]
+           | `Wheat -> ["wheat"]
+           | `White -> ["white"]
+           | `Whitesmoke -> ["whitesmoke"]
+           | `Yellow -> ["yellow"]
+           | `Yellowgreen -> ["yellowgreen"]
+           | `Non_standard_color inner ->
+               [to_string_from_registry_ast "-non-standard-color"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_color (value : color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_rgb inner ->
+               [to_string_from_registry_ast "rgb()" (Obj.repr inner)]
+           | `Function_rgba inner ->
+               [to_string_from_registry_ast "rgba()" (Obj.repr inner)]
+           | `Function_hsl inner ->
+               [to_string_from_registry_ast "hsl()" (Obj.repr inner)]
+           | `Function_hsla inner ->
+               [to_string_from_registry_ast "hsla()" (Obj.repr inner)]
+           | `Function_hwb inner ->
+               [to_string_from_registry_ast "hwb()" (Obj.repr inner)]
+           | `Function_lab inner ->
+               [to_string_from_registry_ast "lab()" (Obj.repr inner)]
+           | `Function_lch inner ->
+               [to_string_from_registry_ast "lch()" (Obj.repr inner)]
+           | `Function_oklab inner ->
+               [to_string_from_registry_ast "oklab()" (Obj.repr inner)]
+           | `Function_oklch inner ->
+               [to_string_from_registry_ast "oklch()" (Obj.repr inner)]
+           | `Function_color inner ->
+               [to_string_from_registry_ast "color()" (Obj.repr inner)]
+           | `Function_light_dark inner ->
+               [to_string_from_registry_ast "light-dark()" (Obj.repr inner)]
+           | `Hex_color inner -> ["#" ^ inner]
+           | `Named_color inner ->
+               [to_string_from_registry_ast "named-color" (Obj.repr inner)]
+           | `CurrentColor -> ["currentColor"]
+           | `Deprecated_system_color inner ->
+               [to_string_from_registry_ast "deprecated-system-color"
+                  (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_var inner ->
+               [to_string_from_registry_ast "var()" (Obj.repr inner)]
+           | `Function_color_mix inner ->
+               [to_string_from_registry_ast "color-mix()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_alpha_value (value : alpha_value) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_hue (value : hue) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_bg_image (value : bg_image) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_content_replacement (value : content_replacement) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "image" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_transform_list (value : transform_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "transform-function"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_transform_function (value : transform_function) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_matrix inner ->
+               [to_string_from_registry_ast "matrix()" (Obj.repr inner)]
+           | `Function_translate inner ->
+               [to_string_from_registry_ast "translate()" (Obj.repr inner)]
+           | `Function_translateX inner ->
+               [to_string_from_registry_ast "translateX()" (Obj.repr inner)]
+           | `Function_translateY inner ->
+               [to_string_from_registry_ast "translateY()" (Obj.repr inner)]
+           | `Function_scale inner ->
+               [to_string_from_registry_ast "scale()" (Obj.repr inner)]
+           | `Function_scaleX inner ->
+               [to_string_from_registry_ast "scaleX()" (Obj.repr inner)]
+           | `Function_scaleY inner ->
+               [to_string_from_registry_ast "scaleY()" (Obj.repr inner)]
+           | `Function_rotate inner ->
+               [to_string_from_registry_ast "rotate()" (Obj.repr inner)]
+           | `Function_skew inner ->
+               [to_string_from_registry_ast "skew()" (Obj.repr inner)]
+           | `Function_skewX inner ->
+               [to_string_from_registry_ast "skewX()" (Obj.repr inner)]
+           | `Function_skewY inner ->
+               [to_string_from_registry_ast "skewY()" (Obj.repr inner)]
+           | `Function_matrix3d inner ->
+               [to_string_from_registry_ast "matrix3d()" (Obj.repr inner)]
+           | `Function_translate3d inner ->
+               [to_string_from_registry_ast "translate3d()"
+                  (Obj.repr inner)]
+           | `Function_translateZ inner ->
+               [to_string_from_registry_ast "translateZ()" (Obj.repr inner)]
+           | `Function_scale3d inner ->
+               [to_string_from_registry_ast "scale3d()" (Obj.repr inner)]
+           | `Function_scaleZ inner ->
+               [to_string_from_registry_ast "scaleZ()" (Obj.repr inner)]
+           | `Function_rotate3d inner ->
+               [to_string_from_registry_ast "rotate3d()" (Obj.repr inner)]
+           | `Function_rotateX inner ->
+               [to_string_from_registry_ast "rotateX()" (Obj.repr inner)]
+           | `Function_rotateY inner ->
+               [to_string_from_registry_ast "rotateY()" (Obj.repr inner)]
+           | `Function_rotateZ inner ->
+               [to_string_from_registry_ast "rotateZ()" (Obj.repr inner)]
+           | `Function_perspective inner ->
+               [to_string_from_registry_ast "perspective()"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_image (value : image) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)]
+           | `Function_image inner ->
+               [to_string_from_registry_ast "image()" (Obj.repr inner)]
+           | `Function_image_set inner ->
+               [to_string_from_registry_ast "image-set()" (Obj.repr inner)]
+           | `Function_element inner ->
+               [to_string_from_registry_ast "element()" (Obj.repr inner)]
+           | `Function_paint inner ->
+               [to_string_from_registry_ast "paint()" (Obj.repr inner)]
+           | `Function_cross_fade inner ->
+               [to_string_from_registry_ast "cross-fade()" (Obj.repr inner)]
+           | `Gradient inner ->
+               [to_string_from_registry_ast "gradient" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_font_families (value : font_families) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Family_name inner ->
+                          [to_string_from_registry_ast "family-name"
+                             (Obj.repr inner)]
+                      | `Generic_family inner ->
+                          [to_string_from_registry_ast "generic-family"
+                             (Obj.repr inner)]
+                      | `Interpolation inner ->
+                          [string_of_interpolation inner])) value)]) value : 
+    string)
+
+  and string_of_color_interpolation_method (value : color_interpolation_method) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           ["in"] @
+             ((match v1 with
+               | `Rectangular_color_space inner ->
+                   [to_string_from_registry_ast "rectangular-color-space"
+                      (Obj.repr inner)]
+               | `Static inner ->
+                   let (v0, v1) = inner in
+                   [to_string_from_registry_ast "polar-color-space"
+                      (Obj.repr v0)]
+                     @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           [to_string_from_registry_ast
+                              "hue-interpolation-method" (Obj.repr value)])
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property_row_gap (value : property_row_gap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_column_gap (value : property_column_gap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_outline_width (value : property_outline_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Line_width inner ->
+               [to_string_from_registry_ast "line-width" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_outline_style (value : property_outline_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Line_style inner ->
+               [to_string_from_registry_ast "line-style" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_width (value : property_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_border (value : property_border) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               (match inner with
+                | `Line_width inner ->
+                    [to_string_from_registry_ast "line-width"
+                       (Obj.repr inner)]
+                | `Interpolation inner -> [string_of_interpolation inner])
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Line_width inner ->
+                    [to_string_from_registry_ast "line-width"
+                       (Obj.repr inner)]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ((match v1 with
+                   | `Line_style inner ->
+                       [to_string_from_registry_ast "line-style"
+                          (Obj.repr inner)]
+                   | `Interpolation inner ->
+                       [string_of_interpolation inner])
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | `Line_width inner ->
+                    [to_string_from_registry_ast "line-width"
+                       (Obj.repr inner)]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ((match v1 with
+                   | `Line_style inner ->
+                       [to_string_from_registry_ast "line-style"
+                          (Obj.repr inner)]
+                   | `Interpolation inner ->
+                       [string_of_interpolation inner])
+                    @
+                    ((match v2 with
+                      | `Color inner ->
+                          [to_string_from_registry_ast "color"
+                             (Obj.repr inner)]
+                      | `Interpolation inner ->
+                          [string_of_interpolation inner])
+                       @ [])))) value : string)
+
+  and string_of_property_flex_grow (value : property_flex_grow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_flex_shrink (value : property_flex_shrink) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_flex_basis (value : property_flex_basis) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Content -> ["content"]
+           | `Property_width inner ->
+               [to_string_from_registry_ast "property_width"
+                  (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_family_name (value : family_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `String inner -> [quote_css_string inner]
+           | `Custom_ident inner -> [inner])) value : string)
+
+  and string_of_keyframes_name (value : keyframes_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Custom_ident inner -> [inner]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_url (value : url) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Url_no_interp inner -> [string_of_url_no_interp inner]
+           | `Url inner ->
+               [("url(" ^
+                   (String.concat " " [string_of_interpolation inner]))
+                  ^ ")"])) value : string)
+
+  and string_of_function_image (value : function_image) =
+    ((fun value ->
+        String.concat " "
+          [("image(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "image-tags"
+                          (Obj.repr value)])
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast "image-src"
+                             (Obj.repr value)])
+                       @
+                       ([","] @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "color"
+                                   (Obj.repr value)])
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_image_set (value : function_image_set) =
+    ((fun value ->
+        String.concat " "
+          [("image-set(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " "
+                            [to_string_from_registry_ast "image-set-option"
+                               (Obj.repr value)]) value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_element (value : function_element) =
+    ((fun value ->
+        String.concat " "
+          [("element(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "id-selector"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_paint (value : function_paint) =
+    ((fun value ->
+        String.concat " "
+          [("paint(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  [v0] @
+                    ([","] @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [failwith
+                                "Cannot serialize invalid CSS type <declaration-value>"])
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_cross_fade (value : function_cross_fade) =
+    ((fun value ->
+        String.concat " "
+          [("cross-fade(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  [to_string_from_registry_ast "cf-mixing-image"
+                     (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast "cf-final-image"
+                                (Obj.repr value)])
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_gradient (value : gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_linear_gradient inner ->
+               [to_string_from_registry_ast "linear-gradient()"
+                  (Obj.repr inner)]
+           | `Function_repeating_linear_gradient inner ->
+               [to_string_from_registry_ast "repeating-linear-gradient()"
+                  (Obj.repr inner)]
+           | `Function_radial_gradient inner ->
+               [to_string_from_registry_ast "radial-gradient()"
+                  (Obj.repr inner)]
+           | `Function_repeating_radial_gradient inner ->
+               [to_string_from_registry_ast "repeating-radial-gradient()"
+                  (Obj.repr inner)]
+           | `Function_conic_gradient inner ->
+               [to_string_from_registry_ast "conic-gradient()"
+                  (Obj.repr inner)]
+           | `Legacy_gradient inner ->
+               [to_string_from_registry_ast "legacy-gradient"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_shadow (value : shadow) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) -> ["inset"]) @
+             ((List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr value)]) v1)
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "color" (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_track_list (value : track_list) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 let (v0, v1) = value in
+                 (match v0 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "line-names"
+                         (Obj.repr value)])
+                   @
+                   ((match v1 with
+                     | `Track_size inner ->
+                         [to_string_from_registry_ast "track-size"
+                            (Obj.repr inner)]
+                     | `Track_repeat inner ->
+                         [to_string_from_registry_ast "track-repeat"
+                            (Obj.repr inner)])
+                      @ [])) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "line-names"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_line_names (value : line_names) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           ["["] @ ((List.map (fun value -> value) v1) @ (["]"] @ []))))
+       value : string)
+
+  and string_of_side_or_corner (value : side_or_corner) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with | `Left -> ["left"] | `Right -> ["right"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Top -> ["top"]
+                    | `Bottom -> ["bottom"]))
+                @ []))) value : string)
+
+  and string_of_track_size (value : track_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Track_breadth inner ->
+               [to_string_from_registry_ast "track-breadth"
+                  (Obj.repr inner)]
+           | `Minmax inner ->
+               [("minmax(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       [to_string_from_registry_ast "inflexible-breadth"
+                          (Obj.repr v0)]
+                         @
+                         ([","] @
+                            ([to_string_from_registry_ast "track-breadth"
+                                (Obj.repr v2)]
+                               @ [])))))
+                  ^ ")"]
+           | `Fit_content inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_track_breadth (value : track_breadth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Flex_value inner -> [string_of_flex_value inner]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_track_repeat (value : track_repeat) =
+    ((fun value ->
+        String.concat " "
+          [("repeat(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "positive-integer"
+                     (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ((List.concat_map
+                           (fun value ->
+                              let (v0, v1) = value in
+                              (match v0 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "line-names" (Obj.repr value)])
+                                @
+                                ([to_string_from_registry_ast "track-size"
+                                    (Obj.repr v1)]
+                                   @ [])) v2)
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "line-names"
+                                   (Obj.repr value)])
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_content_list (value : content_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `String inner -> [quote_css_string inner]
+                | `Contents -> ["contents"]
+                | `Url inner ->
+                    [to_string_from_registry_ast "url" (Obj.repr inner)]
+                | `Quote inner ->
+                    [to_string_from_registry_ast "quote" (Obj.repr inner)]
+                | `Function_attr inner ->
+                    [to_string_from_registry_ast "attr()" (Obj.repr inner)]
+                | `Counter inner ->
+                    [("counter(" ^
+                        (String.concat " "
+                           (let (v0, v1, v2) = inner in
+                            [v0] @
+                              ([","] @
+                                 ((match v2 with
+                                   | None -> []
+                                   | ((Some (value))) ->
+                                       [to_string_from_registry_ast
+                                          "property_list-style-type"
+                                          (Obj.repr value)])
+                                    @ [])))))
+                       ^ ")"]) value)) value : string)
+
+  and string_of_mask_reference (value : mask_reference) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]
+           | `Mask_source inner ->
+               [to_string_from_registry_ast "mask-source" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_color_stop_list (value : color_stop_list) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Static_0 inner ->
+                          let (v0, v1) = inner in
+                          (match v0 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "color"
+                                  (Obj.repr value)])
+                            @
+                            ([to_string_from_registry_ast
+                                "length-percentage" (Obj.repr v1)]
+                               @ [])
+                      | `Static_1 inner ->
+                          let (v0, v1) = inner in
+                          [to_string_from_registry_ast "color"
+                             (Obj.repr v0)]
+                            @
+                            ((match v1 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [to_string_from_registry_ast
+                                     "length-percentage" (Obj.repr value)])
+                               @ []))) value)]) value : string)
+
+  and string_of_mask_source (value : mask_source) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "url" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_length_percentage (value : length_percentage) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_auto_track_list (value : auto_track_list) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4) = value in
+           (List.concat_map
+              (fun value ->
+                 let (v0, v1) = value in
+                 (match v0 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "line-names"
+                         (Obj.repr value)])
+                   @
+                   ((match v1 with
+                     | `Fixed_size inner ->
+                         [to_string_from_registry_ast "fixed-size"
+                            (Obj.repr inner)]
+                     | `Fixed_repeat inner ->
+                         [to_string_from_registry_ast "fixed-repeat"
+                            (Obj.repr inner)])
+                      @ [])) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "line-names"
+                      (Obj.repr value)])
+                @
+                ([to_string_from_registry_ast "auto-repeat" (Obj.repr v2)]
+                   @
+                   ((List.concat_map
+                       (fun value ->
+                          let (v0, v1) = value in
+                          (match v0 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "line-names"
+                                  (Obj.repr value)])
+                            @
+                            ((match v1 with
+                              | `Fixed_size inner ->
+                                  [to_string_from_registry_ast "fixed-size"
+                                     (Obj.repr inner)]
+                              | `Fixed_repeat inner ->
+                                  [to_string_from_registry_ast
+                                     "fixed-repeat" (Obj.repr inner)])
+                               @ [])) v3)
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast "line-names"
+                               (Obj.repr value)])
+                         @ [])))))) value : string)
+
+  and string_of_counter_style (value : counter_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Counter_style_name inner ->
+               [to_string_from_registry_ast "counter-style-name"
+                  (Obj.repr inner)]
+           | `Function_symbols inner ->
+               [to_string_from_registry_ast "symbols()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_counter_style_name (value : counter_style_name) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_fixed_size (value : fixed_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Fixed_breadth inner ->
+               [to_string_from_registry_ast "fixed-breadth"
+                  (Obj.repr inner)]
+           | `Minmax_0 inner ->
+               [("minmax(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       [to_string_from_registry_ast "fixed-breadth"
+                          (Obj.repr v0)]
+                         @
+                         ([","] @
+                            ([to_string_from_registry_ast "track-breadth"
+                                (Obj.repr v2)]
+                               @ [])))))
+                  ^ ")"]
+           | `Minmax_1 inner ->
+               [("minmax(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       [to_string_from_registry_ast "inflexible-breadth"
+                          (Obj.repr v0)]
+                         @
+                         ([","] @
+                            ([to_string_from_registry_ast "fixed-breadth"
+                                (Obj.repr v2)]
+                               @ [])))))
+                  ^ ")"])) value : string)
+
+  and string_of_fixed_repeat (value : fixed_repeat) =
+    ((fun value ->
+        String.concat " "
+          [("repeat(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "positive-integer"
+                     (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ((List.concat_map
+                           (fun value ->
+                              let (v0, v1) = value in
+                              (match v0 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "line-names" (Obj.repr value)])
+                                @
+                                ([to_string_from_registry_ast "fixed-size"
+                                    (Obj.repr v1)]
+                                   @ [])) v2)
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "line-names"
+                                   (Obj.repr value)])
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_fixed_breadth (value : fixed_breadth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_auto_repeat (value : auto_repeat) =
+    ((fun value ->
+        String.concat " "
+          [("repeat(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  (match v0 with
+                   | `Auto_fill -> ["auto-fill"]
+                   | `Auto_fit -> ["auto-fit"]) @
+                    ([","] @
+                       ((List.concat_map
+                           (fun value ->
+                              let (v0, v1) = value in
+                              (match v0 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "line-names" (Obj.repr value)])
+                                @
+                                ([to_string_from_registry_ast "fixed-size"
+                                    (Obj.repr v1)]
+                                   @ [])) v2)
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "line-names"
+                                   (Obj.repr value)])
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_extended_time_no_interp (value : extended_time_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Time inner -> [string_of_time inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_timing_function_no_interp (value : timing_function_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Linear -> ["linear"]
+           | `Cubic_bezier_timing_function inner ->
+               [to_string_from_registry_ast "cubic-bezier-timing-function"
+                  (Obj.repr inner)]
+           | `Step_timing_function inner ->
+               [to_string_from_registry_ast "step-timing-function"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_cubic_bezier_timing_function (value : cubic_bezier_timing_function) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Ease -> ["ease"]
+           | `Ease_in -> ["ease-in"]
+           | `Ease_out -> ["ease-out"]
+           | `Ease_in_out -> ["ease-in-out"]
+           | `Cubic_bezier inner ->
+               [("cubic-bezier(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3, v4, v5, v6) = inner in
+                       [string_of_css_number v0] @
+                         ([","] @
+                            ([string_of_css_number v2] @
+                               ([","] @
+                                  ([string_of_css_number v4] @
+                                     ([","] @
+                                        ([string_of_css_number v6] @ [])))))))))
+                  ^ ")"])) value : string)
+
+  and string_of_step_timing_function (value : step_timing_function) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Step_start -> ["step-start"]
+           | `Step_end -> ["step-end"]
+           | `Steps inner ->
+               [("steps(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       [string_of_int v0] @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "step-position" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"])) value : string)
+
+  and string_of_single_animation (value : single_animation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               (match inner with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @ []))
+           | `Static_2 inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @ [])))
+           | `Static_3 inner ->
+               let (v0, v1, v2, v3, v4) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast
+                              "single-animation-iteration-count"
+                              (Obj.repr v4)]
+                             @ []))))
+           | `Static_4 inner ->
+               let (v0, v1, v2, v3, v4, v5) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast
+                              "single-animation-iteration-count"
+                              (Obj.repr v4)]
+                             @
+                             ([to_string_from_registry_ast
+                                 "single-animation-direction" (Obj.repr v5)]
+                                @ [])))))
+           | `Static_5 inner ->
+               let (v0, v1, v2, v3, v4, v5, v6) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast
+                              "single-animation-iteration-count"
+                              (Obj.repr v4)]
+                             @
+                             ([to_string_from_registry_ast
+                                 "single-animation-direction" (Obj.repr v5)]
+                                @
+                                ([to_string_from_registry_ast
+                                    "single-animation-fill-mode"
+                                    (Obj.repr v6)]
+                                   @ []))))))
+           | `Static_6 inner ->
+               let (v0, v1, v2, v3, v4, v5, v6, v7) = inner in
+               (match v0 with
+                | `Keyframes_name inner ->
+                    [to_string_from_registry_ast "keyframes-name"
+                       (Obj.repr inner)]
+                | `None -> ["none"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+                 @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast
+                              "single-animation-iteration-count"
+                              (Obj.repr v4)]
+                             @
+                             ([to_string_from_registry_ast
+                                 "single-animation-direction" (Obj.repr v5)]
+                                @
+                                ([to_string_from_registry_ast
+                                    "single-animation-fill-mode"
+                                    (Obj.repr v6)]
+                                   @
+                                   ([to_string_from_registry_ast
+                                       "single-animation-play-state"
+                                       (Obj.repr v7)]
+                                      @ []))))))))) value : string)
+
+  and string_of_single_animation_no_interp (value : single_animation_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4, v5, v6, v7) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Keyframes_name inner ->
+                     [to_string_from_registry_ast "keyframes-name"
+                        (Obj.repr inner)]
+                 | `None -> ["none"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-time-no-interp"
+                      (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "timing-function-no-interp" (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast
+                            "extended-time-no-interp" (Obj.repr value)])
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast
+                               "single-animation-iteration-count-no-interp"
+                               (Obj.repr value)])
+                         @
+                         ((match v5 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast
+                                  "single-animation-direction-no-interp"
+                                  (Obj.repr value)])
+                            @
+                            ((match v6 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [to_string_from_registry_ast
+                                     "single-animation-fill-mode-no-interp"
+                                     (Obj.repr value)])
+                               @
+                               ((match v7 with
+                                 | None -> []
+                                 | ((Some (value))) ->
+                                     [to_string_from_registry_ast
+                                        "single-animation-play-state-no-interp"
+                                        (Obj.repr value)])
+                                  @ []))))))))) value : string)
+
+  and string_of_single_animation_direction_no_interp (value : single_animation_direction_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Reverse -> ["reverse"]
+           | `Alternate -> ["alternate"]
+           | `Alternate_reverse -> ["alternate-reverse"])) value : 
+    string)
+
+  and string_of_single_animation_fill_mode_no_interp (value : single_animation_fill_mode_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Forwards -> ["forwards"]
+           | `Backwards -> ["backwards"]
+           | `Both -> ["both"])) value : string)
+
+  and string_of_single_animation_iteration_count_no_interp (value : single_animation_iteration_count_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Infinite -> ["infinite"]
+           | `Number inner -> [string_of_css_number inner])) value : 
+    string)
+
+  and string_of_single_animation_play_state_no_interp (value : single_animation_play_state_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Running -> ["running"]
+           | `Paused -> ["paused"])) value : string)
+
+  and string_of_shadow_t (value : shadow_t) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 [to_string_from_registry_ast "extended-length"
+                    (Obj.repr value)]) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "color" (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_font_weight_absolute (value : font_weight_absolute) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Bold -> ["bold"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_position (value : position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               (match inner with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Top -> ["top"]
+                | `Bottom -> ["bottom"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+           | `And_0 inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]) @
+                 ((match v1 with
+                   | `Top -> ["top"]
+                   | `Center -> ["center"]
+                   | `Bottom -> ["bottom"]) @ [])
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+                 @
+                 ((match v1 with
+                   | `Top -> ["top"]
+                   | `Center -> ["center"]
+                   | `Bottom -> ["bottom"]
+                   | `Length_percentage inner ->
+                       [to_string_from_registry_ast "length-percentage"
+                          (Obj.repr inner)])
+                    @ [])
+           | `And_1 inner ->
+               let (v0, v1) = inner in
+               (let (v0, v1) = v0 in
+                (match v0 with | `Left -> ["left"] | `Right -> ["right"]) @
+                  ([to_string_from_registry_ast "length-percentage"
+                      (Obj.repr v1)]
+                     @ []))
+                 @
+                 ((let (v0, v1) = v1 in
+                   (match v0 with | `Top -> ["top"] | `Bottom -> ["bottom"])
+                     @
+                     ([to_string_from_registry_ast "length-percentage"
+                         (Obj.repr v1)]
+                        @ []))
+                    @ []))) value : string)
+
+  and string_of_timing_function (value : timing_function) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Linear -> ["linear"]
+           | `Cubic_bezier_timing_function inner ->
+               [to_string_from_registry_ast "cubic-bezier-timing-function"
+                  (Obj.repr inner)]
+           | `Step_timing_function inner ->
+               [to_string_from_registry_ast "step-timing-function"
+                  (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_number_percentage (value : number_percentage) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_grid_line (value : grid_line) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Custom_ident_without_span_or_auto inner -> [inner]
+           | `And_0 inner ->
+               let (v0, v1) = inner in
+               [string_of_int v0] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> [value]) @ [])
+           | `And_1 inner ->
+               let (v0, v1) = inner in
+               ["span"] @
+                 ((let (v0, v1) = v1 in
+                   (match v0 with
+                    | None -> []
+                    | ((Some (value))) ->
+                        [string_of_int value])
+                     @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) -> [value]) @
+                        []))
+                    @ [])
+           | `Auto -> ["auto"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_single_transition_property (value : single_transition_property) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Custom_ident inner -> [inner]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `All -> ["all"])) value : string)
+
+  and string_of_outline_radius (value : outline_radius) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_bg_size (value : bg_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `One_bg_size inner ->
+               [to_string_from_registry_ast "one-bg-size" (Obj.repr inner)]
+           | `Cover -> ["cover"]
+           | `Contain -> ["contain"])) value : string)
+
+  and string_of_bg_position (value : bg_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               (match inner with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Top -> ["top"]
+                | `Bottom -> ["bottom"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+                 @
+                 ((match v1 with
+                   | `Top -> ["top"]
+                   | `Center -> ["center"]
+                   | `Bottom -> ["bottom"]
+                   | `Length_percentage inner ->
+                       [to_string_from_registry_ast "length-percentage"
+                          (Obj.repr inner)])
+                    @ [])
+           | `And inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Center -> ["center"]
+                | `Static inner ->
+                    let (v0, v1) = inner in
+                    (match v0 with
+                     | `Left -> ["left"]
+                     | `Right -> ["right"]) @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast
+                               "length-percentage" (Obj.repr value)])
+                         @ []))
+                 @
+                 ((match v1 with
+                   | `Center -> ["center"]
+                   | `Static inner ->
+                       let (v0, v1) = inner in
+                       (match v0 with
+                        | `Top -> ["top"]
+                        | `Bottom -> ["bottom"]) @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast
+                                  "length-percentage" (Obj.repr value)])
+                            @ []))
+                    @ []))) value : string)
+
+  and string_of_feature_value_name (value : feature_value_name) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_svg_length (value : svg_length) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Number inner -> [string_of_css_number inner])) value : 
+    string)
+
+  and string_of_single_animation_iteration_count (value : single_animation_iteration_count) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Infinite -> ["infinite"]
+           | `Number inner -> [string_of_css_number inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_basic_shape (value : basic_shape) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_inset inner ->
+               [to_string_from_registry_ast "inset()" (Obj.repr inner)]
+           | `Function_circle inner ->
+               [to_string_from_registry_ast "circle()" (Obj.repr inner)]
+           | `Function_ellipse inner ->
+               [to_string_from_registry_ast "ellipse()" (Obj.repr inner)]
+           | `Function_polygon inner ->
+               [to_string_from_registry_ast "polygon()" (Obj.repr inner)]
+           | `Function_path inner ->
+               [to_string_from_registry_ast "path()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_filter_function (value : filter_function) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_blur inner ->
+               [to_string_from_registry_ast "blur()" (Obj.repr inner)]
+           | `Function_brightness inner ->
+               [to_string_from_registry_ast "brightness()" (Obj.repr inner)]
+           | `Function_contrast inner ->
+               [to_string_from_registry_ast "contrast()" (Obj.repr inner)]
+           | `Function_drop_shadow inner ->
+               [to_string_from_registry_ast "drop-shadow()"
+                  (Obj.repr inner)]
+           | `Function_grayscale inner ->
+               [to_string_from_registry_ast "grayscale()" (Obj.repr inner)]
+           | `Function_hue_rotate inner ->
+               [to_string_from_registry_ast "hue-rotate()" (Obj.repr inner)]
+           | `Function_invert inner ->
+               [to_string_from_registry_ast "invert()" (Obj.repr inner)]
+           | `Function_opacity inner ->
+               [to_string_from_registry_ast "opacity()" (Obj.repr inner)]
+           | `Function_saturate inner ->
+               [to_string_from_registry_ast "saturate()" (Obj.repr inner)]
+           | `Function_sepia inner ->
+               [to_string_from_registry_ast "sepia()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_function_attr (value : function_attr) =
+    ((fun value ->
+        String.concat " "
+          [("attr(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  [to_string_from_registry_ast "attr-name" (Obj.repr v0)] @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast "attr-type"
+                             (Obj.repr value)])
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_symbols (value : function_symbols) =
+    ((fun value ->
+        String.concat " "
+          [("symbols(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "symbols-type"
+                          (Obj.repr value)])
+                    @
+                    ((List.concat_map
+                        (fun value ->
+                           match value with
+                           | `String inner -> [quote_css_string inner]
+                           | `Image inner ->
+                               [to_string_from_registry_ast "image"
+                                  (Obj.repr inner)]) v1)
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_linear_gradient (value : function_linear_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("linear-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Static_0 inner ->
+                            let (v0, v1) = inner in
+                            [to_string_from_registry_ast "extended-angle"
+                               (Obj.repr v0)]
+                              @ ([","] @ [])
+                        | `Static_1 inner ->
+                            let (v0, v1, v2) = inner in
+                            ["to"] @
+                              ([to_string_from_registry_ast
+                                  "side-or-corner" (Obj.repr v1)]
+                                 @ ([","] @ []))))
+                    @
+                    ([to_string_from_registry_ast "color-stop-list"
+                        (Obj.repr v1)]
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_radial_gradient (value : function_radial_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("radial-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "ending-shape"
+                          (Obj.repr value)])
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast "radial-size"
+                             (Obj.repr value)])
+                       @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             let (v0, v1) = value in
+                             ["at"] @
+                               ([to_string_from_registry_ast "position"
+                                   (Obj.repr v1)]
+                                  @ []))
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) -> [","])
+                             @
+                             ([to_string_from_registry_ast
+                                 "color-stop-list" (Obj.repr v4)]
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_conic_gradient (value : function_conic_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("conic-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       ["from"] @
+                         ([to_string_from_registry_ast "extended-angle"
+                             (Obj.repr v1)]
+                            @ []))
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["at"] @
+                            ([to_string_from_registry_ast "position"
+                                (Obj.repr v1)]
+                               @ []))
+                       @
+                       ([","] @
+                          ([to_string_from_registry_ast
+                              "angular-color-stop-list" (Obj.repr v3)]
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_repeating_linear_gradient (value : function_repeating_linear_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("repeating-linear-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Extended_angle inner ->
+                            [to_string_from_registry_ast "extended-angle"
+                               (Obj.repr inner)]
+                        | `Static inner ->
+                            let (v0, v1) = inner in
+                            ["to"] @
+                              ([to_string_from_registry_ast
+                                  "side-or-corner" (Obj.repr v1)]
+                                 @ [])))
+                    @
+                    ([","] @
+                       ([to_string_from_registry_ast "color-stop-list"
+                           (Obj.repr v2)]
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_repeating_radial_gradient (value : function_repeating_radial_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("repeating-radial-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       (match v0 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast "ending-shape"
+                               (Obj.repr value)])
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "size"
+                                  (Obj.repr value)])
+                            @ []))
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["at"] @
+                            ([to_string_from_registry_ast "position"
+                                (Obj.repr v1)]
+                               @ []))
+                       @
+                       ([","] @
+                          ([to_string_from_registry_ast "color-stop-list"
+                              (Obj.repr v3)]
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function__webkit_gradient (value : function__webkit_gradient) =
+    ((fun value ->
+        String.concat " "
+          [("-webkit-gradient(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4, v5) = value in
+                  [to_string_from_registry_ast "webkit-gradient-type"
+                     (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ([to_string_from_registry_ast
+                           "webkit-gradient-point" (Obj.repr v2)]
+                          @
+                          ((match v3 with
+                            | `Static_0 inner ->
+                                let (v0, v1) = inner in
+                                [","] @
+                                  ([to_string_from_registry_ast
+                                      "webkit-gradient-point" (Obj.repr v1)]
+                                     @ [])
+                            | `Static_1 inner ->
+                                let (v0, v1, v2, v3) = inner in
+                                [","] @
+                                  ([to_string_from_registry_ast
+                                      "webkit-gradient-radius"
+                                      (Obj.repr v1)]
+                                     @
+                                     ([","] @
+                                        ([to_string_from_registry_ast
+                                            "webkit-gradient-point"
+                                            (Obj.repr v3)]
+                                           @ []))))
+                             @
+                             ((match v4 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   let (v0, v1) = value in
+                                   [","] @
+                                     ([to_string_from_registry_ast
+                                         "webkit-gradient-radius"
+                                         (Obj.repr v1)]
+                                        @ []))
+                                @
+                                ((List.concat_map
+                                    (fun value ->
+                                       let (v0, v1) = value in
+                                       [","] @
+                                         ([to_string_from_registry_ast
+                                             "webkit-gradient-color-stop"
+                                             (Obj.repr v1)]
+                                            @ [])) v5)
+                                   @ []))))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_matrix (value : function_matrix) =
+    ((fun value ->
+        String.concat " "
+          [("matrix(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " " [string_of_css_number value])
+                       value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_matrix3d (value : function_matrix3d) =
+    ((fun value ->
+        String.concat " "
+          [("matrix3d(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " " [string_of_css_number value])
+                       value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_translate (value : function_translate) =
+    ((fun value ->
+        String.concat " "
+          [("translate(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | `Extended_length inner ->
+                       [to_string_from_registry_ast "extended-length"
+                          (Obj.repr inner)]
+                   | `Extended_percentage inner ->
+                       [to_string_from_registry_ast "extended-percentage"
+                          (Obj.repr inner)])
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          [","] @
+                            ((match v1 with
+                              | `Extended_length inner ->
+                                  [to_string_from_registry_ast
+                                     "extended-length" (Obj.repr inner)]
+                              | `Extended_percentage inner ->
+                                  [to_string_from_registry_ast
+                                     "extended-percentage" (Obj.repr inner)])
+                               @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_translateX (value : function_translateX) =
+    ((fun value ->
+        String.concat " "
+          [("translateX(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_length inner ->
+                      [to_string_from_registry_ast "extended-length"
+                         (Obj.repr inner)]
+                  | `Extended_percentage inner ->
+                      [to_string_from_registry_ast "extended-percentage"
+                         (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_translateY (value : function_translateY) =
+    ((fun value ->
+        String.concat " "
+          [("translateY(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_length inner ->
+                      [to_string_from_registry_ast "extended-length"
+                         (Obj.repr inner)]
+                  | `Extended_percentage inner ->
+                      [to_string_from_registry_ast "extended-percentage"
+                         (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_translateZ (value : function_translateZ) =
+    ((fun value ->
+        String.concat " "
+          [("translateZ(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "extended-length"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_translate3d (value : function_translate3d) =
+    ((fun value ->
+        String.concat " "
+          [("translate3d(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  (match v0 with
+                   | `Extended_length inner ->
+                       [to_string_from_registry_ast "extended-length"
+                          (Obj.repr inner)]
+                   | `Extended_percentage inner ->
+                       [to_string_from_registry_ast "extended-percentage"
+                          (Obj.repr inner)])
+                    @
+                    ([","] @
+                       ((match v2 with
+                         | `Extended_length inner ->
+                             [to_string_from_registry_ast "extended-length"
+                                (Obj.repr inner)]
+                         | `Extended_percentage inner ->
+                             [to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr inner)])
+                          @
+                          ([","] @
+                             ([to_string_from_registry_ast
+                                 "extended-length" (Obj.repr v4)]
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_scale (value : function_scale) =
+    ((fun value ->
+        String.concat " "
+          [("scale(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  [string_of_css_number v0] @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          [","] @ ([string_of_css_number v1] @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_scale3d (value : function_scale3d) =
+    ((fun value ->
+        String.concat " "
+          [("scale3d(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  [string_of_css_number v0] @
+                    ([","] @
+                       ([string_of_css_number v2] @
+                          ([","] @ ([string_of_css_number v4] @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_scaleX (value : function_scaleX) =
+    ((fun value ->
+        String.concat " "
+          [("scaleX(" ^ (String.concat " " [string_of_css_number value])) ^
+             ")"]) value : string)
+
+  and string_of_function_scaleY (value : function_scaleY) =
+    ((fun value ->
+        String.concat " "
+          [("scaleY(" ^ (String.concat " " [string_of_css_number value])) ^
+             ")"]) value : string)
+
+  and string_of_function_scaleZ (value : function_scaleZ) =
+    ((fun value ->
+        String.concat " "
+          [("scaleZ(" ^ (String.concat " " [string_of_css_number value])) ^
+             ")"]) value : string)
+
+  and string_of_function_rotate (value : function_rotate) =
+    ((fun value ->
+        String.concat " "
+          [("rotate(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_rotate3d (value : function_rotate3d) =
+    ((fun value ->
+        String.concat " "
+          [("rotate3d(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4, v5, v6) = value in
+                  [string_of_css_number v0] @
+                    ([","] @
+                       ([string_of_css_number v2] @
+                          ([","] @
+                             ([string_of_css_number v4] @
+                                ([","] @
+                                   ((match v6 with
+                                     | `Extended_angle inner ->
+                                         [to_string_from_registry_ast
+                                            "extended-angle"
+                                            (Obj.repr inner)]
+                                     | `Zero inner ->
+                                         [to_string_from_registry_ast
+                                            "zero" (Obj.repr inner)])
+                                      @ [])))))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_rotateX (value : function_rotateX) =
+    ((fun value ->
+        String.concat " "
+          [("rotateX(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_rotateY (value : function_rotateY) =
+    ((fun value ->
+        String.concat " "
+          [("rotateY(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_rotateZ (value : function_rotateZ) =
+    ((fun value ->
+        String.concat " "
+          [("rotateZ(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_skew (value : function_skew) =
+    ((fun value ->
+        String.concat " "
+          [("skew(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | `Extended_angle inner ->
+                       [to_string_from_registry_ast "extended-angle"
+                          (Obj.repr inner)]
+                   | `Zero inner ->
+                       [to_string_from_registry_ast "zero" (Obj.repr inner)])
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          [","] @
+                            ((match v1 with
+                              | `Extended_angle inner ->
+                                  [to_string_from_registry_ast
+                                     "extended-angle" (Obj.repr inner)]
+                              | `Zero inner ->
+                                  [to_string_from_registry_ast "zero"
+                                     (Obj.repr inner)])
+                               @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_skewX (value : function_skewX) =
+    ((fun value ->
+        String.concat " "
+          [("skewX(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_skewY (value : function_skewY) =
+    ((fun value ->
+        String.concat " "
+          [("skewY(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_angle inner ->
+                      [to_string_from_registry_ast "extended-angle"
+                         (Obj.repr inner)]
+                  | `Zero inner ->
+                      [to_string_from_registry_ast "zero" (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_perspective (value : function_perspective) =
+    ((fun value ->
+        String.concat " "
+          [("perspective(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "property_perspective"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_overflow_position (value : overflow_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Unsafe -> ["unsafe"] | `Safe -> ["safe"]))
+       value : string)
+
+  and string_of_relative_size (value : relative_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Larger -> ["larger"]
+           | `Smaller -> ["smaller"])) value : string)
+
+  and string_of_repeat_style (value : repeat_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Repeat_x -> ["repeat-x"]
+           | `Repeat_y -> ["repeat-y"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Repeat -> ["repeat"]
+                | `Space -> ["space"]
+                | `Round -> ["round"]
+                | `No_repeat -> ["no-repeat"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Repeat -> ["repeat"]
+                        | `Space -> ["space"]
+                        | `Round -> ["round"]
+                        | `No_repeat -> ["no-repeat"]))
+                    @ []))) value : string)
+
+  and string_of_self_position (value : self_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Center -> ["center"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Self_start -> ["self-start"]
+           | `Self_end -> ["self-end"]
+           | `Flex_start -> ["flex-start"]
+           | `Flex_end -> ["flex-end"])) value : string)
+
+  and string_of_single_animation_direction (value : single_animation_direction) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Reverse -> ["reverse"]
+           | `Alternate -> ["alternate"]
+           | `Alternate_reverse -> ["alternate-reverse"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_single_animation_fill_mode (value : single_animation_fill_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Forwards -> ["forwards"]
+           | `Backwards -> ["backwards"]
+           | `Both -> ["both"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_single_animation_play_state (value : single_animation_play_state) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Running -> ["running"]
+           | `Paused -> ["paused"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_step_position (value : step_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Jump_start -> ["jump-start"]
+           | `Jump_end -> ["jump-end"]
+           | `Jump_none -> ["jump-none"]
+           | `Jump_both -> ["jump-both"]
+           | `Start -> ["start"]
+           | `End -> ["end"])) value : string)
+
+  and string_of_symbols_type (value : symbols_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Cyclic -> ["cyclic"]
+           | `Numeric -> ["numeric"]
+           | `Alphabetic -> ["alphabetic"]
+           | `Symbolic -> ["symbolic"]
+           | `Fixed -> ["fixed"])) value : string)
+
+  and string_of_masking_mode (value : masking_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Alpha -> ["alpha"]
+           | `Luminance -> ["luminance"]
+           | `Match_source -> ["match-source"])) value : string)
+
+  and string_of_numeric_figure_values (value : numeric_figure_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Lining_nums -> ["lining-nums"]
+           | `Oldstyle_nums -> ["oldstyle-nums"])) value : string)
+
+  and string_of_numeric_spacing_values (value : numeric_spacing_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Proportional_nums -> ["proportional-nums"]
+           | `Tabular_nums -> ["tabular-nums"])) value : string)
+
+  and string_of_absolute_size (value : absolute_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xx_small -> ["xx-small"]
+           | `X_small -> ["x-small"]
+           | `Small -> ["small"]
+           | `Medium -> ["medium"]
+           | `Large -> ["large"]
+           | `X_large -> ["x-large"]
+           | `Xx_large -> ["xx-large"]
+           | `Xxx_large -> ["xxx-large"])) value : string)
+
+  and string_of_content_position (value : content_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Center -> ["center"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Flex_start -> ["flex-start"]
+           | `Flex_end -> ["flex-end"])) value : string)
+
+  and string_of_baseline_position (value : baseline_position) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with | `First -> ["first"] | `Last -> ["last"]))
+             @ (["baseline"] @ []))) value : string)
+
+  and string_of_blend_mode (value : blend_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Multiply -> ["multiply"]
+           | `Screen -> ["screen"]
+           | `Overlay -> ["overlay"]
+           | `Darken -> ["darken"]
+           | `Lighten -> ["lighten"]
+           | `Color_dodge -> ["color-dodge"]
+           | `Color_burn -> ["color-burn"]
+           | `Hard_light -> ["hard-light"]
+           | `Soft_light -> ["soft-light"]
+           | `Difference -> ["difference"]
+           | `Exclusion -> ["exclusion"]
+           | `Hue -> ["hue"]
+           | `Saturation -> ["saturation"]
+           | `Color -> ["color"]
+           | `Luminosity -> ["luminosity"])) value : string)
+
+  and string_of_geometry_box (value : geometry_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Shape_box inner ->
+               [to_string_from_registry_ast "shape-box" (Obj.repr inner)]
+           | `Fill_box -> ["fill-box"]
+           | `Stroke_box -> ["stroke-box"]
+           | `View_box -> ["view-box"])) value : string)
+
+  and string_of_property__webkit_appearance (value : property__webkit_appearance) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Button -> ["button"]
+           | `Button_bevel -> ["button-bevel"]
+           | `Caps_lock_indicator -> ["caps-lock-indicator"]
+           | `Caret -> ["caret"]
+           | `Checkbox -> ["checkbox"]
+           | `Default_button -> ["default-button"]
+           | `Listbox -> ["listbox"]
+           | `Listitem -> ["listitem"]
+           | `Media_fullscreen_button -> ["media-fullscreen-button"]
+           | `Media_mute_button -> ["media-mute-button"]
+           | `Media_play_button -> ["media-play-button"]
+           | `Media_seek_back_button -> ["media-seek-back-button"]
+           | `Media_seek_forward_button -> ["media-seek-forward-button"]
+           | `Media_slider -> ["media-slider"]
+           | `Media_sliderthumb -> ["media-sliderthumb"]
+           | `Menulist -> ["menulist"]
+           | `Menulist_button -> ["menulist-button"]
+           | `Menulist_text -> ["menulist-text"]
+           | `Menulist_textfield -> ["menulist-textfield"]
+           | `Push_button -> ["push-button"]
+           | `Radio -> ["radio"]
+           | `Scrollbarbutton_down -> ["scrollbarbutton-down"]
+           | `Scrollbarbutton_left -> ["scrollbarbutton-left"]
+           | `Scrollbarbutton_right -> ["scrollbarbutton-right"]
+           | `Scrollbarbutton_up -> ["scrollbarbutton-up"]
+           | `Scrollbargripper_horizontal ->
+               ["scrollbargripper-horizontal"]
+           | `Scrollbargripper_vertical -> ["scrollbargripper-vertical"]
+           | `Scrollbarthumb_horizontal -> ["scrollbarthumb-horizontal"]
+           | `Scrollbarthumb_vertical -> ["scrollbarthumb-vertical"]
+           | `Scrollbartrack_horizontal -> ["scrollbartrack-horizontal"]
+           | `Scrollbartrack_vertical -> ["scrollbartrack-vertical"]
+           | `Searchfield -> ["searchfield"]
+           | `Searchfield_cancel_button -> ["searchfield-cancel-button"]
+           | `Searchfield_decoration -> ["searchfield-decoration"]
+           | `Searchfield_results_button -> ["searchfield-results-button"]
+           | `Searchfield_results_decoration ->
+               ["searchfield-results-decoration"]
+           | `Slider_horizontal -> ["slider-horizontal"]
+           | `Slider_vertical -> ["slider-vertical"]
+           | `Sliderthumb_horizontal -> ["sliderthumb-horizontal"]
+           | `Sliderthumb_vertical -> ["sliderthumb-vertical"]
+           | `Square_button -> ["square-button"]
+           | `Textarea -> ["textarea"]
+           | `Textfield -> ["textfield"])) value : string)
+
+  and string_of_property_stroke_linejoin (value : property_stroke_linejoin) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Miter -> ["miter"]
+           | `Round -> ["round"]
+           | `Bevel -> ["bevel"])) value : string)
+
+  and string_of_property_perspective_origin (value : property_perspective_origin) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "position" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_function_calc (value : function_calc) =
+    ((fun value ->
+        String.concat " "
+          [("calc(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "calc-sum" (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_min (value : function_min) =
+    ((fun value ->
+        String.concat " "
+          [("min(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " "
+                            [to_string_from_registry_ast "calc-sum"
+                               (Obj.repr value)]) value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_max (value : function_max) =
+    ((fun value ->
+        String.concat " "
+          [("max(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " "
+                            [to_string_from_registry_ast "calc-sum"
+                               (Obj.repr value)]) value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_rgb (value : function_rgb) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Rgb_0 inner ->
+               [("rgb(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       (List.concat_map
+                          (fun value ->
+                             [to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr value)]) v0)
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               ["/"] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgb_1 inner ->
+               [("rgb(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       (List.concat_map
+                          (fun value -> [string_of_css_number value]) v0)
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               ["/"] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgb_2 inner ->
+               [("rgb(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       [String.concat ", "
+                          (List.map
+                             (fun value ->
+                                String.concat " "
+                                  [to_string_from_registry_ast
+                                     "extended-percentage" (Obj.repr value)])
+                             v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgb_3 inner ->
+               [("rgb(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       [String.concat ", "
+                          (List.map
+                             (fun value ->
+                                String.concat " "
+                                  [string_of_css_number value]) v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"])) value : string)
+
+  and string_of_function_rgba (value : function_rgba) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Rgba_0 inner ->
+               [("rgba(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       (List.concat_map
+                          (fun value ->
+                             [to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr value)]) v0)
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               ["/"] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgba_1 inner ->
+               [("rgba(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       (List.concat_map
+                          (fun value -> [string_of_css_number value]) v0)
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               ["/"] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgba_2 inner ->
+               [("rgba(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       [String.concat ", "
+                          (List.map
+                             (fun value ->
+                                String.concat " "
+                                  [to_string_from_registry_ast
+                                     "extended-percentage" (Obj.repr value)])
+                             v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"]
+           | `Rgba_3 inner ->
+               [("rgba(" ^
+                   (String.concat " "
+                      (let (v0, v1) = inner in
+                       [String.concat ", "
+                          (List.map
+                             (fun value ->
+                                String.concat " "
+                                  [string_of_css_number value]) v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "alpha-value" (Obj.repr v1)]
+                                    @ []))
+                            @ []))))
+                  ^ ")"])) value : string)
+
+  and string_of_function_hsl (value : function_hsl) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Hsl_0 inner ->
+               [("hsl(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3) = inner in
+                       [to_string_from_registry_ast "hue" (Obj.repr v0)] @
+                         ([to_string_from_registry_ast
+                             "extended-percentage" (Obj.repr v1)]
+                            @
+                            ([to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr v2)]
+                               @
+                               ((match v3 with
+                                 | None -> []
+                                 | ((Some (value))) ->
+                                     let (v0, v1) = value in
+                                     ["/"] @
+                                       ([to_string_from_registry_ast
+                                           "alpha-value" (Obj.repr v1)]
+                                          @ []))
+                                  @ []))))))
+                  ^ ")"]
+           | `Hsl_1 inner ->
+               [("hsl(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3, v4, v5) = inner in
+                       [to_string_from_registry_ast "hue" (Obj.repr v0)] @
+                         ([","] @
+                            ([to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr v2)]
+                               @
+                               ([","] @
+                                  ([to_string_from_registry_ast
+                                      "extended-percentage" (Obj.repr v4)]
+                                     @
+                                     ((match v5 with
+                                       | None -> []
+                                       | ((Some (value)))
+                                           ->
+                                           let (v0, v1) = value in
+                                           [","] @
+                                             ([to_string_from_registry_ast
+                                                 "alpha-value"
+                                                 (Obj.repr v1)]
+                                                @ []))
+                                        @ []))))))))
+                  ^ ")"])) value : string)
+
+  and string_of_function_hsla (value : function_hsla) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Hsla_0 inner ->
+               [("hsla(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3) = inner in
+                       [to_string_from_registry_ast "hue" (Obj.repr v0)] @
+                         ([to_string_from_registry_ast
+                             "extended-percentage" (Obj.repr v1)]
+                            @
+                            ([to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr v2)]
+                               @
+                               ((match v3 with
+                                 | None -> []
+                                 | ((Some (value))) ->
+                                     let (v0, v1) = value in
+                                     ["/"] @
+                                       ([to_string_from_registry_ast
+                                           "alpha-value" (Obj.repr v1)]
+                                          @ []))
+                                  @ []))))))
+                  ^ ")"]
+           | `Hsla_1 inner ->
+               [("hsla(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3, v4, v5, v6) = inner in
+                       [to_string_from_registry_ast "hue" (Obj.repr v0)] @
+                         ([","] @
+                            ([to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr v2)]
+                               @
+                               ([","] @
+                                  ([to_string_from_registry_ast
+                                      "extended-percentage" (Obj.repr v4)]
+                                     @
+                                     ([","] @
+                                        ((match v6 with
+                                          | None -> []
+                                          | ((Some
+                                              (value)))
+                                              ->
+                                              [to_string_from_registry_ast
+                                                 "alpha-value"
+                                                 (Obj.repr value)])
+                                           @ [])))))))))
+                  ^ ")"])) value : string)
+
+  and string_of_function_var (value : function_var) =
+    ((fun value ->
+        String.concat " " [("var(" ^ (String.concat " " [value])) ^ ")"])
+       value : string)
+
+  and string_of_function_hwb (value : function_hwb) =
+    ((fun value ->
+        String.concat " "
+          [("hwb(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "hue" (Obj.repr v0)] @
+                    ([to_string_from_registry_ast "extended-percentage"
+                        (Obj.repr v1)]
+                       @
+                       ([to_string_from_registry_ast "extended-percentage"
+                           (Obj.repr v2)]
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "alpha-value" (Obj.repr v1)]
+                                     @ []))
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_lab (value : function_lab) =
+    ((fun value ->
+        String.concat " "
+          [("lab(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "extended-percentage"
+                     (Obj.repr v0)]
+                    @
+                    ([string_of_css_number v1] @
+                       ([string_of_css_number v2] @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "alpha-value" (Obj.repr v1)]
+                                     @ []))
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_lch (value : function_lch) =
+    ((fun value ->
+        String.concat " "
+          [("lch(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "extended-percentage"
+                     (Obj.repr v0)]
+                    @
+                    ([string_of_css_number v1] @
+                       ([to_string_from_registry_ast "hue" (Obj.repr v2)] @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "alpha-value" (Obj.repr v1)]
+                                     @ []))
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_oklab (value : function_oklab) =
+    ((fun value ->
+        String.concat " "
+          [("oklab(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "extended-percentage"
+                     (Obj.repr v0)]
+                    @
+                    ([string_of_css_number v1] @
+                       ([string_of_css_number v2] @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "alpha-value" (Obj.repr v1)]
+                                     @ []))
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_oklch (value : function_oklch) =
+    ((fun value ->
+        String.concat " "
+          [("oklch(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "extended-percentage"
+                     (Obj.repr v0)]
+                    @
+                    ([string_of_css_number v1] @
+                       ([to_string_from_registry_ast "hue" (Obj.repr v2)] @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "alpha-value" (Obj.repr v1)]
+                                     @ []))
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_color (value : function_color) =
+    ((fun value ->
+        String.concat " "
+          [("color(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  [to_string_from_registry_ast "predefined-color-space"
+                     (Obj.repr v0)]
+                    @
+                    ([to_string_from_registry_ast "number-percentage"
+                        (Obj.repr v1)]
+                       @
+                       ([to_string_from_registry_ast "number-percentage"
+                           (Obj.repr v2)]
+                          @
+                          ([to_string_from_registry_ast "number-percentage"
+                              (Obj.repr v3)]
+                             @
+                             ((match v4 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   let (v0, v1) = value in
+                                   ["/"] @
+                                     ([to_string_from_registry_ast
+                                         "alpha-value" (Obj.repr v1)]
+                                        @ []))
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_light_dark (value : function_light_dark) =
+    ((fun value ->
+        String.concat " "
+          [("light-dark(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  [to_string_from_registry_ast "color" (Obj.repr v0)] @
+                    ([","] @
+                       ([to_string_from_registry_ast "color" (Obj.repr v2)]
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_color_mix (value : function_color_mix) =
+    ((fun value ->
+        String.concat " "
+          [("color-mix(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  [to_string_from_registry_ast "color-interpolation-method"
+                     (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ((let (v0, v1) = v2 in
+                         [to_string_from_registry_ast "color" (Obj.repr v0)]
+                           @
+                           ((match v1 with
+                             | None -> []
+                             | ((Some (value))) ->
+                                 [(string_of_css_number value) ^ "%"])
+                              @ []))
+                          @
+                          ([","] @
+                             ((let (v0, v1) = v4 in
+                               [to_string_from_registry_ast "color"
+                                  (Obj.repr v0)]
+                                 @
+                                 ((match v1 with
+                                   | None -> []
+                                   | ((Some (value))) ->
+                                       [(string_of_css_number value) ^ "%"])
+                                    @ []))
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_calc_product (value : calc_product) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "calc-value" (Obj.repr v0)] @
+             ((List.concat_map
+                 (fun value ->
+                    match value with
+                    | `Static_0 inner ->
+                        let (v0, v1) = inner in
+                        ["*"] @
+                          ([to_string_from_registry_ast "calc-value"
+                              (Obj.repr v1)]
+                             @ [])
+                    | `Static_1 inner ->
+                        let (v0, v1) = inner in
+                        ["/"] @ ([string_of_css_number v1] @ [])) v1)
+                @ []))) value : string)
+
+  and string_of_calc_sum (value : calc_sum) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "calc-product" (Obj.repr v0)] @
+             ((List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    (match v0 with
+                     | `Cross inner -> ["+"]
+                     | `Dash inner -> ["-"]) @
+                      ([to_string_from_registry_ast "calc-product"
+                          (Obj.repr v1)]
+                         @ [])) v1)
+                @ []))) value : string)
+
+  and string_of_calc_value (value : calc_value) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)]
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "calc-sum" (Obj.repr v1)] @
+                    ([")"] @ [])))) value : string)
+
+  and string_of_mf_eq (value : mf_eq) =
+    ((fun value -> String.concat " " ["="]) value : string)
+
+  and string_of_mf_gt (value : mf_gt) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Biggerthan_equal -> [">="]
+           | `Biggerthan inner -> [">"])) value : string)
+
+  and string_of_mf_lt (value : mf_lt) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Lessthan_equal -> ["<="]
+           | `Lessthan inner -> ["<"])) value : string)
+
+  and string_of_property_media_type (value : property_media_type) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_property_container_type (value : property_container_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Size -> ["size"]
+           | `Inline_size -> ["inline-size"])) value : string)
+
+  and string_of_dimension (value : dimension) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `Extended_frequency inner ->
+               [to_string_from_registry_ast "extended-frequency"
+                  (Obj.repr inner)]
+           | `Resolution inner -> [string_of_resolution inner])) value : 
+    string)
+
+  and string_of_ratio (value : ratio) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               [string_of_int v0] @ (["/"] @ ([string_of_int v2] @ []))
+           | `Number inner -> [string_of_css_number inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_mf_name (value : mf_name) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_mf_value (value : mf_value) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Dimension inner ->
+               [to_string_from_registry_ast "dimension" (Obj.repr inner)]
+           | `Ident inner -> [inner]
+           | `Ratio inner ->
+               [to_string_from_registry_ast "ratio" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_mf_boolean (value : mf_boolean) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "mf-name" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_mf_plain (value : mf_plain) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           [to_string_from_registry_ast "mf-name" (Obj.repr v0)] @
+             ([":"] @
+                ([to_string_from_registry_ast "mf-value" (Obj.repr v2)] @
+                   [])))) value : string)
+
+  and string_of_mf_comparison (value : mf_comparison) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Mf_lt inner ->
+               [to_string_from_registry_ast "mf-lt" (Obj.repr inner)]
+           | `Mf_gt inner ->
+               [to_string_from_registry_ast "mf-gt" (Obj.repr inner)]
+           | `Mf_eq inner ->
+               [to_string_from_registry_ast "mf-eq" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_mf_range (value : mf_range) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               [to_string_from_registry_ast "mf-name" (Obj.repr v0)] @
+                 ([to_string_from_registry_ast "mf-comparison"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "mf-value" (Obj.repr v2)]
+                       @ []))
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               [to_string_from_registry_ast "mf-value" (Obj.repr v0)] @
+                 ([to_string_from_registry_ast "mf-comparison"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "mf-name" (Obj.repr v2)]
+                       @ []))
+           | `Static_2 inner ->
+               let (v0, v1, v2, v3, v4) = inner in
+               [to_string_from_registry_ast "mf-value" (Obj.repr v0)] @
+                 ([to_string_from_registry_ast "mf-lt" (Obj.repr v1)] @
+                    ([to_string_from_registry_ast "mf-name" (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "mf-lt" (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast "mf-value"
+                              (Obj.repr v4)]
+                             @ []))))
+           | `Static_3 inner ->
+               let (v0, v1, v2, v3, v4) = inner in
+               [to_string_from_registry_ast "mf-value" (Obj.repr v0)] @
+                 ([to_string_from_registry_ast "mf-gt" (Obj.repr v1)] @
+                    ([to_string_from_registry_ast "mf-name" (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "mf-gt" (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast "mf-value"
+                              (Obj.repr v4)]
+                             @ [])))))) value : string)
+
+  and string_of_media_feature (value : media_feature) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           ["("] @
+             ((match v1 with
+               | `Mf_plain inner ->
+                   [to_string_from_registry_ast "mf-plain" (Obj.repr inner)]
+               | `Mf_boolean inner ->
+                   [to_string_from_registry_ast "mf-boolean"
+                      (Obj.repr inner)]
+               | `Mf_range inner ->
+                   [to_string_from_registry_ast "mf-range" (Obj.repr inner)])
+                @ ([")"] @ [])))) value : string)
+
+  and string_of_media_in_parens (value : media_in_parens) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Media_feature inner ->
+               [to_string_from_registry_ast "media-feature"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "media-condition"
+                     (Obj.repr v1)]
+                    @ ([")"] @ []))
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_media_or (value : media_or) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           ["or"] @
+             ([to_string_from_registry_ast "media-in-parens" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_media_and (value : media_and) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           ["and"] @
+             ([to_string_from_registry_ast "media-in-parens" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_media_not (value : media_not) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           ["not"] @
+             ([to_string_from_registry_ast "media-in-parens" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_media_condition_without_or (value : media_condition_without_or) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Media_not inner ->
+               [to_string_from_registry_ast "media-not" (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "media-in-parens" (Obj.repr v0)]
+                 @
+                 ((List.map
+                     (fun value ->
+                        to_string_from_registry_ast "media-and"
+                          (Obj.repr value)) v1)
+                    @ []))) value : string)
+
+  and string_of_media_condition (value : media_condition) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Media_not inner ->
+               [to_string_from_registry_ast "media-not" (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "media-in-parens" (Obj.repr v0)]
+                 @
+                 ((match v1 with
+                   | `Media_and inner ->
+                       List.map
+                         (fun value ->
+                            to_string_from_registry_ast "media-and"
+                              (Obj.repr value)) inner
+                   | `Media_or inner ->
+                       List.map
+                         (fun value ->
+                            to_string_from_registry_ast "media-or"
+                              (Obj.repr value)) inner)
+                    @ []))) value : string)
+
+  and string_of_media_query (value : media_query) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Media_condition inner ->
+               [to_string_from_registry_ast "media-condition"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with | `Not -> ["not"] | `Only -> ["only"]))
+                 @
+                 ([v1] @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["and"] @
+                            ([to_string_from_registry_ast
+                                "media-condition-without-or" (Obj.repr v1)]
+                               @ []))
+                       @ [])))) value : string)
+
+  and string_of_media_query_list (value : media_query_list) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Media_query inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "media-query"
+                             (Obj.repr value)]) inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_container_query (value : container_query) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               ["not"] @
+                 ([to_string_from_registry_ast "query-in-parens"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "query-in-parens" (Obj.repr v0)]
+                 @
+                 ((match v1 with
+                   | `Static_0 inner ->
+                       List.concat_map
+                         (fun value ->
+                            let (v0, v1) = value in
+                            ["and"] @
+                              ([to_string_from_registry_ast
+                                  "query-in-parens" (Obj.repr v1)]
+                                 @ [])) inner
+                   | `Static_1 inner ->
+                       List.concat_map
+                         (fun value ->
+                            let (v0, v1) = value in
+                            ["or"] @
+                              ([to_string_from_registry_ast
+                                  "query-in-parens" (Obj.repr v1)]
+                                 @ [])) inner)
+                    @ []))) value : string)
+
+  and string_of_container_condition (value : container_condition) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) -> [value]) @
+             ([to_string_from_registry_ast "container-query" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_query_in_parens (value : query_in_parens) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "container-query"
+                     (Obj.repr v1)]
+                    @ ([")"] @ []))
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "size-feature" (Obj.repr v1)]
+                    @ ([")"] @ []))
+           | `Style inner ->
+               [("style(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast "style-query"
+                         (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_size_feature (value : size_feature) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Mf_plain inner ->
+               [to_string_from_registry_ast "mf-plain" (Obj.repr inner)]
+           | `Mf_boolean inner ->
+               [to_string_from_registry_ast "mf-boolean" (Obj.repr inner)]
+           | `Mf_range inner ->
+               [to_string_from_registry_ast "mf-range" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_style_query (value : style_query) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               ["not"] @
+                 ([to_string_from_registry_ast "style-in-parens"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "style-in-parens" (Obj.repr v0)]
+                 @
+                 ((match v1 with
+                   | `Static_0 inner ->
+                       List.concat_map
+                         (fun value ->
+                            let (v0, v1) = value in
+                            ["module"] @
+                              ([to_string_from_registry_ast
+                                  "style-in-parens" (Obj.repr v1)]
+                                 @ [])) inner
+                   | `Static_1 inner ->
+                       List.concat_map
+                         (fun value ->
+                            let (v0, v1) = value in
+                            ["or"] @
+                              ([to_string_from_registry_ast
+                                  "style-in-parens" (Obj.repr v1)]
+                                 @ [])) inner)
+                    @ [])
+           | `Style_feature inner ->
+               [to_string_from_registry_ast "style-feature"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_style_feature (value : style_feature) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           [v0] @
+             ([":"] @
+                ([to_string_from_registry_ast "mf-value" (Obj.repr v2)] @
+                   [])))) value : string)
+
+  and string_of_style_in_parens (value : style_in_parens) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "style-query" (Obj.repr v1)]
+                    @ ([")"] @ []))
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "style-feature"
+                     (Obj.repr v1)]
+                    @ ([")"] @ [])))) value : string)
+
+  and string_of_legacy_radial_gradient_shape (value : legacy_radial_gradient_shape) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Circle -> ["circle"]
+           | `Ellipse -> ["ellipse"])) value : string)
+
+  and string_of_legacy_radial_gradient_size (value : legacy_radial_gradient_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Closest_side -> ["closest-side"]
+           | `Closest_corner -> ["closest-corner"]
+           | `Farthest_side -> ["farthest-side"]
+           | `Farthest_corner -> ["farthest-corner"]
+           | `Contain -> ["contain"]
+           | `Cover -> ["cover"])) value : string)
+
+  and string_of_legacy_radial_gradient_arguments (value : legacy_radial_gradient_arguments) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                let (v0, v1) = value in
+                [to_string_from_registry_ast "position" (Obj.repr v0)] @
+                  ([","] @ []))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   (match v0 with
+                    | `Or inner ->
+                        let (v0, v1) = inner in
+                        (match v0 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast
+                                "legacy-radial-gradient-shape"
+                                (Obj.repr value)])
+                          @
+                          ((match v1 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast
+                                   "legacy-radial-gradient-size"
+                                   (Obj.repr value)])
+                             @ [])
+                    | `Xor inner ->
+                        List.concat_map
+                          (fun value ->
+                             match value with
+                             | `Extended_length inner ->
+                                 [to_string_from_registry_ast
+                                    "extended-length" (Obj.repr inner)]
+                             | `Extended_percentage inner ->
+                                 [to_string_from_registry_ast
+                                    "extended-percentage" (Obj.repr inner)])
+                          inner)
+                     @ ([","] @ []))
+                @
+                ([to_string_from_registry_ast "color-stop-list"
+                    (Obj.repr v2)]
+                   @ [])))) value : string)
+
+  and string_of_legacy_radial_gradient (value : legacy_radial_gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_radial_gradient inner ->
+               [("-moz-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `Webkit_radial_gradient inner ->
+               [("-webkit-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `O_radial_gradient inner ->
+               [("-o-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_legacy_repeating_radial_gradient (value : legacy_repeating_radial_gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_repeating_radial_gradient inner ->
+               [("-moz-repeating-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `Webkit_repeating_radial_gradient inner ->
+               [("-webkit-repeating-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `O_repeating_radial_gradient inner ->
+               [("-o-repeating-radial-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-radial-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_legacy_linear_gradient (value : legacy_linear_gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_linear_gradient inner ->
+               [("-moz-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `Webkit_linear_gradient inner ->
+               [("-webkit-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `O_linear_gradient inner ->
+               [("-o-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_legacy_linear_gradient_arguments (value : legacy_linear_gradient_arguments) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Extended_angle inner ->
+                     [to_string_from_registry_ast "extended-angle"
+                        (Obj.repr inner)]
+                 | `Side_or_corner inner ->
+                     [to_string_from_registry_ast "side-or-corner"
+                        (Obj.repr inner)]))
+             @
+             ([","] @
+                ([to_string_from_registry_ast "color-stop-list"
+                    (Obj.repr v2)]
+                   @ [])))) value : string)
+
+  and string_of_legacy_repeating_linear_gradient (value : legacy_repeating_linear_gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_repeating_linear_gradient inner ->
+               [("-moz-repeating-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `Webkit_repeating_linear_gradient inner ->
+               [("-webkit-repeating-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"]
+           | `O_repeating_linear_gradient inner ->
+               [("-o-repeating-linear-gradient(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast
+                         "legacy-linear-gradient-arguments"
+                         (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_legacy_gradient (value : legacy_gradient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function__webkit_gradient inner ->
+               [to_string_from_registry_ast "-webkit-gradient()"
+                  (Obj.repr inner)]
+           | `Legacy_linear_gradient inner ->
+               [to_string_from_registry_ast "legacy-linear-gradient"
+                  (Obj.repr inner)]
+           | `Legacy_repeating_linear_gradient inner ->
+               [to_string_from_registry_ast
+                  "legacy-repeating-linear-gradient" (Obj.repr inner)]
+           | `Legacy_radial_gradient inner ->
+               [to_string_from_registry_ast "legacy-radial-gradient"
+                  (Obj.repr inner)]
+           | `Legacy_repeating_radial_gradient inner ->
+               [to_string_from_registry_ast
+                  "legacy-repeating-radial-gradient" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_non_standard_color (value : non_standard_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_ButtonDefault -> ["-moz-ButtonDefault"]
+           | `Moz_ButtonHoverFace -> ["-moz-ButtonHoverFace"]
+           | `Moz_ButtonHoverText -> ["-moz-ButtonHoverText"]
+           | `Moz_CellHighlight -> ["-moz-CellHighlight"]
+           | `Moz_CellHighlightText -> ["-moz-CellHighlightText"]
+           | `Moz_Combobox -> ["-moz-Combobox"]
+           | `Moz_ComboboxText -> ["-moz-ComboboxText"]
+           | `Moz_Dialog -> ["-moz-Dialog"]
+           | `Moz_DialogText -> ["-moz-DialogText"]
+           | `Moz_dragtargetzone -> ["-moz-dragtargetzone"]
+           | `Moz_EvenTreeRow -> ["-moz-EvenTreeRow"]
+           | `Moz_Field -> ["-moz-Field"]
+           | `Moz_FieldText -> ["-moz-FieldText"]
+           | `Moz_html_CellHighlight -> ["-moz-html-CellHighlight"]
+           | `Moz_html_CellHighlightText -> ["-moz-html-CellHighlightText"]
+           | `Moz_mac_accentdarkestshadow ->
+               ["-moz-mac-accentdarkestshadow"]
+           | `Moz_mac_accentdarkshadow -> ["-moz-mac-accentdarkshadow"]
+           | `Moz_mac_accentface -> ["-moz-mac-accentface"]
+           | `Moz_mac_accentlightesthighlight ->
+               ["-moz-mac-accentlightesthighlight"]
+           | `Moz_mac_accentlightshadow -> ["-moz-mac-accentlightshadow"]
+           | `Moz_mac_accentregularhighlight ->
+               ["-moz-mac-accentregularhighlight"]
+           | `Moz_mac_accentregularshadow ->
+               ["-moz-mac-accentregularshadow"]
+           | `Moz_mac_chrome_active -> ["-moz-mac-chrome-active"]
+           | `Moz_mac_chrome_inactive -> ["-moz-mac-chrome-inactive"]
+           | `Moz_mac_focusring -> ["-moz-mac-focusring"]
+           | `Moz_mac_menuselect -> ["-moz-mac-menuselect"]
+           | `Moz_mac_menushadow -> ["-moz-mac-menushadow"]
+           | `Moz_mac_menutextselect -> ["-moz-mac-menutextselect"]
+           | `Moz_MenuHover -> ["-moz-MenuHover"]
+           | `Moz_MenuHoverText -> ["-moz-MenuHoverText"]
+           | `Moz_MenuBarText -> ["-moz-MenuBarText"]
+           | `Moz_MenuBarHoverText -> ["-moz-MenuBarHoverText"]
+           | `Moz_nativehyperlinktext -> ["-moz-nativehyperlinktext"]
+           | `Moz_OddTreeRow -> ["-moz-OddTreeRow"]
+           | `Moz_win_communicationstext -> ["-moz-win-communicationstext"]
+           | `Moz_win_mediatext -> ["-moz-win-mediatext"]
+           | `Moz_activehyperlinktext -> ["-moz-activehyperlinktext"]
+           | `Moz_default_background_color ->
+               ["-moz-default-background-color"]
+           | `Moz_default_color -> ["-moz-default-color"]
+           | `Moz_hyperlinktext -> ["-moz-hyperlinktext"]
+           | `Moz_visitedhyperlinktext -> ["-moz-visitedhyperlinktext"]
+           | `Webkit_activelink -> ["-webkit-activelink"]
+           | `Webkit_focus_ring_color -> ["-webkit-focus-ring-color"]
+           | `Webkit_link -> ["-webkit-link"]
+           | `Webkit_text -> ["-webkit-text"])) value : string)
+
+  and string_of_non_standard_font (value : non_standard_font) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Apple_system_body -> ["-apple-system-body"]
+           | `Apple_system_headline -> ["-apple-system-headline"]
+           | `Apple_system_subheadline -> ["-apple-system-subheadline"]
+           | `Apple_system_caption1 -> ["-apple-system-caption1"]
+           | `Apple_system_caption2 -> ["-apple-system-caption2"]
+           | `Apple_system_footnote -> ["-apple-system-footnote"]
+           | `Apple_system_short_body -> ["-apple-system-short-body"]
+           | `Apple_system_short_headline ->
+               ["-apple-system-short-headline"]
+           | `Apple_system_short_subheadline ->
+               ["-apple-system-short-subheadline"]
+           | `Apple_system_short_caption1 ->
+               ["-apple-system-short-caption1"]
+           | `Apple_system_short_footnote ->
+               ["-apple-system-short-footnote"]
+           | `Apple_system_tall_body -> ["-apple-system-tall-body"])) value : 
+    string)
+
+  and string_of_non_standard_image_rendering (value : non_standard_image_rendering) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Optimize_contrast -> ["optimize-contrast"]
+           | `Moz_crisp_edges -> ["-moz-crisp-edges"]
+           | `O_crisp_edges -> ["-o-crisp-edges"]
+           | `Webkit_optimize_contrast -> ["-webkit-optimize-contrast"]))
+       value : string)
+
+  and string_of_non_standard_overflow (value : non_standard_overflow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Moz_scrollbars_none -> ["-moz-scrollbars-none"]
+           | `Moz_scrollbars_horizontal -> ["-moz-scrollbars-horizontal"]
+           | `Moz_scrollbars_vertical -> ["-moz-scrollbars-vertical"]
+           | `Moz_hidden_unscrollable -> ["-moz-hidden-unscrollable"]))
+       value : string)
+
+  and string_of_non_standard_width (value : non_standard_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Min_intrinsic -> ["min-intrinsic"]
+           | `Intrinsic -> ["intrinsic"]
+           | `Moz_min_content -> ["-moz-min-content"]
+           | `Moz_max_content -> ["-moz-max-content"]
+           | `Webkit_min_content -> ["-webkit-min-content"]
+           | `Webkit_max_content -> ["-webkit-max-content"])) value : 
+    string)
+
+  and string_of_webkit_gradient_type (value : webkit_gradient_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Linear -> ["linear"] | `Radial -> ["radial"]))
+       value : string)
+
+  and string_of_webkit_mask_box_repeat (value : webkit_mask_box_repeat) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Repeat -> ["repeat"]
+           | `Stretch -> ["stretch"]
+           | `Round -> ["round"])) value : string)
+
+  and string_of_webkit_mask_clip_style (value : webkit_mask_clip_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Border -> ["border"]
+           | `Border_box -> ["border-box"]
+           | `Padding -> ["padding"]
+           | `Padding_box -> ["padding-box"]
+           | `Content -> ["content"]
+           | `Content_box -> ["content-box"]
+           | `Text -> ["text"])) value : string)
+
+  and string_of_common_lig_values (value : common_lig_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Common_ligatures -> ["common-ligatures"]
+           | `No_common_ligatures -> ["no-common-ligatures"])) value : 
+    string)
+
+  and string_of_compat_auto (value : compat_auto) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Searchfield -> ["searchfield"]
+           | `Textarea -> ["textarea"]
+           | `Push_button -> ["push-button"]
+           | `Slider_horizontal -> ["slider-horizontal"]
+           | `Checkbox -> ["checkbox"]
+           | `Radio -> ["radio"]
+           | `Square_button -> ["square-button"]
+           | `Menulist -> ["menulist"]
+           | `Listbox -> ["listbox"]
+           | `Meter -> ["meter"]
+           | `Progress_bar -> ["progress-bar"])) value : string)
+
+  and string_of_composite_style (value : composite_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Clear -> ["clear"]
+           | `Copy -> ["copy"]
+           | `Source_over -> ["source-over"]
+           | `Source_in -> ["source-in"]
+           | `Source_out -> ["source-out"]
+           | `Source_atop -> ["source-atop"]
+           | `Destination_over -> ["destination-over"]
+           | `Destination_in -> ["destination-in"]
+           | `Destination_out -> ["destination-out"]
+           | `Destination_atop -> ["destination-atop"]
+           | `Xor -> ["xor"])) value : string)
+
+  and string_of_compositing_operator (value : compositing_operator) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Add -> ["add"]
+           | `Subtract -> ["subtract"]
+           | `Intersect -> ["intersect"]
+           | `Exclude -> ["exclude"])) value : string)
+
+  and string_of_content_distribution (value : content_distribution) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Space_between -> ["space-between"]
+           | `Space_around -> ["space-around"]
+           | `Space_evenly -> ["space-evenly"]
+           | `Stretch -> ["stretch"])) value : string)
+
+  and string_of_deprecated_system_color (value : deprecated_system_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `ActiveBorder -> ["ActiveBorder"]
+           | `ActiveCaption -> ["ActiveCaption"]
+           | `AppWorkspace -> ["AppWorkspace"]
+           | `Background -> ["Background"]
+           | `ButtonFace -> ["ButtonFace"]
+           | `ButtonHighlight -> ["ButtonHighlight"]
+           | `ButtonShadow -> ["ButtonShadow"]
+           | `ButtonText -> ["ButtonText"]
+           | `CaptionText -> ["CaptionText"]
+           | `GrayText -> ["GrayText"]
+           | `Highlight -> ["Highlight"]
+           | `HighlightText -> ["HighlightText"]
+           | `InactiveBorder -> ["InactiveBorder"]
+           | `InactiveCaption -> ["InactiveCaption"]
+           | `InactiveCaptionText -> ["InactiveCaptionText"]
+           | `InfoBackground -> ["InfoBackground"]
+           | `InfoText -> ["InfoText"]
+           | `Menu -> ["Menu"]
+           | `MenuText -> ["MenuText"]
+           | `Scrollbar -> ["Scrollbar"]
+           | `ThreeDDarkShadow -> ["ThreeDDarkShadow"]
+           | `ThreeDFace -> ["ThreeDFace"]
+           | `ThreeDHighlight -> ["ThreeDHighlight"]
+           | `ThreeDLightShadow -> ["ThreeDLightShadow"]
+           | `ThreeDShadow -> ["ThreeDShadow"]
+           | `Window -> ["Window"]
+           | `WindowFrame -> ["WindowFrame"]
+           | `WindowText -> ["WindowText"])) value : string)
+
+  and string_of_discretionary_lig_values (value : discretionary_lig_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Discretionary_ligatures -> ["discretionary-ligatures"]
+           | `No_discretionary_ligatures -> ["no-discretionary-ligatures"]))
+       value : string)
+
+  and string_of_display_inside (value : display_inside) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Flow -> ["flow"]
+           | `Flow_root -> ["flow-root"]
+           | `Table -> ["table"]
+           | `Flex -> ["flex"]
+           | `Grid -> ["grid"]
+           | `Ruby -> ["ruby"])) value : string)
+
+  and string_of_display_internal (value : display_internal) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Table_row_group -> ["table-row-group"]
+           | `Table_header_group -> ["table-header-group"]
+           | `Table_footer_group -> ["table-footer-group"]
+           | `Table_row -> ["table-row"]
+           | `Table_cell -> ["table-cell"]
+           | `Table_column_group -> ["table-column-group"]
+           | `Table_column -> ["table-column"]
+           | `Table_caption -> ["table-caption"]
+           | `Ruby_base -> ["ruby-base"]
+           | `Ruby_text -> ["ruby-text"]
+           | `Ruby_base_container -> ["ruby-base-container"]
+           | `Ruby_text_container -> ["ruby-text-container"])) value : 
+    string)
+
+  and string_of_display_legacy (value : display_legacy) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Inline_block -> ["inline-block"]
+           | `Inline_list_item -> ["inline-list-item"]
+           | `Inline_table -> ["inline-table"]
+           | `Inline_flex -> ["inline-flex"]
+           | `Inline_grid -> ["inline-grid"])) value : string)
+
+  and string_of_east_asian_variant_values (value : east_asian_variant_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Jis78 -> ["jis78"]
+           | `Jis83 -> ["jis83"]
+           | `Jis90 -> ["jis90"]
+           | `Jis04 -> ["jis04"]
+           | `Simplified -> ["simplified"]
+           | `Traditional -> ["traditional"])) value : string)
+
+  and string_of_feature_type (value : feature_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `At_stylistic -> ["@stylistic"]
+           | `At_historical_forms -> ["@historical-forms"]
+           | `At_styleset -> ["@styleset"]
+           | `At_character_variant -> ["@character-variant"]
+           | `At_swash -> ["@swash"]
+           | `At_ornaments -> ["@ornaments"]
+           | `At_annotation -> ["@annotation"])) value : string)
+
+  and string_of_font_variant_css21 (value : font_variant_css21) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Small_caps -> ["small-caps"])) value : string)
+
+  and string_of_generic_family (value : generic_family) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Serif -> ["serif"]
+           | `Sans_serif -> ["sans-serif"]
+           | `Cursive -> ["cursive"]
+           | `Fantasy -> ["fantasy"]
+           | `Monospace -> ["monospace"]
+           | `Apple_system -> ["-apple-system"])) value : string)
+
+  and string_of_generic_name (value : generic_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Serif -> ["serif"]
+           | `Sans_serif -> ["sans-serif"]
+           | `Cursive -> ["cursive"]
+           | `Fantasy -> ["fantasy"]
+           | `Monospace -> ["monospace"])) value : string)
+
+  and string_of_historical_lig_values (value : historical_lig_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Historical_ligatures -> ["historical-ligatures"]
+           | `No_historical_ligatures -> ["no-historical-ligatures"]))
+       value : string)
+
+  and string_of_numeric_fraction_values (value : numeric_fraction_values) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Diagonal_fractions -> ["diagonal-fractions"]
+           | `Stacked_fractions -> ["stacked-fractions"])) value : 
+    string)
+
+  and string_of_page_margin_box_type (value : page_margin_box_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `At_top_left_corner -> ["@top-left-corner"]
+           | `At_top_left -> ["@top-left"]
+           | `At_top_center -> ["@top-center"]
+           | `At_top_right -> ["@top-right"]
+           | `At_top_right_corner -> ["@top-right-corner"]
+           | `At_bottom_left_corner -> ["@bottom-left-corner"]
+           | `At_bottom_left -> ["@bottom-left"]
+           | `At_bottom_center -> ["@bottom-center"]
+           | `At_bottom_right -> ["@bottom-right"]
+           | `At_bottom_right_corner -> ["@bottom-right-corner"]
+           | `At_left_top -> ["@left-top"]
+           | `At_left_middle -> ["@left-middle"]
+           | `At_left_bottom -> ["@left-bottom"]
+           | `At_right_top -> ["@right-top"]
+           | `At_right_middle -> ["@right-middle"]
+           | `At_right_bottom -> ["@right-bottom"])) value : string)
+
+  and string_of_polar_color_space (value : polar_color_space) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Hsl -> ["hsl"]
+           | `Hwb -> ["hwb"]
+           | `Lch -> ["lch"]
+           | `Oklch -> ["oklch"])) value : string)
+
+  and string_of_predefined_color_space (value : predefined_color_space) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Srgb -> ["srgb"]
+           | `Srgb_linear -> ["srgb-linear"]
+           | `Display_p3 -> ["display-p3"]
+           | `A98_rgb -> ["a98-rgb"]
+           | `Prophoto_rgb -> ["prophoto-rgb"]
+           | `Rec2020 -> ["rec2020"]
+           | `Xyz -> ["xyz"]
+           | `Xyz_d50 -> ["xyz-d50"]
+           | `Xyz_d65 -> ["xyz-d65"])) value : string)
+
+  and string_of_quote (value : quote) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Open_quote -> ["open-quote"]
+           | `Close_quote -> ["close-quote"]
+           | `No_open_quote -> ["no-open-quote"]
+           | `No_close_quote -> ["no-close-quote"])) value : string)
+
+  and string_of_rectangular_color_space (value : rectangular_color_space) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Srgb -> ["srgb"]
+           | `Srgb_linear -> ["srgb-linear"]
+           | `Display_p3 -> ["display-p3"]
+           | `A98_rgb -> ["a98-rgb"]
+           | `Prophoto_rgb -> ["prophoto-rgb"]
+           | `Rec2020 -> ["rec2020"]
+           | `Lab -> ["lab"]
+           | `Oklab -> ["oklab"]
+           | `Xyz -> ["xyz"]
+           | `Xyz_d50 -> ["xyz-d50"]
+           | `Xyz_d65 -> ["xyz-d65"])) value : string)
+
+  and string_of_shape_box (value : shape_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Box inner ->
+               [to_string_from_registry_ast "box" (Obj.repr inner)]
+           | `Margin_box -> ["margin-box"])) value : string)
+
+  and string_of_visual_box (value : visual_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Content_box -> ["content-box"]
+           | `Padding_box -> ["padding-box"]
+           | `Border_box -> ["border-box"])) value : string)
+
+  and string_of_property__moz_appearance (value : property__moz_appearance) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Button -> ["button"]
+           | `Button_arrow_down -> ["button-arrow-down"]
+           | `Button_arrow_next -> ["button-arrow-next"]
+           | `Button_arrow_previous -> ["button-arrow-previous"]
+           | `Button_arrow_up -> ["button-arrow-up"]
+           | `Button_bevel -> ["button-bevel"]
+           | `Button_focus -> ["button-focus"]
+           | `Caret -> ["caret"]
+           | `Checkbox -> ["checkbox"]
+           | `Checkbox_container -> ["checkbox-container"]
+           | `Checkbox_label -> ["checkbox-label"]
+           | `Checkmenuitem -> ["checkmenuitem"]
+           | `Dualbutton -> ["dualbutton"]
+           | `Groupbox -> ["groupbox"]
+           | `Listbox -> ["listbox"]
+           | `Listitem -> ["listitem"]
+           | `Menuarrow -> ["menuarrow"]
+           | `Menubar -> ["menubar"]
+           | `Menucheckbox -> ["menucheckbox"]
+           | `Menuimage -> ["menuimage"]
+           | `Menuitem -> ["menuitem"]
+           | `Menuitemtext -> ["menuitemtext"]
+           | `Menulist -> ["menulist"]
+           | `Menulist_button -> ["menulist-button"]
+           | `Menulist_text -> ["menulist-text"]
+           | `Menulist_textfield -> ["menulist-textfield"]
+           | `Menupopup -> ["menupopup"]
+           | `Menuradio -> ["menuradio"]
+           | `Menuseparator -> ["menuseparator"]
+           | `Meterbar -> ["meterbar"]
+           | `Meterchunk -> ["meterchunk"]
+           | `Progressbar -> ["progressbar"]
+           | `Progressbar_vertical -> ["progressbar-vertical"]
+           | `Progresschunk -> ["progresschunk"]
+           | `Progresschunk_vertical -> ["progresschunk-vertical"]
+           | `Radio -> ["radio"]
+           | `Radio_container -> ["radio-container"]
+           | `Radio_label -> ["radio-label"]
+           | `Radiomenuitem -> ["radiomenuitem"]
+           | `Range -> ["range"]
+           | `Range_thumb -> ["range-thumb"]
+           | `Resizer -> ["resizer"]
+           | `Resizerpanel -> ["resizerpanel"]
+           | `Scale_horizontal -> ["scale-horizontal"]
+           | `Scalethumbend -> ["scalethumbend"]
+           | `Scalethumb_horizontal -> ["scalethumb-horizontal"]
+           | `Scalethumbstart -> ["scalethumbstart"]
+           | `Scalethumbtick -> ["scalethumbtick"]
+           | `Scalethumb_vertical -> ["scalethumb-vertical"]
+           | `Scale_vertical -> ["scale-vertical"]
+           | `Scrollbarbutton_down -> ["scrollbarbutton-down"]
+           | `Scrollbarbutton_left -> ["scrollbarbutton-left"]
+           | `Scrollbarbutton_right -> ["scrollbarbutton-right"]
+           | `Scrollbarbutton_up -> ["scrollbarbutton-up"]
+           | `Scrollbarthumb_horizontal -> ["scrollbarthumb-horizontal"]
+           | `Scrollbarthumb_vertical -> ["scrollbarthumb-vertical"]
+           | `Scrollbartrack_horizontal -> ["scrollbartrack-horizontal"]
+           | `Scrollbartrack_vertical -> ["scrollbartrack-vertical"]
+           | `Searchfield -> ["searchfield"]
+           | `Separator -> ["separator"]
+           | `Sheet -> ["sheet"]
+           | `Spinner -> ["spinner"]
+           | `Spinner_downbutton -> ["spinner-downbutton"]
+           | `Spinner_textfield -> ["spinner-textfield"]
+           | `Spinner_upbutton -> ["spinner-upbutton"]
+           | `Splitter -> ["splitter"]
+           | `Statusbar -> ["statusbar"]
+           | `Statusbarpanel -> ["statusbarpanel"]
+           | `Tab -> ["tab"]
+           | `Tabpanel -> ["tabpanel"]
+           | `Tabpanels -> ["tabpanels"]
+           | `Tab_scroll_arrow_back -> ["tab-scroll-arrow-back"]
+           | `Tab_scroll_arrow_forward -> ["tab-scroll-arrow-forward"]
+           | `Textfield -> ["textfield"]
+           | `Textfield_multiline -> ["textfield-multiline"]
+           | `Toolbar -> ["toolbar"]
+           | `Toolbarbutton -> ["toolbarbutton"]
+           | `Toolbarbutton_dropdown -> ["toolbarbutton-dropdown"]
+           | `Toolbargripper -> ["toolbargripper"]
+           | `Toolbox -> ["toolbox"]
+           | `Tooltip -> ["tooltip"]
+           | `Treeheader -> ["treeheader"]
+           | `Treeheadercell -> ["treeheadercell"]
+           | `Treeheadersortarrow -> ["treeheadersortarrow"]
+           | `Treeitem -> ["treeitem"]
+           | `Treeline -> ["treeline"]
+           | `Treetwisty -> ["treetwisty"]
+           | `Treetwistyopen -> ["treetwistyopen"]
+           | `Treeview -> ["treeview"]
+           | `Moz_mac_unified_toolbar -> ["-moz-mac-unified-toolbar"]
+           | `Moz_win_borderless_glass -> ["-moz-win-borderless-glass"]
+           | `Moz_win_browsertabbar_toolbox ->
+               ["-moz-win-browsertabbar-toolbox"]
+           | `Moz_win_communicationstext -> ["-moz-win-communicationstext"]
+           | `Moz_win_communications_toolbox ->
+               ["-moz-win-communications-toolbox"]
+           | `Moz_win_exclude_glass -> ["-moz-win-exclude-glass"]
+           | `Moz_win_glass -> ["-moz-win-glass"]
+           | `Moz_win_mediatext -> ["-moz-win-mediatext"]
+           | `Moz_win_media_toolbox -> ["-moz-win-media-toolbox"]
+           | `Moz_window_button_box -> ["-moz-window-button-box"]
+           | `Moz_window_button_box_maximized ->
+               ["-moz-window-button-box-maximized"]
+           | `Moz_window_button_close -> ["-moz-window-button-close"]
+           | `Moz_window_button_maximize -> ["-moz-window-button-maximize"]
+           | `Moz_window_button_minimize -> ["-moz-window-button-minimize"]
+           | `Moz_window_button_restore -> ["-moz-window-button-restore"]
+           | `Moz_window_frame_bottom -> ["-moz-window-frame-bottom"]
+           | `Moz_window_frame_left -> ["-moz-window-frame-left"]
+           | `Moz_window_frame_right -> ["-moz-window-frame-right"]
+           | `Moz_window_titlebar -> ["-moz-window-titlebar"]
+           | `Moz_window_titlebar_maximized ->
+               ["-moz-window-titlebar-maximized"])) value : string)
+
+  and string_of_property__moz_background_clip (value : property__moz_background_clip) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Padding -> ["padding"]
+           | `Border -> ["border"])) value : string)
+
+  and string_of_property__moz_binding (value : property__moz_binding) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_border_bottom_colors (value : property__moz_border_bottom_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Color inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "color" (Obj.repr value)])
+                 inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_border_left_colors (value : property__moz_border_left_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Color inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "color" (Obj.repr value)])
+                 inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_border_radius_bottomleft (value : property__moz_border_radius_bottomleft) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-bottom-left-radius"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property__moz_border_radius_bottomright (value : property__moz_border_radius_bottomright) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast
+             "property_border-bottom-right-radius" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property__moz_border_radius_topleft (value : property__moz_border_radius_topleft) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-left-radius"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property__moz_border_radius_topright (value : property__moz_border_radius_topright) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast
+             "property_border-bottom-right-radius" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property__moz_border_right_colors (value : property__moz_border_right_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Color inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "color" (Obj.repr value)])
+                 inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_border_top_colors (value : property__moz_border_top_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Color inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "color" (Obj.repr value)])
+                 inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_context_properties (value : property__moz_context_properties) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          (match value with
+                           | `Fill -> ["fill"]
+                           | `Fill_opacity -> ["fill-opacity"]
+                           | `Stroke -> ["stroke"]
+                           | `Stroke_opacity -> ["stroke-opacity"])) inner)]))
+       value : string)
+
+  and string_of_property__moz_control_character_visibility (value : property__moz_control_character_visibility) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"])) value : string)
+
+  and string_of_property__moz_float_edge (value : property__moz_float_edge) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Border_box -> ["border-box"]
+           | `Content_box -> ["content-box"]
+           | `Margin_box -> ["margin-box"]
+           | `Padding_box -> ["padding-box"])) value : string)
+
+  and string_of_property__moz_force_broken_image_icon (value : property__moz_force_broken_image_icon) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property__moz_image_region (value : property__moz_image_region) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Shape inner ->
+               [to_string_from_registry_ast "shape" (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property__moz_orient (value : property__moz_orient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Inline -> ["inline"]
+           | `Block -> ["block"]
+           | `Horizontal -> ["horizontal"]
+           | `Vertical -> ["vertical"])) value : string)
+
+  and string_of_property__moz_osx_font_smoothing (value : property__moz_osx_font_smoothing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Grayscale -> ["grayscale"])) value : string)
+
+  and string_of_property__moz_outline_radius (value : property__moz_outline_radius) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 [to_string_from_registry_ast "outline-radius"
+                    (Obj.repr value)]) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ((List.concat_map
+                         (fun value ->
+                            [to_string_from_registry_ast "outline-radius"
+                               (Obj.repr value)]) v1)
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property__moz_outline_radius_bottomleft (value : property__moz_outline_radius_bottomleft) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "outline-radius" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__moz_outline_radius_bottomright (value : property__moz_outline_radius_bottomright) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "outline-radius" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__moz_outline_radius_topleft (value : property__moz_outline_radius_topleft) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "outline-radius" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__moz_outline_radius_topright (value : property__moz_outline_radius_topright) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "outline-radius" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__moz_stack_sizing (value : property__moz_stack_sizing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Ignore -> ["ignore"]
+           | `Stretch_to_fit -> ["stretch-to-fit"])) value : string)
+
+  and string_of_property__moz_text_blink (value : property__moz_text_blink) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Blink -> ["blink"]))
+       value : string)
+
+  and string_of_property__moz_user_focus (value : property__moz_user_focus) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Ignore -> ["ignore"]
+           | `Normal -> ["normal"]
+           | `Select_after -> ["select-after"]
+           | `Select_before -> ["select-before"]
+           | `Select_menu -> ["select-menu"]
+           | `Select_same -> ["select-same"]
+           | `Select_all -> ["select-all"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__moz_user_input (value : property__moz_user_input) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Enabled -> ["enabled"]
+           | `Disabled -> ["disabled"])) value : string)
+
+  and string_of_property__moz_user_modify (value : property__moz_user_modify) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Read_only -> ["read-only"]
+           | `Read_write -> ["read-write"]
+           | `Write_only -> ["write-only"])) value : string)
+
+  and string_of_property__moz_user_select (value : property__moz_user_select) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Text -> ["text"]
+           | `All -> ["all"]
+           | `Moz_none -> ["-moz-none"])) value : string)
+
+  and string_of_property__moz_window_dragging (value : property__moz_window_dragging) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Drag -> ["drag"] | `No_drag -> ["no-drag"]))
+       value : string)
+
+  and string_of_property__moz_window_shadow (value : property__moz_window_shadow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Default -> ["default"]
+           | `Menu -> ["menu"]
+           | `Tooltip -> ["tooltip"]
+           | `Sheet -> ["sheet"]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property__webkit_background_clip (value : property__webkit_background_clip) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Box inner ->
+                          [to_string_from_registry_ast "box"
+                             (Obj.repr inner)]
+                      | `Border -> ["border"]
+                      | `Padding -> ["padding"]
+                      | `Content -> ["content"]
+                      | `Text -> ["text"])) value)]) value : string)
+
+  and string_of_property__webkit_border_before (value : property__webkit_border_before) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_border-width"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_border-style"
+                      (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "property_color"
+                         (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_property__webkit_border_before_color (value : property__webkit_border_before_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_color" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__webkit_border_before_style (value : property__webkit_border_before_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property__webkit_border_before_width (value : property__webkit_border_before_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property__webkit_box_reflect (value : property__webkit_box_reflect) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Above -> ["above"]
+                 | `Below -> ["below"]
+                 | `Right -> ["right"]
+                 | `Left -> ["left"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-length"
+                      (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "image" (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_property__webkit_column_break_after (value : property__webkit_column_break_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Always -> ["always"]
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"])) value : string)
+
+  and string_of_property__webkit_column_break_before (value : property__webkit_column_break_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Always -> ["always"]
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"])) value : string)
+
+  and string_of_property__webkit_column_break_inside (value : property__webkit_column_break_inside) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Always -> ["always"]
+           | `Auto -> ["auto"]
+           | `Avoid -> ["avoid"])) value : string)
+
+  and string_of_property__webkit_font_smoothing (value : property__webkit_font_smoothing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Antialiased -> ["antialiased"]
+           | `Subpixel_antialiased -> ["subpixel-antialiased"])) value : 
+    string)
+
+  and string_of_property__webkit_line_clamp (value : property__webkit_line_clamp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property__webkit_mask (value : property__webkit_mask) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (let (v0, v1, v2, v3, v4) = value in
+                      (match v0 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           [to_string_from_registry_ast "mask-reference"
+                              (Obj.repr value)])
+                        @
+                        ((match v1 with
+                          | None -> []
+                          | ((Some (value))) ->
+                              let (v0, v1) = value in
+                              [to_string_from_registry_ast "position"
+                                 (Obj.repr v0)]
+                                @
+                                ((match v1 with
+                                  | None -> []
+                                  | ((Some (value))) ->
+                                      let (v0, v1) = value in
+                                      ["/"] @
+                                        ([to_string_from_registry_ast
+                                            "bg-size" (Obj.repr v1)]
+                                           @ []))
+                                   @ []))
+                           @
+                           ((match v2 with
+                             | None -> []
+                             | ((Some (value))) ->
+                                 [to_string_from_registry_ast
+                                    "repeat-style" (Obj.repr value)])
+                              @
+                              ((match v3 with
+                                | None -> []
+                                | ((Some (value))) ->
+                                    (match value with
+                                     | `Box inner ->
+                                         [to_string_from_registry_ast "box"
+                                            (Obj.repr inner)]
+                                     | `Border -> ["border"]
+                                     | `Padding -> ["padding"]
+                                     | `Content -> ["content"]
+                                     | `Text -> ["text"]))
+                                 @
+                                 ((match v4 with
+                                   | None -> []
+                                   | ((Some (value))) ->
+                                       (match value with
+                                        | `Box inner ->
+                                            [to_string_from_registry_ast
+                                               "box" (Obj.repr inner)]
+                                        | `Border -> ["border"]
+                                        | `Padding -> ["padding"]
+                                        | `Content -> ["content"]))
+                                    @ [])))))) value)]) value : string)
+
+  and string_of_property__webkit_mask_attachment (value : property__webkit_mask_attachment) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "attachment"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_mask_box_image (value : property__webkit_mask_box_image) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Url inner ->
+                [to_string_from_registry_ast "url" (Obj.repr inner)]
+            | `Gradient inner ->
+                [to_string_from_registry_ast "gradient" (Obj.repr inner)]
+            | `None -> ["none"]) @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   (List.concat_map
+                      (fun value ->
+                         match value with
+                         | `Extended_length inner ->
+                             [to_string_from_registry_ast "extended-length"
+                                (Obj.repr inner)]
+                         | `Extended_percentage inner ->
+                             [to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr inner)]) v0)
+                     @
+                     ((List.concat_map
+                         (fun value ->
+                            [to_string_from_registry_ast
+                               "webkit-mask-box-repeat" (Obj.repr value)])
+                         v1)
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property__webkit_mask_clip (value : property__webkit_mask_clip) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Box inner ->
+                          [to_string_from_registry_ast "box"
+                             (Obj.repr inner)]
+                      | `Border -> ["border"]
+                      | `Padding -> ["padding"]
+                      | `Content -> ["content"]
+                      | `Text -> ["text"])) value)]) value : string)
+
+  and string_of_property__webkit_mask_composite (value : property__webkit_mask_composite) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "composite-style"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_mask_image (value : property__webkit_mask_image) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "mask-reference"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_mask_origin (value : property__webkit_mask_origin) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Box inner ->
+                          [to_string_from_registry_ast "box"
+                             (Obj.repr inner)]
+                      | `Border -> ["border"]
+                      | `Padding -> ["padding"]
+                      | `Content -> ["content"])) value)]) value : 
+    string)
+
+  and string_of_property__webkit_mask_position (value : property__webkit_mask_position) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "position"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_mask_position_x (value : property__webkit_mask_position_x) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Extended_length inner ->
+                          [to_string_from_registry_ast "extended-length"
+                             (Obj.repr inner)]
+                      | `Extended_percentage inner ->
+                          [to_string_from_registry_ast
+                             "extended-percentage" (Obj.repr inner)]
+                      | `Left -> ["left"]
+                      | `Center -> ["center"]
+                      | `Right -> ["right"])) value)]) value : string)
+
+  and string_of_property__webkit_mask_position_y (value : property__webkit_mask_position_y) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Extended_length inner ->
+                          [to_string_from_registry_ast "extended-length"
+                             (Obj.repr inner)]
+                      | `Extended_percentage inner ->
+                          [to_string_from_registry_ast
+                             "extended-percentage" (Obj.repr inner)]
+                      | `Top -> ["top"]
+                      | `Center -> ["center"]
+                      | `Bottom -> ["bottom"])) value)]) value : string)
+
+  and string_of_property__webkit_mask_repeat (value : property__webkit_mask_repeat) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "repeat-style"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_mask_repeat_x (value : property__webkit_mask_repeat_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Repeat -> ["repeat"]
+           | `No_repeat -> ["no-repeat"]
+           | `Space -> ["space"]
+           | `Round -> ["round"])) value : string)
+
+  and string_of_property__webkit_mask_repeat_y (value : property__webkit_mask_repeat_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Repeat -> ["repeat"]
+           | `No_repeat -> ["no-repeat"]
+           | `Space -> ["space"]
+           | `Round -> ["round"])) value : string)
+
+  and string_of_property__webkit_mask_size (value : property__webkit_mask_size) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "bg-size"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property__webkit_overflow_scrolling (value : property__webkit_overflow_scrolling) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `Touch -> ["touch"]))
+       value : string)
+
+  and string_of_property__webkit_print_color_adjust (value : property__webkit_print_color_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Economy -> ["economy"] | `Exact -> ["exact"]))
+       value : string)
+
+  and string_of_property__webkit_tap_highlight_color (value : property__webkit_tap_highlight_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property__webkit_text_fill_color (value : property__webkit_text_fill_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property__webkit_text_security (value : property__webkit_text_security) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Circle -> ["circle"]
+           | `Disc -> ["disc"]
+           | `Square -> ["square"])) value : string)
+
+  and string_of_property__webkit_text_stroke (value : property__webkit_text_stroke) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "color" (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property__webkit_text_stroke_color (value : property__webkit_text_stroke_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property__webkit_text_stroke_width (value : property__webkit_text_stroke_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property__webkit_touch_callout (value : property__webkit_touch_callout) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Default -> ["default"] | `None -> ["none"]))
+       value : string)
+
+  and string_of_property__webkit_user_drag (value : property__webkit_user_drag) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Element -> ["element"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property__webkit_user_modify (value : property__webkit_user_modify) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Read_only -> ["read-only"]
+           | `Read_write -> ["read-write"]
+           | `Read_write_plaintext_only -> ["read-write-plaintext-only"]))
+       value : string)
+
+  and string_of_property__webkit_user_select (value : property__webkit_user_select) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Text -> ["text"]
+           | `All -> ["all"])) value : string)
+
+  and string_of_property__ms_overflow_style (value : property__ms_overflow_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `None -> ["none"]
+           | `Scrollbar -> ["scrollbar"]
+           | `Ms_autohiding_scrollbar -> ["-ms-autohiding-scrollbar"]))
+       value : string)
+
+  and string_of_property_accent_color (value : property_accent_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Color inner ->
+               [to_string_from_registry_ast "color" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_alignment_baseline (value : property_alignment_baseline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Baseline -> ["baseline"]
+           | `Before_edge -> ["before-edge"]
+           | `Text_before_edge -> ["text-before-edge"]
+           | `Middle -> ["middle"]
+           | `Central -> ["central"]
+           | `After_edge -> ["after-edge"]
+           | `Text_after_edge -> ["text-after-edge"]
+           | `Ideographic -> ["ideographic"]
+           | `Alphabetic -> ["alphabetic"]
+           | `Hanging -> ["hanging"]
+           | `Mathematical -> ["mathematical"])) value : string)
+
+  and string_of_property_anchor_name (value : property_anchor_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Dashed_ident inner ->
+               [String.concat ", "
+                  (List.map (fun value -> String.concat " " [value]) inner)]))
+       value : string)
+
+  and string_of_property_anchor_scope (value : property_anchor_scope) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `All -> ["all"]
+           | `Dashed_ident inner ->
+               [String.concat ", "
+                  (List.map (fun value -> String.concat " " [value]) inner)]))
+       value : string)
+
+  and string_of_property_animation (value : property_animation) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Single_animation inner ->
+                          [to_string_from_registry_ast "single-animation"
+                             (Obj.repr inner)]
+                      | `Single_animation_no_interp inner ->
+                          [to_string_from_registry_ast
+                             "single-animation-no-interp" (Obj.repr inner)]))
+                value)]) value : string)
+
+  and string_of_property_animation_composition (value : property_animation_composition) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Replace -> ["replace"]
+                      | `Add -> ["add"]
+                      | `Accumulate -> ["accumulate"])) value)]) value : 
+    string)
+
+  and string_of_property_animation_delay (value : property_animation_delay) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_animation_delay_end (value : property_animation_delay_end) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_animation_delay_start (value : property_animation_delay_start) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_animation_direction (value : property_animation_direction) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast
+                        "single-animation-direction" (Obj.repr value)])
+                value)]) value : string)
+
+  and string_of_property_animation_duration (value : property_animation_duration) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_animation_fill_mode (value : property_animation_fill_mode) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast
+                        "single-animation-fill-mode" (Obj.repr value)])
+                value)]) value : string)
+
+  and string_of_property_animation_iteration_count (value : property_animation_iteration_count) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast
+                        "single-animation-iteration-count" (Obj.repr value)])
+                value)]) value : string)
+
+  and string_of_property_animation_name (value : property_animation_name) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Keyframes_name inner ->
+                          [to_string_from_registry_ast "keyframes-name"
+                             (Obj.repr inner)]
+                      | `None -> ["none"]
+                      | `Interpolation inner ->
+                          [string_of_interpolation inner])) value)]) value : 
+    string)
+
+  and string_of_property_animation_play_state (value : property_animation_play_state) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast
+                        "single-animation-play-state" (Obj.repr value)])
+                value)]) value : string)
+
+  and string_of_property_animation_range (value : property_animation_range) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Normal -> ["normal"]
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_animation_range_end (value : property_animation_range_end) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_animation_range_start (value : property_animation_range_start) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_animation_timeline (value : property_animation_timeline) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `None -> ["none"]
+                      | `Custom_ident inner -> [inner])) value)]) value : 
+    string)
+
+  and string_of_property_animation_timing_function (value : property_animation_timing_function) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "timing-function"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_aspect_ratio (value : property_aspect_ratio) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Ratio inner ->
+               [to_string_from_registry_ast "ratio" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_azimuth (value : property_azimuth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `Left_side -> ["left-side"]
+                     | `Far_left -> ["far-left"]
+                     | `Left -> ["left"]
+                     | `Center_left -> ["center-left"]
+                     | `Center -> ["center"]
+                     | `Center_right -> ["center-right"]
+                     | `Right -> ["right"]
+                     | `Far_right -> ["far-right"]
+                     | `Right_side -> ["right-side"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["behind"]) @ [])
+           | `Leftwards -> ["leftwards"]
+           | `Rightwards -> ["rightwards"])) value : string)
+
+  and string_of_property_backdrop_blur (value : property_backdrop_blur) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_backdrop_filter (value : property_backdrop_filter) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Filter_function_list inner ->
+               [to_string_from_registry_ast "filter-function-list"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_background (value : property_background) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 let (v0, v1) = value in
+                 [to_string_from_registry_ast "bg-layer" (Obj.repr v0)] @
+                   ([","] @ [])) v0)
+             @
+             ([to_string_from_registry_ast "final-bg-layer" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_property_background_attachment (value : property_background_attachment) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "attachment"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_background_blend_mode (value : property_background_blend_mode) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "blend-mode"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_background_clip (value : property_background_clip) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Box inner ->
+                          [to_string_from_registry_ast "box"
+                             (Obj.repr inner)]
+                      | `Text -> ["text"]
+                      | `Border_area -> ["border-area"])) value)]) value : 
+    string)
+
+  and string_of_property_background_color (value : property_background_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_background_image (value : property_background_image) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "bg-image"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_background_origin (value : property_background_origin) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "box" (Obj.repr value)])
+                value)]) value : string)
+
+  and string_of_property_background_position (value : property_background_position) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "bg-position"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_background_position_x (value : property_background_position_x) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Center -> ["center"]
+                      | `Static inner ->
+                          let (v0, v1) = inner in
+                          (match v0 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               (match value with
+                                | `Left -> ["left"]
+                                | `Right -> ["right"]
+                                | `X_start -> ["x-start"]
+                                | `X_end -> ["x-end"]))
+                            @
+                            ((match v1 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  (match value with
+                                   | `Extended_length inner ->
+                                       [to_string_from_registry_ast
+                                          "extended-length"
+                                          (Obj.repr inner)]
+                                   | `Extended_percentage inner ->
+                                       [to_string_from_registry_ast
+                                          "extended-percentage"
+                                          (Obj.repr inner)]))
+                               @ []))) value)]) value : string)
+
+  and string_of_property_background_position_y (value : property_background_position_y) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Center -> ["center"]
+                      | `Static inner ->
+                          let (v0, v1) = inner in
+                          (match v0 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               (match value with
+                                | `Top -> ["top"]
+                                | `Bottom -> ["bottom"]
+                                | `Y_start -> ["y-start"]
+                                | `Y_end -> ["y-end"]))
+                            @
+                            ((match v1 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  (match value with
+                                   | `Extended_length inner ->
+                                       [to_string_from_registry_ast
+                                          "extended-length"
+                                          (Obj.repr inner)]
+                                   | `Extended_percentage inner ->
+                                       [to_string_from_registry_ast
+                                          "extended-percentage"
+                                          (Obj.repr inner)]))
+                               @ []))) value)]) value : string)
+
+  and string_of_property_background_repeat (value : property_background_repeat) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "repeat-style"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_background_size (value : property_background_size) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "bg-size"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_baseline_shift (value : property_baseline_shift) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Baseline -> ["baseline"]
+           | `Sub -> ["sub"]
+           | `Super -> ["super"]
+           | `Svg_length inner ->
+               [to_string_from_registry_ast "svg-length" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_behavior (value : property_behavior) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "url" (Obj.repr value)]) value))
+       value : string)
+
+  and string_of_property_bleed (value : property_bleed) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_block_overflow (value : property_block_overflow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Clip -> ["clip"]
+           | `Ellipsis -> ["ellipsis"]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_block_size (value : property_block_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_block (value : property_border_block) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_block_color (value : property_border_block_color) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_border-top-color"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_border_block_end (value : property_border_block_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_block_end_color (value : property_border_block_end_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-color"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_end_style (value : property_border_block_end_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_end_width (value : property_border_block_end_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_start (value : property_border_block_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_block_start_color (value : property_border_block_start_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-color"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_start_style (value : property_border_block_start_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_start_width (value : property_border_block_start_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_style (value : property_border_block_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_block_width (value : property_border_block_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_bottom (value : property_border_bottom) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_bottom_color (value : property_border_bottom_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-color"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_bottom_left_radius (value : property_border_bottom_left_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_bottom_right_radius (value : property_border_bottom_right_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_bottom_style (value : property_border_bottom_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-style" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_bottom_width (value : property_border_bottom_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_color (value : property_border_color) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "color" (Obj.repr value)])
+             value)) value : string)
+
+  and string_of_property_border_end_end_radius (value : property_border_end_end_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_end_start_radius (value : property_border_end_start_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_image (value : property_border_image) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_border-image-source"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   [to_string_from_registry_ast
+                      "property_border-image-slice" (Obj.repr v0)]
+                     @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           (match value with
+                            | `Static_0 inner ->
+                                let (v0, v1) = inner in
+                                ["/"] @
+                                  ([to_string_from_registry_ast
+                                      "property_border-image-width"
+                                      (Obj.repr v1)]
+                                     @ [])
+                            | `Static_1 inner ->
+                                let (v0, v1, v2, v3) = inner in
+                                ["/"] @
+                                  ((match v1 with
+                                    | None -> []
+                                    | ((Some (value))) ->
+                                        [to_string_from_registry_ast
+                                           "property_border-image-width"
+                                           (Obj.repr value)])
+                                     @
+                                     (["/"] @
+                                        ([to_string_from_registry_ast
+                                            "property_border-image-outset"
+                                            (Obj.repr v3)]
+                                           @ [])))))
+                        @ []))
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "property_border-image-repeat" (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_property_border_image_outset (value : property_border_image_outset) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Number inner -> [string_of_css_number inner]) value))
+       value : string)
+
+  and string_of_property_border_image_slice (value : property_border_image_slice) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) -> ["fill"]) @ [])))
+       value : string)
+
+  and string_of_property_border_image_source (value : property_border_image_source) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_border_image_width (value : property_border_image_width) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]
+                | `Number inner -> [string_of_css_number inner]
+                | `Auto -> ["auto"]) value)) value : string)
+
+  and string_of_property_border_inline (value : property_border_inline) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_inline_color (value : property_border_inline_color) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_border-top-color"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_border_inline_end (value : property_border_inline_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_inline_end_color (value : property_border_inline_end_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-color"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_end_style (value : property_border_inline_end_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_end_width (value : property_border_inline_end_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_start (value : property_border_inline_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_inline_start_color (value : property_border_inline_start_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-color"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_start_style (value : property_border_inline_start_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_start_width (value : property_border_inline_start_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_style (value : property_border_inline_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_inline_width (value : property_border_inline_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-top-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_border_left (value : property_border_left) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_left_color (value : property_border_left_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_border_left_style (value : property_border_left_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-style" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_left_width (value : property_border_left_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_radius (value : property_border_radius) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_border_right (value : property_border_right) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_right_color (value : property_border_right_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_border_right_style (value : property_border_right_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-style" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_right_width (value : property_border_right_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_spacing (value : property_border_spacing) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "extended-length" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-length"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_border_start_end_radius (value : property_border_start_end_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_start_start_radius (value : property_border_start_start_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_style (value : property_border_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-style" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_top (value : property_border_top) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_top_color (value : property_border_top_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_border_top_left_radius (value : property_border_top_left_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_top_right_radius (value : property_border_top_right_radius) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_border_top_style (value : property_border_top_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-style" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_top_width (value : property_border_top_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "line-width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_border_width (value : property_border_width) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "line-width" (Obj.repr value)])
+             value)) value : string)
+
+  and string_of_property_bottom (value : property_bottom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_box_align (value : property_box_align) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `Center -> ["center"]
+           | `End -> ["end"]
+           | `Baseline -> ["baseline"]
+           | `Stretch -> ["stretch"])) value : string)
+
+  and string_of_property_box_direction (value : property_box_direction) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Reverse -> ["reverse"]
+           | `Inherit -> ["inherit"])) value : string)
+
+  and string_of_property_box_flex (value : property_box_flex) =
+    ((fun value -> String.concat " " [string_of_css_number value]) value : 
+    string)
+
+  and string_of_property_box_flex_group (value : property_box_flex_group) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_box_lines (value : property_box_lines) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Single -> ["single"]
+           | `Multiple -> ["multiple"])) value : string)
+
+  and string_of_property_box_ordinal_group (value : property_box_ordinal_group) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_box_orient (value : property_box_orient) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Horizontal -> ["horizontal"]
+           | `Vertical -> ["vertical"]
+           | `Inline_axis -> ["inline-axis"]
+           | `Block_axis -> ["block-axis"]
+           | `Inherit -> ["inherit"])) value : string)
+
+  and string_of_property_box_pack (value : property_box_pack) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `Center -> ["center"]
+           | `End -> ["end"]
+           | `Justify -> ["justify"])) value : string)
+
+  and string_of_property_box_shadow (value : property_box_shadow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Shadow inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "shadow"
+                             (Obj.repr value)]) inner)])) value : string)
+
+  and string_of_property_clip (value : property_clip) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Shape inner ->
+               [to_string_from_registry_ast "shape" (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_clip_path (value : property_clip_path) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Clip_source inner ->
+               [to_string_from_registry_ast "clip-source" (Obj.repr inner)]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "basic-shape"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "geometry-box"
+                          (Obj.repr value)])
+                    @ [])
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_color (value : property_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_color_interpolation (value : property_color_interpolation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `SRGB -> ["sRGB"]
+           | `LinearRGB -> ["linearRGB"])) value : string)
+
+  and string_of_property_color_interpolation_filters (value : property_color_interpolation_filters) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `SRGB -> ["sRGB"]
+           | `LinearRGB -> ["linearRGB"])) value : string)
+
+  and string_of_property_color_rendering (value : property_color_rendering) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `OptimizeSpeed -> ["optimizeSpeed"]
+           | `OptimizeQuality -> ["optimizeQuality"])) value : string)
+
+  and string_of_property_column_count (value : property_column_count) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Integer inner -> [string_of_int inner]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_column_rule (value : property_column_rule) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_column-rule-width"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast
+                      "property_column-rule-style" (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "property_column-rule-color" (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_property_column_rule_color (value : property_column_rule_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_column_rule_style (value : property_column_rule_style) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-style"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_column_rule_width (value : property_column_rule_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_border-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_column_width (value : property_column_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_columns (value : property_columns) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_column-width"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_column-count"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_contain_intrinsic_block_size (value : property_contain_intrinsic_block_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["auto"] @
+                 ([to_string_from_registry_ast "extended-length"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_contain_intrinsic_height (value : property_contain_intrinsic_height) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["auto"] @
+                 ([to_string_from_registry_ast "extended-length"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_contain_intrinsic_inline_size (value : property_contain_intrinsic_inline_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["auto"] @
+                 ([to_string_from_registry_ast "extended-length"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_contain_intrinsic_width (value : property_contain_intrinsic_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["auto"] @
+                 ([to_string_from_registry_ast "extended-length"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_container (value : property_container) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_container-name"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ([to_string_from_registry_ast
+                         "property_container-type" (Obj.repr v1)]
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property_container_name (value : property_container_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Custom_ident inner -> List.map (fun value -> value) inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_container_name_computed (value : property_container_name_computed) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Custom_ident inner ->
+               [String.concat ", "
+                  (List.map (fun value -> String.concat " " [value]) inner)]))
+       value : string)
+
+  and string_of_property_content (value : property_content) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `None -> ["none"]
+           | `String inner -> [quote_css_string inner]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Content_replacement inner ->
+                    [to_string_from_registry_ast "content-replacement"
+                       (Obj.repr inner)]
+                | `Content_list inner ->
+                    [to_string_from_registry_ast "content-list"
+                       (Obj.repr inner)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       ["/"] @ ([quote_css_string v1] @ []))
+                    @ []))) value : string)
+
+  and string_of_property_counter_increment (value : property_counter_increment) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    [v0] @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [string_of_int value])
+                         @ [])) inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_counter_reset (value : property_counter_reset) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    [v0] @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [string_of_int value])
+                         @ [])) inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_counter_set (value : property_counter_set) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    [v0] @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [string_of_int value])
+                         @ [])) inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_cue (value : property_cue) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_cue-before" (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_cue-after"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_cue_after (value : property_cue_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "url" (Obj.repr v0)] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [failwith
+                          "Cannot serialize invalid CSS type <decibel>"])
+                    @ [])
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_cue_before (value : property_cue_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "url" (Obj.repr v0)] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [failwith
+                          "Cannot serialize invalid CSS type <decibel>"])
+                    @ [])
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_cursor (value : property_cursor) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Default -> ["default"]
+           | `None -> ["none"]
+           | `Context_menu -> ["context-menu"]
+           | `Help -> ["help"]
+           | `Pointer -> ["pointer"]
+           | `Progress -> ["progress"]
+           | `Wait -> ["wait"]
+           | `Cell -> ["cell"]
+           | `Crosshair -> ["crosshair"]
+           | `Text -> ["text"]
+           | `Vertical_text -> ["vertical-text"]
+           | `Alias -> ["alias"]
+           | `Copy -> ["copy"]
+           | `Move -> ["move"]
+           | `No_drop -> ["no-drop"]
+           | `Not_allowed -> ["not-allowed"]
+           | `E_resize -> ["e-resize"]
+           | `N_resize -> ["n-resize"]
+           | `Ne_resize -> ["ne-resize"]
+           | `Nw_resize -> ["nw-resize"]
+           | `S_resize -> ["s-resize"]
+           | `Se_resize -> ["se-resize"]
+           | `Sw_resize -> ["sw-resize"]
+           | `W_resize -> ["w-resize"]
+           | `Ew_resize -> ["ew-resize"]
+           | `Ns_resize -> ["ns-resize"]
+           | `Nesw_resize -> ["nesw-resize"]
+           | `Nwse_resize -> ["nwse-resize"]
+           | `Col_resize -> ["col-resize"]
+           | `Row_resize -> ["row-resize"]
+           | `All_scroll -> ["all-scroll"]
+           | `Zoom_in -> ["zoom-in"]
+           | `Zoom_out -> ["zoom-out"]
+           | `Grab -> ["grab"]
+           | `Grabbing -> ["grabbing"]
+           | `Hand -> ["hand"]
+           | `Webkit_grab -> ["-webkit-grab"]
+           | `Webkit_grabbing -> ["-webkit-grabbing"]
+           | `Webkit_zoom_in -> ["-webkit-zoom-in"]
+           | `Webkit_zoom_out -> ["-webkit-zoom-out"]
+           | `Moz_grab -> ["-moz-grab"]
+           | `Moz_grabbing -> ["-moz-grabbing"]
+           | `Moz_zoom_in -> ["-moz-zoom-in"]
+           | `Moz_zoom_out -> ["-moz-zoom-out"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_cx (value : property_cx) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_cy (value : property_cy) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_d (value : property_d) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_dominant_baseline (value : property_dominant_baseline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Use_script -> ["use-script"]
+           | `No_change -> ["no-change"]
+           | `Reset_size -> ["reset-size"]
+           | `Ideographic -> ["ideographic"]
+           | `Alphabetic -> ["alphabetic"]
+           | `Hanging -> ["hanging"]
+           | `Mathematical -> ["mathematical"]
+           | `Central -> ["central"]
+           | `Middle -> ["middle"]
+           | `Text_after_edge -> ["text-after-edge"]
+           | `Text_before_edge -> ["text-before-edge"])) value : string)
+
+  and string_of_property_field_sizing (value : property_field_sizing) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Content -> ["content"] | `Fixed -> ["fixed"]))
+       value : string)
+
+  and string_of_property_fill (value : property_fill) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "paint" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_fill_opacity (value : property_fill_opacity) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_fill_rule (value : property_fill_rule) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Nonzero -> ["nonzero"]
+           | `Evenodd -> ["evenodd"])) value : string)
+
+  and string_of_property_filter (value : property_filter) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Filter_function_list inner ->
+               [to_string_from_registry_ast "filter-function-list"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_flex (value : property_flex) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    let (v0, v1) = value in
+                    [to_string_from_registry_ast "property_flex-grow"
+                       (Obj.repr v0)]
+                      @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast
+                               "property_flex-shrink" (Obj.repr value)])
+                         @ []))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "property_flex-basis"
+                          (Obj.repr value)])
+                    @ [])
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_flex_flow (value : property_flex_flow) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_flex-direction"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_flex-wrap"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_flood_color (value : property_flood_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_flood_opacity (value : property_flood_opacity) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_font (value : property_font) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    let (v0, v1, v2, v3) = value in
+                    (match v0 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast "property_font-style"
+                            (Obj.repr value)])
+                      @
+                      ((match v1 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast
+                               "font-variant-css21" (Obj.repr value)])
+                         @
+                         ((match v2 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast
+                                  "property_font-weight" (Obj.repr value)])
+                            @
+                            ((match v3 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [to_string_from_registry_ast
+                                     "property_font-stretch"
+                                     (Obj.repr value)])
+                               @ []))))
+                 @
+                 ([to_string_from_registry_ast "property_font-size"
+                     (Obj.repr v1)]
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["/"] @
+                            ([to_string_from_registry_ast
+                                "property_line-height" (Obj.repr v1)]
+                               @ []))
+                       @
+                       ([to_string_from_registry_ast "property_font-family"
+                           (Obj.repr v3)]
+                          @ [])))
+           | `Caption -> ["caption"]
+           | `Icon -> ["icon"]
+           | `Menu -> ["menu"]
+           | `Message_box -> ["message-box"]
+           | `Small_caption -> ["small-caption"]
+           | `Status_bar -> ["status-bar"])) value : string)
+
+  and string_of_property_font_family (value : property_font_family) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Font_families inner ->
+               [to_string_from_registry_ast "font_families"
+                  (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_font_feature_settings (value : property_font_feature_settings) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Feature_tag_value inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "feature-tag-value"
+                             (Obj.repr value)]) inner)])) value : string)
+
+  and string_of_property_font_language_override (value : property_font_language_override) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_font_size (value : property_font_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Absolute_size inner ->
+               [to_string_from_registry_ast "absolute-size"
+                  (Obj.repr inner)]
+           | `Relative_size inner ->
+               [to_string_from_registry_ast "relative-size"
+                  (Obj.repr inner)]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_font_size_adjust (value : property_font_size_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Number inner -> [string_of_css_number inner])) value : 
+    string)
+
+  and string_of_property_font_smooth (value : property_font_smooth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Never -> ["never"]
+           | `Always -> ["always"]
+           | `Absolute_size inner ->
+               [to_string_from_registry_ast "absolute-size"
+                  (Obj.repr inner)]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_font_synthesis (value : property_font_synthesis) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["weight"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["style"]) @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          ["small-caps"])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             ["position"])
+                          @ []))))) value : string)
+
+  and string_of_property_font_variant (value : property_font_variant) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `None -> ["none"]
+           | `Small_caps -> ["small-caps"]
+           | `Or inner ->
+               let (v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12,
+                    v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23,
+                    v24)
+                 = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "common-lig-values"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast
+                          "discretionary-lig-values" (Obj.repr value)])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast
+                             "historical-lig-values" (Obj.repr value)])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast
+                                "contextual-alt-values" (Obj.repr value)])
+                          @
+                          ((match v4 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [("stylistic(" ^
+                                    (String.concat " "
+                                       [to_string_from_registry_ast
+                                          "feature-value-name"
+                                          (Obj.repr value)]))
+                                   ^ ")"])
+                             @
+                             ((match v5 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   ["historical-forms"])
+                                @
+                                ((match v6 with
+                                  | None -> []
+                                  | ((Some (value))) ->
+                                      [("styleset(" ^
+                                          (String.concat " "
+                                             [String.concat ", "
+                                                (List.map
+                                                   (fun value ->
+                                                      String.concat " "
+                                                        [to_string_from_registry_ast
+                                                           "feature-value-name"
+                                                           (Obj.repr value)])
+                                                   value)]))
+                                         ^ ")"])
+                                   @
+                                   ((match v7 with
+                                     | None -> []
+                                     | ((Some (value)))
+                                         ->
+                                         [("character-variant(" ^
+                                             (String.concat " "
+                                                [String.concat ", "
+                                                   (List.map
+                                                      (fun value ->
+                                                         String.concat " "
+                                                           [to_string_from_registry_ast
+                                                              "feature-value-name"
+                                                              (Obj.repr
+                                                                 value)])
+                                                      value)]))
+                                            ^ ")"])
+                                      @
+                                      ((match v8 with
+                                        | None -> []
+                                        | ((Some
+                                            (value))) ->
+                                            [("swash(" ^
+                                                (String.concat " "
+                                                   [to_string_from_registry_ast
+                                                      "feature-value-name"
+                                                      (Obj.repr value)]))
+                                               ^ ")"])
+                                         @
+                                         ((match v9 with
+                                           | None -> []
+                                           | ((Some
+                                               (value)))
+                                               ->
+                                               [("ornaments(" ^
+                                                   (String.concat " "
+                                                      [to_string_from_registry_ast
+                                                         "feature-value-name"
+                                                         (Obj.repr value)]))
+                                                  ^ ")"])
+                                            @
+                                            ((match v10 with
+                                              | None -> []
+                                              | ((Some
+                                                  (value)))
+                                                  ->
+                                                  [("annotation(" ^
+                                                      (String.concat " "
+                                                         [to_string_from_registry_ast
+                                                            "feature-value-name"
+                                                            (Obj.repr value)]))
+                                                     ^ ")"])
+                                               @
+                                               ((match v11 with
+                                                 | None -> []
+                                                 | ((Some
+                                                     (value)))
+                                                     ->
+                                                     (match value with
+                                                      | `Small_caps ->
+                                                          ["small-caps"]
+                                                      | `All_small_caps ->
+                                                          ["all-small-caps"]
+                                                      | `Petite_caps ->
+                                                          ["petite-caps"]
+                                                      | `All_petite_caps ->
+                                                          ["all-petite-caps"]
+                                                      | `Unicase ->
+                                                          ["unicase"]
+                                                      | `Titling_caps ->
+                                                          ["titling-caps"]))
+                                                  @
+                                                  ((match v12 with
+                                                    | None -> []
+                                                    | ((Some
+                                                        (value)))
+                                                        ->
+                                                        [to_string_from_registry_ast
+                                                           "numeric-figure-values"
+                                                           (Obj.repr value)])
+                                                     @
+                                                     ((match v13 with
+                                                       | None -> []
+                                                       | ((Some
+                                                           (value))
+                                                           )
+                                                           ->
+                                                           [to_string_from_registry_ast
+                                                              "numeric-spacing-values"
+                                                              (Obj.repr
+                                                                 value)])
+                                                        @
+                                                        ((match v14 with
+                                                          | None -> []
+                                                          | ((Some
+                                                              (value))
+                                                              )
+                                                              ->
+                                                              [to_string_from_registry_ast
+                                                                 "numeric-fraction-values"
+                                                                 (Obj.repr
+                                                                  value)])
+                                                           @
+                                                           ((match v15 with
+                                                             | None -> []
+                                                             | ((Some
+                                                                 (value))
+                                                                 )
+                                                                 ->
+                                                                 ["ordinal"])
+                                                              @
+                                                              ((match v16
+                                                                with
+                                                                | None ->
+                                                                  []
+                                                                | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["slashed-zero"])
+                                                                 @
+                                                                 ((match v17
+                                                                  with
+                                                                  | 
+                                                                  None ->
+                                                                  []
+                                                                  | 
+                                                                  ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  [
+                                                                  to_string_from_registry_ast
+                                                                  "east-asian-variant-values"
+                                                                  (Obj.repr
+                                                                  value)])
+                                                                  @
+                                                                  ((match v18
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  [
+                                                                  to_string_from_registry_ast
+                                                                  "east-asian-width-values"
+                                                                  (Obj.repr
+                                                                  value)])
+                                                                  @
+                                                                  ((match v19
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["ruby"])
+                                                                  @
+                                                                  ((match v20
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["sub"])
+                                                                  @
+                                                                  ((match v21
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["super"])
+                                                                  @
+                                                                  ((match v22
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["text"])
+                                                                  @
+                                                                  ((match v23
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["emoji"])
+                                                                  @
+                                                                  ((match v24
+                                                                  with
+                                                                  | None ->
+                                                                  []
+                                                                  | ((Some
+                                                                  (value))
+                                                                  ) ->
+                                                                  ["unicode"])
+                                                                  @ []))))))))))))))))))))))))))
+       value : string)
+
+  and string_of_property_font_variant_alternates (value : property_font_variant_alternates) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Or inner ->
+               let (v0, v1, v2, v3, v4, v5, v6) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [("stylistic(" ^
+                        (String.concat " "
+                           [to_string_from_registry_ast
+                              "feature-value-name" (Obj.repr value)]))
+                       ^ ")"])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       ["historical-forms"])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [("styleset(" ^
+                              (String.concat " "
+                                 [String.concat ", "
+                                    (List.map
+                                       (fun value ->
+                                          String.concat " "
+                                            [to_string_from_registry_ast
+                                               "feature-value-name"
+                                               (Obj.repr value)]) value)]))
+                             ^ ")"])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [("character-variant(" ^
+                                 (String.concat " "
+                                    [String.concat ", "
+                                       (List.map
+                                          (fun value ->
+                                             String.concat " "
+                                               [to_string_from_registry_ast
+                                                  "feature-value-name"
+                                                  (Obj.repr value)]) value)]))
+                                ^ ")"])
+                          @
+                          ((match v4 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [("swash(" ^
+                                    (String.concat " "
+                                       [to_string_from_registry_ast
+                                          "feature-value-name"
+                                          (Obj.repr value)]))
+                                   ^ ")"])
+                             @
+                             ((match v5 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [("ornaments(" ^
+                                       (String.concat " "
+                                          [to_string_from_registry_ast
+                                             "feature-value-name"
+                                             (Obj.repr value)]))
+                                      ^ ")"])
+                                @
+                                ((match v6 with
+                                  | None -> []
+                                  | ((Some (value))) ->
+                                      [("annotation(" ^
+                                          (String.concat " "
+                                             [to_string_from_registry_ast
+                                                "feature-value-name"
+                                                (Obj.repr value)]))
+                                         ^ ")"])
+                                   @ [])))))))) value : string)
+
+  and string_of_property_font_variant_east_asian (value : property_font_variant_east_asian) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast
+                       "east-asian-variant-values" (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast
+                          "east-asian-width-values" (Obj.repr value)])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["ruby"]) @
+                       [])))) value : string)
+
+  and string_of_property_font_variant_emoji (value : property_font_variant_emoji) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Text -> ["text"]
+           | `Emoji -> ["emoji"]
+           | `Unicode -> ["unicode"])) value : string)
+
+  and string_of_property_font_variant_ligatures (value : property_font_variant_ligatures) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "common-lig-values"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast
+                          "discretionary-lig-values" (Obj.repr value)])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast
+                             "historical-lig-values" (Obj.repr value)])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast
+                                "contextual-alt-values" (Obj.repr value)])
+                          @ []))))) value : string)
+
+  and string_of_property_font_variant_numeric (value : property_font_variant_numeric) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Or inner ->
+               let (v0, v1, v2, v3, v4) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "numeric-figure-values"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast
+                          "numeric-spacing-values" (Obj.repr value)])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast
+                             "numeric-fraction-values" (Obj.repr value)])
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             ["ordinal"])
+                          @
+                          ((match v4 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                ["slashed-zero"])
+                             @ [])))))) value : string)
+
+  and string_of_property_font_variation_settings (value : property_font_variation_settings) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Static inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          (let (v0, v1) = value in
+                           [quote_css_string v0] @
+                             ([string_of_css_number v1] @ []))) inner)]))
+       value : string)
+
+  and string_of_property_font_weight (value : property_font_weight) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Font_weight_absolute inner ->
+               [to_string_from_registry_ast "font-weight-absolute"
+                  (Obj.repr inner)]
+           | `Bolder -> ["bolder"]
+           | `Lighter -> ["lighter"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_gap (value : property_gap) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_row-gap" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_column-gap"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_glyph_orientation_horizontal (value : property_glyph_orientation_horizontal) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-angle" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_glyph_orientation_vertical (value : property_glyph_orientation_vertical) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-angle" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_grid (value : property_grid) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Property_grid_template inner ->
+               [to_string_from_registry_ast "property_grid-template"
+                  (Obj.repr inner)]
+           | `Static_0 inner ->
+               let (v0, v1, v2, v3) = inner in
+               [to_string_from_registry_ast "property_grid-template-rows"
+                  (Obj.repr v0)]
+                 @
+                 (["/"] @
+                    ((let (v0, v1) = v2 in
+                      ["auto-flow"] @
+                        ((match v1 with
+                          | None -> []
+                          | ((Some (value))) -> ["dense"])
+                           @ []))
+                       @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast
+                                "property_grid-auto-columns"
+                                (Obj.repr value)])
+                          @ [])))
+           | `Static_1 inner ->
+               let (v0, v1, v2, v3) = inner in
+               (let (v0, v1) = v0 in
+                ["auto-flow"] @
+                  ((match v1 with
+                    | None -> []
+                    | ((Some (value))) -> ["dense"]) @ []))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast
+                          "property_grid-auto-rows" (Obj.repr value)])
+                    @
+                    (["/"] @
+                       ([to_string_from_registry_ast
+                           "property_grid-template-columns" (Obj.repr v3)]
+                          @ []))))) value : string)
+
+  and string_of_property_grid_area (value : property_grid_area) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "grid-line" (Obj.repr v0)] @
+             ((List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    ["/"] @
+                      ([to_string_from_registry_ast "grid-line"
+                          (Obj.repr v1)]
+                         @ [])) v1)
+                @ []))) value : string)
+
+  and string_of_property_grid_auto_columns (value : property_grid_auto_columns) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "track-size" (Obj.repr value)])
+             value)) value : string)
+
+  and string_of_property_grid_auto_rows (value : property_grid_auto_rows) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "track-size" (Obj.repr value)])
+             value)) value : string)
+
+  and string_of_property_grid_column (value : property_grid_column) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "grid-line" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ([to_string_from_registry_ast "grid-line"
+                         (Obj.repr v1)]
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property_grid_column_end (value : property_grid_column_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "grid-line" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_grid_column_gap (value : property_grid_column_gap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_grid_column_start (value : property_grid_column_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "grid-line" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_grid_gap (value : property_grid_gap) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_grid-row-gap"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_grid-column-gap"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_grid_row (value : property_grid_row) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "grid-line" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ([to_string_from_registry_ast "grid-line"
+                         (Obj.repr v1)]
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property_grid_row_end (value : property_grid_row_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "grid-line" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_grid_row_gap (value : property_grid_row_gap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_grid_row_start (value : property_grid_row_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "grid-line" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_grid_template (value : property_grid_template) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               [to_string_from_registry_ast "property_grid-template-rows"
+                  (Obj.repr v0)]
+                 @
+                 (["/"] @
+                    ([to_string_from_registry_ast
+                        "property_grid-template-columns" (Obj.repr v2)]
+                       @ []))
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               (List.concat_map
+                  (fun value ->
+                     let (v0, v1, v2, v3) = value in
+                     (match v0 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [to_string_from_registry_ast "line-names"
+                             (Obj.repr value)])
+                       @
+                       ([quote_css_string v1] @
+                          ((match v2 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "track-size"
+                                   (Obj.repr value)])
+                             @
+                             ((match v3 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "line-names" (Obj.repr value)])
+                                @ [])))) v0)
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       ["/"] @
+                         ([to_string_from_registry_ast
+                             "explicit-track-list" (Obj.repr v1)]
+                            @ []))
+                    @ []))) value : string)
+
+  and string_of_property_grid_template_areas (value : property_grid_template_areas) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               List.concat_map
+                 (fun value ->
+                    match value with
+                    | `String inner -> [quote_css_string inner]
+                    | `Interpolation inner ->
+                        [string_of_interpolation inner]) inner)) value : 
+    string)
+
+  and string_of_property_grid_template_columns (value : property_grid_template_columns) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Track_list inner ->
+               [to_string_from_registry_ast "track-list" (Obj.repr inner)]
+           | `Auto_track_list inner ->
+               [to_string_from_registry_ast "auto-track-list"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["subgrid"] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "line-name-list"
+                          (Obj.repr value)])
+                    @ [])
+           | `Masonry -> ["masonry"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_grid_template_rows (value : property_grid_template_rows) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Track_list inner ->
+               [to_string_from_registry_ast "track-list" (Obj.repr inner)]
+           | `Auto_track_list inner ->
+               [to_string_from_registry_ast "auto-track-list"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["subgrid"] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "line-name-list"
+                          (Obj.repr value)])
+                    @ [])
+           | `Masonry -> ["masonry"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_hanging_punctuation (value : property_hanging_punctuation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["first"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Force_end -> ["force-end"]
+                        | `Allow_end -> ["allow-end"]))
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["last"]) @
+                       [])))) value : string)
+
+  and string_of_property_height (value : property_height) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_hyphenate_character (value : property_hyphenate_character) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `String_token inner -> [quote_css_string inner])) value : 
+    string)
+
+  and string_of_property_hyphenate_limit_chars (value : property_hyphenate_limit_chars) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property_hyphenate_limit_last (value : property_hyphenate_limit_last) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Always -> ["always"]
+           | `Column -> ["column"]
+           | `Page -> ["page"]
+           | `Spread -> ["spread"])) value : string)
+
+  and string_of_property_hyphenate_limit_lines (value : property_hyphenate_limit_lines) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `No_limit -> ["no-limit"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property_hyphenate_limit_zone (value : property_hyphenate_limit_zone) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_image_orientation (value : property_image_orientation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `From_image -> ["from-image"]
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "extended-angle"
+                       (Obj.repr value)])
+                 @ (["flip"] @ []))) value : string)
+
+  and string_of_property_image_resolution (value : property_image_resolution) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (let (v0, v1) = v0 in
+            (match v0 with
+             | None -> []
+             | ((Some (value))) -> ["from-image"]) @
+              ((match v1 with
+                | None -> []
+                | ((Some (value))) ->
+                    [string_of_resolution value])
+                 @ []))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) -> ["snap"]) @ [])))
+       value : string)
+
+  and string_of_property_ime_mode (value : property_ime_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Normal -> ["normal"]
+           | `Active -> ["active"]
+           | `Inactive -> ["inactive"]
+           | `Disabled -> ["disabled"])) value : string)
+
+  and string_of_property_inherits (value : property_inherits) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `True -> ["true"] | `False -> ["false"]))
+       value : string)
+
+  and string_of_property_initial_letter (value : property_initial_letter) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [string_of_css_number v0] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [string_of_int value])
+                    @ []))) value : string)
+
+  and string_of_property_initial_letter_align (value : property_initial_letter_align) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Alphabetic -> ["alphabetic"]
+           | `Hanging -> ["hanging"]
+           | `Ideographic -> ["ideographic"])) value : string)
+
+  and string_of_property_initial_value (value : property_initial_value) =
+    ((fun value -> String.concat " " [quote_css_string value]) value : 
+    string)
+
+  and string_of_property_inline_size (value : property_inline_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_width" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_inset (value : property_inset) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_top"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_inset_area (value : property_inset_area) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               List.concat_map
+                 (fun value ->
+                    match value with
+                    | `Top -> ["top"]
+                    | `Bottom -> ["bottom"]
+                    | `Left -> ["left"]
+                    | `Right -> ["right"]
+                    | `Center -> ["center"]
+                    | `Self_start -> ["self-start"]
+                    | `Self_end -> ["self-end"]
+                    | `Start -> ["start"]
+                    | `End -> ["end"]) inner)) value : string)
+
+  and string_of_property_inset_block (value : property_inset_block) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_top"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_inset_block_end (value : property_inset_block_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_top" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_inset_block_start (value : property_inset_block_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_top" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_inset_inline (value : property_inset_inline) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_top"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_inset_inline_end (value : property_inset_inline_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_top" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_inset_inline_start (value : property_inset_inline_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_top" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_interpolate_size (value : property_interpolate_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Numeric_only -> ["numeric-only"]
+           | `Allow_keywords -> ["allow-keywords"])) value : string)
+
+  and string_of_property_kerning (value : property_kerning) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Svg_length inner ->
+               [to_string_from_registry_ast "svg-length" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_layout_grid (value : property_layout_grid) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner]
+           | `And inner ->
+               let (v0, v1) = inner in
+               [string_of_int v0] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> [value]) @ [])))
+       value : string)
+
+  and string_of_property_layout_grid_char (value : property_layout_grid_char) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_layout_grid_line (value : property_layout_grid_line) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_layout_grid_mode (value : property_layout_grid_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_layout_grid_type (value : property_layout_grid_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_left (value : property_left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_letter_spacing (value : property_letter_spacing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_lighting_color (value : property_lighting_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_line_break (value : property_line_break) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Loose -> ["loose"]
+           | `Normal -> ["normal"]
+           | `Strict -> ["strict"]
+           | `Anywhere -> ["anywhere"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_line_clamp (value : property_line_clamp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property_line_height (value : property_line_height) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_line_height_step (value : property_line_height_step) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_list_style (value : property_list_style) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_list-style-type"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast
+                      "property_list-style-position" (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "property_list-style-image" (Obj.repr value)])
+                   @ [])))) value : string)
+
+  and string_of_property_list_style_image (value : property_list_style_image) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_margin (value : property_margin) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]
+                | `Auto -> ["auto"]
+                | `Interpolation inner -> [string_of_interpolation inner])
+             value)) value : string)
+
+  and string_of_property_margin_block (value : property_margin_block) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_margin-left"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_margin_block_end (value : property_margin_block_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_margin-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_margin_block_start (value : property_margin_block_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_margin-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_margin_bottom (value : property_margin_bottom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_margin_inline (value : property_margin_inline) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_margin-left"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_margin_inline_end (value : property_margin_inline_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_margin-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_margin_inline_start (value : property_margin_inline_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_margin-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_margin_left (value : property_margin_left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_margin_right (value : property_margin_right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_margin_top (value : property_margin_top) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_margin_trim (value : property_margin_trim) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `In_flow -> ["in-flow"]
+           | `All -> ["all"])) value : string)
+
+  and string_of_property_marker (value : property_marker) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)])) value : 
+    string)
+
+  and string_of_property_marker_end (value : property_marker_end) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)])) value : 
+    string)
+
+  and string_of_property_marker_mid (value : property_marker_mid) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)])) value : 
+    string)
+
+  and string_of_property_marker_start (value : property_marker_start) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)])) value : 
+    string)
+
+  and string_of_property_marks (value : property_marks) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["crop"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["cross"]) @ [])))
+       value : string)
+
+  and string_of_property_mask (value : property_mask) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "mask-layer"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_border (value : property_mask_border) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_mask-border-source"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   [to_string_from_registry_ast
+                      "property_mask-border-slice" (Obj.repr v0)]
+                     @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           let (v0, v1, v2) = value in
+                           ["/"] @
+                             ((match v1 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "property_mask-border-width"
+                                      (Obj.repr value)])
+                                @
+                                ((match v2 with
+                                  | None -> []
+                                  | ((Some (value))) ->
+                                      let (v0, v1) = value in
+                                      ["/"] @
+                                        ([to_string_from_registry_ast
+                                            "property_mask-border-outset"
+                                            (Obj.repr v1)]
+                                           @ []))
+                                   @ [])))
+                        @ []))
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "property_mask-border-repeat" (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast
+                            "property_mask-border-mode" (Obj.repr value)])
+                      @ []))))) value : string)
+
+  and string_of_property_mask_border_outset (value : property_mask_border_outset) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Number inner -> [string_of_css_number inner]) value))
+       value : string)
+
+  and string_of_property_mask_border_repeat (value : property_mask_border_repeat) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Stretch -> ["stretch"]
+                | `Repeat -> ["repeat"]
+                | `Round -> ["round"]
+                | `Space -> ["space"]) value)) value : string)
+
+  and string_of_property_mask_border_slice (value : property_mask_border_slice) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) -> ["fill"]) @ [])))
+       value : string)
+
+  and string_of_property_mask_border_source (value : property_mask_border_source) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_mask_border_width (value : property_mask_border_width) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]
+                | `Number inner -> [string_of_css_number inner]
+                | `Auto -> ["auto"]) value)) value : string)
+
+  and string_of_property_mask_clip (value : property_mask_clip) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Geometry_box inner ->
+                          [to_string_from_registry_ast "geometry-box"
+                             (Obj.repr inner)]
+                      | `No_clip -> ["no-clip"])) value)]) value : 
+    string)
+
+  and string_of_property_mask_composite (value : property_mask_composite) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "compositing-operator"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_image (value : property_mask_image) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "mask-reference"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_mode (value : property_mask_mode) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "masking-mode"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_origin (value : property_mask_origin) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "geometry-box"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_position (value : property_mask_position) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "position"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_repeat (value : property_mask_repeat) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "repeat-style"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_mask_size (value : property_mask_size) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "bg-size"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_masonry_auto_flow (value : property_masonry_auto_flow) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with | `Pack -> ["pack"] | `Next -> ["next"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Definite_first -> ["definite-first"]
+                    | `Ordered -> ["ordered"]))
+                @ []))) value : string)
+
+  and string_of_property_math_depth (value : property_math_depth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto_add -> ["auto-add"]
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               ["add("] @ ([string_of_int v1] @ ([")"] @ []))
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property_math_shift (value : property_math_shift) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Compact -> ["compact"])) value : string)
+
+  and string_of_property_math_style (value : property_math_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Compact -> ["compact"])) value : string)
+
+  and string_of_property_max_block_size (value : property_max_block_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_max-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_max_height (value : property_max_height) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_max_inline_size (value : property_max_inline_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_max-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_max_lines (value : property_max_lines) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Integer inner -> [string_of_int inner])) value : string)
+
+  and string_of_property_max_width (value : property_max_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `None -> ["none"]
+           | `Max_content -> ["max-content"]
+           | `Min_content -> ["min-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"]
+           | `Fill_available -> ["fill-available"]
+           | `Non_standard_width inner ->
+               [to_string_from_registry_ast "-non-standard-width"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_media_any_hover (value : property_media_any_hover) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Hover -> ["hover"]))
+       value : string)
+
+  and string_of_property_media_any_pointer (value : property_media_any_pointer) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Coarse -> ["coarse"]
+           | `Fine -> ["fine"])) value : string)
+
+  and string_of_property_media_color_gamut (value : property_media_color_gamut) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Srgb -> ["srgb"]
+           | `P3 -> ["p3"]
+           | `Rec2020 -> ["rec2020"])) value : string)
+
+  and string_of_property_media_color_index (value : property_media_color_index) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_media_display_mode (value : property_media_display_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Fullscreen -> ["fullscreen"]
+           | `Standalone -> ["standalone"]
+           | `Minimal_ui -> ["minimal-ui"]
+           | `Browser -> ["browser"])) value : string)
+
+  and string_of_property_media_forced_colors (value : property_media_forced_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Active -> ["active"]))
+       value : string)
+
+  and string_of_property_media_grid (value : property_media_grid) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_media_hover (value : property_media_hover) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Hover -> ["hover"] | `None -> ["none"]))
+       value : string)
+
+  and string_of_property_media_inverted_colors (value : property_media_inverted_colors) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Inverted -> ["inverted"] | `None -> ["none"]))
+       value : string)
+
+  and string_of_property_media_max_aspect_ratio (value : property_media_max_aspect_ratio) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "ratio" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_media_max_resolution (value : property_media_max_resolution) =
+    ((fun value -> String.concat " " [string_of_resolution value]) value : 
+    string)
+
+  and string_of_property_media_min_aspect_ratio (value : property_media_min_aspect_ratio) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "ratio" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_media_min_color (value : property_media_min_color) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_media_min_color_index (value : property_media_min_color_index) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_media_min_resolution (value : property_media_min_resolution) =
+    ((fun value -> String.concat " " [string_of_resolution value]) value : 
+    string)
+
+  and string_of_property_media_monochrome (value : property_media_monochrome) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_media_orientation (value : property_media_orientation) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Portrait -> ["portrait"]
+           | `Landscape -> ["landscape"])) value : string)
+
+  and string_of_property_media_pointer (value : property_media_pointer) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Coarse -> ["coarse"]
+           | `Fine -> ["fine"])) value : string)
+
+  and string_of_property_media_prefers_color_scheme (value : property_media_prefers_color_scheme) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Dark -> ["dark"] | `Light -> ["light"]))
+       value : string)
+
+  and string_of_property_media_prefers_contrast (value : property_media_prefers_contrast) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `No_preference -> ["no-preference"]
+           | `More -> ["more"]
+           | `Less -> ["less"])) value : string)
+
+  and string_of_property_media_prefers_reduced_motion (value : property_media_prefers_reduced_motion) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `No_preference -> ["no-preference"]
+           | `Reduce -> ["reduce"])) value : string)
+
+  and string_of_property_media_resolution (value : property_media_resolution) =
+    ((fun value -> String.concat " " [string_of_resolution value]) value : 
+    string)
+
+  and string_of_property_media_scripting (value : property_media_scripting) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Initial_only -> ["initial-only"]
+           | `Enabled -> ["enabled"])) value : string)
+
+  and string_of_property_media_update (value : property_media_update) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Slow -> ["slow"]
+           | `Fast -> ["fast"])) value : string)
+
+  and string_of_property_min_block_size (value : property_min_block_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_min-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_min_height (value : property_min_height) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_min_inline_size (value : property_min_inline_size) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_min-width"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_min_width (value : property_min_width) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"]
+           | `Max_content -> ["max-content"]
+           | `Min_content -> ["min-content"]
+           | `Fit_content_0 -> ["fit-content"]
+           | `Fit_content_1 inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"]
+           | `Fill_available -> ["fill-available"]
+           | `Non_standard_width inner ->
+               [to_string_from_registry_ast "-non-standard-width"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_nav_down (value : property_nav_down) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_nav_left (value : property_nav_left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_nav_right (value : property_nav_right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_nav_up (value : property_nav_up) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_object_position (value : property_object_position) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "position" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_offset (value : property_offset) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                let (v0, v1) = value in
+                (match v0 with
+                 | None -> []
+                 | ((Some (value))) ->
+                     [to_string_from_registry_ast
+                        "property_offset-position" (Obj.repr value)])
+                  @
+                  ((match v1 with
+                    | None -> []
+                    | ((Some (value))) ->
+                        let (v0, v1) = value in
+                        [to_string_from_registry_ast "property_offset-path"
+                           (Obj.repr v0)]
+                          @
+                          ((match v1 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                let (v0, v1) = value in
+                                (match v0 with
+                                 | None -> []
+                                 | ((Some (value))) ->
+                                     [to_string_from_registry_ast
+                                        "property_offset-distance"
+                                        (Obj.repr value)])
+                                  @
+                                  ((match v1 with
+                                    | None -> []
+                                    | ((Some (value))) ->
+                                        [to_string_from_registry_ast
+                                           "property_offset-rotate"
+                                           (Obj.repr value)])
+                                     @ []))
+                             @ []))
+                     @ []))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ([to_string_from_registry_ast "property_offset-anchor"
+                         (Obj.repr v1)]
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_property_offset_anchor (value : property_offset_anchor) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Position inner ->
+               [to_string_from_registry_ast "position" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_offset_distance (value : property_offset_distance) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_offset_path (value : property_offset_path) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Ray inner ->
+               [("ray(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       [to_string_from_registry_ast "extended-angle"
+                          (Obj.repr v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "ray-size"
+                                  (Obj.repr value)])
+                            @
+                            ((match v2 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  ["contain"])
+                               @ [])))))
+                  ^ ")"]
+           | `Function_path inner ->
+               [to_string_from_registry_ast "path()" (Obj.repr inner)]
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "basic-shape"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "geometry-box"
+                          (Obj.repr value)])
+                    @ []))) value : string)
+
+  and string_of_property_offset_position (value : property_offset_position) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Position inner ->
+               [to_string_from_registry_ast "position" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_offset_rotate (value : property_offset_rotate) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Auto -> ["auto"]
+                 | `Reverse -> ["reverse"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-angle"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_opacity (value : property_opacity) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_order (value : property_order) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_orphans (value : property_orphans) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_outline (value : property_outline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Property_outline_width inner ->
+               [to_string_from_registry_ast "property_outline-width"
+                  (Obj.repr inner)]
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "property_outline-width"
+                  (Obj.repr v0)]
+                 @
+                 ([to_string_from_registry_ast "property_outline-style"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               [to_string_from_registry_ast "property_outline-width"
+                  (Obj.repr v0)]
+                 @
+                 ([to_string_from_registry_ast "property_outline-style"
+                     (Obj.repr v1)]
+                    @
+                    ((match v2 with
+                      | `Color inner ->
+                          [to_string_from_registry_ast "color"
+                             (Obj.repr inner)]
+                      | `Interpolation inner ->
+                          [string_of_interpolation inner])
+                       @ [])))) value : string)
+
+  and string_of_property_outline_color (value : property_outline_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_outline_offset (value : property_outline_offset) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_overflow_block (value : property_overflow_block) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Clip -> ["clip"]
+           | `Scroll -> ["scroll"]
+           | `Auto -> ["auto"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_overflow_clip_margin (value : property_overflow_clip_margin) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "visual-box" (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-length"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_overflow_inline (value : property_overflow_inline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Clip -> ["clip"]
+           | `Scroll -> ["scroll"]
+           | `Auto -> ["auto"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_overflow_x (value : property_overflow_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Clip -> ["clip"]
+           | `Scroll -> ["scroll"]
+           | `Auto -> ["auto"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_overflow_y (value : property_overflow_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Visible -> ["visible"]
+           | `Hidden -> ["hidden"]
+           | `Clip -> ["clip"]
+           | `Scroll -> ["scroll"]
+           | `Auto -> ["auto"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_overlay (value : property_overlay) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_overscroll_behavior_block (value : property_overscroll_behavior_block) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Contain -> ["contain"]
+           | `None -> ["none"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_overscroll_behavior_inline (value : property_overscroll_behavior_inline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Contain -> ["contain"]
+           | `None -> ["none"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_overscroll_behavior_x (value : property_overscroll_behavior_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Contain -> ["contain"]
+           | `None -> ["none"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_overscroll_behavior_y (value : property_overscroll_behavior_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Contain -> ["contain"]
+           | `None -> ["none"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_padding (value : property_padding) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]
+                | `Interpolation inner -> [string_of_interpolation inner])
+             value)) value : string)
+
+  and string_of_property_padding_block (value : property_padding_block) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_padding-left"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_padding_block_end (value : property_padding_block_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_padding-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_padding_block_start (value : property_padding_block_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_padding-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_padding_bottom (value : property_padding_bottom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_padding_inline (value : property_padding_inline) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "property_padding-left"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_padding_inline_end (value : property_padding_inline_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_padding-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_padding_inline_start (value : property_padding_inline_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "property_padding-left"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_padding_left (value : property_padding_left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_padding_right (value : property_padding_right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_padding_top (value : property_padding_top) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_page (value : property_page) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Custom_ident inner -> [inner])) value : string)
+
+  and string_of_property_paint_order (value : property_paint_order) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["fill"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["stroke"]) @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["markers"])
+                       @ [])))) value : string)
+
+  and string_of_property_pause (value : property_pause) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_pause-before"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_pause-after"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_pause_after (value : property_pause_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `None -> ["none"]
+           | `X_weak -> ["x-weak"]
+           | `Weak -> ["weak"]
+           | `Medium -> ["medium"]
+           | `Strong -> ["strong"]
+           | `X_strong -> ["x-strong"])) value : string)
+
+  and string_of_property_pause_before (value : property_pause_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `None -> ["none"]
+           | `X_weak -> ["x-weak"]
+           | `Weak -> ["weak"]
+           | `Medium -> ["medium"]
+           | `Strong -> ["strong"]
+           | `X_strong -> ["x-strong"])) value : string)
+
+  and string_of_property_perspective (value : property_perspective) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_place_content (value : property_place_content) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_align-content"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_justify-content"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_place_items (value : property_place_items) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_align-items"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_justify-items"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_place_self (value : property_place_self) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_align-self" (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_justify-self"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_position_anchor (value : property_position_anchor) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Dashed_ident inner -> [inner])) value : string)
+
+  and string_of_property_position_area (value : property_position_area) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               (match inner with
+                | `Top -> ["top"]
+                | `Bottom -> ["bottom"]
+                | `Left -> ["left"]
+                | `Right -> ["right"]
+                | `Center -> ["center"]
+                | `Self_start -> ["self-start"]
+                | `Self_end -> ["self-end"]
+                | `Start -> ["start"]
+                | `End -> ["end"]))) value : string)
+
+  and string_of_property_position_try (value : property_position_try) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          (match value with
+                           | `Dashed_ident inner -> [inner]
+                           | `Try_tactic inner ->
+                               [to_string_from_registry_ast "try-tactic"
+                                  (Obj.repr inner)])) inner)])) value : 
+    string)
+
+  and string_of_property_position_try_fallbacks (value : property_position_try_fallbacks) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Xor inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          (match value with
+                           | `Dashed_ident inner -> [inner]
+                           | `Try_tactic inner ->
+                               [to_string_from_registry_ast "try-tactic"
+                                  (Obj.repr inner)])) inner)])) value : 
+    string)
+
+  and string_of_property_position_try_options (value : property_position_try_options) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["flip-block"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["flip-inline"])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          ["flip-start"])
+                       @ [])))) value : string)
+
+  and string_of_property_position_visibility (value : property_position_visibility) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Always -> ["always"]
+           | `Anchors_valid -> ["anchors-valid"]
+           | `Anchors_visible -> ["anchors-visible"]
+           | `No_overflow -> ["no-overflow"])) value : string)
+
+  and string_of_property_quotes (value : property_quotes) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Auto -> ["auto"]
+           | `Static inner ->
+               List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    [quote_css_string v0] @ ([quote_css_string v1] @ []))
+                 inner)) value : string)
+
+  and string_of_property_r (value : property_r) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_reading_flow (value : property_reading_flow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Flex_visual -> ["flex-visual"]
+           | `Flex_flow -> ["flex-flow"]
+           | `Grid_rows -> ["grid-rows"]
+           | `Grid_columns -> ["grid-columns"]
+           | `Grid_order -> ["grid-order"])) value : string)
+
+  and string_of_property_rest (value : property_rest) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "property_rest-before"
+              (Obj.repr v0)]
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "property_rest-after"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_rest_after (value : property_rest_after) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `None -> ["none"]
+           | `X_weak -> ["x-weak"]
+           | `Weak -> ["weak"]
+           | `Medium -> ["medium"]
+           | `Strong -> ["strong"]
+           | `X_strong -> ["x-strong"])) value : string)
+
+  and string_of_property_rest_before (value : property_rest_before) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)]
+           | `None -> ["none"]
+           | `X_weak -> ["x-weak"]
+           | `Weak -> ["weak"]
+           | `Medium -> ["medium"]
+           | `Strong -> ["strong"]
+           | `X_strong -> ["x-strong"])) value : string)
+
+  and string_of_property_right (value : property_right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_rotate (value : property_rotate) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)]
+           | `And inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `X -> ["x"]
+                | `Y -> ["y"]
+                | `Z -> ["z"]
+                | `Number inner ->
+                    List.concat_map
+                      (fun value -> [string_of_css_number value]) inner)
+                 @
+                 ([to_string_from_registry_ast "extended-angle"
+                     (Obj.repr v1)]
+                    @ []))) value : string)
+
+  and string_of_property_ruby_align (value : property_ruby_align) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `Center -> ["center"]
+           | `Space_between -> ["space-between"]
+           | `Space_around -> ["space-around"])) value : string)
+
+  and string_of_property_ruby_overhang (value : property_ruby_overhang) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Auto -> ["auto"] | `None -> ["none"])) value : 
+    string)
+
+  and string_of_property_rx (value : property_rx) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_ry (value : property_ry) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scale (value : property_scale) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Number_percentage inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "number-percentage"
+                       (Obj.repr value)]) inner)) value : string)
+
+  and string_of_property_scroll_margin (value : property_scroll_margin) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_scroll_margin_block (value : property_scroll_margin_block) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_scroll_margin_block_end (value : property_scroll_margin_block_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_block_start (value : property_scroll_margin_block_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_bottom (value : property_scroll_margin_bottom) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_inline (value : property_scroll_margin_inline) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_property_scroll_margin_inline_end (value : property_scroll_margin_inline_end) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_inline_start (value : property_scroll_margin_inline_start) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_left (value : property_scroll_margin_left) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_right (value : property_scroll_margin_right) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_margin_top (value : property_scroll_margin_top) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "extended-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_scroll_marker_group (value : property_scroll_marker_group) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Before -> ["before"]
+           | `After -> ["after"])) value : string)
+
+  and string_of_property_scroll_padding (value : property_scroll_padding) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Auto -> ["auto"]
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_scroll_padding_block (value : property_scroll_padding_block) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Auto -> ["auto"]
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_scroll_padding_block_end (value : property_scroll_padding_block_end) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_block_start (value : property_scroll_padding_block_start) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_bottom (value : property_scroll_padding_bottom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_inline (value : property_scroll_padding_inline) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Auto -> ["auto"]
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_scroll_padding_inline_end (value : property_scroll_padding_inline_end) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_inline_start (value : property_scroll_padding_inline_start) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_left (value : property_scroll_padding_left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_right (value : property_scroll_padding_right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_padding_top (value : property_scroll_padding_top) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_snap_align (value : property_scroll_snap_align) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `None -> ["none"]
+                | `Start -> ["start"]
+                | `End -> ["end"]
+                | `Center -> ["center"]) value)) value : string)
+
+  and string_of_property_scroll_snap_coordinate (value : property_scroll_snap_coordinate) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Position inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "position"
+                             (Obj.repr value)]) inner)])) value : string)
+
+  and string_of_property_scroll_snap_destination (value : property_scroll_snap_destination) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "position" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scroll_snap_points_x (value : property_scroll_snap_points_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Repeat inner ->
+               [("repeat(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_scroll_snap_points_y (value : property_scroll_snap_points_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Repeat inner ->
+               [("repeat(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_property_scroll_snap_type (value : property_scroll_snap_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `X -> ["x"]
+                | `Y -> ["y"]
+                | `Block -> ["block"]
+                | `Inline -> ["inline"]
+                | `Both -> ["both"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Mandatory -> ["mandatory"]
+                        | `Proximity -> ["proximity"]))
+                    @ []))) value : string)
+
+  and string_of_property_scroll_snap_type_x (value : property_scroll_snap_type_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Mandatory -> ["mandatory"]
+           | `Proximity -> ["proximity"])) value : string)
+
+  and string_of_property_scroll_snap_type_y (value : property_scroll_snap_type_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Mandatory -> ["mandatory"]
+           | `Proximity -> ["proximity"])) value : string)
+
+  and string_of_property_scroll_start (value : property_scroll_start) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Center -> ["center"]
+           | `Top -> ["top"]
+           | `Bottom -> ["bottom"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_start_block (value : property_scroll_start_block) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Center -> ["center"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_start_inline (value : property_scroll_start_inline) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Center -> ["center"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_start_target (value : property_scroll_start_target) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_scroll_start_target_block (value : property_scroll_start_target_block) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_scroll_start_target_inline (value : property_scroll_start_target_inline) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_scroll_start_target_x (value : property_scroll_start_target_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_scroll_start_target_y (value : property_scroll_start_target_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_scroll_start_x (value : property_scroll_start_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Center -> ["center"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_start_y (value : property_scroll_start_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Center -> ["center"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_scroll_timeline (value : property_scroll_timeline) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [String.concat ", "
+              (List.map
+                 (fun value ->
+                    String.concat " "
+                      (match value with
+                       | `None -> ["none"]
+                       | `Custom_ident inner -> [inner])) v0)]
+             @
+             ([String.concat ", "
+                 (List.map
+                    (fun value ->
+                       String.concat " "
+                         (match value with
+                          | `Block -> ["block"]
+                          | `Inline -> ["inline"]
+                          | `X -> ["x"]
+                          | `Y -> ["y"])) v1)]
+                @ []))) value : string)
+
+  and string_of_property_scroll_timeline_axis (value : property_scroll_timeline_axis) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Block -> ["block"]
+                      | `Inline -> ["inline"]
+                      | `X -> ["x"]
+                      | `Y -> ["y"])) value)]) value : string)
+
+  and string_of_property_scroll_timeline_name (value : property_scroll_timeline_name) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `None -> ["none"]
+                      | `Custom_ident inner -> [inner])) value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_3dlight_color (value : property_scrollbar_3dlight_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_arrow_color (value : property_scrollbar_arrow_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_base_color (value : property_scrollbar_base_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_color (value : property_scrollbar_color) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "color" (Obj.repr v0)] @
+                 ([to_string_from_registry_ast "color" (Obj.repr v1)] @ [])))
+       value : string)
+
+  and string_of_property_scrollbar_color_legacy (value : property_scrollbar_color_legacy) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_darkshadow_color (value : property_scrollbar_darkshadow_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_face_color (value : property_scrollbar_face_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_gutter (value : property_scrollbar_gutter) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `And inner ->
+               let (v0, v1) = inner in
+               ["stable"] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["both-edges"])
+                    @ []))) value : string)
+
+  and string_of_property_scrollbar_highlight_color (value : property_scrollbar_highlight_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_shadow_color (value : property_scrollbar_shadow_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_scrollbar_track_color (value : property_scrollbar_track_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_shape_image_threshold (value : property_shape_image_threshold) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_shape_margin (value : property_shape_margin) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_shape_outside (value : property_shape_outside) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "shape-box"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "basic-shape"
+                          (Obj.repr value)])
+                    @ [])
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_property_shape_rendering (value : property_shape_rendering) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `OptimizeSpeed -> ["optimizeSpeed"]
+           | `CrispEdges -> ["crispEdges"]
+           | `GeometricPrecision -> ["geometricPrecision"])) value : 
+    string)
+
+  and string_of_property_size (value : property_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               List.map
+                 (fun value ->
+                    to_string_from_registry_ast "extended-length"
+                      (Obj.repr value)) inner
+           | `Auto -> ["auto"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `A5 -> ["A5"]
+                | `A4 -> ["A4"]
+                | `A3 -> ["A3"]
+                | `B5 -> ["B5"]
+                | `B4 -> ["B4"]
+                | `JIS_B5 -> ["JIS-B5"]
+                | `JIS_B4 -> ["JIS-B4"]
+                | `Letter -> ["letter"]
+                | `Legal -> ["legal"]
+                | `Ledger -> ["ledger"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Portrait -> ["portrait"]
+                        | `Landscape -> ["landscape"]))
+                    @ []))) value : string)
+
+  and string_of_property_speak_as (value : property_speak_as) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Or inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["spell-out"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) -> ["digits"]) @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          (match value with
+                           | `Literal_punctuation ->
+                               ["literal-punctuation"]
+                           | `No_punctuation -> ["no-punctuation"]))
+                       @ [])))) value : string)
+
+  and string_of_property_src (value : property_src) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Static inner ->
+                          let (v0, v1) = inner in
+                          [to_string_from_registry_ast "url" (Obj.repr v0)]
+                            @
+                            ((match v1 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [("format(" ^
+                                      (String.concat " "
+                                         [String.concat ", "
+                                            (List.map
+                                               (fun value ->
+                                                  String.concat " "
+                                                    [quote_css_string value])
+                                               value)]))
+                                     ^ ")"])
+                               @ [])
+                      | `Local inner ->
+                          [("local(" ^
+                              (String.concat " "
+                                 [to_string_from_registry_ast "family-name"
+                                    (Obj.repr inner)]))
+                             ^ ")"])) value)]) value : string)
+
+  and string_of_property_stop_color (value : property_stop_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_stop_opacity (value : property_stop_opacity) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_stroke (value : property_stroke) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "paint" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_stroke_dasharray (value : property_stroke_dasharray) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Svg_length inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          (List.concat_map
+                             (fun value ->
+                                [to_string_from_registry_ast "svg-length"
+                                   (Obj.repr value)]) value)) inner)]))
+       value : string)
+
+  and string_of_property_stroke_dashoffset (value : property_stroke_dashoffset) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "svg-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_stroke_miterlimit (value : property_stroke_miterlimit) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "number-one-or-greater"
+             (Obj.repr value)]) value : string)
+
+  and string_of_property_stroke_opacity (value : property_stroke_opacity) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "alpha-value" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_stroke_width (value : property_stroke_width) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "svg-length" (Obj.repr value)])
+       value : string)
+
+  and string_of_property_syntax (value : property_syntax) =
+    ((fun value -> String.concat " " [quote_css_string value]) value : 
+    string)
+
+  and string_of_property_tab_size (value : property_tab_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_text_align_all (value : property_text_align_all) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `End -> ["end"]
+           | `Left -> ["left"]
+           | `Right -> ["right"]
+           | `Center -> ["center"]
+           | `Justify -> ["justify"]
+           | `Match_parent -> ["match-parent"])) value : string)
+
+  and string_of_property_text_anchor (value : property_text_anchor) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Start -> ["start"]
+           | `Middle -> ["middle"]
+           | `End -> ["end"])) value : string)
+
+  and string_of_property_text_autospace (value : property_text_autospace) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Ideograph_alpha -> ["ideograph-alpha"]
+           | `Ideograph_numeric -> ["ideograph-numeric"]
+           | `Ideograph_parenthesis -> ["ideograph-parenthesis"]
+           | `Ideograph_space -> ["ideograph-space"])) value : string)
+
+  and string_of_property_text_blink (value : property_text_blink) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Blink -> ["blink"]
+           | `Blink_anywhere -> ["blink-anywhere"])) value : string)
+
+  and string_of_property_text_box_edge (value : property_text_box_edge) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Leading -> ["leading"]
+           | `Text -> ["text"]
+           | `Cap -> ["cap"]
+           | `Ex -> ["ex"]
+           | `Alphabetic -> ["alphabetic"])) value : string)
+
+  and string_of_property_text_box_trim (value : property_text_box_trim) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Trim_start -> ["trim-start"]
+           | `Trim_end -> ["trim-end"]
+           | `Trim_both -> ["trim-both"])) value : string)
+
+  and string_of_property_text_combine_upright (value : property_text_combine_upright) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `All -> ["all"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               ["digits"] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [string_of_int value])
+                    @ []))) value : string)
+
+  and string_of_property_text_decoration (value : property_text_decoration) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast
+                   "property_text-decoration-color" (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast
+                      "property_text-decoration-style" (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "property_text-decoration-thickness"
+                         (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast
+                            "property_text-decoration-line"
+                            (Obj.repr value)])
+                      @ []))))) value : string)
+
+  and string_of_property_text_decoration_color (value : property_text_decoration_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_text_decoration_skip (value : property_text_decoration_skip) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["objects"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Spaces -> ["spaces"]
+                        | `Or inner ->
+                            let (v0, v1) = inner in
+                            (match v0 with
+                             | None -> []
+                             | ((Some (value))) ->
+                                 ["leading-spaces"])
+                              @
+                              ((match v1 with
+                                | None -> []
+                                | ((Some (value))) ->
+                                    ["trailing-spaces"])
+                                 @ [])))
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["edges"]) @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             ["box-decoration"])
+                          @ []))))) value : string)
+
+  and string_of_property_text_decoration_skip_box (value : property_text_decoration_skip_box) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `All -> ["all"])) value : 
+    string)
+
+  and string_of_property_text_decoration_skip_inset (value : property_text_decoration_skip_inset) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `None -> ["none"] | `Auto -> ["auto"])) value : 
+    string)
+
+  and string_of_property_text_decoration_skip_self (value : property_text_decoration_skip_self) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["objects"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Spaces -> ["spaces"]
+                        | `Or inner ->
+                            let (v0, v1) = inner in
+                            (match v0 with
+                             | None -> []
+                             | ((Some (value))) ->
+                                 ["leading-spaces"])
+                              @
+                              ((match v1 with
+                                | None -> []
+                                | ((Some (value))) ->
+                                    ["trailing-spaces"])
+                                 @ [])))
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["edges"]) @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             ["box-decoration"])
+                          @ []))))) value : string)
+
+  and string_of_property_text_decoration_skip_spaces (value : property_text_decoration_skip_spaces) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) -> ["objects"]) @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Spaces -> ["spaces"]
+                        | `Or inner ->
+                            let (v0, v1) = inner in
+                            (match v0 with
+                             | None -> []
+                             | ((Some (value))) ->
+                                 ["leading-spaces"])
+                              @
+                              ((match v1 with
+                                | None -> []
+                                | ((Some (value))) ->
+                                    ["trailing-spaces"])
+                                 @ [])))
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) -> ["edges"]) @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             ["box-decoration"])
+                          @ []))))) value : string)
+
+  and string_of_property_text_edge (value : property_text_edge) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Leading -> ["leading"]
+                | `Property_text_box_edge inner ->
+                    [to_string_from_registry_ast "property_text-box-edge"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_text_emphasis (value : property_text_emphasis) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_text-emphasis-style"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast
+                      "property_text-emphasis-color" (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_text_emphasis_color (value : property_text_emphasis_color) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "color" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_property_text_emphasis_position (value : property_text_emphasis_position) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with | `Over -> ["over"] | `Under -> ["under"]) @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Right -> ["right"]
+                    | `Left -> ["left"]))
+                @ []))) value : string)
+
+  and string_of_property_text_emphasis_style (value : property_text_emphasis_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `Filled -> ["filled"]
+                     | `Open -> ["open"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Dot -> ["dot"]
+                        | `Circle -> ["circle"]
+                        | `Double_circle -> ["double-circle"]
+                        | `Triangle -> ["triangle"]
+                        | `Sesame -> ["sesame"]))
+                    @ [])
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_property_text_indent (value : property_text_indent) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | `Extended_length inner ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr inner)]
+            | `Extended_percentage inner ->
+                [to_string_from_registry_ast "extended-percentage"
+                   (Obj.repr inner)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) -> ["hanging"]) @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) -> ["each-line"]) @
+                   [])))) value : string)
+
+  and string_of_property_text_justify_trim (value : property_text_justify_trim) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `All -> ["all"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_text_kashida (value : property_text_kashida) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Horizontal -> ["horizontal"]
+           | `Vertical -> ["vertical"]
+           | `Both -> ["both"])) value : string)
+
+  and string_of_property_text_kashida_space (value : property_text_kashida_space) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Pre -> ["pre"]
+           | `Post -> ["post"])) value : string)
+
+  and string_of_property_text_overflow (value : property_text_overflow) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Clip -> ["clip"]
+                | `Ellipsis -> ["ellipsis"]
+                | `String inner -> [quote_css_string inner]) value)) value : 
+    string)
+
+  and string_of_property_text_shadow (value : property_text_shadow) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Shadow_t inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "shadow-t"
+                             (Obj.repr value)]) inner)])) value : string)
+
+  and string_of_property_text_size_adjust (value : property_text_size_adjust) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Auto -> ["auto"]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_text_spacing_trim (value : property_text_spacing_trim) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Space_all -> ["space-all"]
+           | `Space_first -> ["space-first"]
+           | `Trim_start -> ["trim-start"])) value : string)
+
+  and string_of_property_text_underline_offset (value : property_text_underline_offset) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_text_wrap (value : property_text_wrap) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Wrap -> ["wrap"]
+           | `Nowrap -> ["nowrap"]
+           | `Balance -> ["balance"]
+           | `Stable -> ["stable"]
+           | `Pretty -> ["pretty"])) value : string)
+
+  and string_of_property_text_wrap_mode (value : property_text_wrap_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Wrap -> ["wrap"] | `Nowrap -> ["nowrap"]))
+       value : string)
+
+  and string_of_property_text_wrap_style (value : property_text_wrap_style) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Balance -> ["balance"]
+           | `Stable -> ["stable"]
+           | `Pretty -> ["pretty"])) value : string)
+
+  and string_of_property_timeline_scope (value : property_timeline_scope) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `None -> ["none"]
+                      | `Custom_ident inner -> [inner]
+                      | `Dashed_ident inner -> [inner])) value)]) value : 
+    string)
+
+  and string_of_property_top (value : property_top) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_property_transform (value : property_transform) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Transform_list inner ->
+               [to_string_from_registry_ast "transform-list"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_transform_origin (value : property_transform_origin) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               (match inner with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Top -> ["top"]
+                | `Bottom -> ["bottom"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | `Left -> ["left"]
+                | `Center -> ["center"]
+                | `Right -> ["right"]
+                | `Length_percentage inner ->
+                    [to_string_from_registry_ast "length-percentage"
+                       (Obj.repr inner)])
+                 @
+                 ((match v1 with
+                   | `Top -> ["top"]
+                   | `Center -> ["center"]
+                   | `Bottom -> ["bottom"]
+                   | `Length_percentage inner ->
+                       [to_string_from_registry_ast "length-percentage"
+                          (Obj.repr inner)])
+                    @
+                    ((match v2 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          [string_of_length value])
+                       @ []))
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               (let (v0, v1) = v0 in
+                (match v0 with
+                 | `Center -> ["center"]
+                 | `Left -> ["left"]
+                 | `Right -> ["right"]) @
+                  ((match v1 with
+                    | `Center -> ["center"]
+                    | `Top -> ["top"]
+                    | `Bottom -> ["bottom"]) @ []))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [string_of_length value])
+                    @ []))) value : string)
+
+  and string_of_property_transition (value : property_transition) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Single_transition inner ->
+                          [to_string_from_registry_ast "single-transition"
+                             (Obj.repr inner)]
+                      | `Single_transition_no_interp inner ->
+                          [to_string_from_registry_ast
+                             "single-transition-no-interp" (Obj.repr inner)]))
+                value)]) value : string)
+
+  and string_of_property_transition_behavior (value : property_transition_behavior) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   to_string_from_registry_ast "transition-behavior-value"
+                     (Obj.repr value)) value)]) value : string)
+
+  and string_of_property_transition_delay (value : property_transition_delay) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_transition_duration (value : property_transition_duration) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "extended-time"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_transition_property (value : property_transition_property) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Single_transition_property inner ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast
+                             "single-transition-property" (Obj.repr value)])
+                     inner)]
+           | `None -> ["none"])) value : string)
+
+  and string_of_property_transition_timing_function (value : property_transition_timing_function) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "timing-function"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_property_translate (value : property_translate) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "length-percentage"
+                  (Obj.repr v0)]
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       [to_string_from_registry_ast "length-percentage"
+                          (Obj.repr v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [string_of_length value])
+                            @ []))
+                    @ []))) value : string)
+
+  and string_of_property_unicode_range (value : property_unicode_range) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [failwith "Cannot serialize invalid CSS type <urange>"])
+                value)]) value : string)
+
+  and string_of_property_vector_effect (value : property_vector_effect) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Non_scaling_stroke -> ["non-scaling-stroke"])) value : 
+    string)
+
+  and string_of_property_vertical_align (value : property_vertical_align) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Baseline -> ["baseline"]
+           | `Sub -> ["sub"]
+           | `Super -> ["super"]
+           | `Text_top -> ["text-top"]
+           | `Text_bottom -> ["text-bottom"]
+           | `Middle -> ["middle"]
+           | `Top -> ["top"]
+           | `Bottom -> ["bottom"]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_view_timeline (value : property_view_timeline) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [String.concat ", "
+              (List.map
+                 (fun value ->
+                    String.concat " "
+                      (match value with
+                       | `None -> ["none"]
+                       | `Custom_ident inner -> [inner])) v0)]
+             @
+             ([String.concat ", "
+                 (List.map
+                    (fun value ->
+                       String.concat " "
+                         (match value with
+                          | `Block -> ["block"]
+                          | `Inline -> ["inline"]
+                          | `X -> ["x"]
+                          | `Y -> ["y"])) v1)]
+                @ []))) value : string)
+
+  and string_of_property_view_timeline_axis (value : property_view_timeline_axis) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `Block -> ["block"]
+                      | `Inline -> ["inline"]
+                      | `X -> ["x"]
+                      | `Y -> ["y"])) value)]) value : string)
+
+  and string_of_property_view_timeline_inset (value : property_view_timeline_inset) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Auto -> ["auto"]
+                | `Extended_length inner ->
+                    [to_string_from_registry_ast "extended-length"
+                       (Obj.repr inner)]
+                | `Extended_percentage inner ->
+                    [to_string_from_registry_ast "extended-percentage"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_property_view_timeline_name (value : property_view_timeline_name) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     (match value with
+                      | `None -> ["none"]
+                      | `Custom_ident inner -> [inner])) value)]) value : 
+    string)
+
+  and string_of_property_view_transition_name (value : property_view_transition_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Custom_ident inner -> [inner])) value : string)
+
+  and string_of_property_voice_balance (value : property_voice_balance) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Number inner -> [string_of_css_number inner]
+           | `Left -> ["left"]
+           | `Center -> ["center"]
+           | `Right -> ["right"]
+           | `Leftwards -> ["leftwards"]
+           | `Rightwards -> ["rightwards"])) value : string)
+
+  and string_of_property_voice_duration (value : property_voice_duration) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_time inner ->
+               [to_string_from_registry_ast "extended-time"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_voice_family (value : property_voice_family) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (List.concat_map
+                  (fun value ->
+                     let (v0, v1) = value in
+                     (match v0 with
+                      | `Family_name inner ->
+                          [to_string_from_registry_ast "family-name"
+                             (Obj.repr inner)]
+                      | `Generic_voice inner ->
+                          [to_string_from_registry_ast "generic-voice"
+                             (Obj.repr inner)])
+                       @ ([","] @ [])) v0)
+                 @
+                 ((match v1 with
+                   | `Family_name inner ->
+                       [to_string_from_registry_ast "family-name"
+                          (Obj.repr inner)]
+                   | `Generic_voice inner ->
+                       [to_string_from_registry_ast "generic-voice"
+                          (Obj.repr inner)])
+                    @ [])
+           | `Preserve -> ["preserve"])) value : string)
+
+  and string_of_property_voice_pitch (value : property_voice_pitch) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `And inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "extended-frequency"
+                  (Obj.repr v0)]
+                 @ (["absolute"] @ [])
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `X_low -> ["x-low"]
+                     | `Low -> ["low"]
+                     | `Medium -> ["medium"]
+                     | `High -> ["high"]
+                     | `X_high -> ["x-high"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Extended_frequency inner ->
+                            [to_string_from_registry_ast
+                               "extended-frequency" (Obj.repr inner)]
+                        | `Semitones inner ->
+                            [failwith
+                               "Cannot serialize invalid CSS type <semitones>"]
+                        | `Extended_percentage inner ->
+                            [to_string_from_registry_ast
+                               "extended-percentage" (Obj.repr inner)]))
+                    @ []))) value : string)
+
+  and string_of_property_voice_range (value : property_voice_range) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `And inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "extended-frequency"
+                  (Obj.repr v0)]
+                 @ (["absolute"] @ [])
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `X_low -> ["x-low"]
+                     | `Low -> ["low"]
+                     | `Medium -> ["medium"]
+                     | `High -> ["high"]
+                     | `X_high -> ["x-high"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `Extended_frequency inner ->
+                            [to_string_from_registry_ast
+                               "extended-frequency" (Obj.repr inner)]
+                        | `Semitones inner ->
+                            [failwith
+                               "Cannot serialize invalid CSS type <semitones>"]
+                        | `Extended_percentage inner ->
+                            [to_string_from_registry_ast
+                               "extended-percentage" (Obj.repr inner)]))
+                    @ []))) value : string)
+
+  and string_of_property_voice_rate (value : property_voice_rate) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Normal -> ["normal"]
+                 | `X_slow -> ["x-slow"]
+                 | `Slow -> ["slow"]
+                 | `Medium -> ["medium"]
+                 | `Fast -> ["fast"]
+                 | `X_fast -> ["x-fast"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-percentage"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_property_voice_stress (value : property_voice_stress) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Strong -> ["strong"]
+           | `Moderate -> ["moderate"]
+           | `None -> ["none"]
+           | `Reduced -> ["reduced"])) value : string)
+
+  and string_of_property_voice_volume (value : property_voice_volume) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Silent -> ["silent"]
+           | `Or inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    (match value with
+                     | `X_soft -> ["x-soft"]
+                     | `Soft -> ["soft"]
+                     | `Medium -> ["medium"]
+                     | `Loud -> ["loud"]
+                     | `X_loud -> ["x-loud"]))
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [failwith
+                          "Cannot serialize invalid CSS type <decibel>"])
+                    @ []))) value : string)
+
+  and string_of_property_white_space_collapse (value : property_white_space_collapse) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Collapse -> ["collapse"]
+           | `Preserve -> ["preserve"]
+           | `Preserve_breaks -> ["preserve-breaks"]
+           | `Preserve_spaces -> ["preserve-spaces"]
+           | `Break_spaces -> ["break-spaces"])) value : string)
+
+  and string_of_property_widows (value : property_widows) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_property_word_space_transform (value : property_word_space_transform) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Auto -> ["auto"]
+           | `Ideograph_alpha -> ["ideograph-alpha"]
+           | `Ideograph_numeric -> ["ideograph-numeric"])) value : 
+    string)
+
+  and string_of_property_word_spacing (value : property_word_spacing) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_x (value : property_x) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_y (value : property_y) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_property_z_index (value : property_z_index) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Integer inner -> [string_of_int inner]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_property_zoom (value : property_zoom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Reset -> ["reset"]
+           | `Number inner -> [string_of_css_number inner]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_function_blur (value : function_blur) =
+    ((fun value ->
+        String.concat " "
+          [("blur(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "extended-length"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_brightness (value : function_brightness) =
+    ((fun value ->
+        String.concat " "
+          [("brightness(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_circle (value : function_circle) =
+    ((fun value ->
+        String.concat " "
+          [("circle(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "shape-radius"
+                          (Obj.repr value)])
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["at"] @
+                            ([to_string_from_registry_ast "position"
+                                (Obj.repr v1)]
+                               @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_clamp (value : function_clamp) =
+    ((fun value ->
+        String.concat " "
+          [("clamp(" ^
+              (String.concat " "
+                 [String.concat ", "
+                    (List.map
+                       (fun value ->
+                          String.concat " "
+                            [to_string_from_registry_ast "calc-sum"
+                               (Obj.repr value)]) value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_contrast (value : function_contrast) =
+    ((fun value ->
+        String.concat " "
+          [("contrast(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_counter (value : function_counter) =
+    ((fun value ->
+        String.concat " "
+          [("counter(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  [to_string_from_registry_ast "counter-name" (Obj.repr v0)]
+                    @
+                    ([","] @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [to_string_from_registry_ast "counter-style"
+                                (Obj.repr value)])
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_counters (value : function_counters) =
+    ((fun value ->
+        String.concat " "
+          [("counters(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  [v0] @
+                    ([","] @
+                       ([quote_css_string v2] @
+                          ([","] @
+                             ((match v4 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "counter-style" (Obj.repr value)])
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_drop_shadow (value : function_drop_shadow) =
+    ((fun value ->
+        String.concat " "
+          [("drop-shadow(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3) = value in
+                  [to_string_from_registry_ast "extended-length"
+                     (Obj.repr v0)]
+                    @
+                    ([to_string_from_registry_ast "extended-length"
+                        (Obj.repr v1)]
+                       @
+                       ([to_string_from_registry_ast "extended-length"
+                           (Obj.repr v2)]
+                          @
+                          ((match v3 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast "color"
+                                   (Obj.repr value)])
+                             @ []))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_ellipse (value : function_ellipse) =
+    ((fun value ->
+        String.concat " "
+          [("ellipse(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       List.concat_map
+                         (fun value ->
+                            [to_string_from_registry_ast "shape-radius"
+                               (Obj.repr value)]) value)
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["at"] @
+                            ([to_string_from_registry_ast "position"
+                                (Obj.repr v1)]
+                               @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_env (value : function_env) =
+    ((fun value ->
+        String.concat " "
+          [("env(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  [v0] @
+                    ([","] @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             [failwith
+                                "Cannot serialize invalid CSS type <declaration-value>"])
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_fit_content (value : function_fit_content) =
+    ((fun value ->
+        String.concat " "
+          [("fit-content(" ^
+              (String.concat " "
+                 (match value with
+                  | `Extended_length inner ->
+                      [to_string_from_registry_ast "extended-length"
+                         (Obj.repr inner)]
+                  | `Extended_percentage inner ->
+                      [to_string_from_registry_ast "extended-percentage"
+                         (Obj.repr inner)])))
+             ^ ")"]) value : string)
+
+  and string_of_function_grayscale (value : function_grayscale) =
+    ((fun value ->
+        String.concat " "
+          [("grayscale(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_hue_rotate (value : function_hue_rotate) =
+    ((fun value ->
+        String.concat " "
+          [("hue-rotate(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "extended-angle"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_inset (value : function_inset) =
+    ((fun value ->
+        String.concat " "
+          [("inset(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (List.concat_map
+                     (fun value ->
+                        match value with
+                        | `Extended_length inner ->
+                            [to_string_from_registry_ast "extended-length"
+                               (Obj.repr inner)]
+                        | `Extended_percentage inner ->
+                            [to_string_from_registry_ast
+                               "extended-percentage" (Obj.repr inner)]) v0)
+                    @
+                    ((match v1 with
+                      | None -> []
+                      | ((Some (value))) ->
+                          let (v0, v1) = value in
+                          ["round"] @
+                            ([to_string_from_registry_ast
+                                "property_border-radius" (Obj.repr v1)]
+                               @ []))
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_invert (value : function_invert) =
+    ((fun value ->
+        String.concat " "
+          [("invert(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_leader (value : function_leader) =
+    ((fun value ->
+        String.concat " "
+          [("leader(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "leader-type"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_minmax (value : function_minmax) =
+    ((fun value ->
+        String.concat " "
+          [("minmax(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  (match v0 with
+                   | `Extended_length inner ->
+                       [to_string_from_registry_ast "extended-length"
+                          (Obj.repr inner)]
+                   | `Extended_percentage inner ->
+                       [to_string_from_registry_ast "extended-percentage"
+                          (Obj.repr inner)]
+                   | `Min_content -> ["min-content"]
+                   | `Max_content -> ["max-content"]
+                   | `Auto -> ["auto"]) @
+                    ([","] @
+                       ((match v2 with
+                         | `Extended_length inner ->
+                             [to_string_from_registry_ast "extended-length"
+                                (Obj.repr inner)]
+                         | `Extended_percentage inner ->
+                             [to_string_from_registry_ast
+                                "extended-percentage" (Obj.repr inner)]
+                         | `Flex_value inner ->
+                             [string_of_flex_value inner]
+                         | `Min_content -> ["min-content"]
+                         | `Max_content -> ["max-content"]
+                         | `Auto -> ["auto"]) @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_function_opacity (value : function_opacity) =
+    ((fun value ->
+        String.concat " "
+          [("opacity(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_path (value : function_path) =
+    ((fun value ->
+        String.concat " "
+          [("path(" ^ (String.concat " " [quote_css_string value])) ^ ")"])
+       value : string)
+
+  and string_of_function_polygon (value : function_polygon) =
+    ((fun value ->
+        String.concat " "
+          [("polygon(" ^
+              (String.concat " "
+                 (let (v0, v1) = value in
+                  (match v0 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       [to_string_from_registry_ast "fill-rule"
+                          (Obj.repr v0)]
+                         @ ([","] @ []))
+                    @
+                    ([String.concat ", "
+                        (List.map
+                           (fun value ->
+                              String.concat " "
+                                (let (v0, v1) = value in
+                                 [to_string_from_registry_ast
+                                    "length-percentage" (Obj.repr v0)]
+                                   @
+                                   ([to_string_from_registry_ast
+                                       "length-percentage" (Obj.repr v1)]
+                                      @ []))) v1)]
+                       @ []))))
+             ^ ")"]) value : string)
+
+  and string_of_function_saturate (value : function_saturate) =
+    ((fun value ->
+        String.concat " "
+          [("saturate(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_sepia (value : function_sepia) =
+    ((fun value ->
+        String.concat " "
+          [("sepia(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "number-percentage"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_function_target_counter (value : function_target_counter) =
+    ((fun value ->
+        String.concat " "
+          [("target-counter(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4) = value in
+                  (match v0 with
+                   | `String inner -> [quote_css_string inner]
+                   | `Url inner ->
+                       [to_string_from_registry_ast "url" (Obj.repr inner)])
+                    @
+                    ([","] @
+                       ([v2] @
+                          ([","] @
+                             ((match v4 with
+                               | None -> []
+                               | ((Some (value))) ->
+                                   [to_string_from_registry_ast
+                                      "counter-style" (Obj.repr value)])
+                                @ [])))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_target_counters (value : function_target_counters) =
+    ((fun value ->
+        String.concat " "
+          [("target-counters(" ^
+              (String.concat " "
+                 (let (v0, v1, v2, v3, v4, v5, v6) = value in
+                  (match v0 with
+                   | `String inner -> [quote_css_string inner]
+                   | `Url inner ->
+                       [to_string_from_registry_ast "url" (Obj.repr inner)])
+                    @
+                    ([","] @
+                       ([v2] @
+                          ([","] @
+                             ([quote_css_string v4] @
+                                ([","] @
+                                   ((match v6 with
+                                     | None -> []
+                                     | ((Some (value)))
+                                         ->
+                                         [to_string_from_registry_ast
+                                            "counter-style"
+                                            (Obj.repr value)])
+                                      @ [])))))))))
+             ^ ")"]) value : string)
+
+  and string_of_function_target_text (value : function_target_text) =
+    ((fun value ->
+        String.concat " "
+          [("target-text(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  (match v0 with
+                   | `String inner -> [quote_css_string inner]
+                   | `Url inner ->
+                       [to_string_from_registry_ast "url" (Obj.repr inner)])
+                    @
+                    ([","] @
+                       ((match v2 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             (match value with
+                              | `Content -> ["content"]
+                              | `Before -> ["before"]
+                              | `After -> ["after"]
+                              | `First_letter -> ["first-letter"]))
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_angular_color_hint (value : angular_color_hint) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_angle inner ->
+               [to_string_from_registry_ast "extended-angle"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_angular_color_stop (value : angular_color_stop) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "color" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "color-stop-angle"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_angular_color_stop_list (value : angular_color_stop_list) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           [String.concat ", "
+              (List.map
+                 (fun value ->
+                    String.concat " "
+                      (let (v0, v1) = value in
+                       [to_string_from_registry_ast "angular-color-stop"
+                          (Obj.repr v0)]
+                         @
+                         ((match v1 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               let (v0, v1) = value in
+                               [","] @
+                                 ([to_string_from_registry_ast
+                                     "angular-color-hint" (Obj.repr v1)]
+                                    @ []))
+                            @ []))) v0)]
+             @
+             ([","] @
+                ([to_string_from_registry_ast "angular-color-stop"
+                    (Obj.repr v2)]
+                   @ [])))) value : string)
+
+  and string_of_animateable_feature (value : animateable_feature) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Scroll_position -> ["scroll-position"]
+           | `Contents -> ["contents"]
+           | `Custom_ident inner -> [inner])) value : string)
+
+  and string_of_attr_fallback (value : attr_fallback) =
+    ((fun value ->
+        String.concat " "
+          [failwith "Cannot serialize invalid CSS type <any-value>"]) value : 
+    string)
+
+  and string_of_attr_matcher (value : attr_matcher) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Tilde inner -> ["~"]
+                 | `Vbar inner -> ["|"]
+                 | `Caret inner -> ["^"]
+                 | `Dollar inner -> ["$"]
+                 | `Asterisk inner -> ["*"]))
+             @ (["="] @ []))) value : string)
+
+  and string_of_attr_name (value : attr_name) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                let (v0, v1) = value in
+                (match v0 with
+                 | None -> []
+                 | ((Some (value))) -> [value]) @
+                  (["|"] @ []))
+             @ ([v1] @ []))) value : string)
+
+  and string_of_attr_type (value : attr_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Raw_string -> ["raw-string"]
+           | `Attr_unit inner ->
+               [to_string_from_registry_ast "attr-unit" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_attr_unit (value : attr_unit) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Percent -> ["%"]
+           | `Em -> ["em"]
+           | `Ex -> ["ex"]
+           | `Ch -> ["ch"]
+           | `Rem -> ["rem"]
+           | `Vw -> ["vw"]
+           | `Vh -> ["vh"]
+           | `Vmin -> ["vmin"]
+           | `Vmax -> ["vmax"]
+           | `Cm -> ["cm"]
+           | `Mm -> ["mm"]
+           | `In -> ["in"]
+           | `Px -> ["px"]
+           | `Pt -> ["pt"]
+           | `Pc -> ["pc"]
+           | `Deg -> ["deg"]
+           | `Grad -> ["grad"]
+           | `Rad -> ["rad"]
+           | `Turn -> ["turn"]
+           | `Ms -> ["ms"]
+           | `S -> ["s"]
+           | `Hz -> ["Hz"]
+           | `KHz -> ["kHz"])) value : string)
+
+  and string_of_attribute_selector (value : attribute_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               ["["] @
+                 ([to_string_from_registry_ast "wq-name" (Obj.repr v1)] @
+                    (["]"] @ []))
+           | `Static_1 inner ->
+               let (v0, v1, v2, v3, v4, v5) = inner in
+               ["["] @
+                 ([to_string_from_registry_ast "wq-name" (Obj.repr v1)] @
+                    ([to_string_from_registry_ast "attr-matcher"
+                        (Obj.repr v2)]
+                       @
+                       ((match v3 with
+                         | `String_token inner -> [quote_css_string inner]
+                         | `Ident_token inner -> [inner]) @
+                          ((match v4 with
+                            | None -> []
+                            | ((Some (value))) ->
+                                [to_string_from_registry_ast
+                                   "attr-modifier" (Obj.repr value)])
+                             @ (["]"] @ []))))))) value : string)
+
+  and string_of_bg_layer (value : bg_layer) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4, v5) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "bg-image" (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   [to_string_from_registry_ast "bg-position" (Obj.repr v0)]
+                     @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           let (v0, v1) = value in
+                           ["/"] @
+                             ([to_string_from_registry_ast "bg-size"
+                                 (Obj.repr v1)]
+                                @ []))
+                        @ []))
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "repeat-style"
+                         (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast "attachment"
+                            (Obj.repr value)])
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast "box"
+                               (Obj.repr value)])
+                         @
+                         ((match v5 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "box"
+                                  (Obj.repr value)])
+                            @ []))))))) value : string)
+
+  and string_of_border_radius (value : border_radius) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 match value with
+                 | `Extended_length inner ->
+                     [to_string_from_registry_ast "extended-length"
+                        (Obj.repr inner)]
+                 | `Extended_percentage inner ->
+                     [to_string_from_registry_ast "extended-percentage"
+                        (Obj.repr inner)]) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   ["/"] @
+                     ((List.concat_map
+                         (fun value ->
+                            match value with
+                            | `Extended_length inner ->
+                                [to_string_from_registry_ast
+                                   "extended-length" (Obj.repr inner)]
+                            | `Extended_percentage inner ->
+                                [to_string_from_registry_ast
+                                   "extended-percentage" (Obj.repr inner)])
+                         v1)
+                        @ []))
+                @ []))) value : string)
+
+  and string_of_bottom (value : bottom) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_cf_final_image (value : cf_final_image) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]
+           | `Color inner ->
+               [to_string_from_registry_ast "color" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_cf_mixing_image (value : cf_mixing_image) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "extended-percentage"
+                   (Obj.repr value)])
+             @ ([to_string_from_registry_ast "image" (Obj.repr v1)] @ [])))
+       value : string)
+
+  and string_of_class_selector (value : class_selector) =
+    ((fun value ->
+        String.concat " " (let (v0, v1) = value in ["."] @ ([v1] @ [])))
+       value : string)
+
+  and string_of_clip_source (value : clip_source) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "url" (Obj.repr value)]) value : 
+    string)
+
+  and string_of_color_stop (value : color_stop) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Color_stop_length inner ->
+               [to_string_from_registry_ast "color-stop-length"
+                  (Obj.repr inner)]
+           | `Color_stop_angle inner ->
+               [to_string_from_registry_ast "color-stop-angle"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_color_stop_angle (value : color_stop_angle) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "extended-angle"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_color_stop_length (value : color_stop_length) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_complex_selector (value : complex_selector) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "compound-selector" (Obj.repr v0)]
+             @
+             ((List.concat_map
+                 (fun value ->
+                    let (v0, v1) = value in
+                    (match v0 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast "combinator"
+                            (Obj.repr value)])
+                      @
+                      ([to_string_from_registry_ast "compound-selector"
+                          (Obj.repr v1)]
+                         @ [])) v1)
+                @ []))) value : string)
+
+  and string_of_complex_selector_list (value : complex_selector_list) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "complex-selector"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_compound_selector (value : compound_selector) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "type-selector"
+                   (Obj.repr value)])
+             @
+             ((List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "subclass-selector"
+                       (Obj.repr value)]) v1)
+                @
+                ((List.concat_map
+                    (fun value ->
+                       let (v0, v1) = value in
+                       [to_string_from_registry_ast
+                          "pseudo-element-selector" (Obj.repr v0)]
+                         @
+                         ((List.concat_map
+                             (fun value ->
+                                [to_string_from_registry_ast
+                                   "pseudo-class-selector" (Obj.repr value)])
+                             v1)
+                            @ [])) v2)
+                   @ [])))) value : string)
+
+  and string_of_compound_selector_list (value : compound_selector_list) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "compound-selector"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_container_condition_list (value : container_condition_list) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   to_string_from_registry_ast "container-condition"
+                     (Obj.repr value)) value)]) value : string)
+
+  and string_of_counter_name (value : counter_name) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_declaration (value : declaration) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           [v0] @
+             ([":"] @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [failwith
+                         "Cannot serialize invalid CSS type <declaration-value>"])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         let (v0, v1) = value in
+                         ["!"] @ (["important"] @ []))
+                      @ []))))) value : string)
+
+  and string_of_declaration_list (value : declaration_list) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 let (v0, v1) = value in
+                 (match v0 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "declaration"
+                         (Obj.repr value)])
+                   @ ([";"] @ [])) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "declaration"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_display_listitem (value : display_listitem) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "display-outside"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Flow -> ["flow"]
+                    | `Flow_root -> ["flow-root"]))
+                @ (["list-item"] @ [])))) value : string)
+
+  and string_of_explicit_track_list (value : explicit_track_list) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (List.concat_map
+              (fun value ->
+                 let (v0, v1) = value in
+                 (match v0 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "line-names"
+                         (Obj.repr value)])
+                   @
+                   ([to_string_from_registry_ast "track-size" (Obj.repr v1)]
+                      @ [])) v0)
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "line-names"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_extended_angle (value : extended_angle) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Angle inner -> [string_of_angle inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_extended_frequency (value : extended_frequency) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Frequency inner -> [string_of_frequency inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_extended_length (value : extended_length) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Length inner -> [string_of_length inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_extended_percentage (value : extended_percentage) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Percentage inner -> [(string_of_css_number inner) ^ "%"]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_extended_time (value : extended_time) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Time inner -> [string_of_time inner]
+           | `Function_calc inner ->
+               [to_string_from_registry_ast "calc()" (Obj.repr inner)]
+           | `Interpolation inner -> [string_of_interpolation inner]
+           | `Function_min inner ->
+               [to_string_from_registry_ast "min()" (Obj.repr inner)]
+           | `Function_max inner ->
+               [to_string_from_registry_ast "max()" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_feature_tag_value (value : feature_tag_value) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [quote_css_string v0] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Integer inner -> [string_of_int inner]
+                    | `On -> ["on"]
+                    | `Off -> ["off"]))
+                @ []))) value : string)
+
+  and string_of_feature_value_block (value : feature_value_block) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           [to_string_from_registry_ast "feature-type" (Obj.repr v0)] @
+             (["{"] @
+                ([to_string_from_registry_ast
+                    "feature-value-declaration-list" (Obj.repr v2)]
+                   @ (["}"] @ []))))) value : string)
+
+  and string_of_feature_value_block_list (value : feature_value_block_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "feature-value-block"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_feature_value_declaration (value : feature_value_declaration) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           [v0] @
+             ([":"] @
+                ((List.concat_map (fun value -> [string_of_int value]) v2)
+                   @ ([";"] @ []))))) value : string)
+
+  and string_of_feature_value_declaration_list (value : feature_value_declaration_list) =
+    ((fun value ->
+        String.concat " "
+          [to_string_from_registry_ast "feature-value-declaration"
+             (Obj.repr value)]) value : string)
+
+  and string_of_filter_function_list (value : filter_function_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Filter_function inner ->
+                    [to_string_from_registry_ast "filter-function"
+                       (Obj.repr inner)]
+                | `Url inner ->
+                    [to_string_from_registry_ast "url" (Obj.repr inner)])
+             value)) value : string)
+
+  and string_of_final_bg_layer (value : final_bg_layer) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4, v5, v6) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "property_background-color"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "bg-image" (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      let (v0, v1) = value in
+                      [to_string_from_registry_ast "bg-position"
+                         (Obj.repr v0)]
+                        @
+                        ((match v1 with
+                          | None -> []
+                          | ((Some (value))) ->
+                              let (v0, v1) = value in
+                              ["/"] @
+                                ([to_string_from_registry_ast "bg-size"
+                                    (Obj.repr v1)]
+                                   @ []))
+                           @ []))
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast "repeat-style"
+                            (Obj.repr value)])
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast "attachment"
+                               (Obj.repr value)])
+                         @
+                         ((match v5 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast "box"
+                                  (Obj.repr value)])
+                            @
+                            ((match v6 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [to_string_from_registry_ast "box"
+                                     (Obj.repr value)])
+                               @ [])))))))) value : string)
+
+  and string_of_font_stretch_absolute (value : font_stretch_absolute) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Ultra_condensed -> ["ultra-condensed"]
+           | `Extra_condensed -> ["extra-condensed"]
+           | `Condensed -> ["condensed"]
+           | `Semi_condensed -> ["semi-condensed"]
+           | `Semi_expanded -> ["semi-expanded"]
+           | `Expanded -> ["expanded"]
+           | `Extra_expanded -> ["extra-expanded"]
+           | `Ultra_expanded -> ["ultra-expanded"]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_general_enclosed (value : general_enclosed) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1, v2) = inner in
+               [failwith
+                  "Cannot serialize invalid CSS type <function-token>"]
+                 @
+                 ([failwith "Cannot serialize invalid CSS type <any-value>"]
+                    @ ([")"] @ []))
+           | `Static_1 inner ->
+               let (v0, v1, v2, v3) = inner in
+               ["("] @
+                 ([v1] @
+                    ([failwith
+                        "Cannot serialize invalid CSS type <any-value>"]
+                       @ ([")"] @ []))))) value : string)
+
+  and string_of_generic_voice (value : generic_voice) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "age" (Obj.repr value)])
+             @
+             ([to_string_from_registry_ast "gender" (Obj.repr v1)] @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [string_of_int value])
+                   @ [])))) value : string)
+
+  and string_of_hue_interpolation_method (value : hue_interpolation_method) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Shorter -> ["shorter"]
+            | `Longer -> ["longer"]
+            | `Increasing -> ["increasing"]
+            | `Decreasing -> ["decreasing"]) @ (["hue"] @ []))) value : 
+    string)
+
+  and string_of_id_selector (value : id_selector) =
+    ((fun value ->
+        String.concat " "
+          [failwith "Cannot serialize invalid CSS type <hash-token>"])
+       value : string)
+
+  and string_of_image_set_option (value : image_set_option) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Image inner ->
+                [to_string_from_registry_ast "image" (Obj.repr inner)]
+            | `String inner -> [quote_css_string inner]) @
+             ([string_of_resolution v1] @ []))) value : string)
+
+  and string_of_image_src (value : image_src) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Url inner ->
+               [to_string_from_registry_ast "url" (Obj.repr inner)]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_inflexible_breadth (value : inflexible_breadth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Min_content -> ["min-content"]
+           | `Max_content -> ["max-content"]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_keyframe_block (value : keyframe_block) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           [String.concat ", "
+              (List.map
+                 (fun value ->
+                    String.concat " "
+                      [to_string_from_registry_ast "keyframe-selector"
+                         (Obj.repr value)]) v0)]
+             @
+             (["{"] @
+                ([to_string_from_registry_ast "declaration-list"
+                    (Obj.repr v2)]
+                   @ (["}"] @ []))))) value : string)
+
+  and string_of_keyframe_block_list (value : keyframe_block_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                [to_string_from_registry_ast "keyframe-block"
+                   (Obj.repr value)]) value)) value : string)
+
+  and string_of_keyframe_selector (value : keyframe_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `From -> ["from"]
+           | `To -> ["to"]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_leader_type (value : leader_type) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Dotted -> ["dotted"]
+           | `Solid -> ["solid"]
+           | `Space -> ["space"]
+           | `String inner -> [quote_css_string inner])) value : string)
+
+  and string_of_left (value : left) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_line_name_list (value : line_name_list) =
+    ((fun value ->
+        String.concat " "
+          (List.concat_map
+             (fun value ->
+                match value with
+                | `Line_names inner ->
+                    [to_string_from_registry_ast "line-names"
+                       (Obj.repr inner)]
+                | `Name_repeat inner ->
+                    [to_string_from_registry_ast "name-repeat"
+                       (Obj.repr inner)]) value)) value : string)
+
+  and string_of_linear_color_hint (value : linear_color_hint) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_linear_color_stop (value : linear_color_stop) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [to_string_from_registry_ast "color" (Obj.repr v0)] @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "length-percentage"
+                      (Obj.repr value)])
+                @ []))) value : string)
+
+  and string_of_mask_image (value : mask_image) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "mask-reference"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_mask_layer (value : mask_layer) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4, v5, v6) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "mask-reference"
+                   (Obj.repr value)])
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   let (v0, v1) = value in
+                   [to_string_from_registry_ast "position" (Obj.repr v0)] @
+                     ((match v1 with
+                       | None -> []
+                       | ((Some (value))) ->
+                           let (v0, v1) = value in
+                           ["/"] @
+                             ([to_string_from_registry_ast "bg-size"
+                                 (Obj.repr v1)]
+                                @ []))
+                        @ []))
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast "repeat-style"
+                         (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast "geometry-box"
+                            (Obj.repr value)])
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            (match value with
+                             | `Geometry_box inner ->
+                                 [to_string_from_registry_ast
+                                    "geometry-box" (Obj.repr inner)]
+                             | `No_clip -> ["no-clip"]))
+                         @
+                         ((match v5 with
+                           | None -> []
+                           | ((Some (value))) ->
+                               [to_string_from_registry_ast
+                                  "compositing-operator" (Obj.repr value)])
+                            @
+                            ((match v6 with
+                              | None -> []
+                              | ((Some (value))) ->
+                                  [to_string_from_registry_ast
+                                     "masking-mode" (Obj.repr value)])
+                               @ [])))))))) value : string)
+
+  and string_of_mask_position (value : mask_position) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Extended_length inner ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr inner)]
+            | `Extended_percentage inner ->
+                [to_string_from_registry_ast "extended-percentage"
+                   (Obj.repr inner)]
+            | `Left -> ["left"]
+            | `Center -> ["center"]
+            | `Right -> ["right"]) @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Extended_length inner ->
+                        [to_string_from_registry_ast "extended-length"
+                           (Obj.repr inner)]
+                    | `Extended_percentage inner ->
+                        [to_string_from_registry_ast "extended-percentage"
+                           (Obj.repr inner)]
+                    | `Top -> ["top"]
+                    | `Center -> ["center"]
+                    | `Bottom -> ["bottom"]))
+                @ []))) value : string)
+
+  and string_of_name_repeat (value : name_repeat) =
+    ((fun value ->
+        String.concat " "
+          [("repeat(" ^
+              (String.concat " "
+                 (let (v0, v1, v2) = value in
+                  (match v0 with
+                   | `Positive_integer inner ->
+                       [to_string_from_registry_ast "positive-integer"
+                          (Obj.repr inner)]
+                   | `Auto_fill -> ["auto-fill"]) @
+                    ([","] @
+                       ((List.concat_map
+                           (fun value ->
+                              [to_string_from_registry_ast "line-names"
+                                 (Obj.repr value)]) v2)
+                          @ [])))))
+             ^ ")"]) value : string)
+
+  and string_of_namespace_prefix (value : namespace_prefix) =
+    ((fun value -> String.concat " " [value]) value : string)
+
+  and string_of_ns_prefix (value : ns_prefix) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Ident_token inner -> [inner]
+                 | `Asterisk inner -> ["*"]))
+             @ (["|"] @ []))) value : string)
+
+  and string_of_nth (value : nth) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `An_plus_b inner ->
+               [failwith "Cannot serialize invalid CSS type <an-plus-b>"]
+           | `Even -> ["even"]
+           | `Odd -> ["odd"])) value : string)
+
+  and string_of_number_one_or_greater (value : number_one_or_greater) =
+    ((fun value -> String.concat " " [string_of_css_number value]) value : 
+    string)
+
+  and string_of_number_zero_one (value : number_zero_one) =
+    ((fun value -> String.concat " " [string_of_css_number value]) value : 
+    string)
+
+  and string_of_one_bg_size (value : one_bg_size) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Extended_length inner ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr inner)]
+            | `Extended_percentage inner ->
+                [to_string_from_registry_ast "extended-percentage"
+                   (Obj.repr inner)]
+            | `Auto -> ["auto"]) @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   (match value with
+                    | `Extended_length inner ->
+                        [to_string_from_registry_ast "extended-length"
+                           (Obj.repr inner)]
+                    | `Extended_percentage inner ->
+                        [to_string_from_registry_ast "extended-percentage"
+                           (Obj.repr inner)]
+                    | `Auto -> ["auto"]))
+                @ []))) value : string)
+
+  and string_of_page_body (value : page_body) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "declaration"
+                       (Obj.repr value)])
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       let (v0, v1) = value in
+                       [";"] @
+                         ([to_string_from_registry_ast "page-body"
+                             (Obj.repr v1)]
+                            @ []))
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "page-margin-box" (Obj.repr v0)]
+                 @
+                 ([to_string_from_registry_ast "page-body" (Obj.repr v1)] @
+                    []))) value : string)
+
+  and string_of_page_margin_box (value : page_margin_box) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3) = value in
+           [to_string_from_registry_ast "page-margin-box-type"
+              (Obj.repr v0)]
+             @
+             (["{"] @
+                ([to_string_from_registry_ast "declaration-list"
+                    (Obj.repr v2)]
+                   @ (["}"] @ []))))) value : string)
+
+  and string_of_page_selector (value : page_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Pseudo_page inner ->
+               List.concat_map
+                 (fun value ->
+                    [to_string_from_registry_ast "pseudo-page"
+                       (Obj.repr value)]) inner
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [v0] @
+                 ((List.concat_map
+                     (fun value ->
+                        [to_string_from_registry_ast "pseudo-page"
+                           (Obj.repr value)]) v1)
+                    @ []))) value : string)
+
+  and string_of_page_selector_list (value : page_selector_list) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | None -> []
+           | ((Some (value))) ->
+               [String.concat ", "
+                  (List.map
+                     (fun value ->
+                        String.concat " "
+                          [to_string_from_registry_ast "page-selector"
+                             (Obj.repr value)]) value)])) value : string)
+
+  and string_of_paint (value : paint) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `None -> ["none"]
+           | `Color inner ->
+               [to_string_from_registry_ast "color" (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "url" (Obj.repr v0)] @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       (match value with
+                        | `None -> ["none"]
+                        | `Color inner ->
+                            [to_string_from_registry_ast "color"
+                               (Obj.repr inner)]))
+                    @ [])
+           | `Context_fill -> ["context-fill"]
+           | `Context_stroke -> ["context-stroke"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_positive_integer (value : positive_integer) =
+    ((fun value -> String.concat " " [string_of_int value]) value : 
+    string)
+
+  and string_of_pseudo_class_selector (value : pseudo_class_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner -> let (v0, v1) = inner in [":"] @ ([v1] @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2, v3) = inner in
+               [":"] @
+                 ([failwith
+                     "Cannot serialize invalid CSS type <function-token>"]
+                    @
+                    ([failwith
+                        "Cannot serialize invalid CSS type <any-value>"]
+                       @ ([")"] @ []))))) value : string)
+
+  and string_of_pseudo_element_selector (value : pseudo_element_selector) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [":"] @
+             ([to_string_from_registry_ast "pseudo-class-selector"
+                 (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_pseudo_page (value : pseudo_page) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           [":"] @
+             ((match v1 with
+               | `Left -> ["left"]
+               | `Right -> ["right"]
+               | `First -> ["first"]
+               | `Blank -> ["blank"]) @ []))) value : string)
+
+  and string_of_radial_size (value : radial_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Closest_side -> ["closest-side"]
+           | `Farthest_side -> ["farthest-side"]
+           | `Closest_corner -> ["closest-corner"]
+           | `Farthest_corner -> ["farthest-corner"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Xor inner ->
+               List.concat_map
+                 (fun value ->
+                    match value with
+                    | `Extended_length inner ->
+                        [to_string_from_registry_ast "extended-length"
+                           (Obj.repr inner)]
+                    | `Extended_percentage inner ->
+                        [to_string_from_registry_ast "extended-percentage"
+                           (Obj.repr inner)]) inner)) value : string)
+
+  and string_of_ray_size (value : ray_size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Closest_side -> ["closest-side"]
+           | `Farthest_side -> ["farthest-side"]
+           | `Closest_corner -> ["closest-corner"]
+           | `Farthest_corner -> ["farthest-corner"]
+           | `Sides -> ["sides"])) value : string)
+
+  and string_of_relative_selector (value : relative_selector) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "combinator" (Obj.repr value)])
+             @
+             ([to_string_from_registry_ast "complex-selector" (Obj.repr v1)]
+                @ []))) value : string)
+
+  and string_of_relative_selector_list (value : relative_selector_list) =
+    ((fun value ->
+        String.concat " "
+          [String.concat ", "
+             (List.map
+                (fun value ->
+                   String.concat " "
+                     [to_string_from_registry_ast "relative-selector"
+                        (Obj.repr value)]) value)]) value : string)
+
+  and string_of_right (value : right) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_shape (value : shape) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Rect_0 inner ->
+               [("rect(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3, v4, v5, v6) = inner in
+                       [to_string_from_registry_ast "top" (Obj.repr v0)] @
+                         ([","] @
+                            ([to_string_from_registry_ast "right"
+                                (Obj.repr v2)]
+                               @
+                               ([","] @
+                                  ([to_string_from_registry_ast "bottom"
+                                      (Obj.repr v4)]
+                                     @
+                                     ([","] @
+                                        ([to_string_from_registry_ast
+                                            "left" (Obj.repr v6)]
+                                           @ [])))))))))
+                  ^ ")"]
+           | `Rect_1 inner ->
+               [("rect(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2, v3) = inner in
+                       [to_string_from_registry_ast "top" (Obj.repr v0)] @
+                         ([to_string_from_registry_ast "right"
+                             (Obj.repr v1)]
+                            @
+                            ([to_string_from_registry_ast "bottom"
+                                (Obj.repr v2)]
+                               @
+                               ([to_string_from_registry_ast "left"
+                                   (Obj.repr v3)]
+                                  @ []))))))
+                  ^ ")"])) value : string)
+
+  and string_of_shape_radius (value : shape_radius) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)]
+           | `Closest_side -> ["closest-side"]
+           | `Farthest_side -> ["farthest-side"])) value : string)
+
+  and string_of_single_transition (value : single_transition) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Xor inner ->
+               (match inner with
+                | `Single_transition_property inner ->
+                    [to_string_from_registry_ast
+                       "single-transition-property" (Obj.repr inner)]
+                | `None -> ["none"])
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | `Single_transition_property inner ->
+                    [to_string_from_registry_ast
+                       "single-transition-property" (Obj.repr inner)]
+                | `None -> ["none"]) @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               (match v0 with
+                | `Single_transition_property inner ->
+                    [to_string_from_registry_ast
+                       "single-transition-property" (Obj.repr inner)]
+                | `None -> ["none"]) @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @ []))
+           | `Static_2 inner ->
+               let (v0, v1, v2, v3) = inner in
+               (match v0 with
+                | `Single_transition_property inner ->
+                    [to_string_from_registry_ast
+                       "single-transition-property" (Obj.repr inner)]
+                | `None -> ["none"]) @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @ [])))
+           | `Static_3 inner ->
+               let (v0, v1, v2, v3, v4) = inner in
+               (match v0 with
+                | `Single_transition_property inner ->
+                    [to_string_from_registry_ast
+                       "single-transition-property" (Obj.repr inner)]
+                | `None -> ["none"]) @
+                 ([to_string_from_registry_ast "extended-time"
+                     (Obj.repr v1)]
+                    @
+                    ([to_string_from_registry_ast "timing-function"
+                        (Obj.repr v2)]
+                       @
+                       ([to_string_from_registry_ast "extended-time"
+                           (Obj.repr v3)]
+                          @
+                          ([to_string_from_registry_ast
+                              "transition-behavior-value" (Obj.repr v4)]
+                             @ [])))))) value : string)
+
+  and string_of_single_transition_no_interp (value : single_transition_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2, v3, v4) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                (match value with
+                 | `Single_transition_property_no_interp inner ->
+                     [to_string_from_registry_ast
+                        "single-transition-property-no-interp"
+                        (Obj.repr inner)]
+                 | `None -> ["none"]))
+             @
+             ((match v1 with
+               | None -> []
+               | ((Some (value))) ->
+                   [to_string_from_registry_ast "extended-time-no-interp"
+                      (Obj.repr value)])
+                @
+                ((match v2 with
+                  | None -> []
+                  | ((Some (value))) ->
+                      [to_string_from_registry_ast
+                         "timing-function-no-interp" (Obj.repr value)])
+                   @
+                   ((match v3 with
+                     | None -> []
+                     | ((Some (value))) ->
+                         [to_string_from_registry_ast
+                            "extended-time-no-interp" (Obj.repr value)])
+                      @
+                      ((match v4 with
+                        | None -> []
+                        | ((Some (value))) ->
+                            [to_string_from_registry_ast
+                               "transition-behavior-value-no-interp"
+                               (Obj.repr value)])
+                         @ [])))))) value : string)
+
+  and string_of_single_transition_property_no_interp (value : single_transition_property_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Custom_ident inner -> [inner]
+           | `All -> ["all"])) value : string)
+
+  and string_of_size (value : size) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Closest_side -> ["closest-side"]
+           | `Farthest_side -> ["farthest-side"]
+           | `Closest_corner -> ["closest-corner"]
+           | `Farthest_corner -> ["farthest-corner"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Xor inner ->
+               List.concat_map
+                 (fun value ->
+                    match value with
+                    | `Extended_length inner ->
+                        [to_string_from_registry_ast "extended-length"
+                           (Obj.repr inner)]
+                    | `Extended_percentage inner ->
+                        [to_string_from_registry_ast "extended-percentage"
+                           (Obj.repr inner)]) inner)) value : string)
+
+  and string_of_subclass_selector (value : subclass_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Id_selector inner ->
+               [to_string_from_registry_ast "id-selector" (Obj.repr inner)]
+           | `Class_selector inner ->
+               [to_string_from_registry_ast "class-selector"
+                  (Obj.repr inner)]
+           | `Attribute_selector inner ->
+               [to_string_from_registry_ast "attribute-selector"
+                  (Obj.repr inner)]
+           | `Pseudo_class_selector inner ->
+               [to_string_from_registry_ast "pseudo-class-selector"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_supports_condition (value : supports_condition) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               ["not"] @
+                 ([to_string_from_registry_ast "supports-in-parens"
+                     (Obj.repr v1)]
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "supports-in-parens"
+                  (Obj.repr v0)]
+                 @
+                 ((List.concat_map
+                     (fun value ->
+                        let (v0, v1) = value in
+                        ["and"] @
+                          ([to_string_from_registry_ast
+                              "supports-in-parens" (Obj.repr v1)]
+                             @ [])) v1)
+                    @ [])
+           | `Static_2 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "supports-in-parens"
+                  (Obj.repr v0)]
+                 @
+                 ((List.concat_map
+                     (fun value ->
+                        let (v0, v1) = value in
+                        ["or"] @
+                          ([to_string_from_registry_ast
+                              "supports-in-parens" (Obj.repr v1)]
+                             @ [])) v1)
+                    @ []))) value : string)
+
+  and string_of_supports_decl (value : supports_decl) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1, v2) = value in
+           ["("] @
+             ([to_string_from_registry_ast "declaration" (Obj.repr v1)] @
+                ([")"] @ [])))) value : string)
+
+  and string_of_supports_feature (value : supports_feature) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Supports_decl inner ->
+               [to_string_from_registry_ast "supports-decl"
+                  (Obj.repr inner)]
+           | `Supports_selector_fn inner ->
+               [to_string_from_registry_ast "supports-selector-fn"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_supports_in_parens (value : supports_in_parens) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               ["("] @
+                 ([to_string_from_registry_ast "supports-condition"
+                     (Obj.repr v1)]
+                    @ ([")"] @ []))
+           | `Supports_feature inner ->
+               [to_string_from_registry_ast "supports-feature"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_supports_selector_fn (value : supports_selector_fn) =
+    ((fun value ->
+        String.concat " "
+          [("selector(" ^
+              (String.concat " "
+                 [to_string_from_registry_ast "complex-selector"
+                    (Obj.repr value)]))
+             ^ ")"]) value : string)
+
+  and string_of_svg_writing_mode (value : svg_writing_mode) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Lr_tb -> ["lr-tb"]
+           | `Rl_tb -> ["rl-tb"]
+           | `Tb_rl -> ["tb-rl"]
+           | `Lr -> ["lr"]
+           | `Rl -> ["rl"]
+           | `Tb -> ["tb"])) value : string)
+
+  and string_of_symbol (value : symbol) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `String inner -> [quote_css_string inner]
+           | `Image inner ->
+               [to_string_from_registry_ast "image" (Obj.repr inner)]
+           | `Custom_ident inner -> [inner])) value : string)
+
+  and string_of_syntax (value : syntax) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Asterisk inner -> ["*"]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "syntax-component"
+                  (Obj.repr v0)]
+                 @
+                 ((List.concat_map
+                     (fun value ->
+                        let (v0, v1) = value in
+                        [to_string_from_registry_ast "syntax-combinator"
+                           (Obj.repr v0)]
+                          @
+                          ([to_string_from_registry_ast "syntax-component"
+                              (Obj.repr v1)]
+                             @ [])) v1)
+                    @ [])
+           | `Syntax_string inner ->
+               [to_string_from_registry_ast "syntax-string"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_syntax_combinator (value : syntax_combinator) =
+    ((fun value -> String.concat " " ["|"]) value : string)
+
+  and string_of_syntax_component (value : syntax_component) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static_0 inner ->
+               let (v0, v1) = inner in
+               [to_string_from_registry_ast "syntax-single-component"
+                  (Obj.repr v0)]
+                 @
+                 ((match v1 with
+                   | None -> []
+                   | ((Some (value))) ->
+                       [to_string_from_registry_ast "syntax-multiplier"
+                          (Obj.repr value)])
+                    @ [])
+           | `Static_1 inner ->
+               let (v0, v1, v2) = inner in
+               ["<"] @ (["transform-list"] @ ([">"] @ [])))) value : 
+    string)
+
+  and string_of_syntax_multiplier (value : syntax_multiplier) =
+    ((fun value ->
+        String.concat " "
+          (match value with | `Hash -> ["#"] | `Cross inner -> ["+"]))
+       value : string)
+
+  and string_of_syntax_single_component (value : syntax_single_component) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1, v2) = inner in
+               ["<"] @
+                 ([to_string_from_registry_ast "syntax-type-name"
+                     (Obj.repr v1)]
+                    @ ([">"] @ []))
+           | `Ident inner -> [inner])) value : string)
+
+  and string_of_syntax_string (value : syntax_string) =
+    ((fun value -> String.concat " " [quote_css_string value]) value : 
+    string)
+
+  and string_of_syntax_type_name (value : syntax_type_name) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Angle -> ["angle"]
+           | `Color -> ["color"]
+           | `Custom_ident -> ["custom-ident"]
+           | `Image -> ["image"]
+           | `Integer -> ["integer"]
+           | `Length -> ["length"]
+           | `Length_percentage -> ["length-percentage"]
+           | `Number -> ["number"]
+           | `Percentage -> ["percentage"]
+           | `Resolution -> ["resolution"]
+           | `String -> ["string"]
+           | `Time -> ["time"]
+           | `Url -> ["url"]
+           | `Transform_function -> ["transform-function"])) value : 
+    string)
+
+  and string_of_target (value : target) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Function_target_counter inner ->
+               [to_string_from_registry_ast "target-counter()"
+                  (Obj.repr inner)]
+           | `Function_target_counters inner ->
+               [to_string_from_registry_ast "target-counters()"
+                  (Obj.repr inner)]
+           | `Function_target_text inner ->
+               [to_string_from_registry_ast "target-text()"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_top (value : top) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Auto -> ["auto"])) value : string)
+
+  and string_of_track_group (value : track_group) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               let (v0, v1, v2, v3) = inner in
+               ["("] @
+                 ((List.concat_map
+                     (fun value ->
+                        let (v0, v1, v2) = value in
+                        (List.concat_map
+                           (fun value -> [quote_css_string value]) v0)
+                          @
+                          ([to_string_from_registry_ast "track-minmax"
+                              (Obj.repr v1)]
+                             @
+                             ((List.concat_map
+                                 (fun value -> [quote_css_string value]) v2)
+                                @ []))) v1)
+                    @
+                    ([")"] @
+                       ((match v3 with
+                         | None -> []
+                         | ((Some (value))) ->
+                             let (v0, v1, v2) = value in
+                             ["["] @
+                               ([to_string_from_registry_ast
+                                   "positive-integer" (Obj.repr v1)]
+                                  @ (["]"] @ [])))
+                          @ [])))
+           | `Track_minmax inner ->
+               [to_string_from_registry_ast "track-minmax" (Obj.repr inner)]))
+       value : string)
+
+  and string_of_track_list_v0 (value : track_list_v0) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Static inner ->
+               List.concat_map
+                 (fun value ->
+                    let (v0, v1, v2) = value in
+                    (List.concat_map
+                       (fun value -> [quote_css_string value]) v0)
+                      @
+                      ([to_string_from_registry_ast "track-group"
+                          (Obj.repr v1)]
+                         @
+                         ((List.concat_map
+                             (fun value -> [quote_css_string value]) v2)
+                            @ []))) inner
+           | `None -> ["none"])) value : string)
+
+  and string_of_track_minmax (value : track_minmax) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Minmax inner ->
+               [("minmax(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       [to_string_from_registry_ast "track-breadth"
+                          (Obj.repr v0)]
+                         @
+                         ([","] @
+                            ([to_string_from_registry_ast "track-breadth"
+                                (Obj.repr v2)]
+                               @ [])))))
+                  ^ ")"]
+           | `Auto -> ["auto"]
+           | `Track_breadth inner ->
+               [to_string_from_registry_ast "track-breadth"
+                  (Obj.repr inner)]
+           | `Fit_content inner ->
+               [("fit-content(" ^
+                   (String.concat " "
+                      (match inner with
+                       | `Extended_length inner ->
+                           [to_string_from_registry_ast "extended-length"
+                              (Obj.repr inner)]
+                       | `Extended_percentage inner ->
+                           [to_string_from_registry_ast
+                              "extended-percentage" (Obj.repr inner)])))
+                  ^ ")"])) value : string)
+
+  and string_of_transition_behavior_value (value : transition_behavior_value) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Allow_discrete -> ["allow-discrete"]
+           | `Interpolation inner -> [string_of_interpolation inner]))
+       value : string)
+
+  and string_of_transition_behavior_value_no_interp (value : transition_behavior_value_no_interp) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Normal -> ["normal"]
+           | `Allow_discrete -> ["allow-discrete"])) value : string)
+
+  and string_of_try_tactic (value : try_tactic) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Flip_block -> ["flip-block"]
+           | `Flip_inline -> ["flip-inline"]
+           | `Flip_start -> ["flip-start"])) value : string)
+
+  and string_of_type_or_unit (value : type_or_unit) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `String -> ["string"]
+           | `Color -> ["color"]
+           | `Url -> ["url"]
+           | `Integer -> ["integer"]
+           | `Number -> ["number"]
+           | `Length -> ["length"]
+           | `Angle -> ["angle"]
+           | `Time -> ["time"]
+           | `Frequency -> ["frequency"]
+           | `Cap -> ["cap"]
+           | `Ch -> ["ch"]
+           | `Em -> ["em"]
+           | `Ex -> ["ex"]
+           | `Ic -> ["ic"]
+           | `Lh -> ["lh"]
+           | `Rlh -> ["rlh"]
+           | `Rem -> ["rem"]
+           | `Vb -> ["vb"]
+           | `Vi -> ["vi"]
+           | `Vw -> ["vw"]
+           | `Vh -> ["vh"]
+           | `Vmin -> ["vmin"]
+           | `Vmax -> ["vmax"]
+           | `Mm -> ["mm"]
+           | `Q -> ["Q"]
+           | `Cm -> ["cm"]
+           | `In -> ["in"]
+           | `Pt -> ["pt"]
+           | `Pc -> ["pc"]
+           | `Px -> ["px"]
+           | `Deg -> ["deg"]
+           | `Grad -> ["grad"]
+           | `Rad -> ["rad"]
+           | `Turn -> ["turn"]
+           | `Ms -> ["ms"]
+           | `S -> ["s"]
+           | `Hz -> ["Hz"]
+           | `KHz -> ["kHz"]
+           | `Percent -> ["%"])) value : string)
+
+  and string_of_type_selector (value : type_selector) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Wq_name inner ->
+               [to_string_from_registry_ast "wq-name" (Obj.repr inner)]
+           | `Static inner ->
+               let (v0, v1) = inner in
+               (match v0 with
+                | None -> []
+                | ((Some (value))) ->
+                    [to_string_from_registry_ast "ns-prefix"
+                       (Obj.repr value)])
+                 @ (["*"] @ []))) value : string)
+
+  and string_of_viewport_length (value : viewport_length) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Auto -> ["auto"]
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_webkit_gradient_color_stop (value : webkit_gradient_color_stop) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `From inner ->
+               [("from(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast "color" (Obj.repr inner)]))
+                  ^ ")"]
+           | `Color_stop inner ->
+               [("color-stop(" ^
+                   (String.concat " "
+                      (let (v0, v1, v2) = inner in
+                       (match v0 with
+                        | `Alpha_value inner ->
+                            [to_string_from_registry_ast "alpha-value"
+                               (Obj.repr inner)]
+                        | `Extended_percentage inner ->
+                            [to_string_from_registry_ast
+                               "extended-percentage" (Obj.repr inner)])
+                         @
+                         ([","] @
+                            ([to_string_from_registry_ast "color"
+                                (Obj.repr v2)]
+                               @ [])))))
+                  ^ ")"]
+           | `To inner ->
+               [("to(" ^
+                   (String.concat " "
+                      [to_string_from_registry_ast "color" (Obj.repr inner)]))
+                  ^ ")"])) value : string)
+
+  and string_of_webkit_gradient_point (value : webkit_gradient_point) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | `Left -> ["left"]
+            | `Center -> ["center"]
+            | `Right -> ["right"]
+            | `Extended_length inner ->
+                [to_string_from_registry_ast "extended-length"
+                   (Obj.repr inner)]
+            | `Extended_percentage inner ->
+                [to_string_from_registry_ast "extended-percentage"
+                   (Obj.repr inner)])
+             @
+             ((match v1 with
+               | `Top -> ["top"]
+               | `Center -> ["center"]
+               | `Bottom -> ["bottom"]
+               | `Extended_length inner ->
+                   [to_string_from_registry_ast "extended-length"
+                      (Obj.repr inner)]
+               | `Extended_percentage inner ->
+                   [to_string_from_registry_ast "extended-percentage"
+                      (Obj.repr inner)])
+                @ []))) value : string)
+
+  and string_of_webkit_gradient_radius (value : webkit_gradient_radius) =
+    ((fun value ->
+        String.concat " "
+          (match value with
+           | `Extended_length inner ->
+               [to_string_from_registry_ast "extended-length"
+                  (Obj.repr inner)]
+           | `Extended_percentage inner ->
+               [to_string_from_registry_ast "extended-percentage"
+                  (Obj.repr inner)])) value : string)
+
+  and string_of_wq_name (value : wq_name) =
+    ((fun value ->
+        String.concat " "
+          (let (v0, v1) = value in
+           (match v0 with
+            | None -> []
+            | ((Some (value))) ->
+                [to_string_from_registry_ast "ns-prefix" (Obj.repr value)])
+             @ ([v1] @ []))) value : string)
+
+  and string_of_x (value : x) =
+    ((fun value -> String.concat " " [string_of_css_number value]) value : 
+    string)
+
+  and string_of_y (value : y) =
+    ((fun value -> String.concat " " [string_of_css_number value]) value : 
+    string)
+
+
+
+  let () =
+    let register key to_string_from_ast =
+      Hashtbl.replace registry_tbl key (Pack_serializer { to_string_from_ast })
+    in
+    register "property_display" (fun obj -> string_of_property_display (Obj.obj obj : property_display));
+    register "property_overflow" (fun obj -> string_of_property_overflow (Obj.obj obj : property_overflow));
+    register "property_position" (fun obj -> string_of_property_position (Obj.obj obj : property_position));
+    register "property_visibility" (fun obj -> string_of_property_visibility (Obj.obj obj : property_visibility));
+    register "property_float" (fun obj -> string_of_property_float (Obj.obj obj : property_float));
+    register "property_clear" (fun obj -> string_of_property_clear (Obj.obj obj : property_clear));
+    register "property_table-layout" (fun obj -> string_of_property_table_layout (Obj.obj obj : property_table_layout));
+    register "property_border-collapse" (fun obj -> string_of_property_border_collapse (Obj.obj obj : property_border_collapse));
+    register "property_empty-cells" (fun obj -> string_of_property_empty_cells (Obj.obj obj : property_empty_cells));
+    register "property_caption-side" (fun obj -> string_of_property_caption_side (Obj.obj obj : property_caption_side));
+    register "property_direction" (fun obj -> string_of_property_direction (Obj.obj obj : property_direction));
+    register "property_unicode-bidi" (fun obj -> string_of_property_unicode_bidi (Obj.obj obj : property_unicode_bidi));
+    register "property_writing-mode" (fun obj -> string_of_property_writing_mode (Obj.obj obj : property_writing_mode));
+    register "property_text-orientation" (fun obj -> string_of_property_text_orientation (Obj.obj obj : property_text_orientation));
+    register "property_text-transform" (fun obj -> string_of_property_text_transform (Obj.obj obj : property_text_transform));
+    register "property_white-space" (fun obj -> string_of_property_white_space (Obj.obj obj : property_white_space));
+    register "property_word-break" (fun obj -> string_of_property_word_break (Obj.obj obj : property_word_break));
+    register "property_overflow-wrap" (fun obj -> string_of_property_overflow_wrap (Obj.obj obj : property_overflow_wrap));
+    register "property_text-align" (fun obj -> string_of_property_text_align (Obj.obj obj : property_text_align));
+    register "property_text-align-last" (fun obj -> string_of_property_text_align_last (Obj.obj obj : property_text_align_last));
+    register "property_text-justify" (fun obj -> string_of_property_text_justify (Obj.obj obj : property_text_justify));
+    register "property_text-decoration-line" (fun obj -> string_of_property_text_decoration_line (Obj.obj obj : property_text_decoration_line));
+    register "property_text-decoration-style" (fun obj -> string_of_property_text_decoration_style (Obj.obj obj : property_text_decoration_style));
+    register "property_text-decoration-skip-ink" (fun obj -> string_of_property_text_decoration_skip_ink (Obj.obj obj : property_text_decoration_skip_ink));
+    register "property_font-style" (fun obj -> string_of_property_font_style (Obj.obj obj : property_font_style));
+    register "property_font-variant-caps" (fun obj -> string_of_property_font_variant_caps (Obj.obj obj : property_font_variant_caps));
+    register "property_font-stretch" (fun obj -> string_of_property_font_stretch (Obj.obj obj : property_font_stretch));
+    register "property_font-kerning" (fun obj -> string_of_property_font_kerning (Obj.obj obj : property_font_kerning));
+    register "property_font-variant-position" (fun obj -> string_of_property_font_variant_position (Obj.obj obj : property_font_variant_position));
+    register "property_list-style-position" (fun obj -> string_of_property_list_style_position (Obj.obj obj : property_list_style_position));
+    register "property_list-style-type" (fun obj -> string_of_property_list_style_type (Obj.obj obj : property_list_style_type));
+    register "property_pointer-events" (fun obj -> string_of_property_pointer_events (Obj.obj obj : property_pointer_events));
+    register "property_user-select" (fun obj -> string_of_property_user_select (Obj.obj obj : property_user_select));
+    register "property_resize" (fun obj -> string_of_property_resize (Obj.obj obj : property_resize));
+    register "property_box-sizing" (fun obj -> string_of_property_box_sizing (Obj.obj obj : property_box_sizing));
+    register "property_object-fit" (fun obj -> string_of_property_object_fit (Obj.obj obj : property_object_fit));
+    register "property_isolation" (fun obj -> string_of_property_isolation (Obj.obj obj : property_isolation));
+    register "property_mix-blend-mode" (fun obj -> string_of_property_mix_blend_mode (Obj.obj obj : property_mix_blend_mode));
+    register "property_backface-visibility" (fun obj -> string_of_property_backface_visibility (Obj.obj obj : property_backface_visibility));
+    register "property_flex-direction" (fun obj -> string_of_property_flex_direction (Obj.obj obj : property_flex_direction));
+    register "property_flex-wrap" (fun obj -> string_of_property_flex_wrap (Obj.obj obj : property_flex_wrap));
+    register "property_justify-content" (fun obj -> string_of_property_justify_content (Obj.obj obj : property_justify_content));
+    register "property_align-items" (fun obj -> string_of_property_align_items (Obj.obj obj : property_align_items));
+    register "property_align-content" (fun obj -> string_of_property_align_content (Obj.obj obj : property_align_content));
+    register "property_align-self" (fun obj -> string_of_property_align_self (Obj.obj obj : property_align_self));
+    register "property_justify-items" (fun obj -> string_of_property_justify_items (Obj.obj obj : property_justify_items));
+    register "property_justify-self" (fun obj -> string_of_property_justify_self (Obj.obj obj : property_justify_self));
+    register "property_scroll-behavior" (fun obj -> string_of_property_scroll_behavior (Obj.obj obj : property_scroll_behavior));
+    register "property_overscroll-behavior" (fun obj -> string_of_property_overscroll_behavior (Obj.obj obj : property_overscroll_behavior));
+    register "property_overflow-anchor" (fun obj -> string_of_property_overflow_anchor (Obj.obj obj : property_overflow_anchor));
+    register "property_touch-action" (fun obj -> string_of_property_touch_action (Obj.obj obj : property_touch_action));
+    register "property_caret-color" (fun obj -> string_of_property_caret_color (Obj.obj obj : property_caret_color));
+    register "property_appearance" (fun obj -> string_of_property_appearance (Obj.obj obj : property_appearance));
+    register "property_text-rendering" (fun obj -> string_of_property_text_rendering (Obj.obj obj : property_text_rendering));
+    register "property_image-rendering" (fun obj -> string_of_property_image_rendering (Obj.obj obj : property_image_rendering));
+    register "property_color-scheme" (fun obj -> string_of_property_color_scheme (Obj.obj obj : property_color_scheme));
+    register "property_forced-color-adjust" (fun obj -> string_of_property_forced_color_adjust (Obj.obj obj : property_forced_color_adjust));
+    register "property_print-color-adjust" (fun obj -> string_of_property_print_color_adjust (Obj.obj obj : property_print_color_adjust));
+    register "property_contain-intrinsic-size" (fun obj -> string_of_property_contain_intrinsic_size (Obj.obj obj : property_contain_intrinsic_size));
+    register "property_content-visibility" (fun obj -> string_of_property_content_visibility (Obj.obj obj : property_content_visibility));
+    register "property_hyphens" (fun obj -> string_of_property_hyphens (Obj.obj obj : property_hyphens));
+    register "property_column-fill" (fun obj -> string_of_property_column_fill (Obj.obj obj : property_column_fill));
+    register "property_column-span" (fun obj -> string_of_property_column_span (Obj.obj obj : property_column_span));
+    register "property_clip-rule" (fun obj -> string_of_property_clip_rule (Obj.obj obj : property_clip_rule));
+    register "property_font-optical-sizing" (fun obj -> string_of_property_font_optical_sizing (Obj.obj obj : property_font_optical_sizing));
+    register "property_font-palette" (fun obj -> string_of_property_font_palette (Obj.obj obj : property_font_palette));
+    register "property_font-synthesis-weight" (fun obj -> string_of_property_font_synthesis_weight (Obj.obj obj : property_font_synthesis_weight));
+    register "property_font-synthesis-style" (fun obj -> string_of_property_font_synthesis_style (Obj.obj obj : property_font_synthesis_style));
+    register "property_font-synthesis-small-caps" (fun obj -> string_of_property_font_synthesis_small_caps (Obj.obj obj : property_font_synthesis_small_caps));
+    register "property_font-synthesis-position" (fun obj -> string_of_property_font_synthesis_position (Obj.obj obj : property_font_synthesis_position));
+    register "property_mask-border-mode" (fun obj -> string_of_property_mask_border_mode (Obj.obj obj : property_mask_border_mode));
+    register "property_mask-type" (fun obj -> string_of_property_mask_type (Obj.obj obj : property_mask_type));
+    register "property_ruby-merge" (fun obj -> string_of_property_ruby_merge (Obj.obj obj : property_ruby_merge));
+    register "property_ruby-position" (fun obj -> string_of_property_ruby_position (Obj.obj obj : property_ruby_position));
+    register "property_scroll-snap-stop" (fun obj -> string_of_property_scroll_snap_stop (Obj.obj obj : property_scroll_snap_stop));
+    register "property_scrollbar-width" (fun obj -> string_of_property_scrollbar_width (Obj.obj obj : property_scrollbar_width));
+    register "property_speak" (fun obj -> string_of_property_speak (Obj.obj obj : property_speak));
+    register "property_stroke-linecap" (fun obj -> string_of_property_stroke_linecap (Obj.obj obj : property_stroke_linecap));
+    register "property_box-decoration-break" (fun obj -> string_of_property_box_decoration_break (Obj.obj obj : property_box_decoration_break));
+    register "property_color-adjust" (fun obj -> string_of_property_color_adjust (Obj.obj obj : property_color_adjust));
+    register "property_text-decoration-thickness" (fun obj -> string_of_property_text_decoration_thickness (Obj.obj obj : property_text_decoration_thickness));
+    register "property_text-underline-position" (fun obj -> string_of_property_text_underline_position (Obj.obj obj : property_text_underline_position));
+    register "property_word-wrap" (fun obj -> string_of_property_word_wrap (Obj.obj obj : property_word_wrap));
+    register "property_break-inside" (fun obj -> string_of_property_break_inside (Obj.obj obj : property_break_inside));
+    register "property_break-before" (fun obj -> string_of_property_break_before (Obj.obj obj : property_break_before));
+    register "property_break-after" (fun obj -> string_of_property_break_after (Obj.obj obj : property_break_after));
+    register "property_page-break-after" (fun obj -> string_of_property_page_break_after (Obj.obj obj : property_page_break_after));
+    register "property_page-break-before" (fun obj -> string_of_property_page_break_before (Obj.obj obj : property_page_break_before));
+    register "property_page-break-inside" (fun obj -> string_of_property_page_break_inside (Obj.obj obj : property_page_break_inside));
+    register "property_border-image-repeat" (fun obj -> string_of_property_border_image_repeat (Obj.obj obj : property_border_image_repeat));
+    register "property_transform-style" (fun obj -> string_of_property_transform_style (Obj.obj obj : property_transform_style));
+    register "property_transform-box" (fun obj -> string_of_property_transform_box (Obj.obj obj : property_transform_box));
+    register "property_grid-auto-flow" (fun obj -> string_of_property_grid_auto_flow (Obj.obj obj : property_grid_auto_flow));
+    register "property_font-display" (fun obj -> string_of_property_font_display (Obj.obj obj : property_font_display));
+    register "property_will-change" (fun obj -> string_of_property_will_change (Obj.obj obj : property_will_change));
+    register "property_contain" (fun obj -> string_of_property_contain (Obj.obj obj : property_contain));
+    register "property_all" (fun obj -> string_of_property_all (Obj.obj obj : property_all));
+    register "age" (fun obj -> string_of_age (Obj.obj obj : age));
+    register "attachment" (fun obj -> string_of_attachment (Obj.obj obj : attachment));
+    register "box" (fun obj -> string_of_box (Obj.obj obj : box));
+    register "display-box" (fun obj -> string_of_display_box (Obj.obj obj : display_box));
+    register "display-outside" (fun obj -> string_of_display_outside (Obj.obj obj : display_outside));
+    register "ending-shape" (fun obj -> string_of_ending_shape (Obj.obj obj : ending_shape));
+    register "fill-rule" (fun obj -> string_of_fill_rule (Obj.obj obj : fill_rule));
+    register "zero" (fun obj -> string_of_zero (Obj.obj obj : zero));
+    register "gender" (fun obj -> string_of_gender (Obj.obj obj : gender));
+    register "combinator" (fun obj -> string_of_combinator (Obj.obj obj : combinator));
+    register "contextual-alt-values" (fun obj -> string_of_contextual_alt_values (Obj.obj obj : contextual_alt_values));
+    register "east-asian-width-values" (fun obj -> string_of_east_asian_width_values (Obj.obj obj : east_asian_width_values));
+    register "attr-modifier" (fun obj -> string_of_attr_modifier (Obj.obj obj : attr_modifier));
+    register "image-tags" (fun obj -> string_of_image_tags (Obj.obj obj : image_tags));
+    register "line-style" (fun obj -> string_of_line_style (Obj.obj obj : line_style));
+    register "line-width" (fun obj -> string_of_line_width (Obj.obj obj : line_width));
+    register "named-color" (fun obj -> string_of_named_color (Obj.obj obj : named_color));
+    register "color" (fun obj -> string_of_color (Obj.obj obj : color));
+    register "alpha-value" (fun obj -> string_of_alpha_value (Obj.obj obj : alpha_value));
+    register "hue" (fun obj -> string_of_hue (Obj.obj obj : hue));
+    register "bg-image" (fun obj -> string_of_bg_image (Obj.obj obj : bg_image));
+    register "content-replacement" (fun obj -> string_of_content_replacement (Obj.obj obj : content_replacement));
+    register "transform-list" (fun obj -> string_of_transform_list (Obj.obj obj : transform_list));
+    register "transform-function" (fun obj -> string_of_transform_function (Obj.obj obj : transform_function));
+    register "image" (fun obj -> string_of_image (Obj.obj obj : image));
+    register "font_families" (fun obj -> string_of_font_families (Obj.obj obj : font_families));
+    register "color-interpolation-method" (fun obj -> string_of_color_interpolation_method (Obj.obj obj : color_interpolation_method));
+    register "property_row-gap" (fun obj -> string_of_property_row_gap (Obj.obj obj : property_row_gap));
+    register "property_column-gap" (fun obj -> string_of_property_column_gap (Obj.obj obj : property_column_gap));
+    register "property_outline-width" (fun obj -> string_of_property_outline_width (Obj.obj obj : property_outline_width));
+    register "property_outline-style" (fun obj -> string_of_property_outline_style (Obj.obj obj : property_outline_style));
+    register "property_width" (fun obj -> string_of_property_width (Obj.obj obj : property_width));
+    register "property_border" (fun obj -> string_of_property_border (Obj.obj obj : property_border));
+    register "property_flex-grow" (fun obj -> string_of_property_flex_grow (Obj.obj obj : property_flex_grow));
+    register "property_flex-shrink" (fun obj -> string_of_property_flex_shrink (Obj.obj obj : property_flex_shrink));
+    register "property_flex-basis" (fun obj -> string_of_property_flex_basis (Obj.obj obj : property_flex_basis));
+    register "family-name" (fun obj -> string_of_family_name (Obj.obj obj : family_name));
+    register "keyframes-name" (fun obj -> string_of_keyframes_name (Obj.obj obj : keyframes_name));
+    register "url" (fun obj -> string_of_url (Obj.obj obj : url));
+    register "image()" (fun obj -> string_of_function_image (Obj.obj obj : function_image));
+    register "image-set()" (fun obj -> string_of_function_image_set (Obj.obj obj : function_image_set));
+    register "element()" (fun obj -> string_of_function_element (Obj.obj obj : function_element));
+    register "paint()" (fun obj -> string_of_function_paint (Obj.obj obj : function_paint));
+    register "cross-fade()" (fun obj -> string_of_function_cross_fade (Obj.obj obj : function_cross_fade));
+    register "gradient" (fun obj -> string_of_gradient (Obj.obj obj : gradient));
+    register "shadow" (fun obj -> string_of_shadow (Obj.obj obj : shadow));
+    register "track-list" (fun obj -> string_of_track_list (Obj.obj obj : track_list));
+    register "line-names" (fun obj -> string_of_line_names (Obj.obj obj : line_names));
+    register "side-or-corner" (fun obj -> string_of_side_or_corner (Obj.obj obj : side_or_corner));
+    register "track-size" (fun obj -> string_of_track_size (Obj.obj obj : track_size));
+    register "track-breadth" (fun obj -> string_of_track_breadth (Obj.obj obj : track_breadth));
+    register "track-repeat" (fun obj -> string_of_track_repeat (Obj.obj obj : track_repeat));
+    register "content-list" (fun obj -> string_of_content_list (Obj.obj obj : content_list));
+    register "mask-reference" (fun obj -> string_of_mask_reference (Obj.obj obj : mask_reference));
+    register "color-stop-list" (fun obj -> string_of_color_stop_list (Obj.obj obj : color_stop_list));
+    register "mask-source" (fun obj -> string_of_mask_source (Obj.obj obj : mask_source));
+    register "length-percentage" (fun obj -> string_of_length_percentage (Obj.obj obj : length_percentage));
+    register "auto-track-list" (fun obj -> string_of_auto_track_list (Obj.obj obj : auto_track_list));
+    register "counter-style" (fun obj -> string_of_counter_style (Obj.obj obj : counter_style));
+    register "counter-style-name" (fun obj -> string_of_counter_style_name (Obj.obj obj : counter_style_name));
+    register "fixed-size" (fun obj -> string_of_fixed_size (Obj.obj obj : fixed_size));
+    register "fixed-repeat" (fun obj -> string_of_fixed_repeat (Obj.obj obj : fixed_repeat));
+    register "fixed-breadth" (fun obj -> string_of_fixed_breadth (Obj.obj obj : fixed_breadth));
+    register "auto-repeat" (fun obj -> string_of_auto_repeat (Obj.obj obj : auto_repeat));
+    register "extended-time-no-interp" (fun obj -> string_of_extended_time_no_interp (Obj.obj obj : extended_time_no_interp));
+    register "timing-function-no-interp" (fun obj -> string_of_timing_function_no_interp (Obj.obj obj : timing_function_no_interp));
+    register "cubic-bezier-timing-function" (fun obj -> string_of_cubic_bezier_timing_function (Obj.obj obj : cubic_bezier_timing_function));
+    register "step-timing-function" (fun obj -> string_of_step_timing_function (Obj.obj obj : step_timing_function));
+    register "single-animation" (fun obj -> string_of_single_animation (Obj.obj obj : single_animation));
+    register "single-animation-no-interp" (fun obj -> string_of_single_animation_no_interp (Obj.obj obj : single_animation_no_interp));
+    register "single-animation-direction-no-interp" (fun obj -> string_of_single_animation_direction_no_interp (Obj.obj obj : single_animation_direction_no_interp));
+    register "single-animation-fill-mode-no-interp" (fun obj -> string_of_single_animation_fill_mode_no_interp (Obj.obj obj : single_animation_fill_mode_no_interp));
+    register "single-animation-iteration-count-no-interp" (fun obj -> string_of_single_animation_iteration_count_no_interp (Obj.obj obj : single_animation_iteration_count_no_interp));
+    register "single-animation-play-state-no-interp" (fun obj -> string_of_single_animation_play_state_no_interp (Obj.obj obj : single_animation_play_state_no_interp));
+    register "shadow-t" (fun obj -> string_of_shadow_t (Obj.obj obj : shadow_t));
+    register "font-weight-absolute" (fun obj -> string_of_font_weight_absolute (Obj.obj obj : font_weight_absolute));
+    register "position" (fun obj -> string_of_position (Obj.obj obj : position));
+    register "timing-function" (fun obj -> string_of_timing_function (Obj.obj obj : timing_function));
+    register "number-percentage" (fun obj -> string_of_number_percentage (Obj.obj obj : number_percentage));
+    register "grid-line" (fun obj -> string_of_grid_line (Obj.obj obj : grid_line));
+    register "single-transition-property" (fun obj -> string_of_single_transition_property (Obj.obj obj : single_transition_property));
+    register "outline-radius" (fun obj -> string_of_outline_radius (Obj.obj obj : outline_radius));
+    register "bg-size" (fun obj -> string_of_bg_size (Obj.obj obj : bg_size));
+    register "bg-position" (fun obj -> string_of_bg_position (Obj.obj obj : bg_position));
+    register "feature-value-name" (fun obj -> string_of_feature_value_name (Obj.obj obj : feature_value_name));
+    register "svg-length" (fun obj -> string_of_svg_length (Obj.obj obj : svg_length));
+    register "single-animation-iteration-count" (fun obj -> string_of_single_animation_iteration_count (Obj.obj obj : single_animation_iteration_count));
+    register "basic-shape" (fun obj -> string_of_basic_shape (Obj.obj obj : basic_shape));
+    register "filter-function" (fun obj -> string_of_filter_function (Obj.obj obj : filter_function));
+    register "attr()" (fun obj -> string_of_function_attr (Obj.obj obj : function_attr));
+    register "symbols()" (fun obj -> string_of_function_symbols (Obj.obj obj : function_symbols));
+    register "linear-gradient()" (fun obj -> string_of_function_linear_gradient (Obj.obj obj : function_linear_gradient));
+    register "radial-gradient()" (fun obj -> string_of_function_radial_gradient (Obj.obj obj : function_radial_gradient));
+    register "conic-gradient()" (fun obj -> string_of_function_conic_gradient (Obj.obj obj : function_conic_gradient));
+    register "repeating-linear-gradient()" (fun obj -> string_of_function_repeating_linear_gradient (Obj.obj obj : function_repeating_linear_gradient));
+    register "repeating-radial-gradient()" (fun obj -> string_of_function_repeating_radial_gradient (Obj.obj obj : function_repeating_radial_gradient));
+    register "-webkit-gradient()" (fun obj -> string_of_function__webkit_gradient (Obj.obj obj : function__webkit_gradient));
+    register "matrix()" (fun obj -> string_of_function_matrix (Obj.obj obj : function_matrix));
+    register "matrix3d()" (fun obj -> string_of_function_matrix3d (Obj.obj obj : function_matrix3d));
+    register "translate()" (fun obj -> string_of_function_translate (Obj.obj obj : function_translate));
+    register "translateX()" (fun obj -> string_of_function_translateX (Obj.obj obj : function_translateX));
+    register "translateY()" (fun obj -> string_of_function_translateY (Obj.obj obj : function_translateY));
+    register "translateZ()" (fun obj -> string_of_function_translateZ (Obj.obj obj : function_translateZ));
+    register "translate3d()" (fun obj -> string_of_function_translate3d (Obj.obj obj : function_translate3d));
+    register "scale()" (fun obj -> string_of_function_scale (Obj.obj obj : function_scale));
+    register "scale3d()" (fun obj -> string_of_function_scale3d (Obj.obj obj : function_scale3d));
+    register "scaleX()" (fun obj -> string_of_function_scaleX (Obj.obj obj : function_scaleX));
+    register "scaleY()" (fun obj -> string_of_function_scaleY (Obj.obj obj : function_scaleY));
+    register "scaleZ()" (fun obj -> string_of_function_scaleZ (Obj.obj obj : function_scaleZ));
+    register "rotate()" (fun obj -> string_of_function_rotate (Obj.obj obj : function_rotate));
+    register "rotate3d()" (fun obj -> string_of_function_rotate3d (Obj.obj obj : function_rotate3d));
+    register "rotateX()" (fun obj -> string_of_function_rotateX (Obj.obj obj : function_rotateX));
+    register "rotateY()" (fun obj -> string_of_function_rotateY (Obj.obj obj : function_rotateY));
+    register "rotateZ()" (fun obj -> string_of_function_rotateZ (Obj.obj obj : function_rotateZ));
+    register "skew()" (fun obj -> string_of_function_skew (Obj.obj obj : function_skew));
+    register "skewX()" (fun obj -> string_of_function_skewX (Obj.obj obj : function_skewX));
+    register "skewY()" (fun obj -> string_of_function_skewY (Obj.obj obj : function_skewY));
+    register "perspective()" (fun obj -> string_of_function_perspective (Obj.obj obj : function_perspective));
+    register "overflow-position-value" (fun obj -> string_of_overflow_position (Obj.obj obj : overflow_position));
+    register "relative-size" (fun obj -> string_of_relative_size (Obj.obj obj : relative_size));
+    register "repeat-style" (fun obj -> string_of_repeat_style (Obj.obj obj : repeat_style));
+    register "self-position" (fun obj -> string_of_self_position (Obj.obj obj : self_position));
+    register "single-animation-direction" (fun obj -> string_of_single_animation_direction (Obj.obj obj : single_animation_direction));
+    register "single-animation-fill-mode" (fun obj -> string_of_single_animation_fill_mode (Obj.obj obj : single_animation_fill_mode));
+    register "single-animation-play-state" (fun obj -> string_of_single_animation_play_state (Obj.obj obj : single_animation_play_state));
+    register "step-position" (fun obj -> string_of_step_position (Obj.obj obj : step_position));
+    register "symbols-type" (fun obj -> string_of_symbols_type (Obj.obj obj : symbols_type));
+    register "masking-mode" (fun obj -> string_of_masking_mode (Obj.obj obj : masking_mode));
+    register "numeric-figure-values" (fun obj -> string_of_numeric_figure_values (Obj.obj obj : numeric_figure_values));
+    register "numeric-spacing-values" (fun obj -> string_of_numeric_spacing_values (Obj.obj obj : numeric_spacing_values));
+    register "absolute-size" (fun obj -> string_of_absolute_size (Obj.obj obj : absolute_size));
+    register "content-position" (fun obj -> string_of_content_position (Obj.obj obj : content_position));
+    register "baseline-position" (fun obj -> string_of_baseline_position (Obj.obj obj : baseline_position));
+    register "blend-mode" (fun obj -> string_of_blend_mode (Obj.obj obj : blend_mode));
+    register "geometry-box" (fun obj -> string_of_geometry_box (Obj.obj obj : geometry_box));
+    register "property_-webkit-appearance" (fun obj -> string_of_property__webkit_appearance (Obj.obj obj : property__webkit_appearance));
+    register "property_stroke-linejoin" (fun obj -> string_of_property_stroke_linejoin (Obj.obj obj : property_stroke_linejoin));
+    register "property_perspective-origin" (fun obj -> string_of_property_perspective_origin (Obj.obj obj : property_perspective_origin));
+    register "calc()" (fun obj -> string_of_function_calc (Obj.obj obj : function_calc));
+    register "min()" (fun obj -> string_of_function_min (Obj.obj obj : function_min));
+    register "max()" (fun obj -> string_of_function_max (Obj.obj obj : function_max));
+    register "rgb()" (fun obj -> string_of_function_rgb (Obj.obj obj : function_rgb));
+    register "rgba()" (fun obj -> string_of_function_rgba (Obj.obj obj : function_rgba));
+    register "hsl()" (fun obj -> string_of_function_hsl (Obj.obj obj : function_hsl));
+    register "hsla()" (fun obj -> string_of_function_hsla (Obj.obj obj : function_hsla));
+    register "var()" (fun obj -> string_of_function_var (Obj.obj obj : function_var));
+    register "hwb()" (fun obj -> string_of_function_hwb (Obj.obj obj : function_hwb));
+    register "lab()" (fun obj -> string_of_function_lab (Obj.obj obj : function_lab));
+    register "lch()" (fun obj -> string_of_function_lch (Obj.obj obj : function_lch));
+    register "oklab()" (fun obj -> string_of_function_oklab (Obj.obj obj : function_oklab));
+    register "oklch()" (fun obj -> string_of_function_oklch (Obj.obj obj : function_oklch));
+    register "color()" (fun obj -> string_of_function_color (Obj.obj obj : function_color));
+    register "light-dark()" (fun obj -> string_of_function_light_dark (Obj.obj obj : function_light_dark));
+    register "color-mix()" (fun obj -> string_of_function_color_mix (Obj.obj obj : function_color_mix));
+    register "calc-product" (fun obj -> string_of_calc_product (Obj.obj obj : calc_product));
+    register "calc-sum" (fun obj -> string_of_calc_sum (Obj.obj obj : calc_sum));
+    register "calc-value" (fun obj -> string_of_calc_value (Obj.obj obj : calc_value));
+    register "mf-eq" (fun obj -> string_of_mf_eq (Obj.obj obj : mf_eq));
+    register "mf-gt" (fun obj -> string_of_mf_gt (Obj.obj obj : mf_gt));
+    register "mf-lt" (fun obj -> string_of_mf_lt (Obj.obj obj : mf_lt));
+    register "property_media-type" (fun obj -> string_of_property_media_type (Obj.obj obj : property_media_type));
+    register "property_container-type" (fun obj -> string_of_property_container_type (Obj.obj obj : property_container_type));
+    register "dimension" (fun obj -> string_of_dimension (Obj.obj obj : dimension));
+    register "ratio" (fun obj -> string_of_ratio (Obj.obj obj : ratio));
+    register "mf-name" (fun obj -> string_of_mf_name (Obj.obj obj : mf_name));
+    register "mf-value" (fun obj -> string_of_mf_value (Obj.obj obj : mf_value));
+    register "mf-boolean" (fun obj -> string_of_mf_boolean (Obj.obj obj : mf_boolean));
+    register "mf-plain" (fun obj -> string_of_mf_plain (Obj.obj obj : mf_plain));
+    register "mf-comparison" (fun obj -> string_of_mf_comparison (Obj.obj obj : mf_comparison));
+    register "mf-range" (fun obj -> string_of_mf_range (Obj.obj obj : mf_range));
+    register "media-feature" (fun obj -> string_of_media_feature (Obj.obj obj : media_feature));
+    register "media-in-parens" (fun obj -> string_of_media_in_parens (Obj.obj obj : media_in_parens));
+    register "media-or" (fun obj -> string_of_media_or (Obj.obj obj : media_or));
+    register "media-and" (fun obj -> string_of_media_and (Obj.obj obj : media_and));
+    register "media-not" (fun obj -> string_of_media_not (Obj.obj obj : media_not));
+    register "media-condition-without-or" (fun obj -> string_of_media_condition_without_or (Obj.obj obj : media_condition_without_or));
+    register "media-condition" (fun obj -> string_of_media_condition (Obj.obj obj : media_condition));
+    register "media-query" (fun obj -> string_of_media_query (Obj.obj obj : media_query));
+    register "media-query-list" (fun obj -> string_of_media_query_list (Obj.obj obj : media_query_list));
+    register "container-query" (fun obj -> string_of_container_query (Obj.obj obj : container_query));
+    register "container-condition" (fun obj -> string_of_container_condition (Obj.obj obj : container_condition));
+    register "query-in-parens" (fun obj -> string_of_query_in_parens (Obj.obj obj : query_in_parens));
+    register "size-feature" (fun obj -> string_of_size_feature (Obj.obj obj : size_feature));
+    register "style-query" (fun obj -> string_of_style_query (Obj.obj obj : style_query));
+    register "style-feature" (fun obj -> string_of_style_feature (Obj.obj obj : style_feature));
+    register "style-in-parens" (fun obj -> string_of_style_in_parens (Obj.obj obj : style_in_parens));
+    register "legacy-radial-gradient-shape" (fun obj -> string_of_legacy_radial_gradient_shape (Obj.obj obj : legacy_radial_gradient_shape));
+    register "legacy-radial-gradient-size" (fun obj -> string_of_legacy_radial_gradient_size (Obj.obj obj : legacy_radial_gradient_size));
+    register "legacy-radial-gradient-arguments" (fun obj -> string_of_legacy_radial_gradient_arguments (Obj.obj obj : legacy_radial_gradient_arguments));
+    register "legacy-radial-gradient" (fun obj -> string_of_legacy_radial_gradient (Obj.obj obj : legacy_radial_gradient));
+    register "legacy-repeating-radial-gradient" (fun obj -> string_of_legacy_repeating_radial_gradient (Obj.obj obj : legacy_repeating_radial_gradient));
+    register "legacy-linear-gradient" (fun obj -> string_of_legacy_linear_gradient (Obj.obj obj : legacy_linear_gradient));
+    register "legacy-linear-gradient-arguments" (fun obj -> string_of_legacy_linear_gradient_arguments (Obj.obj obj : legacy_linear_gradient_arguments));
+    register "legacy-repeating-linear-gradient" (fun obj -> string_of_legacy_repeating_linear_gradient (Obj.obj obj : legacy_repeating_linear_gradient));
+    register "legacy-gradient" (fun obj -> string_of_legacy_gradient (Obj.obj obj : legacy_gradient));
+    register "-non-standard-color" (fun obj -> string_of_non_standard_color (Obj.obj obj : non_standard_color));
+    register "-non-standard-font" (fun obj -> string_of_non_standard_font (Obj.obj obj : non_standard_font));
+    register "-non-standard-image-rendering" (fun obj -> string_of_non_standard_image_rendering (Obj.obj obj : non_standard_image_rendering));
+    register "-non-standard-overflow" (fun obj -> string_of_non_standard_overflow (Obj.obj obj : non_standard_overflow));
+    register "-non-standard-width" (fun obj -> string_of_non_standard_width (Obj.obj obj : non_standard_width));
+    register "-webkit-gradient-type" (fun obj -> string_of_webkit_gradient_type (Obj.obj obj : webkit_gradient_type));
+    register "-webkit-mask-box-repeat" (fun obj -> string_of_webkit_mask_box_repeat (Obj.obj obj : webkit_mask_box_repeat));
+    register "-webkit-mask-clip-style" (fun obj -> string_of_webkit_mask_clip_style (Obj.obj obj : webkit_mask_clip_style));
+    register "common-lig-values" (fun obj -> string_of_common_lig_values (Obj.obj obj : common_lig_values));
+    register "compat-auto" (fun obj -> string_of_compat_auto (Obj.obj obj : compat_auto));
+    register "composite-style" (fun obj -> string_of_composite_style (Obj.obj obj : composite_style));
+    register "compositing-operator" (fun obj -> string_of_compositing_operator (Obj.obj obj : compositing_operator));
+    register "content-distribution" (fun obj -> string_of_content_distribution (Obj.obj obj : content_distribution));
+    register "deprecated-system-color" (fun obj -> string_of_deprecated_system_color (Obj.obj obj : deprecated_system_color));
+    register "discretionary-lig-values" (fun obj -> string_of_discretionary_lig_values (Obj.obj obj : discretionary_lig_values));
+    register "display-inside" (fun obj -> string_of_display_inside (Obj.obj obj : display_inside));
+    register "display-internal" (fun obj -> string_of_display_internal (Obj.obj obj : display_internal));
+    register "display-legacy" (fun obj -> string_of_display_legacy (Obj.obj obj : display_legacy));
+    register "east-asian-variant-values" (fun obj -> string_of_east_asian_variant_values (Obj.obj obj : east_asian_variant_values));
+    register "feature-type" (fun obj -> string_of_feature_type (Obj.obj obj : feature_type));
+    register "font-variant-css21" (fun obj -> string_of_font_variant_css21 (Obj.obj obj : font_variant_css21));
+    register "generic-family" (fun obj -> string_of_generic_family (Obj.obj obj : generic_family));
+    register "generic-name" (fun obj -> string_of_generic_name (Obj.obj obj : generic_name));
+    register "historical-lig-values" (fun obj -> string_of_historical_lig_values (Obj.obj obj : historical_lig_values));
+    register "numeric-fraction-values" (fun obj -> string_of_numeric_fraction_values (Obj.obj obj : numeric_fraction_values));
+    register "page-margin-box-type" (fun obj -> string_of_page_margin_box_type (Obj.obj obj : page_margin_box_type));
+    register "polar-color-space" (fun obj -> string_of_polar_color_space (Obj.obj obj : polar_color_space));
+    register "predefined-color-space" (fun obj -> string_of_predefined_color_space (Obj.obj obj : predefined_color_space));
+    register "quote" (fun obj -> string_of_quote (Obj.obj obj : quote));
+    register "rectangular-color-space" (fun obj -> string_of_rectangular_color_space (Obj.obj obj : rectangular_color_space));
+    register "shape-box" (fun obj -> string_of_shape_box (Obj.obj obj : shape_box));
+    register "visual-box" (fun obj -> string_of_visual_box (Obj.obj obj : visual_box));
+    register "property_-moz-appearance" (fun obj -> string_of_property__moz_appearance (Obj.obj obj : property__moz_appearance));
+    register "property_-moz-background-clip" (fun obj -> string_of_property__moz_background_clip (Obj.obj obj : property__moz_background_clip));
+    register "property_-moz-binding" (fun obj -> string_of_property__moz_binding (Obj.obj obj : property__moz_binding));
+    register "property_-moz-border-bottom-colors" (fun obj -> string_of_property__moz_border_bottom_colors (Obj.obj obj : property__moz_border_bottom_colors));
+    register "property_-moz-border-left-colors" (fun obj -> string_of_property__moz_border_left_colors (Obj.obj obj : property__moz_border_left_colors));
+    register "property_-moz-border-radius-bottomleft" (fun obj -> string_of_property__moz_border_radius_bottomleft (Obj.obj obj : property__moz_border_radius_bottomleft));
+    register "property_-moz-border-radius-bottomright" (fun obj -> string_of_property__moz_border_radius_bottomright (Obj.obj obj : property__moz_border_radius_bottomright));
+    register "property_-moz-border-radius-topleft" (fun obj -> string_of_property__moz_border_radius_topleft (Obj.obj obj : property__moz_border_radius_topleft));
+    register "property_-moz-border-radius-topright" (fun obj -> string_of_property__moz_border_radius_topright (Obj.obj obj : property__moz_border_radius_topright));
+    register "property_-moz-border-right-colors" (fun obj -> string_of_property__moz_border_right_colors (Obj.obj obj : property__moz_border_right_colors));
+    register "property_-moz-border-top-colors" (fun obj -> string_of_property__moz_border_top_colors (Obj.obj obj : property__moz_border_top_colors));
+    register "property_-moz-context-properties" (fun obj -> string_of_property__moz_context_properties (Obj.obj obj : property__moz_context_properties));
+    register "property_-moz-control-character-visibility" (fun obj -> string_of_property__moz_control_character_visibility (Obj.obj obj : property__moz_control_character_visibility));
+    register "property_-moz-float-edge" (fun obj -> string_of_property__moz_float_edge (Obj.obj obj : property__moz_float_edge));
+    register "property_-moz-force-broken-image-icon" (fun obj -> string_of_property__moz_force_broken_image_icon (Obj.obj obj : property__moz_force_broken_image_icon));
+    register "property_-moz-image-region" (fun obj -> string_of_property__moz_image_region (Obj.obj obj : property__moz_image_region));
+    register "property_-moz-orient" (fun obj -> string_of_property__moz_orient (Obj.obj obj : property__moz_orient));
+    register "property_-moz-osx-font-smoothing" (fun obj -> string_of_property__moz_osx_font_smoothing (Obj.obj obj : property__moz_osx_font_smoothing));
+    register "property_-moz-outline-radius" (fun obj -> string_of_property__moz_outline_radius (Obj.obj obj : property__moz_outline_radius));
+    register "property_-moz-outline-radius-bottomleft" (fun obj -> string_of_property__moz_outline_radius_bottomleft (Obj.obj obj : property__moz_outline_radius_bottomleft));
+    register "property_-moz-outline-radius-bottomright" (fun obj -> string_of_property__moz_outline_radius_bottomright (Obj.obj obj : property__moz_outline_radius_bottomright));
+    register "property_-moz-outline-radius-topleft" (fun obj -> string_of_property__moz_outline_radius_topleft (Obj.obj obj : property__moz_outline_radius_topleft));
+    register "property_-moz-outline-radius-topright" (fun obj -> string_of_property__moz_outline_radius_topright (Obj.obj obj : property__moz_outline_radius_topright));
+    register "property_-moz-stack-sizing" (fun obj -> string_of_property__moz_stack_sizing (Obj.obj obj : property__moz_stack_sizing));
+    register "property_-moz-text-blink" (fun obj -> string_of_property__moz_text_blink (Obj.obj obj : property__moz_text_blink));
+    register "property_-moz-user-focus" (fun obj -> string_of_property__moz_user_focus (Obj.obj obj : property__moz_user_focus));
+    register "property_-moz-user-input" (fun obj -> string_of_property__moz_user_input (Obj.obj obj : property__moz_user_input));
+    register "property_-moz-user-modify" (fun obj -> string_of_property__moz_user_modify (Obj.obj obj : property__moz_user_modify));
+    register "property_-moz-user-select" (fun obj -> string_of_property__moz_user_select (Obj.obj obj : property__moz_user_select));
+    register "property_-moz-window-dragging" (fun obj -> string_of_property__moz_window_dragging (Obj.obj obj : property__moz_window_dragging));
+    register "property_-moz-window-shadow" (fun obj -> string_of_property__moz_window_shadow (Obj.obj obj : property__moz_window_shadow));
+    register "property_-webkit-background-clip" (fun obj -> string_of_property__webkit_background_clip (Obj.obj obj : property__webkit_background_clip));
+    register "property_-webkit-border-before" (fun obj -> string_of_property__webkit_border_before (Obj.obj obj : property__webkit_border_before));
+    register "property_-webkit-border-before-color" (fun obj -> string_of_property__webkit_border_before_color (Obj.obj obj : property__webkit_border_before_color));
+    register "property_-webkit-border-before-style" (fun obj -> string_of_property__webkit_border_before_style (Obj.obj obj : property__webkit_border_before_style));
+    register "property_-webkit-border-before-width" (fun obj -> string_of_property__webkit_border_before_width (Obj.obj obj : property__webkit_border_before_width));
+    register "property_-webkit-box-reflect" (fun obj -> string_of_property__webkit_box_reflect (Obj.obj obj : property__webkit_box_reflect));
+    register "property_-webkit-column-break-after" (fun obj -> string_of_property__webkit_column_break_after (Obj.obj obj : property__webkit_column_break_after));
+    register "property_-webkit-column-break-before" (fun obj -> string_of_property__webkit_column_break_before (Obj.obj obj : property__webkit_column_break_before));
+    register "property_-webkit-column-break-inside" (fun obj -> string_of_property__webkit_column_break_inside (Obj.obj obj : property__webkit_column_break_inside));
+    register "property_-webkit-font-smoothing" (fun obj -> string_of_property__webkit_font_smoothing (Obj.obj obj : property__webkit_font_smoothing));
+    register "property_-webkit-line-clamp" (fun obj -> string_of_property__webkit_line_clamp (Obj.obj obj : property__webkit_line_clamp));
+    register "property_-webkit-mask" (fun obj -> string_of_property__webkit_mask (Obj.obj obj : property__webkit_mask));
+    register "property_-webkit-mask-attachment" (fun obj -> string_of_property__webkit_mask_attachment (Obj.obj obj : property__webkit_mask_attachment));
+    register "property_-webkit-mask-box-image" (fun obj -> string_of_property__webkit_mask_box_image (Obj.obj obj : property__webkit_mask_box_image));
+    register "property_-webkit-mask-clip" (fun obj -> string_of_property__webkit_mask_clip (Obj.obj obj : property__webkit_mask_clip));
+    register "property_-webkit-mask-composite" (fun obj -> string_of_property__webkit_mask_composite (Obj.obj obj : property__webkit_mask_composite));
+    register "property_-webkit-mask-image" (fun obj -> string_of_property__webkit_mask_image (Obj.obj obj : property__webkit_mask_image));
+    register "property_-webkit-mask-origin" (fun obj -> string_of_property__webkit_mask_origin (Obj.obj obj : property__webkit_mask_origin));
+    register "property_-webkit-mask-position" (fun obj -> string_of_property__webkit_mask_position (Obj.obj obj : property__webkit_mask_position));
+    register "property_-webkit-mask-position-x" (fun obj -> string_of_property__webkit_mask_position_x (Obj.obj obj : property__webkit_mask_position_x));
+    register "property_-webkit-mask-position-y" (fun obj -> string_of_property__webkit_mask_position_y (Obj.obj obj : property__webkit_mask_position_y));
+    register "property_-webkit-mask-repeat" (fun obj -> string_of_property__webkit_mask_repeat (Obj.obj obj : property__webkit_mask_repeat));
+    register "property_-webkit-mask-repeat-x" (fun obj -> string_of_property__webkit_mask_repeat_x (Obj.obj obj : property__webkit_mask_repeat_x));
+    register "property_-webkit-mask-repeat-y" (fun obj -> string_of_property__webkit_mask_repeat_y (Obj.obj obj : property__webkit_mask_repeat_y));
+    register "property_-webkit-mask-size" (fun obj -> string_of_property__webkit_mask_size (Obj.obj obj : property__webkit_mask_size));
+    register "property_-webkit-overflow-scrolling" (fun obj -> string_of_property__webkit_overflow_scrolling (Obj.obj obj : property__webkit_overflow_scrolling));
+    register "property_-webkit-print-color-adjust" (fun obj -> string_of_property__webkit_print_color_adjust (Obj.obj obj : property__webkit_print_color_adjust));
+    register "property_-webkit-tap-highlight-color" (fun obj -> string_of_property__webkit_tap_highlight_color (Obj.obj obj : property__webkit_tap_highlight_color));
+    register "property_-webkit-text-fill-color" (fun obj -> string_of_property__webkit_text_fill_color (Obj.obj obj : property__webkit_text_fill_color));
+    register "property_-webkit-text-security" (fun obj -> string_of_property__webkit_text_security (Obj.obj obj : property__webkit_text_security));
+    register "property_-webkit-text-stroke" (fun obj -> string_of_property__webkit_text_stroke (Obj.obj obj : property__webkit_text_stroke));
+    register "property_-webkit-text-stroke-color" (fun obj -> string_of_property__webkit_text_stroke_color (Obj.obj obj : property__webkit_text_stroke_color));
+    register "property_-webkit-text-stroke-width" (fun obj -> string_of_property__webkit_text_stroke_width (Obj.obj obj : property__webkit_text_stroke_width));
+    register "property_-webkit-touch-callout" (fun obj -> string_of_property__webkit_touch_callout (Obj.obj obj : property__webkit_touch_callout));
+    register "property_-webkit-user-drag" (fun obj -> string_of_property__webkit_user_drag (Obj.obj obj : property__webkit_user_drag));
+    register "property_-webkit-user-modify" (fun obj -> string_of_property__webkit_user_modify (Obj.obj obj : property__webkit_user_modify));
+    register "property_-webkit-user-select" (fun obj -> string_of_property__webkit_user_select (Obj.obj obj : property__webkit_user_select));
+    register "property_-ms-overflow-style" (fun obj -> string_of_property__ms_overflow_style (Obj.obj obj : property__ms_overflow_style));
+    register "property_accent-color" (fun obj -> string_of_property_accent_color (Obj.obj obj : property_accent_color));
+    register "property_alignment-baseline" (fun obj -> string_of_property_alignment_baseline (Obj.obj obj : property_alignment_baseline));
+    register "property_anchor-name" (fun obj -> string_of_property_anchor_name (Obj.obj obj : property_anchor_name));
+    register "property_anchor-scope" (fun obj -> string_of_property_anchor_scope (Obj.obj obj : property_anchor_scope));
+    register "property_animation" (fun obj -> string_of_property_animation (Obj.obj obj : property_animation));
+    register "property_animation-composition" (fun obj -> string_of_property_animation_composition (Obj.obj obj : property_animation_composition));
+    register "property_animation-delay" (fun obj -> string_of_property_animation_delay (Obj.obj obj : property_animation_delay));
+    register "property_animation-delay-end" (fun obj -> string_of_property_animation_delay_end (Obj.obj obj : property_animation_delay_end));
+    register "property_animation-delay-start" (fun obj -> string_of_property_animation_delay_start (Obj.obj obj : property_animation_delay_start));
+    register "property_animation-direction" (fun obj -> string_of_property_animation_direction (Obj.obj obj : property_animation_direction));
+    register "property_animation-duration" (fun obj -> string_of_property_animation_duration (Obj.obj obj : property_animation_duration));
+    register "property_animation-fill-mode" (fun obj -> string_of_property_animation_fill_mode (Obj.obj obj : property_animation_fill_mode));
+    register "property_animation-iteration-count" (fun obj -> string_of_property_animation_iteration_count (Obj.obj obj : property_animation_iteration_count));
+    register "property_animation-name" (fun obj -> string_of_property_animation_name (Obj.obj obj : property_animation_name));
+    register "property_animation-play-state" (fun obj -> string_of_property_animation_play_state (Obj.obj obj : property_animation_play_state));
+    register "property_animation-range" (fun obj -> string_of_property_animation_range (Obj.obj obj : property_animation_range));
+    register "property_animation-range-end" (fun obj -> string_of_property_animation_range_end (Obj.obj obj : property_animation_range_end));
+    register "property_animation-range-start" (fun obj -> string_of_property_animation_range_start (Obj.obj obj : property_animation_range_start));
+    register "property_animation-timeline" (fun obj -> string_of_property_animation_timeline (Obj.obj obj : property_animation_timeline));
+    register "property_animation-timing-function" (fun obj -> string_of_property_animation_timing_function (Obj.obj obj : property_animation_timing_function));
+    register "property_aspect-ratio" (fun obj -> string_of_property_aspect_ratio (Obj.obj obj : property_aspect_ratio));
+    register "property_azimuth" (fun obj -> string_of_property_azimuth (Obj.obj obj : property_azimuth));
+    register "property_backdrop-blur" (fun obj -> string_of_property_backdrop_blur (Obj.obj obj : property_backdrop_blur));
+    register "property_backdrop-filter" (fun obj -> string_of_property_backdrop_filter (Obj.obj obj : property_backdrop_filter));
+    register "property_background" (fun obj -> string_of_property_background (Obj.obj obj : property_background));
+    register "property_background-attachment" (fun obj -> string_of_property_background_attachment (Obj.obj obj : property_background_attachment));
+    register "property_background-blend-mode" (fun obj -> string_of_property_background_blend_mode (Obj.obj obj : property_background_blend_mode));
+    register "property_background-clip" (fun obj -> string_of_property_background_clip (Obj.obj obj : property_background_clip));
+    register "property_background-color" (fun obj -> string_of_property_background_color (Obj.obj obj : property_background_color));
+    register "property_background-image" (fun obj -> string_of_property_background_image (Obj.obj obj : property_background_image));
+    register "property_background-origin" (fun obj -> string_of_property_background_origin (Obj.obj obj : property_background_origin));
+    register "property_background-position" (fun obj -> string_of_property_background_position (Obj.obj obj : property_background_position));
+    register "property_background-position-x" (fun obj -> string_of_property_background_position_x (Obj.obj obj : property_background_position_x));
+    register "property_background-position-y" (fun obj -> string_of_property_background_position_y (Obj.obj obj : property_background_position_y));
+    register "property_background-repeat" (fun obj -> string_of_property_background_repeat (Obj.obj obj : property_background_repeat));
+    register "property_background-size" (fun obj -> string_of_property_background_size (Obj.obj obj : property_background_size));
+    register "property_baseline-shift" (fun obj -> string_of_property_baseline_shift (Obj.obj obj : property_baseline_shift));
+    register "property_behavior" (fun obj -> string_of_property_behavior (Obj.obj obj : property_behavior));
+    register "property_bleed" (fun obj -> string_of_property_bleed (Obj.obj obj : property_bleed));
+    register "property_block-overflow" (fun obj -> string_of_property_block_overflow (Obj.obj obj : property_block_overflow));
+    register "property_block-size" (fun obj -> string_of_property_block_size (Obj.obj obj : property_block_size));
+    register "property_border-block" (fun obj -> string_of_property_border_block (Obj.obj obj : property_border_block));
+    register "property_border-block-color" (fun obj -> string_of_property_border_block_color (Obj.obj obj : property_border_block_color));
+    register "property_border-block-end" (fun obj -> string_of_property_border_block_end (Obj.obj obj : property_border_block_end));
+    register "property_border-block-end-color" (fun obj -> string_of_property_border_block_end_color (Obj.obj obj : property_border_block_end_color));
+    register "property_border-block-end-style" (fun obj -> string_of_property_border_block_end_style (Obj.obj obj : property_border_block_end_style));
+    register "property_border-block-end-width" (fun obj -> string_of_property_border_block_end_width (Obj.obj obj : property_border_block_end_width));
+    register "property_border-block-start" (fun obj -> string_of_property_border_block_start (Obj.obj obj : property_border_block_start));
+    register "property_border-block-start-color" (fun obj -> string_of_property_border_block_start_color (Obj.obj obj : property_border_block_start_color));
+    register "property_border-block-start-style" (fun obj -> string_of_property_border_block_start_style (Obj.obj obj : property_border_block_start_style));
+    register "property_border-block-start-width" (fun obj -> string_of_property_border_block_start_width (Obj.obj obj : property_border_block_start_width));
+    register "property_border-block-style" (fun obj -> string_of_property_border_block_style (Obj.obj obj : property_border_block_style));
+    register "property_border-block-width" (fun obj -> string_of_property_border_block_width (Obj.obj obj : property_border_block_width));
+    register "property_border-bottom" (fun obj -> string_of_property_border_bottom (Obj.obj obj : property_border_bottom));
+    register "property_border-bottom-color" (fun obj -> string_of_property_border_bottom_color (Obj.obj obj : property_border_bottom_color));
+    register "property_border-bottom-left-radius" (fun obj -> string_of_property_border_bottom_left_radius (Obj.obj obj : property_border_bottom_left_radius));
+    register "property_border-bottom-right-radius" (fun obj -> string_of_property_border_bottom_right_radius (Obj.obj obj : property_border_bottom_right_radius));
+    register "property_border-bottom-style" (fun obj -> string_of_property_border_bottom_style (Obj.obj obj : property_border_bottom_style));
+    register "property_border-bottom-width" (fun obj -> string_of_property_border_bottom_width (Obj.obj obj : property_border_bottom_width));
+    register "property_border-color" (fun obj -> string_of_property_border_color (Obj.obj obj : property_border_color));
+    register "property_border-end-end-radius" (fun obj -> string_of_property_border_end_end_radius (Obj.obj obj : property_border_end_end_radius));
+    register "property_border-end-start-radius" (fun obj -> string_of_property_border_end_start_radius (Obj.obj obj : property_border_end_start_radius));
+    register "property_border-image" (fun obj -> string_of_property_border_image (Obj.obj obj : property_border_image));
+    register "property_border-image-outset" (fun obj -> string_of_property_border_image_outset (Obj.obj obj : property_border_image_outset));
+    register "property_border-image-slice" (fun obj -> string_of_property_border_image_slice (Obj.obj obj : property_border_image_slice));
+    register "property_border-image-source" (fun obj -> string_of_property_border_image_source (Obj.obj obj : property_border_image_source));
+    register "property_border-image-width" (fun obj -> string_of_property_border_image_width (Obj.obj obj : property_border_image_width));
+    register "property_border-inline" (fun obj -> string_of_property_border_inline (Obj.obj obj : property_border_inline));
+    register "property_border-inline-color" (fun obj -> string_of_property_border_inline_color (Obj.obj obj : property_border_inline_color));
+    register "property_border-inline-end" (fun obj -> string_of_property_border_inline_end (Obj.obj obj : property_border_inline_end));
+    register "property_border-inline-end-color" (fun obj -> string_of_property_border_inline_end_color (Obj.obj obj : property_border_inline_end_color));
+    register "property_border-inline-end-style" (fun obj -> string_of_property_border_inline_end_style (Obj.obj obj : property_border_inline_end_style));
+    register "property_border-inline-end-width" (fun obj -> string_of_property_border_inline_end_width (Obj.obj obj : property_border_inline_end_width));
+    register "property_border-inline-start" (fun obj -> string_of_property_border_inline_start (Obj.obj obj : property_border_inline_start));
+    register "property_border-inline-start-color" (fun obj -> string_of_property_border_inline_start_color (Obj.obj obj : property_border_inline_start_color));
+    register "property_border-inline-start-style" (fun obj -> string_of_property_border_inline_start_style (Obj.obj obj : property_border_inline_start_style));
+    register "property_border-inline-start-width" (fun obj -> string_of_property_border_inline_start_width (Obj.obj obj : property_border_inline_start_width));
+    register "property_border-inline-style" (fun obj -> string_of_property_border_inline_style (Obj.obj obj : property_border_inline_style));
+    register "property_border-inline-width" (fun obj -> string_of_property_border_inline_width (Obj.obj obj : property_border_inline_width));
+    register "property_border-left" (fun obj -> string_of_property_border_left (Obj.obj obj : property_border_left));
+    register "property_border-left-color" (fun obj -> string_of_property_border_left_color (Obj.obj obj : property_border_left_color));
+    register "property_border-left-style" (fun obj -> string_of_property_border_left_style (Obj.obj obj : property_border_left_style));
+    register "property_border-left-width" (fun obj -> string_of_property_border_left_width (Obj.obj obj : property_border_left_width));
+    register "property_border-radius" (fun obj -> string_of_property_border_radius (Obj.obj obj : property_border_radius));
+    register "property_border-right" (fun obj -> string_of_property_border_right (Obj.obj obj : property_border_right));
+    register "property_border-right-color" (fun obj -> string_of_property_border_right_color (Obj.obj obj : property_border_right_color));
+    register "property_border-right-style" (fun obj -> string_of_property_border_right_style (Obj.obj obj : property_border_right_style));
+    register "property_border-right-width" (fun obj -> string_of_property_border_right_width (Obj.obj obj : property_border_right_width));
+    register "property_border-spacing" (fun obj -> string_of_property_border_spacing (Obj.obj obj : property_border_spacing));
+    register "property_border-start-end-radius" (fun obj -> string_of_property_border_start_end_radius (Obj.obj obj : property_border_start_end_radius));
+    register "property_border-start-start-radius" (fun obj -> string_of_property_border_start_start_radius (Obj.obj obj : property_border_start_start_radius));
+    register "property_border-style" (fun obj -> string_of_property_border_style (Obj.obj obj : property_border_style));
+    register "property_border-top" (fun obj -> string_of_property_border_top (Obj.obj obj : property_border_top));
+    register "property_border-top-color" (fun obj -> string_of_property_border_top_color (Obj.obj obj : property_border_top_color));
+    register "property_border-top-left-radius" (fun obj -> string_of_property_border_top_left_radius (Obj.obj obj : property_border_top_left_radius));
+    register "property_border-top-right-radius" (fun obj -> string_of_property_border_top_right_radius (Obj.obj obj : property_border_top_right_radius));
+    register "property_border-top-style" (fun obj -> string_of_property_border_top_style (Obj.obj obj : property_border_top_style));
+    register "property_border-top-width" (fun obj -> string_of_property_border_top_width (Obj.obj obj : property_border_top_width));
+    register "property_border-width" (fun obj -> string_of_property_border_width (Obj.obj obj : property_border_width));
+    register "property_bottom" (fun obj -> string_of_property_bottom (Obj.obj obj : property_bottom));
+    register "property_box-align" (fun obj -> string_of_property_box_align (Obj.obj obj : property_box_align));
+    register "property_box-direction" (fun obj -> string_of_property_box_direction (Obj.obj obj : property_box_direction));
+    register "property_box-flex" (fun obj -> string_of_property_box_flex (Obj.obj obj : property_box_flex));
+    register "property_box-flex-group" (fun obj -> string_of_property_box_flex_group (Obj.obj obj : property_box_flex_group));
+    register "property_box-lines" (fun obj -> string_of_property_box_lines (Obj.obj obj : property_box_lines));
+    register "property_box-ordinal-group" (fun obj -> string_of_property_box_ordinal_group (Obj.obj obj : property_box_ordinal_group));
+    register "property_-webkit-box-orient" (fun obj -> string_of_property_box_orient (Obj.obj obj : property_box_orient));
+    register "property_box-pack" (fun obj -> string_of_property_box_pack (Obj.obj obj : property_box_pack));
+    register "property_-webkit-box-shadow" (fun obj -> string_of_property_box_shadow (Obj.obj obj : property_box_shadow));
+    register "property_clip" (fun obj -> string_of_property_clip (Obj.obj obj : property_clip));
+    register "property_clip-path" (fun obj -> string_of_property_clip_path (Obj.obj obj : property_clip_path));
+    register "property_color" (fun obj -> string_of_property_color (Obj.obj obj : property_color));
+    register "property_color-interpolation" (fun obj -> string_of_property_color_interpolation (Obj.obj obj : property_color_interpolation));
+    register "property_color-interpolation-filters" (fun obj -> string_of_property_color_interpolation_filters (Obj.obj obj : property_color_interpolation_filters));
+    register "property_color-rendering" (fun obj -> string_of_property_color_rendering (Obj.obj obj : property_color_rendering));
+    register "property_column-count" (fun obj -> string_of_property_column_count (Obj.obj obj : property_column_count));
+    register "property_column-rule" (fun obj -> string_of_property_column_rule (Obj.obj obj : property_column_rule));
+    register "property_column-rule-color" (fun obj -> string_of_property_column_rule_color (Obj.obj obj : property_column_rule_color));
+    register "property_column-rule-style" (fun obj -> string_of_property_column_rule_style (Obj.obj obj : property_column_rule_style));
+    register "property_column-rule-width" (fun obj -> string_of_property_column_rule_width (Obj.obj obj : property_column_rule_width));
+    register "property_column-width" (fun obj -> string_of_property_column_width (Obj.obj obj : property_column_width));
+    register "property_columns" (fun obj -> string_of_property_columns (Obj.obj obj : property_columns));
+    register "property_contain-intrinsic-block-size" (fun obj -> string_of_property_contain_intrinsic_block_size (Obj.obj obj : property_contain_intrinsic_block_size));
+    register "property_contain-intrinsic-height" (fun obj -> string_of_property_contain_intrinsic_height (Obj.obj obj : property_contain_intrinsic_height));
+    register "property_contain-intrinsic-inline-size" (fun obj -> string_of_property_contain_intrinsic_inline_size (Obj.obj obj : property_contain_intrinsic_inline_size));
+    register "property_contain-intrinsic-width" (fun obj -> string_of_property_contain_intrinsic_width (Obj.obj obj : property_contain_intrinsic_width));
+    register "property_container" (fun obj -> string_of_property_container (Obj.obj obj : property_container));
+    register "property_container-name" (fun obj -> string_of_property_container_name (Obj.obj obj : property_container_name));
+    register "property_container-name-computed" (fun obj -> string_of_property_container_name_computed (Obj.obj obj : property_container_name_computed));
+    register "property_content" (fun obj -> string_of_property_content (Obj.obj obj : property_content));
+    register "property_counter-increment" (fun obj -> string_of_property_counter_increment (Obj.obj obj : property_counter_increment));
+    register "property_counter-reset" (fun obj -> string_of_property_counter_reset (Obj.obj obj : property_counter_reset));
+    register "property_counter-set" (fun obj -> string_of_property_counter_set (Obj.obj obj : property_counter_set));
+    register "property_cue" (fun obj -> string_of_property_cue (Obj.obj obj : property_cue));
+    register "property_cue-after" (fun obj -> string_of_property_cue_after (Obj.obj obj : property_cue_after));
+    register "property_cue-before" (fun obj -> string_of_property_cue_before (Obj.obj obj : property_cue_before));
+    register "property_cursor" (fun obj -> string_of_property_cursor (Obj.obj obj : property_cursor));
+    register "property_cx" (fun obj -> string_of_property_cx (Obj.obj obj : property_cx));
+    register "property_cy" (fun obj -> string_of_property_cy (Obj.obj obj : property_cy));
+    register "property_d" (fun obj -> string_of_property_d (Obj.obj obj : property_d));
+    register "property_dominant-baseline" (fun obj -> string_of_property_dominant_baseline (Obj.obj obj : property_dominant_baseline));
+    register "property_field-sizing" (fun obj -> string_of_property_field_sizing (Obj.obj obj : property_field_sizing));
+    register "property_fill" (fun obj -> string_of_property_fill (Obj.obj obj : property_fill));
+    register "property_fill-opacity" (fun obj -> string_of_property_fill_opacity (Obj.obj obj : property_fill_opacity));
+    register "property_fill-rule" (fun obj -> string_of_property_fill_rule (Obj.obj obj : property_fill_rule));
+    register "property_filter" (fun obj -> string_of_property_filter (Obj.obj obj : property_filter));
+    register "property_flex" (fun obj -> string_of_property_flex (Obj.obj obj : property_flex));
+    register "property_flex-flow" (fun obj -> string_of_property_flex_flow (Obj.obj obj : property_flex_flow));
+    register "property_flood-color" (fun obj -> string_of_property_flood_color (Obj.obj obj : property_flood_color));
+    register "property_flood-opacity" (fun obj -> string_of_property_flood_opacity (Obj.obj obj : property_flood_opacity));
+    register "property_font" (fun obj -> string_of_property_font (Obj.obj obj : property_font));
+    register "property_font-family" (fun obj -> string_of_property_font_family (Obj.obj obj : property_font_family));
+    register "property_font-feature-settings" (fun obj -> string_of_property_font_feature_settings (Obj.obj obj : property_font_feature_settings));
+    register "property_font-language-override" (fun obj -> string_of_property_font_language_override (Obj.obj obj : property_font_language_override));
+    register "property_font-size" (fun obj -> string_of_property_font_size (Obj.obj obj : property_font_size));
+    register "property_font-size-adjust" (fun obj -> string_of_property_font_size_adjust (Obj.obj obj : property_font_size_adjust));
+    register "property_font-smooth" (fun obj -> string_of_property_font_smooth (Obj.obj obj : property_font_smooth));
+    register "property_font-synthesis" (fun obj -> string_of_property_font_synthesis (Obj.obj obj : property_font_synthesis));
+    register "property_font-variant" (fun obj -> string_of_property_font_variant (Obj.obj obj : property_font_variant));
+    register "property_font-variant-alternates" (fun obj -> string_of_property_font_variant_alternates (Obj.obj obj : property_font_variant_alternates));
+    register "property_font-variant-east-asian" (fun obj -> string_of_property_font_variant_east_asian (Obj.obj obj : property_font_variant_east_asian));
+    register "property_font-variant-emoji" (fun obj -> string_of_property_font_variant_emoji (Obj.obj obj : property_font_variant_emoji));
+    register "property_font-variant-ligatures" (fun obj -> string_of_property_font_variant_ligatures (Obj.obj obj : property_font_variant_ligatures));
+    register "property_font-variant-numeric" (fun obj -> string_of_property_font_variant_numeric (Obj.obj obj : property_font_variant_numeric));
+    register "property_font-variation-settings" (fun obj -> string_of_property_font_variation_settings (Obj.obj obj : property_font_variation_settings));
+    register "property_font-weight" (fun obj -> string_of_property_font_weight (Obj.obj obj : property_font_weight));
+    register "property_gap" (fun obj -> string_of_property_gap (Obj.obj obj : property_gap));
+    register "property_glyph-orientation-horizontal" (fun obj -> string_of_property_glyph_orientation_horizontal (Obj.obj obj : property_glyph_orientation_horizontal));
+    register "property_glyph-orientation-vertical" (fun obj -> string_of_property_glyph_orientation_vertical (Obj.obj obj : property_glyph_orientation_vertical));
+    register "property_grid" (fun obj -> string_of_property_grid (Obj.obj obj : property_grid));
+    register "property_grid-area" (fun obj -> string_of_property_grid_area (Obj.obj obj : property_grid_area));
+    register "property_grid-auto-columns" (fun obj -> string_of_property_grid_auto_columns (Obj.obj obj : property_grid_auto_columns));
+    register "property_grid-auto-rows" (fun obj -> string_of_property_grid_auto_rows (Obj.obj obj : property_grid_auto_rows));
+    register "property_grid-column" (fun obj -> string_of_property_grid_column (Obj.obj obj : property_grid_column));
+    register "property_grid-column-end" (fun obj -> string_of_property_grid_column_end (Obj.obj obj : property_grid_column_end));
+    register "property_grid-column-gap" (fun obj -> string_of_property_grid_column_gap (Obj.obj obj : property_grid_column_gap));
+    register "property_grid-column-start" (fun obj -> string_of_property_grid_column_start (Obj.obj obj : property_grid_column_start));
+    register "property_grid-gap" (fun obj -> string_of_property_grid_gap (Obj.obj obj : property_grid_gap));
+    register "property_grid-row" (fun obj -> string_of_property_grid_row (Obj.obj obj : property_grid_row));
+    register "property_grid-row-end" (fun obj -> string_of_property_grid_row_end (Obj.obj obj : property_grid_row_end));
+    register "property_grid-row-gap" (fun obj -> string_of_property_grid_row_gap (Obj.obj obj : property_grid_row_gap));
+    register "property_grid-row-start" (fun obj -> string_of_property_grid_row_start (Obj.obj obj : property_grid_row_start));
+    register "property_grid-template" (fun obj -> string_of_property_grid_template (Obj.obj obj : property_grid_template));
+    register "property_grid-template-areas" (fun obj -> string_of_property_grid_template_areas (Obj.obj obj : property_grid_template_areas));
+    register "property_grid-template-columns" (fun obj -> string_of_property_grid_template_columns (Obj.obj obj : property_grid_template_columns));
+    register "property_grid-template-rows" (fun obj -> string_of_property_grid_template_rows (Obj.obj obj : property_grid_template_rows));
+    register "property_hanging-punctuation" (fun obj -> string_of_property_hanging_punctuation (Obj.obj obj : property_hanging_punctuation));
+    register "property_height" (fun obj -> string_of_property_height (Obj.obj obj : property_height));
+    register "property_hyphenate-character" (fun obj -> string_of_property_hyphenate_character (Obj.obj obj : property_hyphenate_character));
+    register "property_hyphenate-limit-chars" (fun obj -> string_of_property_hyphenate_limit_chars (Obj.obj obj : property_hyphenate_limit_chars));
+    register "property_hyphenate-limit-last" (fun obj -> string_of_property_hyphenate_limit_last (Obj.obj obj : property_hyphenate_limit_last));
+    register "property_hyphenate-limit-lines" (fun obj -> string_of_property_hyphenate_limit_lines (Obj.obj obj : property_hyphenate_limit_lines));
+    register "property_hyphenate-limit-zone" (fun obj -> string_of_property_hyphenate_limit_zone (Obj.obj obj : property_hyphenate_limit_zone));
+    register "property_image-orientation" (fun obj -> string_of_property_image_orientation (Obj.obj obj : property_image_orientation));
+    register "property_image-resolution" (fun obj -> string_of_property_image_resolution (Obj.obj obj : property_image_resolution));
+    register "property_ime-mode" (fun obj -> string_of_property_ime_mode (Obj.obj obj : property_ime_mode));
+    register "property_inherits" (fun obj -> string_of_property_inherits (Obj.obj obj : property_inherits));
+    register "property_initial-letter" (fun obj -> string_of_property_initial_letter (Obj.obj obj : property_initial_letter));
+    register "property_initial-letter-align" (fun obj -> string_of_property_initial_letter_align (Obj.obj obj : property_initial_letter_align));
+    register "property_initial-value" (fun obj -> string_of_property_initial_value (Obj.obj obj : property_initial_value));
+    register "property_inline-size" (fun obj -> string_of_property_inline_size (Obj.obj obj : property_inline_size));
+    register "property_inset" (fun obj -> string_of_property_inset (Obj.obj obj : property_inset));
+    register "property_inset-area" (fun obj -> string_of_property_inset_area (Obj.obj obj : property_inset_area));
+    register "property_inset-block" (fun obj -> string_of_property_inset_block (Obj.obj obj : property_inset_block));
+    register "property_inset-block-end" (fun obj -> string_of_property_inset_block_end (Obj.obj obj : property_inset_block_end));
+    register "property_inset-block-start" (fun obj -> string_of_property_inset_block_start (Obj.obj obj : property_inset_block_start));
+    register "property_inset-inline" (fun obj -> string_of_property_inset_inline (Obj.obj obj : property_inset_inline));
+    register "property_inset-inline-end" (fun obj -> string_of_property_inset_inline_end (Obj.obj obj : property_inset_inline_end));
+    register "property_inset-inline-start" (fun obj -> string_of_property_inset_inline_start (Obj.obj obj : property_inset_inline_start));
+    register "property_interpolate-size" (fun obj -> string_of_property_interpolate_size (Obj.obj obj : property_interpolate_size));
+    register "property_kerning" (fun obj -> string_of_property_kerning (Obj.obj obj : property_kerning));
+    register "property_layout-grid" (fun obj -> string_of_property_layout_grid (Obj.obj obj : property_layout_grid));
+    register "property_layout-grid-char" (fun obj -> string_of_property_layout_grid_char (Obj.obj obj : property_layout_grid_char));
+    register "property_layout-grid-line" (fun obj -> string_of_property_layout_grid_line (Obj.obj obj : property_layout_grid_line));
+    register "property_layout-grid-mode" (fun obj -> string_of_property_layout_grid_mode (Obj.obj obj : property_layout_grid_mode));
+    register "property_layout-grid-type" (fun obj -> string_of_property_layout_grid_type (Obj.obj obj : property_layout_grid_type));
+    register "property_left" (fun obj -> string_of_property_left (Obj.obj obj : property_left));
+    register "property_letter-spacing" (fun obj -> string_of_property_letter_spacing (Obj.obj obj : property_letter_spacing));
+    register "property_lighting-color" (fun obj -> string_of_property_lighting_color (Obj.obj obj : property_lighting_color));
+    register "property_line-break" (fun obj -> string_of_property_line_break (Obj.obj obj : property_line_break));
+    register "property_line-clamp" (fun obj -> string_of_property_line_clamp (Obj.obj obj : property_line_clamp));
+    register "property_line-height" (fun obj -> string_of_property_line_height (Obj.obj obj : property_line_height));
+    register "property_line-height-step" (fun obj -> string_of_property_line_height_step (Obj.obj obj : property_line_height_step));
+    register "property_list-style" (fun obj -> string_of_property_list_style (Obj.obj obj : property_list_style));
+    register "property_list-style-image" (fun obj -> string_of_property_list_style_image (Obj.obj obj : property_list_style_image));
+    register "property_margin" (fun obj -> string_of_property_margin (Obj.obj obj : property_margin));
+    register "property_margin-block" (fun obj -> string_of_property_margin_block (Obj.obj obj : property_margin_block));
+    register "property_margin-block-end" (fun obj -> string_of_property_margin_block_end (Obj.obj obj : property_margin_block_end));
+    register "property_margin-block-start" (fun obj -> string_of_property_margin_block_start (Obj.obj obj : property_margin_block_start));
+    register "property_margin-bottom" (fun obj -> string_of_property_margin_bottom (Obj.obj obj : property_margin_bottom));
+    register "property_margin-inline" (fun obj -> string_of_property_margin_inline (Obj.obj obj : property_margin_inline));
+    register "property_margin-inline-end" (fun obj -> string_of_property_margin_inline_end (Obj.obj obj : property_margin_inline_end));
+    register "property_margin-inline-start" (fun obj -> string_of_property_margin_inline_start (Obj.obj obj : property_margin_inline_start));
+    register "property_margin-left" (fun obj -> string_of_property_margin_left (Obj.obj obj : property_margin_left));
+    register "property_margin-right" (fun obj -> string_of_property_margin_right (Obj.obj obj : property_margin_right));
+    register "property_margin-top" (fun obj -> string_of_property_margin_top (Obj.obj obj : property_margin_top));
+    register "property_margin-trim" (fun obj -> string_of_property_margin_trim (Obj.obj obj : property_margin_trim));
+    register "property_marker" (fun obj -> string_of_property_marker (Obj.obj obj : property_marker));
+    register "property_marker-end" (fun obj -> string_of_property_marker_end (Obj.obj obj : property_marker_end));
+    register "property_marker-mid" (fun obj -> string_of_property_marker_mid (Obj.obj obj : property_marker_mid));
+    register "property_marker-start" (fun obj -> string_of_property_marker_start (Obj.obj obj : property_marker_start));
+    register "property_marks" (fun obj -> string_of_property_marks (Obj.obj obj : property_marks));
+    register "property_mask" (fun obj -> string_of_property_mask (Obj.obj obj : property_mask));
+    register "property_mask-border" (fun obj -> string_of_property_mask_border (Obj.obj obj : property_mask_border));
+    register "property_mask-border-outset" (fun obj -> string_of_property_mask_border_outset (Obj.obj obj : property_mask_border_outset));
+    register "property_mask-border-repeat" (fun obj -> string_of_property_mask_border_repeat (Obj.obj obj : property_mask_border_repeat));
+    register "property_mask-border-slice" (fun obj -> string_of_property_mask_border_slice (Obj.obj obj : property_mask_border_slice));
+    register "property_mask-border-source" (fun obj -> string_of_property_mask_border_source (Obj.obj obj : property_mask_border_source));
+    register "property_mask-border-width" (fun obj -> string_of_property_mask_border_width (Obj.obj obj : property_mask_border_width));
+    register "property_mask-clip" (fun obj -> string_of_property_mask_clip (Obj.obj obj : property_mask_clip));
+    register "property_mask-composite" (fun obj -> string_of_property_mask_composite (Obj.obj obj : property_mask_composite));
+    register "property_mask-image" (fun obj -> string_of_property_mask_image (Obj.obj obj : property_mask_image));
+    register "property_mask-mode" (fun obj -> string_of_property_mask_mode (Obj.obj obj : property_mask_mode));
+    register "property_mask-origin" (fun obj -> string_of_property_mask_origin (Obj.obj obj : property_mask_origin));
+    register "property_mask-position" (fun obj -> string_of_property_mask_position (Obj.obj obj : property_mask_position));
+    register "property_mask-repeat" (fun obj -> string_of_property_mask_repeat (Obj.obj obj : property_mask_repeat));
+    register "property_mask-size" (fun obj -> string_of_property_mask_size (Obj.obj obj : property_mask_size));
+    register "property_masonry-auto-flow" (fun obj -> string_of_property_masonry_auto_flow (Obj.obj obj : property_masonry_auto_flow));
+    register "property_math-depth" (fun obj -> string_of_property_math_depth (Obj.obj obj : property_math_depth));
+    register "property_math-shift" (fun obj -> string_of_property_math_shift (Obj.obj obj : property_math_shift));
+    register "property_math-style" (fun obj -> string_of_property_math_style (Obj.obj obj : property_math_style));
+    register "property_max-block-size" (fun obj -> string_of_property_max_block_size (Obj.obj obj : property_max_block_size));
+    register "property_max-height" (fun obj -> string_of_property_max_height (Obj.obj obj : property_max_height));
+    register "property_max-inline-size" (fun obj -> string_of_property_max_inline_size (Obj.obj obj : property_max_inline_size));
+    register "property_max-lines" (fun obj -> string_of_property_max_lines (Obj.obj obj : property_max_lines));
+    register "property_max-width" (fun obj -> string_of_property_max_width (Obj.obj obj : property_max_width));
+    register "property_media-any-hover" (fun obj -> string_of_property_media_any_hover (Obj.obj obj : property_media_any_hover));
+    register "property_media-any-pointer" (fun obj -> string_of_property_media_any_pointer (Obj.obj obj : property_media_any_pointer));
+    register "property_media-color-gamut" (fun obj -> string_of_property_media_color_gamut (Obj.obj obj : property_media_color_gamut));
+    register "property_media-color-index" (fun obj -> string_of_property_media_color_index (Obj.obj obj : property_media_color_index));
+    register "property_media-display-mode" (fun obj -> string_of_property_media_display_mode (Obj.obj obj : property_media_display_mode));
+    register "property_media-forced-colors" (fun obj -> string_of_property_media_forced_colors (Obj.obj obj : property_media_forced_colors));
+    register "property_media-grid" (fun obj -> string_of_property_media_grid (Obj.obj obj : property_media_grid));
+    register "property_media-hover" (fun obj -> string_of_property_media_hover (Obj.obj obj : property_media_hover));
+    register "property_media-inverted-colors" (fun obj -> string_of_property_media_inverted_colors (Obj.obj obj : property_media_inverted_colors));
+    register "property_media-max-aspect-ratio" (fun obj -> string_of_property_media_max_aspect_ratio (Obj.obj obj : property_media_max_aspect_ratio));
+    register "property_media-max-resolution" (fun obj -> string_of_property_media_max_resolution (Obj.obj obj : property_media_max_resolution));
+    register "property_media-min-aspect-ratio" (fun obj -> string_of_property_media_min_aspect_ratio (Obj.obj obj : property_media_min_aspect_ratio));
+    register "property_media-min-color" (fun obj -> string_of_property_media_min_color (Obj.obj obj : property_media_min_color));
+    register "property_media-min-color-index" (fun obj -> string_of_property_media_min_color_index (Obj.obj obj : property_media_min_color_index));
+    register "property_media-min-resolution" (fun obj -> string_of_property_media_min_resolution (Obj.obj obj : property_media_min_resolution));
+    register "property_media-monochrome" (fun obj -> string_of_property_media_monochrome (Obj.obj obj : property_media_monochrome));
+    register "property_media-orientation" (fun obj -> string_of_property_media_orientation (Obj.obj obj : property_media_orientation));
+    register "property_media-pointer" (fun obj -> string_of_property_media_pointer (Obj.obj obj : property_media_pointer));
+    register "property_media-prefers-color-scheme" (fun obj -> string_of_property_media_prefers_color_scheme (Obj.obj obj : property_media_prefers_color_scheme));
+    register "property_media-prefers-contrast" (fun obj -> string_of_property_media_prefers_contrast (Obj.obj obj : property_media_prefers_contrast));
+    register "property_media-prefers-reduced-motion" (fun obj -> string_of_property_media_prefers_reduced_motion (Obj.obj obj : property_media_prefers_reduced_motion));
+    register "property_media-resolution" (fun obj -> string_of_property_media_resolution (Obj.obj obj : property_media_resolution));
+    register "property_media-scripting" (fun obj -> string_of_property_media_scripting (Obj.obj obj : property_media_scripting));
+    register "property_media-update" (fun obj -> string_of_property_media_update (Obj.obj obj : property_media_update));
+    register "property_min-block-size" (fun obj -> string_of_property_min_block_size (Obj.obj obj : property_min_block_size));
+    register "property_min-height" (fun obj -> string_of_property_min_height (Obj.obj obj : property_min_height));
+    register "property_min-inline-size" (fun obj -> string_of_property_min_inline_size (Obj.obj obj : property_min_inline_size));
+    register "property_min-width" (fun obj -> string_of_property_min_width (Obj.obj obj : property_min_width));
+    register "property_nav-down" (fun obj -> string_of_property_nav_down (Obj.obj obj : property_nav_down));
+    register "property_nav-left" (fun obj -> string_of_property_nav_left (Obj.obj obj : property_nav_left));
+    register "property_nav-right" (fun obj -> string_of_property_nav_right (Obj.obj obj : property_nav_right));
+    register "property_nav-up" (fun obj -> string_of_property_nav_up (Obj.obj obj : property_nav_up));
+    register "property_object-position" (fun obj -> string_of_property_object_position (Obj.obj obj : property_object_position));
+    register "property_offset" (fun obj -> string_of_property_offset (Obj.obj obj : property_offset));
+    register "property_offset-anchor" (fun obj -> string_of_property_offset_anchor (Obj.obj obj : property_offset_anchor));
+    register "property_offset-distance" (fun obj -> string_of_property_offset_distance (Obj.obj obj : property_offset_distance));
+    register "property_offset-path" (fun obj -> string_of_property_offset_path (Obj.obj obj : property_offset_path));
+    register "property_offset-position" (fun obj -> string_of_property_offset_position (Obj.obj obj : property_offset_position));
+    register "property_offset-rotate" (fun obj -> string_of_property_offset_rotate (Obj.obj obj : property_offset_rotate));
+    register "property_opacity" (fun obj -> string_of_property_opacity (Obj.obj obj : property_opacity));
+    register "property_order" (fun obj -> string_of_property_order (Obj.obj obj : property_order));
+    register "property_orphans" (fun obj -> string_of_property_orphans (Obj.obj obj : property_orphans));
+    register "property_outline" (fun obj -> string_of_property_outline (Obj.obj obj : property_outline));
+    register "property_outline-color" (fun obj -> string_of_property_outline_color (Obj.obj obj : property_outline_color));
+    register "property_outline-offset" (fun obj -> string_of_property_outline_offset (Obj.obj obj : property_outline_offset));
+    register "property_overflow-block" (fun obj -> string_of_property_overflow_block (Obj.obj obj : property_overflow_block));
+    register "property_overflow-clip-margin" (fun obj -> string_of_property_overflow_clip_margin (Obj.obj obj : property_overflow_clip_margin));
+    register "property_overflow-inline" (fun obj -> string_of_property_overflow_inline (Obj.obj obj : property_overflow_inline));
+    register "property_overflow-x" (fun obj -> string_of_property_overflow_x (Obj.obj obj : property_overflow_x));
+    register "property_overflow-y" (fun obj -> string_of_property_overflow_y (Obj.obj obj : property_overflow_y));
+    register "property_overlay" (fun obj -> string_of_property_overlay (Obj.obj obj : property_overlay));
+    register "property_overscroll-behavior-block" (fun obj -> string_of_property_overscroll_behavior_block (Obj.obj obj : property_overscroll_behavior_block));
+    register "property_overscroll-behavior-inline" (fun obj -> string_of_property_overscroll_behavior_inline (Obj.obj obj : property_overscroll_behavior_inline));
+    register "property_overscroll-behavior-x" (fun obj -> string_of_property_overscroll_behavior_x (Obj.obj obj : property_overscroll_behavior_x));
+    register "property_overscroll-behavior-y" (fun obj -> string_of_property_overscroll_behavior_y (Obj.obj obj : property_overscroll_behavior_y));
+    register "property_padding" (fun obj -> string_of_property_padding (Obj.obj obj : property_padding));
+    register "property_padding-block" (fun obj -> string_of_property_padding_block (Obj.obj obj : property_padding_block));
+    register "property_padding-block-end" (fun obj -> string_of_property_padding_block_end (Obj.obj obj : property_padding_block_end));
+    register "property_padding-block-start" (fun obj -> string_of_property_padding_block_start (Obj.obj obj : property_padding_block_start));
+    register "property_padding-bottom" (fun obj -> string_of_property_padding_bottom (Obj.obj obj : property_padding_bottom));
+    register "property_padding-inline" (fun obj -> string_of_property_padding_inline (Obj.obj obj : property_padding_inline));
+    register "property_padding-inline-end" (fun obj -> string_of_property_padding_inline_end (Obj.obj obj : property_padding_inline_end));
+    register "property_padding-inline-start" (fun obj -> string_of_property_padding_inline_start (Obj.obj obj : property_padding_inline_start));
+    register "property_padding-left" (fun obj -> string_of_property_padding_left (Obj.obj obj : property_padding_left));
+    register "property_padding-right" (fun obj -> string_of_property_padding_right (Obj.obj obj : property_padding_right));
+    register "property_padding-top" (fun obj -> string_of_property_padding_top (Obj.obj obj : property_padding_top));
+    register "property_page" (fun obj -> string_of_property_page (Obj.obj obj : property_page));
+    register "property_paint-order" (fun obj -> string_of_property_paint_order (Obj.obj obj : property_paint_order));
+    register "property_pause" (fun obj -> string_of_property_pause (Obj.obj obj : property_pause));
+    register "property_pause-after" (fun obj -> string_of_property_pause_after (Obj.obj obj : property_pause_after));
+    register "property_pause-before" (fun obj -> string_of_property_pause_before (Obj.obj obj : property_pause_before));
+    register "property_perspective" (fun obj -> string_of_property_perspective (Obj.obj obj : property_perspective));
+    register "property_place-content" (fun obj -> string_of_property_place_content (Obj.obj obj : property_place_content));
+    register "property_place-items" (fun obj -> string_of_property_place_items (Obj.obj obj : property_place_items));
+    register "property_place-self" (fun obj -> string_of_property_place_self (Obj.obj obj : property_place_self));
+    register "property_position-anchor" (fun obj -> string_of_property_position_anchor (Obj.obj obj : property_position_anchor));
+    register "property_position-area" (fun obj -> string_of_property_position_area (Obj.obj obj : property_position_area));
+    register "property_position-try" (fun obj -> string_of_property_position_try (Obj.obj obj : property_position_try));
+    register "property_position-try-fallbacks" (fun obj -> string_of_property_position_try_fallbacks (Obj.obj obj : property_position_try_fallbacks));
+    register "property_position-try-options" (fun obj -> string_of_property_position_try_options (Obj.obj obj : property_position_try_options));
+    register "property_position-visibility" (fun obj -> string_of_property_position_visibility (Obj.obj obj : property_position_visibility));
+    register "property_quotes" (fun obj -> string_of_property_quotes (Obj.obj obj : property_quotes));
+    register "property_r" (fun obj -> string_of_property_r (Obj.obj obj : property_r));
+    register "property_reading-flow" (fun obj -> string_of_property_reading_flow (Obj.obj obj : property_reading_flow));
+    register "property_rest" (fun obj -> string_of_property_rest (Obj.obj obj : property_rest));
+    register "property_rest-after" (fun obj -> string_of_property_rest_after (Obj.obj obj : property_rest_after));
+    register "property_rest-before" (fun obj -> string_of_property_rest_before (Obj.obj obj : property_rest_before));
+    register "property_right" (fun obj -> string_of_property_right (Obj.obj obj : property_right));
+    register "property_rotate" (fun obj -> string_of_property_rotate (Obj.obj obj : property_rotate));
+    register "property_ruby-align" (fun obj -> string_of_property_ruby_align (Obj.obj obj : property_ruby_align));
+    register "property_ruby-overhang" (fun obj -> string_of_property_ruby_overhang (Obj.obj obj : property_ruby_overhang));
+    register "property_rx" (fun obj -> string_of_property_rx (Obj.obj obj : property_rx));
+    register "property_ry" (fun obj -> string_of_property_ry (Obj.obj obj : property_ry));
+    register "property_scale" (fun obj -> string_of_property_scale (Obj.obj obj : property_scale));
+    register "property_scroll-margin" (fun obj -> string_of_property_scroll_margin (Obj.obj obj : property_scroll_margin));
+    register "property_scroll-margin-block" (fun obj -> string_of_property_scroll_margin_block (Obj.obj obj : property_scroll_margin_block));
+    register "property_scroll-margin-block-end" (fun obj -> string_of_property_scroll_margin_block_end (Obj.obj obj : property_scroll_margin_block_end));
+    register "property_scroll-margin-block-start" (fun obj -> string_of_property_scroll_margin_block_start (Obj.obj obj : property_scroll_margin_block_start));
+    register "property_scroll-margin-bottom" (fun obj -> string_of_property_scroll_margin_bottom (Obj.obj obj : property_scroll_margin_bottom));
+    register "property_scroll-margin-inline" (fun obj -> string_of_property_scroll_margin_inline (Obj.obj obj : property_scroll_margin_inline));
+    register "property_scroll-margin-inline-end" (fun obj -> string_of_property_scroll_margin_inline_end (Obj.obj obj : property_scroll_margin_inline_end));
+    register "property_scroll-margin-inline-start" (fun obj -> string_of_property_scroll_margin_inline_start (Obj.obj obj : property_scroll_margin_inline_start));
+    register "property_scroll-margin-left" (fun obj -> string_of_property_scroll_margin_left (Obj.obj obj : property_scroll_margin_left));
+    register "property_scroll-margin-right" (fun obj -> string_of_property_scroll_margin_right (Obj.obj obj : property_scroll_margin_right));
+    register "property_scroll-margin-top" (fun obj -> string_of_property_scroll_margin_top (Obj.obj obj : property_scroll_margin_top));
+    register "property_scroll-marker-group" (fun obj -> string_of_property_scroll_marker_group (Obj.obj obj : property_scroll_marker_group));
+    register "property_scroll-padding" (fun obj -> string_of_property_scroll_padding (Obj.obj obj : property_scroll_padding));
+    register "property_scroll-padding-block" (fun obj -> string_of_property_scroll_padding_block (Obj.obj obj : property_scroll_padding_block));
+    register "property_scroll-padding-block-end" (fun obj -> string_of_property_scroll_padding_block_end (Obj.obj obj : property_scroll_padding_block_end));
+    register "property_scroll-padding-block-start" (fun obj -> string_of_property_scroll_padding_block_start (Obj.obj obj : property_scroll_padding_block_start));
+    register "property_scroll-padding-bottom" (fun obj -> string_of_property_scroll_padding_bottom (Obj.obj obj : property_scroll_padding_bottom));
+    register "property_scroll-padding-inline" (fun obj -> string_of_property_scroll_padding_inline (Obj.obj obj : property_scroll_padding_inline));
+    register "property_scroll-padding-inline-end" (fun obj -> string_of_property_scroll_padding_inline_end (Obj.obj obj : property_scroll_padding_inline_end));
+    register "property_scroll-padding-inline-start" (fun obj -> string_of_property_scroll_padding_inline_start (Obj.obj obj : property_scroll_padding_inline_start));
+    register "property_scroll-padding-left" (fun obj -> string_of_property_scroll_padding_left (Obj.obj obj : property_scroll_padding_left));
+    register "property_scroll-padding-right" (fun obj -> string_of_property_scroll_padding_right (Obj.obj obj : property_scroll_padding_right));
+    register "property_scroll-padding-top" (fun obj -> string_of_property_scroll_padding_top (Obj.obj obj : property_scroll_padding_top));
+    register "property_scroll-snap-align" (fun obj -> string_of_property_scroll_snap_align (Obj.obj obj : property_scroll_snap_align));
+    register "property_scroll-snap-coordinate" (fun obj -> string_of_property_scroll_snap_coordinate (Obj.obj obj : property_scroll_snap_coordinate));
+    register "property_scroll-snap-destination" (fun obj -> string_of_property_scroll_snap_destination (Obj.obj obj : property_scroll_snap_destination));
+    register "property_scroll-snap-points-x" (fun obj -> string_of_property_scroll_snap_points_x (Obj.obj obj : property_scroll_snap_points_x));
+    register "property_scroll-snap-points-y" (fun obj -> string_of_property_scroll_snap_points_y (Obj.obj obj : property_scroll_snap_points_y));
+    register "property_scroll-snap-type" (fun obj -> string_of_property_scroll_snap_type (Obj.obj obj : property_scroll_snap_type));
+    register "property_scroll-snap-type-x" (fun obj -> string_of_property_scroll_snap_type_x (Obj.obj obj : property_scroll_snap_type_x));
+    register "property_scroll-snap-type-y" (fun obj -> string_of_property_scroll_snap_type_y (Obj.obj obj : property_scroll_snap_type_y));
+    register "property_scroll-start" (fun obj -> string_of_property_scroll_start (Obj.obj obj : property_scroll_start));
+    register "property_scroll-start-block" (fun obj -> string_of_property_scroll_start_block (Obj.obj obj : property_scroll_start_block));
+    register "property_scroll-start-inline" (fun obj -> string_of_property_scroll_start_inline (Obj.obj obj : property_scroll_start_inline));
+    register "property_scroll-start-target" (fun obj -> string_of_property_scroll_start_target (Obj.obj obj : property_scroll_start_target));
+    register "property_scroll-start-target-block" (fun obj -> string_of_property_scroll_start_target_block (Obj.obj obj : property_scroll_start_target_block));
+    register "property_scroll-start-target-inline" (fun obj -> string_of_property_scroll_start_target_inline (Obj.obj obj : property_scroll_start_target_inline));
+    register "property_scroll-start-target-x" (fun obj -> string_of_property_scroll_start_target_x (Obj.obj obj : property_scroll_start_target_x));
+    register "property_scroll-start-target-y" (fun obj -> string_of_property_scroll_start_target_y (Obj.obj obj : property_scroll_start_target_y));
+    register "property_scroll-start-x" (fun obj -> string_of_property_scroll_start_x (Obj.obj obj : property_scroll_start_x));
+    register "property_scroll-start-y" (fun obj -> string_of_property_scroll_start_y (Obj.obj obj : property_scroll_start_y));
+    register "property_scroll-timeline" (fun obj -> string_of_property_scroll_timeline (Obj.obj obj : property_scroll_timeline));
+    register "property_scroll-timeline-axis" (fun obj -> string_of_property_scroll_timeline_axis (Obj.obj obj : property_scroll_timeline_axis));
+    register "property_scroll-timeline-name" (fun obj -> string_of_property_scroll_timeline_name (Obj.obj obj : property_scroll_timeline_name));
+    register "property_scrollbar-3dlight-color" (fun obj -> string_of_property_scrollbar_3dlight_color (Obj.obj obj : property_scrollbar_3dlight_color));
+    register "property_scrollbar-arrow-color" (fun obj -> string_of_property_scrollbar_arrow_color (Obj.obj obj : property_scrollbar_arrow_color));
+    register "property_scrollbar-base-color" (fun obj -> string_of_property_scrollbar_base_color (Obj.obj obj : property_scrollbar_base_color));
+    register "property_scrollbar-color" (fun obj -> string_of_property_scrollbar_color (Obj.obj obj : property_scrollbar_color));
+    register "property_scrollbar-color-legacy" (fun obj -> string_of_property_scrollbar_color_legacy (Obj.obj obj : property_scrollbar_color_legacy));
+    register "property_scrollbar-darkshadow-color" (fun obj -> string_of_property_scrollbar_darkshadow_color (Obj.obj obj : property_scrollbar_darkshadow_color));
+    register "property_scrollbar-face-color" (fun obj -> string_of_property_scrollbar_face_color (Obj.obj obj : property_scrollbar_face_color));
+    register "property_scrollbar-gutter" (fun obj -> string_of_property_scrollbar_gutter (Obj.obj obj : property_scrollbar_gutter));
+    register "property_scrollbar-highlight-color" (fun obj -> string_of_property_scrollbar_highlight_color (Obj.obj obj : property_scrollbar_highlight_color));
+    register "property_scrollbar-shadow-color" (fun obj -> string_of_property_scrollbar_shadow_color (Obj.obj obj : property_scrollbar_shadow_color));
+    register "property_scrollbar-track-color" (fun obj -> string_of_property_scrollbar_track_color (Obj.obj obj : property_scrollbar_track_color));
+    register "property_shape-image-threshold" (fun obj -> string_of_property_shape_image_threshold (Obj.obj obj : property_shape_image_threshold));
+    register "property_shape-margin" (fun obj -> string_of_property_shape_margin (Obj.obj obj : property_shape_margin));
+    register "property_shape-outside" (fun obj -> string_of_property_shape_outside (Obj.obj obj : property_shape_outside));
+    register "property_shape-rendering" (fun obj -> string_of_property_shape_rendering (Obj.obj obj : property_shape_rendering));
+    register "property_size" (fun obj -> string_of_property_size (Obj.obj obj : property_size));
+    register "property_speak-as" (fun obj -> string_of_property_speak_as (Obj.obj obj : property_speak_as));
+    register "property_src" (fun obj -> string_of_property_src (Obj.obj obj : property_src));
+    register "property_stop-color" (fun obj -> string_of_property_stop_color (Obj.obj obj : property_stop_color));
+    register "property_stop-opacity" (fun obj -> string_of_property_stop_opacity (Obj.obj obj : property_stop_opacity));
+    register "property_stroke" (fun obj -> string_of_property_stroke (Obj.obj obj : property_stroke));
+    register "property_stroke-dasharray" (fun obj -> string_of_property_stroke_dasharray (Obj.obj obj : property_stroke_dasharray));
+    register "property_stroke-dashoffset" (fun obj -> string_of_property_stroke_dashoffset (Obj.obj obj : property_stroke_dashoffset));
+    register "property_stroke-miterlimit" (fun obj -> string_of_property_stroke_miterlimit (Obj.obj obj : property_stroke_miterlimit));
+    register "property_stroke-opacity" (fun obj -> string_of_property_stroke_opacity (Obj.obj obj : property_stroke_opacity));
+    register "property_stroke-width" (fun obj -> string_of_property_stroke_width (Obj.obj obj : property_stroke_width));
+    register "property_syntax" (fun obj -> string_of_property_syntax (Obj.obj obj : property_syntax));
+    register "property_tab-size" (fun obj -> string_of_property_tab_size (Obj.obj obj : property_tab_size));
+    register "property_text-align-all" (fun obj -> string_of_property_text_align_all (Obj.obj obj : property_text_align_all));
+    register "property_text-anchor" (fun obj -> string_of_property_text_anchor (Obj.obj obj : property_text_anchor));
+    register "property_text-autospace" (fun obj -> string_of_property_text_autospace (Obj.obj obj : property_text_autospace));
+    register "property_text-blink" (fun obj -> string_of_property_text_blink (Obj.obj obj : property_text_blink));
+    register "property_text-box-edge" (fun obj -> string_of_property_text_box_edge (Obj.obj obj : property_text_box_edge));
+    register "property_text-box-trim" (fun obj -> string_of_property_text_box_trim (Obj.obj obj : property_text_box_trim));
+    register "property_text-combine-upright" (fun obj -> string_of_property_text_combine_upright (Obj.obj obj : property_text_combine_upright));
+    register "property_text-decoration" (fun obj -> string_of_property_text_decoration (Obj.obj obj : property_text_decoration));
+    register "property_text-decoration-color" (fun obj -> string_of_property_text_decoration_color (Obj.obj obj : property_text_decoration_color));
+    register "property_text-decoration-skip" (fun obj -> string_of_property_text_decoration_skip (Obj.obj obj : property_text_decoration_skip));
+    register "property_text-decoration-skip-box" (fun obj -> string_of_property_text_decoration_skip_box (Obj.obj obj : property_text_decoration_skip_box));
+    register "property_text-decoration-skip-inset" (fun obj -> string_of_property_text_decoration_skip_inset (Obj.obj obj : property_text_decoration_skip_inset));
+    register "property_text-decoration-skip-self" (fun obj -> string_of_property_text_decoration_skip_self (Obj.obj obj : property_text_decoration_skip_self));
+    register "property_text-decoration-skip-spaces" (fun obj -> string_of_property_text_decoration_skip_spaces (Obj.obj obj : property_text_decoration_skip_spaces));
+    register "property_text-edge" (fun obj -> string_of_property_text_edge (Obj.obj obj : property_text_edge));
+    register "property_text-emphasis" (fun obj -> string_of_property_text_emphasis (Obj.obj obj : property_text_emphasis));
+    register "property_text-emphasis-color" (fun obj -> string_of_property_text_emphasis_color (Obj.obj obj : property_text_emphasis_color));
+    register "property_text-emphasis-position" (fun obj -> string_of_property_text_emphasis_position (Obj.obj obj : property_text_emphasis_position));
+    register "property_text-emphasis-style" (fun obj -> string_of_property_text_emphasis_style (Obj.obj obj : property_text_emphasis_style));
+    register "property_text-indent" (fun obj -> string_of_property_text_indent (Obj.obj obj : property_text_indent));
+    register "property_text-justify-trim" (fun obj -> string_of_property_text_justify_trim (Obj.obj obj : property_text_justify_trim));
+    register "property_text-kashida" (fun obj -> string_of_property_text_kashida (Obj.obj obj : property_text_kashida));
+    register "property_text-kashida-space" (fun obj -> string_of_property_text_kashida_space (Obj.obj obj : property_text_kashida_space));
+    register "property_text-overflow" (fun obj -> string_of_property_text_overflow (Obj.obj obj : property_text_overflow));
+    register "property_text-shadow" (fun obj -> string_of_property_text_shadow (Obj.obj obj : property_text_shadow));
+    register "property_text-size-adjust" (fun obj -> string_of_property_text_size_adjust (Obj.obj obj : property_text_size_adjust));
+    register "property_text-spacing-trim" (fun obj -> string_of_property_text_spacing_trim (Obj.obj obj : property_text_spacing_trim));
+    register "property_text-underline-offset" (fun obj -> string_of_property_text_underline_offset (Obj.obj obj : property_text_underline_offset));
+    register "property_text-wrap" (fun obj -> string_of_property_text_wrap (Obj.obj obj : property_text_wrap));
+    register "property_text-wrap-mode" (fun obj -> string_of_property_text_wrap_mode (Obj.obj obj : property_text_wrap_mode));
+    register "property_text-wrap-style" (fun obj -> string_of_property_text_wrap_style (Obj.obj obj : property_text_wrap_style));
+    register "property_timeline-scope" (fun obj -> string_of_property_timeline_scope (Obj.obj obj : property_timeline_scope));
+    register "property_top" (fun obj -> string_of_property_top (Obj.obj obj : property_top));
+    register "property_transform" (fun obj -> string_of_property_transform (Obj.obj obj : property_transform));
+    register "property_transform-origin" (fun obj -> string_of_property_transform_origin (Obj.obj obj : property_transform_origin));
+    register "property_transition" (fun obj -> string_of_property_transition (Obj.obj obj : property_transition));
+    register "property_transition-behavior" (fun obj -> string_of_property_transition_behavior (Obj.obj obj : property_transition_behavior));
+    register "property_transition-delay" (fun obj -> string_of_property_transition_delay (Obj.obj obj : property_transition_delay));
+    register "property_transition-duration" (fun obj -> string_of_property_transition_duration (Obj.obj obj : property_transition_duration));
+    register "property_transition-property" (fun obj -> string_of_property_transition_property (Obj.obj obj : property_transition_property));
+    register "property_transition-timing-function" (fun obj -> string_of_property_transition_timing_function (Obj.obj obj : property_transition_timing_function));
+    register "property_translate" (fun obj -> string_of_property_translate (Obj.obj obj : property_translate));
+    register "property_unicode-range" (fun obj -> string_of_property_unicode_range (Obj.obj obj : property_unicode_range));
+    register "property_vector-effect" (fun obj -> string_of_property_vector_effect (Obj.obj obj : property_vector_effect));
+    register "property_vertical-align" (fun obj -> string_of_property_vertical_align (Obj.obj obj : property_vertical_align));
+    register "property_view-timeline" (fun obj -> string_of_property_view_timeline (Obj.obj obj : property_view_timeline));
+    register "property_view-timeline-axis" (fun obj -> string_of_property_view_timeline_axis (Obj.obj obj : property_view_timeline_axis));
+    register "property_view-timeline-inset" (fun obj -> string_of_property_view_timeline_inset (Obj.obj obj : property_view_timeline_inset));
+    register "property_view-timeline-name" (fun obj -> string_of_property_view_timeline_name (Obj.obj obj : property_view_timeline_name));
+    register "property_view-transition-name" (fun obj -> string_of_property_view_transition_name (Obj.obj obj : property_view_transition_name));
+    register "property_voice-balance" (fun obj -> string_of_property_voice_balance (Obj.obj obj : property_voice_balance));
+    register "property_voice-duration" (fun obj -> string_of_property_voice_duration (Obj.obj obj : property_voice_duration));
+    register "property_voice-family" (fun obj -> string_of_property_voice_family (Obj.obj obj : property_voice_family));
+    register "property_voice-pitch" (fun obj -> string_of_property_voice_pitch (Obj.obj obj : property_voice_pitch));
+    register "property_voice-range" (fun obj -> string_of_property_voice_range (Obj.obj obj : property_voice_range));
+    register "property_voice-rate" (fun obj -> string_of_property_voice_rate (Obj.obj obj : property_voice_rate));
+    register "property_voice-stress" (fun obj -> string_of_property_voice_stress (Obj.obj obj : property_voice_stress));
+    register "property_voice-volume" (fun obj -> string_of_property_voice_volume (Obj.obj obj : property_voice_volume));
+    register "property_white-space-collapse" (fun obj -> string_of_property_white_space_collapse (Obj.obj obj : property_white_space_collapse));
+    register "property_widows" (fun obj -> string_of_property_widows (Obj.obj obj : property_widows));
+    register "property_word-space-transform" (fun obj -> string_of_property_word_space_transform (Obj.obj obj : property_word_space_transform));
+    register "property_word-spacing" (fun obj -> string_of_property_word_spacing (Obj.obj obj : property_word_spacing));
+    register "property_x" (fun obj -> string_of_property_x (Obj.obj obj : property_x));
+    register "property_y" (fun obj -> string_of_property_y (Obj.obj obj : property_y));
+    register "property_z-index" (fun obj -> string_of_property_z_index (Obj.obj obj : property_z_index));
+    register "property_zoom" (fun obj -> string_of_property_zoom (Obj.obj obj : property_zoom));
+    register "blur()" (fun obj -> string_of_function_blur (Obj.obj obj : function_blur));
+    register "brightness()" (fun obj -> string_of_function_brightness (Obj.obj obj : function_brightness));
+    register "circle()" (fun obj -> string_of_function_circle (Obj.obj obj : function_circle));
+    register "clamp()" (fun obj -> string_of_function_clamp (Obj.obj obj : function_clamp));
+    register "contrast()" (fun obj -> string_of_function_contrast (Obj.obj obj : function_contrast));
+    register "counter()" (fun obj -> string_of_function_counter (Obj.obj obj : function_counter));
+    register "counters()" (fun obj -> string_of_function_counters (Obj.obj obj : function_counters));
+    register "drop-shadow()" (fun obj -> string_of_function_drop_shadow (Obj.obj obj : function_drop_shadow));
+    register "ellipse()" (fun obj -> string_of_function_ellipse (Obj.obj obj : function_ellipse));
+    register "env()" (fun obj -> string_of_function_env (Obj.obj obj : function_env));
+    register "fit-content()" (fun obj -> string_of_function_fit_content (Obj.obj obj : function_fit_content));
+    register "grayscale()" (fun obj -> string_of_function_grayscale (Obj.obj obj : function_grayscale));
+    register "hue-rotate()" (fun obj -> string_of_function_hue_rotate (Obj.obj obj : function_hue_rotate));
+    register "inset()" (fun obj -> string_of_function_inset (Obj.obj obj : function_inset));
+    register "invert()" (fun obj -> string_of_function_invert (Obj.obj obj : function_invert));
+    register "leader()" (fun obj -> string_of_function_leader (Obj.obj obj : function_leader));
+    register "minmax()" (fun obj -> string_of_function_minmax (Obj.obj obj : function_minmax));
+    register "opacity()" (fun obj -> string_of_function_opacity (Obj.obj obj : function_opacity));
+    register "path()" (fun obj -> string_of_function_path (Obj.obj obj : function_path));
+    register "polygon()" (fun obj -> string_of_function_polygon (Obj.obj obj : function_polygon));
+    register "saturate()" (fun obj -> string_of_function_saturate (Obj.obj obj : function_saturate));
+    register "sepia()" (fun obj -> string_of_function_sepia (Obj.obj obj : function_sepia));
+    register "target-counter()" (fun obj -> string_of_function_target_counter (Obj.obj obj : function_target_counter));
+    register "target-counters()" (fun obj -> string_of_function_target_counters (Obj.obj obj : function_target_counters));
+    register "target-text()" (fun obj -> string_of_function_target_text (Obj.obj obj : function_target_text));
+    register "angular-color-hint" (fun obj -> string_of_angular_color_hint (Obj.obj obj : angular_color_hint));
+    register "angular-color-stop" (fun obj -> string_of_angular_color_stop (Obj.obj obj : angular_color_stop));
+    register "angular-color-stop-list" (fun obj -> string_of_angular_color_stop_list (Obj.obj obj : angular_color_stop_list));
+    register "animateable-feature" (fun obj -> string_of_animateable_feature (Obj.obj obj : animateable_feature));
+    register "attr-fallback" (fun obj -> string_of_attr_fallback (Obj.obj obj : attr_fallback));
+    register "attr-matcher" (fun obj -> string_of_attr_matcher (Obj.obj obj : attr_matcher));
+    register "attr-name" (fun obj -> string_of_attr_name (Obj.obj obj : attr_name));
+    register "attr-type" (fun obj -> string_of_attr_type (Obj.obj obj : attr_type));
+    register "attr-unit" (fun obj -> string_of_attr_unit (Obj.obj obj : attr_unit));
+    register "attribute-selector" (fun obj -> string_of_attribute_selector (Obj.obj obj : attribute_selector));
+    register "bg-layer" (fun obj -> string_of_bg_layer (Obj.obj obj : bg_layer));
+    register "border-radius" (fun obj -> string_of_border_radius (Obj.obj obj : border_radius));
+    register "bottom" (fun obj -> string_of_bottom (Obj.obj obj : bottom));
+    register "cf-final-image" (fun obj -> string_of_cf_final_image (Obj.obj obj : cf_final_image));
+    register "cf-mixing-image" (fun obj -> string_of_cf_mixing_image (Obj.obj obj : cf_mixing_image));
+    register "class-selector" (fun obj -> string_of_class_selector (Obj.obj obj : class_selector));
+    register "clip-source" (fun obj -> string_of_clip_source (Obj.obj obj : clip_source));
+    register "color-stop" (fun obj -> string_of_color_stop (Obj.obj obj : color_stop));
+    register "color-stop-angle" (fun obj -> string_of_color_stop_angle (Obj.obj obj : color_stop_angle));
+    register "color-stop-length" (fun obj -> string_of_color_stop_length (Obj.obj obj : color_stop_length));
+    register "complex-selector" (fun obj -> string_of_complex_selector (Obj.obj obj : complex_selector));
+    register "complex-selector-list" (fun obj -> string_of_complex_selector_list (Obj.obj obj : complex_selector_list));
+    register "compound-selector" (fun obj -> string_of_compound_selector (Obj.obj obj : compound_selector));
+    register "compound-selector-list" (fun obj -> string_of_compound_selector_list (Obj.obj obj : compound_selector_list));
+    register "container-condition-list" (fun obj -> string_of_container_condition_list (Obj.obj obj : container_condition_list));
+    register "counter-name" (fun obj -> string_of_counter_name (Obj.obj obj : counter_name));
+    register "declaration" (fun obj -> string_of_declaration (Obj.obj obj : declaration));
+    register "declaration-list" (fun obj -> string_of_declaration_list (Obj.obj obj : declaration_list));
+    register "display-listitem" (fun obj -> string_of_display_listitem (Obj.obj obj : display_listitem));
+    register "explicit-track-list" (fun obj -> string_of_explicit_track_list (Obj.obj obj : explicit_track_list));
+    register "extended-angle" (fun obj -> string_of_extended_angle (Obj.obj obj : extended_angle));
+    register "extended-frequency" (fun obj -> string_of_extended_frequency (Obj.obj obj : extended_frequency));
+    register "extended-length" (fun obj -> string_of_extended_length (Obj.obj obj : extended_length));
+    register "extended-percentage" (fun obj -> string_of_extended_percentage (Obj.obj obj : extended_percentage));
+    register "extended-time" (fun obj -> string_of_extended_time (Obj.obj obj : extended_time));
+    register "feature-tag-value" (fun obj -> string_of_feature_tag_value (Obj.obj obj : feature_tag_value));
+    register "feature-value-block" (fun obj -> string_of_feature_value_block (Obj.obj obj : feature_value_block));
+    register "feature-value-block-list" (fun obj -> string_of_feature_value_block_list (Obj.obj obj : feature_value_block_list));
+    register "feature-value-declaration" (fun obj -> string_of_feature_value_declaration (Obj.obj obj : feature_value_declaration));
+    register "feature-value-declaration-list" (fun obj -> string_of_feature_value_declaration_list (Obj.obj obj : feature_value_declaration_list));
+    register "filter-function-list" (fun obj -> string_of_filter_function_list (Obj.obj obj : filter_function_list));
+    register "final-bg-layer" (fun obj -> string_of_final_bg_layer (Obj.obj obj : final_bg_layer));
+    register "font-stretch-absolute" (fun obj -> string_of_font_stretch_absolute (Obj.obj obj : font_stretch_absolute));
+    register "general-enclosed" (fun obj -> string_of_general_enclosed (Obj.obj obj : general_enclosed));
+    register "generic-voice" (fun obj -> string_of_generic_voice (Obj.obj obj : generic_voice));
+    register "hue-interpolation-method" (fun obj -> string_of_hue_interpolation_method (Obj.obj obj : hue_interpolation_method));
+    register "id-selector" (fun obj -> string_of_id_selector (Obj.obj obj : id_selector));
+    register "image-set-option" (fun obj -> string_of_image_set_option (Obj.obj obj : image_set_option));
+    register "image-src" (fun obj -> string_of_image_src (Obj.obj obj : image_src));
+    register "inflexible-breadth" (fun obj -> string_of_inflexible_breadth (Obj.obj obj : inflexible_breadth));
+    register "keyframe-block" (fun obj -> string_of_keyframe_block (Obj.obj obj : keyframe_block));
+    register "keyframe-block-list" (fun obj -> string_of_keyframe_block_list (Obj.obj obj : keyframe_block_list));
+    register "keyframe-selector" (fun obj -> string_of_keyframe_selector (Obj.obj obj : keyframe_selector));
+    register "leader-type" (fun obj -> string_of_leader_type (Obj.obj obj : leader_type));
+    register "left" (fun obj -> string_of_left (Obj.obj obj : left));
+    register "line-name-list" (fun obj -> string_of_line_name_list (Obj.obj obj : line_name_list));
+    register "linear-color-hint" (fun obj -> string_of_linear_color_hint (Obj.obj obj : linear_color_hint));
+    register "linear-color-stop" (fun obj -> string_of_linear_color_stop (Obj.obj obj : linear_color_stop));
+    register "mask-image" (fun obj -> string_of_mask_image (Obj.obj obj : mask_image));
+    register "mask-layer" (fun obj -> string_of_mask_layer (Obj.obj obj : mask_layer));
+    register "mask-position" (fun obj -> string_of_mask_position (Obj.obj obj : mask_position));
+    register "name-repeat" (fun obj -> string_of_name_repeat (Obj.obj obj : name_repeat));
+    register "namespace-prefix" (fun obj -> string_of_namespace_prefix (Obj.obj obj : namespace_prefix));
+    register "ns-prefix" (fun obj -> string_of_ns_prefix (Obj.obj obj : ns_prefix));
+    register "nth" (fun obj -> string_of_nth (Obj.obj obj : nth));
+    register "number-one-or-greater" (fun obj -> string_of_number_one_or_greater (Obj.obj obj : number_one_or_greater));
+    register "number-zero-one" (fun obj -> string_of_number_zero_one (Obj.obj obj : number_zero_one));
+    register "one-bg-size" (fun obj -> string_of_one_bg_size (Obj.obj obj : one_bg_size));
+    register "page-body" (fun obj -> string_of_page_body (Obj.obj obj : page_body));
+    register "page-margin-box" (fun obj -> string_of_page_margin_box (Obj.obj obj : page_margin_box));
+    register "page-selector" (fun obj -> string_of_page_selector (Obj.obj obj : page_selector));
+    register "page-selector-list" (fun obj -> string_of_page_selector_list (Obj.obj obj : page_selector_list));
+    register "paint" (fun obj -> string_of_paint (Obj.obj obj : paint));
+    register "positive-integer" (fun obj -> string_of_positive_integer (Obj.obj obj : positive_integer));
+    register "pseudo-class-selector" (fun obj -> string_of_pseudo_class_selector (Obj.obj obj : pseudo_class_selector));
+    register "pseudo-element-selector" (fun obj -> string_of_pseudo_element_selector (Obj.obj obj : pseudo_element_selector));
+    register "pseudo-page" (fun obj -> string_of_pseudo_page (Obj.obj obj : pseudo_page));
+    register "radial-size" (fun obj -> string_of_radial_size (Obj.obj obj : radial_size));
+    register "ray-size" (fun obj -> string_of_ray_size (Obj.obj obj : ray_size));
+    register "relative-selector" (fun obj -> string_of_relative_selector (Obj.obj obj : relative_selector));
+    register "relative-selector-list" (fun obj -> string_of_relative_selector_list (Obj.obj obj : relative_selector_list));
+    register "right" (fun obj -> string_of_right (Obj.obj obj : right));
+    register "shape" (fun obj -> string_of_shape (Obj.obj obj : shape));
+    register "shape-radius" (fun obj -> string_of_shape_radius (Obj.obj obj : shape_radius));
+    register "single-transition" (fun obj -> string_of_single_transition (Obj.obj obj : single_transition));
+    register "single-transition-no-interp" (fun obj -> string_of_single_transition_no_interp (Obj.obj obj : single_transition_no_interp));
+    register "single-transition-property-no-interp" (fun obj -> string_of_single_transition_property_no_interp (Obj.obj obj : single_transition_property_no_interp));
+    register "size" (fun obj -> string_of_size (Obj.obj obj : size));
+    register "subclass-selector" (fun obj -> string_of_subclass_selector (Obj.obj obj : subclass_selector));
+    register "supports-condition" (fun obj -> string_of_supports_condition (Obj.obj obj : supports_condition));
+    register "supports-decl" (fun obj -> string_of_supports_decl (Obj.obj obj : supports_decl));
+    register "supports-feature" (fun obj -> string_of_supports_feature (Obj.obj obj : supports_feature));
+    register "supports-in-parens" (fun obj -> string_of_supports_in_parens (Obj.obj obj : supports_in_parens));
+    register "supports-selector-fn" (fun obj -> string_of_supports_selector_fn (Obj.obj obj : supports_selector_fn));
+    register "svg-writing-mode" (fun obj -> string_of_svg_writing_mode (Obj.obj obj : svg_writing_mode));
+    register "symbol" (fun obj -> string_of_symbol (Obj.obj obj : symbol));
+    register "syntax" (fun obj -> string_of_syntax (Obj.obj obj : syntax));
+    register "syntax-combinator" (fun obj -> string_of_syntax_combinator (Obj.obj obj : syntax_combinator));
+    register "syntax-component" (fun obj -> string_of_syntax_component (Obj.obj obj : syntax_component));
+    register "syntax-multiplier" (fun obj -> string_of_syntax_multiplier (Obj.obj obj : syntax_multiplier));
+    register "syntax-single-component" (fun obj -> string_of_syntax_single_component (Obj.obj obj : syntax_single_component));
+    register "syntax-string" (fun obj -> string_of_syntax_string (Obj.obj obj : syntax_string));
+    register "syntax-type-name" (fun obj -> string_of_syntax_type_name (Obj.obj obj : syntax_type_name));
+    register "target" (fun obj -> string_of_target (Obj.obj obj : target));
+    register "top" (fun obj -> string_of_top (Obj.obj obj : top));
+    register "track-group" (fun obj -> string_of_track_group (Obj.obj obj : track_group));
+    register "track-list-v0" (fun obj -> string_of_track_list_v0 (Obj.obj obj : track_list_v0));
+    register "track-minmax" (fun obj -> string_of_track_minmax (Obj.obj obj : track_minmax));
+    register "transition-behavior-value" (fun obj -> string_of_transition_behavior_value (Obj.obj obj : transition_behavior_value));
+    register "transition-behavior-value-no-interp" (fun obj -> string_of_transition_behavior_value_no_interp (Obj.obj obj : transition_behavior_value_no_interp));
+    register "try-tactic" (fun obj -> string_of_try_tactic (Obj.obj obj : try_tactic));
+    register "type-or-unit" (fun obj -> string_of_type_or_unit (Obj.obj obj : type_or_unit));
+    register "type-selector" (fun obj -> string_of_type_selector (Obj.obj obj : type_selector));
+    register "viewport-length" (fun obj -> string_of_viewport_length (Obj.obj obj : viewport_length));
+    register "webkit-gradient-color-stop" (fun obj -> string_of_webkit_gradient_color_stop (Obj.obj obj : webkit_gradient_color_stop));
+    register "webkit-gradient-point" (fun obj -> string_of_webkit_gradient_point (Obj.obj obj : webkit_gradient_point));
+    register "webkit-gradient-radius" (fun obj -> string_of_webkit_gradient_radius (Obj.obj obj : webkit_gradient_radius));
+    register "wq-name" (fun obj -> string_of_wq_name (Obj.obj obj : wq_name));
+    register "x" (fun obj -> string_of_x (Obj.obj obj : x));
+    register "y" (fun obj -> string_of_y (Obj.obj obj : y));
+    ()
+
+end
+
+
+
+module LegacyRadialGradientShape = struct
+  type t = Witness_generated.legacy_radial_gradient_shape
+  let toString = Witness_generated.string_of_legacy_radial_gradient_shape
+end
+
+module LegacyRadialGradientSize = struct
+  type t = Witness_generated.legacy_radial_gradient_size
+  let toString = Witness_generated.string_of_legacy_radial_gradient_size
+end
+
+module LegacyLinearGradient = struct
+  type t = Witness_generated.legacy_linear_gradient
+  let toString = Witness_generated.string_of_legacy_linear_gradient
+end
+
+module LegacyRadialGradient = struct
+  type t = Witness_generated.legacy_radial_gradient
+  let toString = Witness_generated.string_of_legacy_radial_gradient
+end
+
+module LegacyGradient = struct
+  type t = Witness_generated.legacy_gradient
+  let toString = Witness_generated.string_of_legacy_gradient
+end
+
+module NonStandardColor = struct
+  type t = Witness_generated.non_standard_color
+  let toString = Witness_generated.string_of_non_standard_color
+end
+
+module NonStandardFont = struct
+  type t = Witness_generated.non_standard_font
+  let toString = Witness_generated.string_of_non_standard_font
+end
+
+module NonStandardImageRendering = struct
+  type t = Witness_generated.non_standard_image_rendering
+  let toString = Witness_generated.string_of_non_standard_image_rendering
+end
+
+module NonStandardOverflow = struct
+  type t = Witness_generated.non_standard_overflow
+  let toString = Witness_generated.string_of_non_standard_overflow
+end
+
+module NonStandardWidth = struct
+  type t = Witness_generated.non_standard_width
+  let toString = Witness_generated.string_of_non_standard_width
+end
+
+module WebkitGradientColorStop = struct
+  type t = Witness_generated.webkit_gradient_color_stop
+  let toString = Witness_generated.string_of_webkit_gradient_color_stop
+end
+
+module WebkitGradientPoint = struct
+  type t = Witness_generated.webkit_gradient_point
+  let toString = Witness_generated.string_of_webkit_gradient_point
+end
+
+module WebkitGradientRadius = struct
+  type t = Witness_generated.webkit_gradient_radius
+  let toString = Witness_generated.string_of_webkit_gradient_radius
+end
+
+module WebkitGradientType = struct
+  type t = Witness_generated.webkit_gradient_type
+  let toString = Witness_generated.string_of_webkit_gradient_type
+end
+
+module WebkitMaskBoxRepeat = struct
+  type t = Witness_generated.webkit_mask_box_repeat
+  let toString = Witness_generated.string_of_webkit_mask_box_repeat
+end
+
+module WebkitMaskClipStyle = struct
+  type t = Witness_generated.webkit_mask_clip_style
+  let toString = Witness_generated.string_of_webkit_mask_clip_style
+end
+
+module AbsoluteSize = struct
+  type t = Witness_generated.absolute_size
+  let toString = Witness_generated.string_of_absolute_size
+end
+
+module Age = struct
+  type t = Witness_generated.age
+  let toString = Witness_generated.string_of_age
+end
+
+module AngularColorHint = struct
+  type t = Witness_generated.angular_color_hint
+  let toString = Witness_generated.string_of_angular_color_hint
+end
+
+module AngularColorStop = struct
+  type t = Witness_generated.angular_color_stop
+  let toString = Witness_generated.string_of_angular_color_stop
+end
+
+module AngularColorStopList = struct
+  type t = Witness_generated.angular_color_stop_list
+  let toString = Witness_generated.string_of_angular_color_stop_list
+end
+
+module AnimateableFeature = struct
+  type t = Witness_generated.animateable_feature
+  let toString = Witness_generated.string_of_animateable_feature
+end
+
+module Attachment = struct
+  type t = Witness_generated.attachment
+  let toString = Witness_generated.string_of_attachment
+end
+
+module AttrFallback = struct
+  type t = Witness_generated.attr_fallback
+  let toString = Witness_generated.string_of_attr_fallback
+end
+
+module AttrMatcher = struct
+  type t = Witness_generated.attr_matcher
+  let toString = Witness_generated.string_of_attr_matcher
+end
+
+module AttrModifier = struct
+  type t = Witness_generated.attr_modifier
+  let toString = Witness_generated.string_of_attr_modifier
+end
+
+module AttributeSelector = struct
+  type t = Witness_generated.attribute_selector
+  let toString = Witness_generated.string_of_attribute_selector
+end
+
+module AutoRepeat = struct
+  type t = Witness_generated.auto_repeat
+  let toString = Witness_generated.string_of_auto_repeat
+end
+
+module AutoTrackList = struct
+  type t = Witness_generated.auto_track_list
+  let toString = Witness_generated.string_of_auto_track_list
+end
+
+module BaselinePosition = struct
+  type t = Witness_generated.baseline_position
+  let toString = Witness_generated.string_of_baseline_position
+end
+
+module BasicShape = struct
+  type t = Witness_generated.basic_shape
+  let toString = Witness_generated.string_of_basic_shape
+end
+
+module BgImage = BackgroundImage
+
+module BgLayer = struct
+  type t = Witness_generated.bg_layer
+  let toString = Witness_generated.string_of_bg_layer
+end
+
+module BgPosition = BackgroundPosition
+
+module OneBgSize = struct
+  type t = Witness_generated.one_bg_size
+  let toString = Witness_generated.string_of_one_bg_size
+end
+
+module BgSize = BackgroundSize
+
+module Box = struct
+  type t = Witness_generated.box
+  let toString = Witness_generated.string_of_box
+end
+
+module CalcProduct = struct
+  type t = Witness_generated.calc_product
+  let toString = Witness_generated.string_of_calc_product
+end
+
+module Dimension = struct
+  type t = Witness_generated.dimension
+  let toString = Witness_generated.string_of_dimension
+end
+
+module CalcSum = struct
+  type t = Witness_generated.calc_sum
+  let toString = Witness_generated.string_of_calc_sum
+end
+
+module CalcValue = struct
+  type t = Witness_generated.calc_value
+  let toString = Witness_generated.string_of_calc_value
+end
+
+module CfFinalImage = struct
+  type t = Witness_generated.cf_final_image
+  let toString = Witness_generated.string_of_cf_final_image
+end
+
+module CfMixingImage = struct
+  type t = Witness_generated.cf_mixing_image
+  let toString = Witness_generated.string_of_cf_mixing_image
+end
+
+module ClassSelector = struct
+  type t = Witness_generated.class_selector
+  let toString = Witness_generated.string_of_class_selector
+end
+
+module ClipSource = Url
+
+module ColorStop = struct
+  type t = Witness_generated.color_stop
+  let toString = Witness_generated.string_of_color_stop
+end
+
+module ColorStopAngle = struct
+  type t = Witness_generated.color_stop_angle
+  let toString = Witness_generated.string_of_color_stop_angle
+end
+
+module ColorStopLength = struct
+  type t = Witness_generated.color_stop_length
+  let toString = Witness_generated.string_of_color_stop_length
+end
+
+module ColorStopList = struct
+  type t = Witness_generated.color_stop_list
+  let toString = Witness_generated.string_of_color_stop_list
+end
+
+module HueInterpolationMethod = struct
+  type t = Witness_generated.hue_interpolation_method
+  let toString = Witness_generated.string_of_hue_interpolation_method
+end
+
+module PolarColorSpace = struct
+  type t = Witness_generated.polar_color_space
+  let toString = Witness_generated.string_of_polar_color_space
+end
+
+module RectangularColorSpace = struct
+  type t = Witness_generated.rectangular_color_space
+  let toString = Witness_generated.string_of_rectangular_color_space
+end
+
+module ColorInterpolationMethod = struct
+  type t = Witness_generated.color_interpolation_method
+  let toString = Witness_generated.string_of_color_interpolation_method
+end
+
+module Combinator = struct
+  type t = Witness_generated.combinator
+  let toString = Witness_generated.string_of_combinator
+end
+
+module CommonLigValues = struct
+  type t = Witness_generated.common_lig_values
+  let toString = Witness_generated.string_of_common_lig_values
+end
+
+module CompatAuto = struct
+  type t = Witness_generated.compat_auto
+  let toString = Witness_generated.string_of_compat_auto
+end
+
+module ComplexSelector = struct
+  type t = Witness_generated.complex_selector
+  let toString = Witness_generated.string_of_complex_selector
+end
+
+module ComplexSelectorList = struct
+  type t = Witness_generated.complex_selector_list
+  let toString = Witness_generated.string_of_complex_selector_list
+end
+
+module CompositeStyle = struct
+  type t = Witness_generated.composite_style
+  let toString = Witness_generated.string_of_composite_style
+end
+
+module CompositingOperator = struct
+  type t = Witness_generated.compositing_operator
+  let toString = Witness_generated.string_of_compositing_operator
+end
+
+module CompoundSelector = struct
+  type t = Witness_generated.compound_selector
+  let toString = Witness_generated.string_of_compound_selector
+end
+
+module CompoundSelectorList = struct
+  type t = Witness_generated.compound_selector_list
+  let toString = Witness_generated.string_of_compound_selector_list
+end
+
+module ContentDistribution = struct
+  type t = Witness_generated.content_distribution
+  let toString = Witness_generated.string_of_content_distribution
+end
+
+module ContentList = struct
+  type t = Witness_generated.content_list
+  let toString = Witness_generated.string_of_content_list
+end
+
+module ContentPosition = struct
+  type t = Witness_generated.content_position
+  let toString = Witness_generated.string_of_content_position
+end
+
+module ContentReplacement = struct
+  type t = Witness_generated.content_replacement
+  let toString = Witness_generated.string_of_content_replacement
+end
+
+module ContextualAltValues = struct
+  type t = Witness_generated.contextual_alt_values
+  let toString = Witness_generated.string_of_contextual_alt_values
+end
+
+module CounterStyle = struct
+  type t = Witness_generated.counter_style
+  let toString = Witness_generated.string_of_counter_style
+end
+
+module CounterStyleName = struct
+  type t = Witness_generated.counter_style_name
+  let toString = Witness_generated.string_of_counter_style_name
+end
+
+module CounterName = struct
+  type t = Witness_generated.counter_name
+  let toString = Witness_generated.string_of_counter_name
+end
+
+module CubicBezierTimingFunction = struct
+  type t = Witness_generated.cubic_bezier_timing_function
+  let toString = Witness_generated.string_of_cubic_bezier_timing_function
+end
+
+module Declaration = struct
+  type t = Witness_generated.declaration
+  let toString = Witness_generated.string_of_declaration
+end
+
+module DeclarationList = struct
+  type t = Witness_generated.declaration_list
+  let toString = Witness_generated.string_of_declaration_list
+end
+
+module DeprecatedSystemColor = struct
+  type t = Witness_generated.deprecated_system_color
+  let toString = Witness_generated.string_of_deprecated_system_color
+end
+
+module DiscretionaryLigValues = struct
+  type t = Witness_generated.discretionary_lig_values
+  let toString = Witness_generated.string_of_discretionary_lig_values
+end
+
+module DisplayBox = struct
+  type t = Witness_generated.display_box
+  let toString = Witness_generated.string_of_display_box
+end
+
+module DisplayInside = struct
+  type t = Witness_generated.display_inside
+  let toString = Witness_generated.string_of_display_inside
+end
+
+module DisplayInternal = struct
+  type t = Witness_generated.display_internal
+  let toString = Witness_generated.string_of_display_internal
+end
+
+module DisplayLegacy = struct
+  type t = Witness_generated.display_legacy
+  let toString = Witness_generated.string_of_display_legacy
+end
+
+module DisplayListitem = struct
+  type t = Witness_generated.display_listitem
+  let toString = Witness_generated.string_of_display_listitem
+end
+
+module DisplayOutside = struct
+  type t = Witness_generated.display_outside
+  let toString = Witness_generated.string_of_display_outside
+end
+
+module EastAsianVariantValues = struct
+  type t = Witness_generated.east_asian_variant_values
+  let toString = Witness_generated.string_of_east_asian_variant_values
+end
+
+module EastAsianWidthValues = struct
+  type t = Witness_generated.east_asian_width_values
+  let toString = Witness_generated.string_of_east_asian_width_values
+end
+
+module EndingShape = struct
+  type t = Witness_generated.ending_shape
+  let toString = Witness_generated.string_of_ending_shape
+end
+
+module ExplicitTrackList = struct
+  type t = Witness_generated.explicit_track_list
+  let toString = Witness_generated.string_of_explicit_track_list
+end
+
+module FamilyName = struct
+  type t = Witness_generated.family_name
+  let toString = Witness_generated.string_of_family_name
+end
+
+module FeatureTagValue = struct
+  type t = Witness_generated.feature_tag_value
+  let toString = Witness_generated.string_of_feature_tag_value
+end
+
+module FeatureType = struct
+  type t = Witness_generated.feature_type
+  let toString = Witness_generated.string_of_feature_type
+end
+
+module FeatureValueBlock = struct
+  type t = Witness_generated.feature_value_block
+  let toString = Witness_generated.string_of_feature_value_block
+end
+
+module FeatureValueBlockList = struct
+  type t = Witness_generated.feature_value_block_list
+  let toString = Witness_generated.string_of_feature_value_block_list
+end
+
+module FeatureValueDeclaration = struct
+  type t = Witness_generated.feature_value_declaration
+  let toString = Witness_generated.string_of_feature_value_declaration
+end
+
+module FeatureValueName = struct
+  type t = Witness_generated.feature_value_name
+  let toString = Witness_generated.string_of_feature_value_name
+end
+
+module FillRule = struct
+  type t = Witness_generated.property_fill_rule
+  let toString = Witness_generated.string_of_property_fill_rule
+end
+
+module FilterFunction = struct
+  type t = Witness_generated.filter_function
+  let toString = Witness_generated.string_of_filter_function
+end
+
+module FilterFunctionList = struct
+  type t = Witness_generated.filter_function_list
+  let toString = Witness_generated.string_of_filter_function_list
+end
+
+module FinalBgLayer = struct
+  type t = Witness_generated.final_bg_layer
+  let toString = Witness_generated.string_of_final_bg_layer
+end
+
+module LineNames = struct
+  type t = Witness_generated.line_names
+  let toString = Witness_generated.string_of_line_names
+end
+
+module FixedBreadth = struct
+  type t = Witness_generated.fixed_breadth
+  let toString = Witness_generated.string_of_fixed_breadth
+end
+
+module FixedRepeat = struct
+  type t = Witness_generated.fixed_repeat
+  let toString = Witness_generated.string_of_fixed_repeat
+end
+
+module FontStretchAbsolute = struct
+  type t = Witness_generated.font_stretch_absolute
+  let toString = Witness_generated.string_of_font_stretch_absolute
+end
+
+module FontVariantCss21 = struct
+  type t = Witness_generated.font_variant_css21
+  let toString = Witness_generated.string_of_font_variant_css21
+end
+
+module FontWeightAbsolute = struct
+  type t = Witness_generated.font_weight_absolute
+  let toString = Witness_generated.string_of_font_weight_absolute
+end
+
+module Inset = struct
+  type t = Witness_generated.property_inset
+  let toString = Witness_generated.string_of_property_inset
+end
+
+module Gender = struct
+  type t = Witness_generated.gender
+  let toString = Witness_generated.string_of_gender
+end
+
+module GeneralEnclosed = struct
+  type t = Witness_generated.general_enclosed
+  let toString = Witness_generated.string_of_general_enclosed
+end
+
+module GenericFamily = struct
+  type t = Witness_generated.generic_family
+  let toString = Witness_generated.string_of_generic_family
+end
+
+module GenericName = struct
+  type t = Witness_generated.generic_name
+  let toString = Witness_generated.string_of_generic_name
+end
+
+module GenericVoice = struct
+  type t = Witness_generated.generic_voice
+  let toString = Witness_generated.string_of_generic_voice
+end
+
+module HistoricalLigValues = struct
+  type t = Witness_generated.historical_lig_values
+  let toString = Witness_generated.string_of_historical_lig_values
+end
+
+module Hue = struct
+  type t = Witness_generated.hue
+  let toString = Witness_generated.string_of_hue
+end
+
+module IdSelector = struct
+  type t = Witness_generated.id_selector
+  let toString = Witness_generated.string_of_id_selector
+end
+
+module ImageSetOption = struct
+  type t = Witness_generated.image_set_option
+  let toString = Witness_generated.string_of_image_set_option
+end
+
+module ImageSrc = struct
+  type t = Witness_generated.image_src
+  let toString = Witness_generated.string_of_image_src
+end
+
+module ImageTags = Direction
+
+module KeyframeBlock = struct
+  type t = Witness_generated.keyframe_block
+  let toString = Witness_generated.string_of_keyframe_block
+end
+
+module KeyframeBlockList = struct
+  type t = Witness_generated.keyframe_block_list
+  let toString = Witness_generated.string_of_keyframe_block_list
+end
+
+module KeyframeSelector = struct
+  type t = Witness_generated.keyframe_selector
+  let toString = Witness_generated.string_of_keyframe_selector
+end
+
+module KeyframesName = struct
+  type t = Witness_generated.keyframes_name
+  let toString = Witness_generated.string_of_keyframes_name
+end
+
+module LeaderType = struct
+  type t = Witness_generated.leader_type
+  let toString = Witness_generated.string_of_leader_type
+end
+
+module LineNameList = struct
+  type t = Witness_generated.line_name_list
+  let toString = Witness_generated.string_of_line_name_list
+end
+
+module LineStyle = struct
+  type t = Witness_generated.line_style
+  let toString = Witness_generated.string_of_line_style
+end
+
+module LinearColorHint = struct
+  type t = Witness_generated.linear_color_hint
+  let toString = Witness_generated.string_of_linear_color_hint
+end
+
+module LinearColorStop = struct
+  type t = Witness_generated.linear_color_stop
+  let toString = Witness_generated.string_of_linear_color_stop
+end
+
+module MaskLayer = struct
+  type t = Witness_generated.mask_layer
+  let toString = Witness_generated.string_of_mask_layer
+end
+
+module MaskReference = struct
+  type t = Witness_generated.mask_reference
+  let toString = Witness_generated.string_of_mask_reference
+end
+
+module MaskSource = Url
+
+module MaskingMode = struct
+  type t = Witness_generated.masking_mode
+  let toString = Witness_generated.string_of_masking_mode
+end
+
+module MfComparison = struct
+  type t = Witness_generated.mf_comparison
+  let toString = Witness_generated.string_of_mf_comparison
+end
+
+module MfEq = struct
+  type t = Witness_generated.mf_eq
+  let toString = Witness_generated.string_of_mf_eq
+end
+
+module MfGt = struct
+  type t = Witness_generated.mf_gt
+  let toString = Witness_generated.string_of_mf_gt
+end
+
+module MfLt = struct
+  type t = Witness_generated.mf_lt
+  let toString = Witness_generated.string_of_mf_lt
+end
+
+module MfValue = struct
+  type t = Witness_generated.mf_value
+  let toString = Witness_generated.string_of_mf_value
+end
+
+module MfName = struct
+  type t = Witness_generated.mf_name
+  let toString = Witness_generated.string_of_mf_name
+end
+
+module MfRange = struct
+  type t = Witness_generated.mf_range
+  let toString = Witness_generated.string_of_mf_range
+end
+
+module MfBoolean = struct
+  type t = Witness_generated.mf_boolean
+  let toString = Witness_generated.string_of_mf_boolean
+end
+
+module MfPlain = struct
+  type t = Witness_generated.mf_plain
+  let toString = Witness_generated.string_of_mf_plain
+end
+
+module MediaFeature = struct
+  type t = Witness_generated.media_feature
+  let toString = Witness_generated.string_of_media_feature
+end
+
+module MediaInParens = struct
+  type t = Witness_generated.media_in_parens
+  let toString = Witness_generated.string_of_media_in_parens
+end
+
+module MediaAnd = struct
+  type t = Witness_generated.media_and
+  let toString = Witness_generated.string_of_media_and
+end
+
+module MediaOr = struct
+  type t = Witness_generated.media_or
+  let toString = Witness_generated.string_of_media_or
+end
+
+module MediaNot = struct
+  type t = Witness_generated.media_not
+  let toString = Witness_generated.string_of_media_not
+end
+
+module MediaConditionWithoutOr = struct
+  type t = Witness_generated.media_condition_without_or
+  let toString = Witness_generated.string_of_media_condition_without_or
+end
+
+module MediaCondition = struct
+  type t = Witness_generated.media_condition
+  let toString = Witness_generated.string_of_media_condition
+end
+
+module MediaQuery = struct
+  type t = Witness_generated.media_query
+  let toString = Witness_generated.string_of_media_query
+end
+
+module MediaQueryList = struct
+  type t = Witness_generated.media_query_list
+  let toString = Witness_generated.string_of_media_query_list
+end
+
+module ContainerConditionList = struct
+  type t = Witness_generated.container_condition_list
+  let toString = Witness_generated.string_of_container_condition_list
+end
+
+module ContainerCondition = struct
+  type t = Witness_generated.container_condition
+  let toString = Witness_generated.string_of_container_condition
+end
+
+module ContainerQuery = struct
+  type t = Witness_generated.container_query
+  let toString = Witness_generated.string_of_container_query
+end
+
+module QueryInParens = struct
+  type t = Witness_generated.query_in_parens
+  let toString = Witness_generated.string_of_query_in_parens
+end
+
+module SizeFeature = struct
+  type t = Witness_generated.size_feature
+  let toString = Witness_generated.string_of_size_feature
+end
+
+module StyleQuery = struct
+  type t = Witness_generated.style_query
+  let toString = Witness_generated.string_of_style_query
+end
+
+module StyleFeature = struct
+  type t = Witness_generated.style_feature
+  let toString = Witness_generated.string_of_style_feature
+end
+
+module StyleInParens = struct
+  type t = Witness_generated.style_in_parens
+  let toString = Witness_generated.string_of_style_in_parens
+end
+
+module NameRepeat = struct
+  type t = Witness_generated.name_repeat
+  let toString = Witness_generated.string_of_name_repeat
+end
+
+module NamedColor = struct
+  type t = Witness_generated.named_color
+  let toString = Witness_generated.string_of_named_color
+end
+
+module NamespacePrefix = struct
+  type t = Witness_generated.namespace_prefix
+  let toString = Witness_generated.string_of_namespace_prefix
+end
+
+module NsPrefix = struct
+  type t = Witness_generated.ns_prefix
+  let toString = Witness_generated.string_of_ns_prefix
+end
+
+module Nth = struct
+  type t = Witness_generated.nth
+  let toString = Witness_generated.string_of_nth
+end
+
+module NumberOneOrGreater = struct
+  type t = Witness_generated.number_one_or_greater
+  let toString = Witness_generated.string_of_number_one_or_greater
+end
+
+module NumberPercentage = struct
+  type t = Witness_generated.number_percentage
+  let toString = Witness_generated.string_of_number_percentage
+end
+
+module NumberZeroOne = struct
+  type t = Witness_generated.number_zero_one
+  let toString = Witness_generated.string_of_number_zero_one
+end
+
+module NumericFigureValues = struct
+  type t = Witness_generated.numeric_figure_values
+  let toString = Witness_generated.string_of_numeric_figure_values
+end
+
+module NumericFractionValues = struct
+  type t = Witness_generated.numeric_fraction_values
+  let toString = Witness_generated.string_of_numeric_fraction_values
+end
+
+module NumericSpacingValues = struct
+  type t = Witness_generated.numeric_spacing_values
+  let toString = Witness_generated.string_of_numeric_spacing_values
+end
+
+module OutlineRadius = BorderRadius
+
+module OverflowPosition = struct
+  type t = Witness_generated.overflow_position
+  let toString = Witness_generated.string_of_overflow_position
+end
+
+module PageBody = struct
+  type t = Witness_generated.page_body
+  let toString = Witness_generated.string_of_page_body
+end
+
+module PageMarginBox = struct
+  type t = Witness_generated.page_margin_box
+  let toString = Witness_generated.string_of_page_margin_box
+end
+
+module PageMarginBoxType = struct
+  type t = Witness_generated.page_margin_box_type
+  let toString = Witness_generated.string_of_page_margin_box_type
+end
+
+module PageSelector = struct
+  type t = Witness_generated.page_selector
+  let toString = Witness_generated.string_of_page_selector
+end
+
+module PageSelectorList = struct
+  type t = Witness_generated.page_selector_list
+  let toString = Witness_generated.string_of_page_selector_list
+end
+
+module PositiveInteger = struct
+  type t = Witness_generated.positive_integer
+  let toString = Witness_generated.string_of_positive_integer
+end
+
+module MozAppearance = Appearance
+
+module MozBackgroundClip = BackgroundClip
+
+module MozBinding = struct
+  type t = Witness_generated.property__moz_binding
+  let toString = Witness_generated.string_of_property__moz_binding
+end
+
+module MozBorderBottomColors = struct
+  type t = Witness_generated.property__moz_border_bottom_colors
+  let toString = Witness_generated.string_of_property__moz_border_bottom_colors
+end
+
+module MozBorderLeftColors = struct
+  type t = Witness_generated.property__moz_border_left_colors
+  let toString = Witness_generated.string_of_property__moz_border_left_colors
+end
+
+module MozBorderRadiusBottomleft = struct
+  type t = Witness_generated.property__moz_border_radius_bottomleft
+  let toString = Witness_generated.string_of_property__moz_border_radius_bottomleft
+end
+
+module MozBorderRadiusBottomright = struct
+  type t = Witness_generated.property__moz_border_radius_bottomright
+  let toString = Witness_generated.string_of_property__moz_border_radius_bottomright
+end
+
+module MozBorderRadiusTopleft = struct
+  type t = Witness_generated.property__moz_border_radius_topleft
+  let toString = Witness_generated.string_of_property__moz_border_radius_topleft
+end
+
+module MozBorderRadiusTopright = struct
+  type t = Witness_generated.property__moz_border_radius_topright
+  let toString = Witness_generated.string_of_property__moz_border_radius_topright
+end
+
+module MozBorderRightColors = struct
+  type t = Witness_generated.property__moz_border_right_colors
+  let toString = Witness_generated.string_of_property__moz_border_right_colors
+end
+
+module MozBorderTopColors = struct
+  type t = Witness_generated.property__moz_border_top_colors
+  let toString = Witness_generated.string_of_property__moz_border_top_colors
+end
+
+module MozContextProperties = struct
+  type t = Witness_generated.property__moz_context_properties
+  let toString = Witness_generated.string_of_property__moz_context_properties
+end
+
+module MozFloatEdge = struct
+  type t = Witness_generated.property__moz_float_edge
+  let toString = Witness_generated.string_of_property__moz_float_edge
+end
+
+module MozForceBrokenImageIcon = struct
+  type t = Witness_generated.property__moz_force_broken_image_icon
+  let toString = Witness_generated.string_of_property__moz_force_broken_image_icon
+end
+
+module MozImageRegion = struct
+  type t = Witness_generated.property__moz_image_region
+  let toString = Witness_generated.string_of_property__moz_image_region
+end
+
+module MozOrient = struct
+  type t = Witness_generated.property__moz_orient
+  let toString = Witness_generated.string_of_property__moz_orient
+end
+
+module MozOsxFontSmoothing = struct
+  type t = Witness_generated.property__moz_osx_font_smoothing
+  let toString = Witness_generated.string_of_property__moz_osx_font_smoothing
+end
+
+module MozOutlineRadius = struct
+  type t = Witness_generated.property__moz_outline_radius
+  let toString = Witness_generated.string_of_property__moz_outline_radius
+end
+
+module MozOutlineRadiusBottomleft = struct
+  type t = Witness_generated.property__moz_outline_radius_bottomleft
+  let toString = Witness_generated.string_of_property__moz_outline_radius_bottomleft
+end
+
+module MozOutlineRadiusTopleft = struct
+  type t = Witness_generated.property__moz_outline_radius_topleft
+  let toString = Witness_generated.string_of_property__moz_outline_radius_topleft
+end
+
+module MozOutlineRadiusTopright = struct
+  type t = Witness_generated.property__moz_outline_radius_topright
+  let toString = Witness_generated.string_of_property__moz_outline_radius_topright
+end
+
+module MozStackSizing = struct
+  type t = Witness_generated.property__moz_stack_sizing
+  let toString = Witness_generated.string_of_property__moz_stack_sizing
+end
+
+module MozTextBlink = struct
+  type t = Witness_generated.property__moz_text_blink
+  let toString = Witness_generated.string_of_property__moz_text_blink
+end
+
+module MozUserFocus = struct
+  type t = Witness_generated.property__moz_user_focus
+  let toString = Witness_generated.string_of_property__moz_user_focus
+end
+
+module MozUserInput = struct
+  type t = Witness_generated.property__moz_user_input
+  let toString = Witness_generated.string_of_property__moz_user_input
+end
+
+module MozUserModify = struct
+  type t = Witness_generated.property__moz_user_modify
+  let toString = Witness_generated.string_of_property__moz_user_modify
+end
+
+module MozUserSelect = UserSelect
+
+module MozWindowDragging = struct
+  type t = Witness_generated.property__moz_window_dragging
+  let toString = Witness_generated.string_of_property__moz_window_dragging
+end
+
+module MozWindowShadow = struct
+  type t = Witness_generated.property__moz_window_shadow
+  let toString = Witness_generated.string_of_property__moz_window_shadow
+end
+
+module WebkitAppearance = Appearance
+
+module WebkitBackgroundClip = BackgroundClip
+
+module WebkitBorderBefore = struct
+  type t = Witness_generated.property__webkit_border_before
+  let toString = Witness_generated.string_of_property__webkit_border_before
+end
+
+module WebkitBorderBeforeColor = struct
+  type t = Witness_generated.property__webkit_border_before_color
+  let toString = Witness_generated.string_of_property__webkit_border_before_color
+end
+
+module WebkitBorderBeforeStyle = struct
+  type t = Witness_generated.property__webkit_border_before_style
+  let toString = Witness_generated.string_of_property__webkit_border_before_style
+end
+
+module WebkitBorderBeforeWidth = struct
+  type t = Witness_generated.property__webkit_border_before_width
+  let toString = Witness_generated.string_of_property__webkit_border_before_width
+end
+
+module WebkitBoxReflect = struct
+  type t = Witness_generated.property__webkit_box_reflect
+  let toString = Witness_generated.string_of_property__webkit_box_reflect
+end
+
+module WebkitColumnBreakAfter = struct
+  type t = Witness_generated.property__webkit_column_break_after
+  let toString = Witness_generated.string_of_property__webkit_column_break_after
+end
+
+module WebkitColumnBreakBefore = struct
+  type t = Witness_generated.property__webkit_column_break_before
+  let toString = Witness_generated.string_of_property__webkit_column_break_before
+end
+
+module WebkitColumnBreakInside = struct
+  type t = Witness_generated.property__webkit_column_break_inside
+  let toString = Witness_generated.string_of_property__webkit_column_break_inside
+end
+
+module WebkitFontSmoothing = struct
+  type t = Witness_generated.property__webkit_font_smoothing
+  let toString = Witness_generated.string_of_property__webkit_font_smoothing
+end
+
+module WebkitLineClamp = struct
+  type t = Witness_generated.property__webkit_line_clamp
+  let toString = Witness_generated.string_of_property__webkit_line_clamp
+end
+
+module WebkitMask = struct
+  type t = Witness_generated.property__webkit_mask
+  let toString = Witness_generated.string_of_property__webkit_mask
+end
+
+module WebkitMaskAttachment = struct
+  type t = Witness_generated.property__webkit_mask_attachment
+  let toString = Witness_generated.string_of_property__webkit_mask_attachment
+end
+
+module WebkitMaskBoxImage = struct
+  type t = Witness_generated.property__webkit_mask_box_image
+  let toString = Witness_generated.string_of_property__webkit_mask_box_image
+end
+
+module WebkitMaskClip = struct
+  type t = Witness_generated.property__webkit_mask_clip
+  let toString = Witness_generated.string_of_property__webkit_mask_clip
+end
+
+module WebkitMaskComposite = struct
+  type t = Witness_generated.property__webkit_mask_composite
+  let toString = Witness_generated.string_of_property__webkit_mask_composite
+end
+
+module WebkitMaskImage = MaskImage
+
+module WebkitMaskOrigin = struct
+  type t = Witness_generated.property__webkit_mask_origin
+  let toString = Witness_generated.string_of_property__webkit_mask_origin
+end
+
+module WebkitMaskPosition = MaskPosition
+
+module WebkitMaskPositionX = struct
+  type t = Witness_generated.property__webkit_mask_position_x
+  let toString = Witness_generated.string_of_property__webkit_mask_position_x
+end
+
+module WebkitMaskPositionY = struct
+  type t = Witness_generated.property__webkit_mask_position_y
+  let toString = Witness_generated.string_of_property__webkit_mask_position_y
+end
+
+module WebkitMaskRepeat = MaskRepeat
+
+module WebkitMaskRepeatX = struct
+  type t = Witness_generated.property__webkit_mask_repeat_x
+  let toString = Witness_generated.string_of_property__webkit_mask_repeat_x
+end
+
+module WebkitMaskRepeatY = struct
+  type t = Witness_generated.property__webkit_mask_repeat_y
+  let toString = Witness_generated.string_of_property__webkit_mask_repeat_y
+end
+
+module WebkitMaskSize = struct
+  type t = Witness_generated.property__webkit_mask_size
+  let toString = Witness_generated.string_of_property__webkit_mask_size
+end
+
+module WebkitOverflowScrolling = struct
+  type t = Witness_generated.property__webkit_overflow_scrolling
+  let toString = Witness_generated.string_of_property__webkit_overflow_scrolling
+end
+
+module WebkitPrintColorAdjust = struct
+  type t = Witness_generated.property__webkit_print_color_adjust
+  let toString = Witness_generated.string_of_property__webkit_print_color_adjust
+end
+
+module WebkitTapHighlightColor = Color
+
+module WebkitTextSecurity = struct
+  type t = Witness_generated.property__webkit_text_security
+  let toString = Witness_generated.string_of_property__webkit_text_security
+end
+
+module WebkitTextStroke = struct
+  type t = Witness_generated.property__webkit_text_stroke
+  let toString = Witness_generated.string_of_property__webkit_text_stroke
+end
+
+module WebkitTextStrokeColor = struct
+  type t = Witness_generated.property__webkit_text_stroke_color
+  let toString = Witness_generated.string_of_property__webkit_text_stroke_color
+end
+
+module WebkitTextStrokeWidth = struct
+  type t = Witness_generated.property__webkit_text_stroke_width
+  let toString = Witness_generated.string_of_property__webkit_text_stroke_width
+end
+
+module WebkitTouchCallout = struct
+  type t = Witness_generated.property__webkit_touch_callout
+  let toString = Witness_generated.string_of_property__webkit_touch_callout
+end
+
+module WebkitUserDrag = struct
+  type t = Witness_generated.property__webkit_user_drag
+  let toString = Witness_generated.string_of_property__webkit_user_drag
+end
+
+module WebkitUserModify = struct
+  type t = Witness_generated.property__webkit_user_modify
+  let toString = Witness_generated.string_of_property__webkit_user_modify
+end
+
+module WebkitUserSelect = UserSelect
+
+module MsOverflowStyle = struct
+  type t = Witness_generated.property__ms_overflow_style
+  let toString = Witness_generated.string_of_property__ms_overflow_style
+end
+
+module AlignmentBaseline = struct
+  type t = Witness_generated.property_alignment_baseline
+  let toString = Witness_generated.string_of_property_alignment_baseline
+end
+
+module All = struct
+  type t = Witness_generated.property_all
+  let toString = Witness_generated.string_of_property_all
+end
+
+module Azimuth = struct
+  type t = Witness_generated.property_azimuth
+  let toString = Witness_generated.string_of_property_azimuth
+end
+
+module BaselineShift = struct
+  type t = Witness_generated.property_baseline_shift
+  let toString = Witness_generated.string_of_property_baseline_shift
+end
+
+module Behavior = struct
+  type t = Witness_generated.property_behavior
+  let toString = Witness_generated.string_of_property_behavior
+end
+
+module BlockOverflow = struct
+  type t = Witness_generated.property_block_overflow
+  let toString = Witness_generated.string_of_property_block_overflow
+end
+
+module BorderBlock = struct
+  type t = Witness_generated.property_border_block
+  let toString = Witness_generated.string_of_property_border_block
+end
+
+module BorderBlockColor = struct
+  type t = Witness_generated.property_border_block_color
+  let toString = Witness_generated.string_of_property_border_block_color
+end
+
+module BorderBlockEnd = struct
+  type t = Witness_generated.property_border_block_end
+  let toString = Witness_generated.string_of_property_border_block_end
+end
+
+module BorderBlockEndColor = struct
+  type t = Witness_generated.property_border_block_end_color
+  let toString = Witness_generated.string_of_property_border_block_end_color
+end
+
+module BorderBlockEndStyle = struct
+  type t = Witness_generated.property_border_block_end_style
+  let toString = Witness_generated.string_of_property_border_block_end_style
+end
+
+module BorderBlockEndWidth = struct
+  type t = Witness_generated.property_border_block_end_width
+  let toString = Witness_generated.string_of_property_border_block_end_width
+end
+
+module BorderBlockStart = struct
+  type t = Witness_generated.property_border_block_start
+  let toString = Witness_generated.string_of_property_border_block_start
+end
+
+module BorderBlockStartColor = struct
+  type t = Witness_generated.property_border_block_start_color
+  let toString = Witness_generated.string_of_property_border_block_start_color
+end
+
+module BorderBlockStartStyle = struct
+  type t = Witness_generated.property_border_block_start_style
+  let toString = Witness_generated.string_of_property_border_block_start_style
+end
+
+module BorderBlockStartWidth = struct
+  type t = Witness_generated.property_border_block_start_width
+  let toString = Witness_generated.string_of_property_border_block_start_width
+end
+
+module BorderBlockStyle = struct
+  type t = Witness_generated.property_border_block_style
+  let toString = Witness_generated.string_of_property_border_block_style
+end
+
+module BorderBlockWidth = struct
+  type t = Witness_generated.property_border_block_width
+  let toString = Witness_generated.string_of_property_border_block_width
+end
+
+module BorderBottom = struct
+  type t = Witness_generated.property_border_bottom
+  let toString = Witness_generated.string_of_property_border_bottom
+end
+
+module BorderImage = struct
+  type t = Witness_generated.property_border_image
+  let toString = Witness_generated.string_of_property_border_image
+end
+
+module BorderInline = struct
+  type t = Witness_generated.property_border_inline
+  let toString = Witness_generated.string_of_property_border_inline
+end
+
+module BorderInlineColor = struct
+  type t = Witness_generated.property_border_inline_color
+  let toString = Witness_generated.string_of_property_border_inline_color
+end
+
+module BorderInlineEnd = struct
+  type t = Witness_generated.property_border_inline_end
+  let toString = Witness_generated.string_of_property_border_inline_end
+end
+
+module BorderInlineEndColor = struct
+  type t = Witness_generated.property_border_inline_end_color
+  let toString = Witness_generated.string_of_property_border_inline_end_color
+end
+
+module BorderInlineEndStyle = struct
+  type t = Witness_generated.property_border_inline_end_style
+  let toString = Witness_generated.string_of_property_border_inline_end_style
+end
+
+module BorderInlineEndWidth = struct
+  type t = Witness_generated.property_border_inline_end_width
+  let toString = Witness_generated.string_of_property_border_inline_end_width
+end
+
+module BorderInlineStart = struct
+  type t = Witness_generated.property_border_inline_start
+  let toString = Witness_generated.string_of_property_border_inline_start
+end
+
+module BorderInlineStartColor = struct
+  type t = Witness_generated.property_border_inline_start_color
+  let toString = Witness_generated.string_of_property_border_inline_start_color
+end
+
+module BorderInlineStartStyle = struct
+  type t = Witness_generated.property_border_inline_start_style
+  let toString = Witness_generated.string_of_property_border_inline_start_style
+end
+
+module BorderInlineStartWidth = struct
+  type t = Witness_generated.property_border_inline_start_width
+  let toString = Witness_generated.string_of_property_border_inline_start_width
+end
+
+module BorderInlineStyle = struct
+  type t = Witness_generated.property_border_inline_style
+  let toString = Witness_generated.string_of_property_border_inline_style
+end
+
+module BorderInlineWidth = struct
+  type t = Witness_generated.property_border_inline_width
+  let toString = Witness_generated.string_of_property_border_inline_width
+end
+
+module BorderLeft = struct
+  type t = Witness_generated.property_border_left
+  let toString = Witness_generated.string_of_property_border_left
+end
+
+module BorderRight = struct
+  type t = Witness_generated.property_border_right
+  let toString = Witness_generated.string_of_property_border_right
+end
+
+module BorderSpacing = struct
+  type t = Witness_generated.property_border_spacing
+  let toString = Witness_generated.string_of_property_border_spacing
+end
+
+module BorderTop = struct
+  type t = Witness_generated.property_border_top
+  let toString = Witness_generated.string_of_property_border_top
+end
+
+module BoxAlign = AlignItems
+
+module BoxDecorationBreak = struct
+  type t = Witness_generated.property_box_decoration_break
+  let toString = Witness_generated.string_of_property_box_decoration_break
+end
+
+module BoxDirection = struct
+  type t = Witness_generated.property_box_direction
+  let toString = Witness_generated.string_of_property_box_direction
+end
+
+module BoxFlex = FlexGrow
+
+module BoxFlexGroup = struct
+  type t = Witness_generated.property_box_flex_group
+  let toString = Witness_generated.string_of_property_box_flex_group
+end
+
+module BoxLines = FlexWrap
+
+module BoxOrdinalGroup = struct
+  type t = Witness_generated.property_box_ordinal_group
+  let toString = Witness_generated.string_of_property_box_ordinal_group
+end
+
+module BoxPack = JustifyContent
+
+module CaptionSide = struct
+  type t = Witness_generated.property_caption_side
+  let toString = Witness_generated.string_of_property_caption_side
+end
+
+module Clip = struct
+  type t = Witness_generated.property_clip
+  let toString = Witness_generated.string_of_property_clip
+end
+
+module ClipRule = struct
+  type t = Witness_generated.property_clip_rule
+  let toString = Witness_generated.string_of_property_clip_rule
+end
+
+module ColorInterpolationFilters = struct
+  type t = Witness_generated.property_color_interpolation_filters
+  let toString = Witness_generated.string_of_property_color_interpolation_filters
+end
+
+module ColorInterpolation = struct
+  type t = Witness_generated.property_color_interpolation
+  let toString = Witness_generated.string_of_property_color_interpolation
+end
+
+module ColorAdjust = struct
+  type t = Witness_generated.property_color_adjust
+  let toString = Witness_generated.string_of_property_color_adjust
+end
+
+module ColumnFill = struct
+  type t = Witness_generated.property_column_fill
+  let toString = Witness_generated.string_of_property_column_fill
+end
+
+module ColumnRule = struct
+  type t = Witness_generated.property_column_rule
+  let toString = Witness_generated.string_of_property_column_rule
+end
+
+module ColumnRuleColor = struct
+  type t = Witness_generated.property_column_rule_color
+  let toString = Witness_generated.string_of_property_column_rule_color
+end
+
+module ColumnRuleStyle = struct
+  type t = Witness_generated.property_column_rule_style
+  let toString = Witness_generated.string_of_property_column_rule_style
+end
+
+module ColumnRuleWidth = struct
+  type t = Witness_generated.property_column_rule_width
+  let toString = Witness_generated.string_of_property_column_rule_width
+end
+
+module ColumnSpan = struct
+  type t = Witness_generated.property_column_span
+  let toString = Witness_generated.string_of_property_column_span
+end
+
+module Columns = struct
+  type t = Witness_generated.property_columns
+  let toString = Witness_generated.string_of_property_columns
+end
+
+module Contain = struct
+  type t = Witness_generated.property_contain
+  let toString = Witness_generated.string_of_property_contain
+end
+
+module ContentVisibility = struct
+  type t = Witness_generated.property_content_visibility
+  let toString = Witness_generated.string_of_property_content_visibility
+end
+
+module Cue = struct
+  type t = Witness_generated.property_cue
+  let toString = Witness_generated.string_of_property_cue
+end
+
+module CueAfter = struct
+  type t = Witness_generated.property_cue_after
+  let toString = Witness_generated.string_of_property_cue_after
+end
+
+module CueBefore = struct
+  type t = Witness_generated.property_cue_before
+  let toString = Witness_generated.string_of_property_cue_before
+end
+
+module DominantBaseline = struct
+  type t = Witness_generated.property_dominant_baseline
+  let toString = Witness_generated.string_of_property_dominant_baseline
+end
+
+module EmptyCells = struct
+  type t = Witness_generated.property_empty_cells
+  let toString = Witness_generated.string_of_property_empty_cells
+end
+
+module FillOpacity = Opacity
+
+module FlexFlow = struct
+  type t = Witness_generated.property_flex_flow
+  let toString = Witness_generated.string_of_property_flex_flow
+end
+
+module Font = struct
+  type t = Witness_generated.property_font
+  let toString = Witness_generated.string_of_property_font
+end
+
+module FontFeatureSettings = struct
+  type t = Witness_generated.property_font_feature_settings
+  let toString = Witness_generated.string_of_property_font_feature_settings
+end
+
+module FontLanguageOverride = struct
+  type t = Witness_generated.property_font_language_override
+  let toString = Witness_generated.string_of_property_font_language_override
+end
+
+module FontPalette = struct
+  type t = Witness_generated.property_font_palette
+  let toString = Witness_generated.string_of_property_font_palette
+end
+
+module FontSizeAdjust = struct
+  type t = Witness_generated.property_font_size_adjust
+  let toString = Witness_generated.string_of_property_font_size_adjust
+end
+
+module FontSmooth = struct
+  type t = Witness_generated.property_font_smooth
+  let toString = Witness_generated.string_of_property_font_smooth
+end
+
+module FontStretch = struct
+  type t = Witness_generated.property_font_stretch
+  let toString = Witness_generated.string_of_property_font_stretch
+end
+
+module FontSynthesis = struct
+  type t = Witness_generated.property_font_synthesis
+  let toString = Witness_generated.string_of_property_font_synthesis
+end
+
+module FontVariantAlternates = struct
+  type t = Witness_generated.property_font_variant_alternates
+  let toString = Witness_generated.string_of_property_font_variant_alternates
+end
+
+module FontVariantEastAsian = struct
+  type t = Witness_generated.property_font_variant_east_asian
+  let toString = Witness_generated.string_of_property_font_variant_east_asian
+end
+
+module FontVariantLigatures = struct
+  type t = Witness_generated.property_font_variant_ligatures
+  let toString = Witness_generated.string_of_property_font_variant_ligatures
+end
+
+module FontVariantNumeric = struct
+  type t = Witness_generated.property_font_variant_numeric
+  let toString = Witness_generated.string_of_property_font_variant_numeric
+end
+
+module FontVariationSettings = struct
+  type t = Witness_generated.property_font_variation_settings
+  let toString = Witness_generated.string_of_property_font_variation_settings
+end
+
+module GlyphOrientationHorizontal = struct
+  type t = Witness_generated.property_glyph_orientation_horizontal
+  let toString = Witness_generated.string_of_property_glyph_orientation_horizontal
+end
+
+module GlyphOrientationVertical = struct
+  type t = Witness_generated.property_glyph_orientation_vertical
+  let toString = Witness_generated.string_of_property_glyph_orientation_vertical
+end
+
+module HangingPunctuation = struct
+  type t = Witness_generated.property_hanging_punctuation
+  let toString = Witness_generated.string_of_property_hanging_punctuation
+end
+
+module HyphenateCharacter = struct
+  type t = Witness_generated.property_hyphenate_character
+  let toString = Witness_generated.string_of_property_hyphenate_character
+end
+
+module HyphenateLimitChars = struct
+  type t = Witness_generated.property_hyphenate_limit_chars
+  let toString = Witness_generated.string_of_property_hyphenate_limit_chars
+end
+
+module HyphenateLimitLines = struct
+  type t = Witness_generated.property_hyphenate_limit_lines
+  let toString = Witness_generated.string_of_property_hyphenate_limit_lines
+end
+
+module HyphenateLimitZone = struct
+  type t = Witness_generated.property_hyphenate_limit_zone
+  let toString = Witness_generated.string_of_property_hyphenate_limit_zone
+end
+
+module ImageResolution = struct
+  type t = Witness_generated.property_image_resolution
+  let toString = Witness_generated.string_of_property_image_resolution
+end
+
+module ImeMode = struct
+  type t = Witness_generated.property_ime_mode
+  let toString = Witness_generated.string_of_property_ime_mode
+end
+
+module InitialLetter = struct
+  type t = Witness_generated.property_initial_letter
+  let toString = Witness_generated.string_of_property_initial_letter
+end
+
+module InitialLetterAlign = struct
+  type t = Witness_generated.property_initial_letter_align
+  let toString = Witness_generated.string_of_property_initial_letter_align
+end
+
+module Kerning = struct
+  type t = Witness_generated.property_kerning
+  let toString = Witness_generated.string_of_property_kerning
+end
+
+module LayoutGrid = struct
+  type t = Witness_generated.property_layout_grid
+  let toString = Witness_generated.string_of_property_layout_grid
+end
+
+module LayoutGridChar = struct
+  type t = Witness_generated.property_layout_grid_char
+  let toString = Witness_generated.string_of_property_layout_grid_char
+end
+
+module LayoutGridLine = struct
+  type t = Witness_generated.property_layout_grid_line
+  let toString = Witness_generated.string_of_property_layout_grid_line
+end
+
+module LayoutGridMode = struct
+  type t = Witness_generated.property_layout_grid_mode
+  let toString = Witness_generated.string_of_property_layout_grid_mode
+end
+
+module LayoutGridType = struct
+  type t = Witness_generated.property_layout_grid_type
+  let toString = Witness_generated.string_of_property_layout_grid_type
+end
+
+module LineClamp = struct
+  type t = Witness_generated.property_line_clamp
+  let toString = Witness_generated.string_of_property_line_clamp
+end
+
+module LineHeightStep = struct
+  type t = Witness_generated.property_line_height_step
+  let toString = Witness_generated.string_of_property_line_height_step
+end
+
+module ListStyle = struct
+  type t = Witness_generated.property_list_style
+  let toString = Witness_generated.string_of_property_list_style
+end
+
+module MarginTrim = struct
+  type t = Witness_generated.property_margin_trim
+  let toString = Witness_generated.string_of_property_margin_trim
+end
+
+module Marker = struct
+  type t = Witness_generated.property_marker
+  let toString = Witness_generated.string_of_property_marker
+end
+
+module MarkerEnd = struct
+  type t = Witness_generated.property_marker_end
+  let toString = Witness_generated.string_of_property_marker_end
+end
+
+module MarkerMid = struct
+  type t = Witness_generated.property_marker_mid
+  let toString = Witness_generated.string_of_property_marker_mid
+end
+
+module MarkerStart = struct
+  type t = Witness_generated.property_marker_start
+  let toString = Witness_generated.string_of_property_marker_start
+end
+
+module Mask = struct
+  type t = Witness_generated.property_mask
+  let toString = Witness_generated.string_of_property_mask
+end
+
+module MaskBorder = struct
+  type t = Witness_generated.property_mask_border
+  let toString = Witness_generated.string_of_property_mask_border
+end
+
+module MaskBorderMode = struct
+  type t = Witness_generated.property_mask_border_mode
+  let toString = Witness_generated.string_of_property_mask_border_mode
+end
+
+module MaskBorderOutset = struct
+  type t = Witness_generated.property_mask_border_outset
+  let toString = Witness_generated.string_of_property_mask_border_outset
+end
+
+module MaskBorderRepeat = struct
+  type t = Witness_generated.property_mask_border_repeat
+  let toString = Witness_generated.string_of_property_mask_border_repeat
+end
+
+module MaskBorderSlice = struct
+  type t = Witness_generated.property_mask_border_slice
+  let toString = Witness_generated.string_of_property_mask_border_slice
+end
+
+module MaskBorderSource = struct
+  type t = Witness_generated.property_mask_border_source
+  let toString = Witness_generated.string_of_property_mask_border_source
+end
+
+module MaskBorderWidth = struct
+  type t = Witness_generated.property_mask_border_width
+  let toString = Witness_generated.string_of_property_mask_border_width
+end
+
+module MaskClip = struct
+  type t = Witness_generated.property_mask_clip
+  let toString = Witness_generated.string_of_property_mask_clip
+end
+
+module MaskComposite = struct
+  type t = Witness_generated.property_mask_composite
+  let toString = Witness_generated.string_of_property_mask_composite
+end
+
+module MaskMode = struct
+  type t = Witness_generated.property_mask_mode
+  let toString = Witness_generated.string_of_property_mask_mode
+end
+
+module MaskOrigin = struct
+  type t = Witness_generated.property_mask_origin
+  let toString = Witness_generated.string_of_property_mask_origin
+end
+
+module MaskSize = struct
+  type t = Witness_generated.property_mask_size
+  let toString = Witness_generated.string_of_property_mask_size
+end
+
+module MaskType = struct
+  type t = Witness_generated.property_mask_type
+  let toString = Witness_generated.string_of_property_mask_type
+end
+
+module MasonryAutoFlow = struct
+  type t = Witness_generated.property_masonry_auto_flow
+  let toString = Witness_generated.string_of_property_masonry_auto_flow
+end
+
+module MaxLines = struct
+  type t = Witness_generated.property_max_lines
+  let toString = Witness_generated.string_of_property_max_lines
+end
+
+module MediaAnyHover = struct
+  type t = Witness_generated.property_media_any_hover
+  let toString = Witness_generated.string_of_property_media_any_hover
+end
+
+module MediaAnyPointer = struct
+  type t = Witness_generated.property_media_any_pointer
+  let toString = Witness_generated.string_of_property_media_any_pointer
+end
+
+module MediaPointer = struct
+  type t = Witness_generated.property_media_pointer
+  let toString = Witness_generated.string_of_property_media_pointer
+end
+
+module MediaMaxAspectRatio = struct
+  type t = Witness_generated.property_media_max_aspect_ratio
+  let toString = Witness_generated.string_of_property_media_max_aspect_ratio
+end
+
+module MediaMinAspectRatio = struct
+  type t = Witness_generated.property_media_min_aspect_ratio
+  let toString = Witness_generated.string_of_property_media_min_aspect_ratio
+end
+
+module MediaMinColor = struct
+  type t = Witness_generated.property_media_min_color
+  let toString = Witness_generated.string_of_property_media_min_color
+end
+
+module MediaColorGamut = struct
+  type t = Witness_generated.property_media_color_gamut
+  let toString = Witness_generated.string_of_property_media_color_gamut
+end
+
+module MediaColorIndex = struct
+  type t = Witness_generated.property_media_color_index
+  let toString = Witness_generated.string_of_property_media_color_index
+end
+
+module MediaMinColorIndex = struct
+  type t = Witness_generated.property_media_min_color_index
+  let toString = Witness_generated.string_of_property_media_min_color_index
+end
+
+module MediaDisplayMode = struct
+  type t = Witness_generated.property_media_display_mode
+  let toString = Witness_generated.string_of_property_media_display_mode
+end
+
+module MediaForcedColors = struct
+  type t = Witness_generated.property_media_forced_colors
+  let toString = Witness_generated.string_of_property_media_forced_colors
+end
+
+module ForcedColorAdjust = struct
+  type t = Witness_generated.property_forced_color_adjust
+  let toString = Witness_generated.string_of_property_forced_color_adjust
+end
+
+module MediaGrid = struct
+  type t = Witness_generated.property_media_grid
+  let toString = Witness_generated.string_of_property_media_grid
+end
+
+module MediaHover = struct
+  type t = Witness_generated.property_media_hover
+  let toString = Witness_generated.string_of_property_media_hover
+end
+
+module MediaInvertedColors = struct
+  type t = Witness_generated.property_media_inverted_colors
+  let toString = Witness_generated.string_of_property_media_inverted_colors
+end
+
+module MediaMonochrome = struct
+  type t = Witness_generated.property_media_monochrome
+  let toString = Witness_generated.string_of_property_media_monochrome
+end
+
+module MediaPrefersColorScheme = struct
+  type t = Witness_generated.property_media_prefers_color_scheme
+  let toString = Witness_generated.string_of_property_media_prefers_color_scheme
+end
+
+module ColorScheme = struct
+  type t = Witness_generated.property_color_scheme
+  let toString = Witness_generated.string_of_property_color_scheme
+end
+
+module MediaPrefersContrast = struct
+  type t = Witness_generated.property_media_prefers_contrast
+  let toString = Witness_generated.string_of_property_media_prefers_contrast
+end
+
+module MediaPrefersReducedMotion = struct
+  type t = Witness_generated.property_media_prefers_reduced_motion
+  let toString = Witness_generated.string_of_property_media_prefers_reduced_motion
+end
+
+module MediaResolution = struct
+  type t = Witness_generated.property_media_resolution
+  let toString = Witness_generated.string_of_property_media_resolution
+end
+
+module MediaMinResolution = struct
+  type t = Witness_generated.property_media_min_resolution
+  let toString = Witness_generated.string_of_property_media_min_resolution
+end
+
+module MediaMaxResolution = struct
+  type t = Witness_generated.property_media_max_resolution
+  let toString = Witness_generated.string_of_property_media_max_resolution
+end
+
+module MediaScripting = struct
+  type t = Witness_generated.property_media_scripting
+  let toString = Witness_generated.string_of_property_media_scripting
+end
+
+module MediaUpdate = struct
+  type t = Witness_generated.property_media_update
+  let toString = Witness_generated.string_of_property_media_update
+end
+
+module MediaOrientation = struct
+  type t = Witness_generated.property_media_orientation
+  let toString = Witness_generated.string_of_property_media_orientation
+end
+
+module Offset = struct
+  type t = Witness_generated.property_offset
+  let toString = Witness_generated.string_of_property_offset
+end
+
+module OffsetDistance = struct
+  type t = Witness_generated.property_offset_distance
+  let toString = Witness_generated.string_of_property_offset_distance
+end
+
+module OffsetPath = struct
+  type t = Witness_generated.property_offset_path
+  let toString = Witness_generated.string_of_property_offset_path
+end
+
+module OffsetPosition = struct
+  type t = Witness_generated.property_offset_position
+  let toString = Witness_generated.string_of_property_offset_position
+end
+
+module OffsetRotate = struct
+  type t = Witness_generated.property_offset_rotate
+  let toString = Witness_generated.string_of_property_offset_rotate
+end
+
+module Orphans = struct
+  type t = Witness_generated.property_orphans
+  let toString = Witness_generated.string_of_property_orphans
+end
+
+module Outline = struct
+  type t = Witness_generated.property_outline
+  let toString = Witness_generated.string_of_property_outline
+end
+
+module OverscrollBehaviorBlock = struct
+  type t = Witness_generated.property_overscroll_behavior_block
+  let toString = Witness_generated.string_of_property_overscroll_behavior_block
+end
+
+module OverscrollBehaviorInline = struct
+  type t = Witness_generated.property_overscroll_behavior_inline
+  let toString = Witness_generated.string_of_property_overscroll_behavior_inline
+end
+
+module OverscrollBehaviorX = struct
+  type t = Witness_generated.property_overscroll_behavior_x
+  let toString = Witness_generated.string_of_property_overscroll_behavior_x
+end
+
+module OverscrollBehaviorY = struct
+  type t = Witness_generated.property_overscroll_behavior_y
+  let toString = Witness_generated.string_of_property_overscroll_behavior_y
+end
+
+module PageBreakAfter = BreakAfter
+
+module PageBreakBefore = BreakBefore
+
+module PageBreakInside = BreakInside
+
+module PaintOrder = struct
+  type t = Witness_generated.property_paint_order
+  let toString = Witness_generated.string_of_property_paint_order
+end
+
+module Pause = struct
+  type t = Witness_generated.property_pause
+  let toString = Witness_generated.string_of_property_pause
+end
+
+module PauseAfter = struct
+  type t = Witness_generated.property_pause_after
+  let toString = Witness_generated.string_of_property_pause_after
+end
+
+module PauseBefore = struct
+  type t = Witness_generated.property_pause_before
+  let toString = Witness_generated.string_of_property_pause_before
+end
+
+module PlaceContent = struct
+  type t = Witness_generated.property_place_content
+  let toString = Witness_generated.string_of_property_place_content
+end
+
+module PlaceItems = struct
+  type t = Witness_generated.property_place_items
+  let toString = Witness_generated.string_of_property_place_items
+end
+
+module PlaceSelf = struct
+  type t = Witness_generated.property_place_self
+  let toString = Witness_generated.string_of_property_place_self
+end
+
+module Quotes = struct
+  type t = Witness_generated.property_quotes
+  let toString = Witness_generated.string_of_property_quotes
+end
+
+module Rest = struct
+  type t = Witness_generated.property_rest
+  let toString = Witness_generated.string_of_property_rest
+end
+
+module RestAfter = struct
+  type t = Witness_generated.property_rest_after
+  let toString = Witness_generated.string_of_property_rest_after
+end
+
+module RestBefore = struct
+  type t = Witness_generated.property_rest_before
+  let toString = Witness_generated.string_of_property_rest_before
+end
+
+module RubyAlign = struct
+  type t = Witness_generated.property_ruby_align
+  let toString = Witness_generated.string_of_property_ruby_align
+end
+
+module RubyMerge = struct
+  type t = Witness_generated.property_ruby_merge
+  let toString = Witness_generated.string_of_property_ruby_merge
+end
+
+module RubyPosition = struct
+  type t = Witness_generated.property_ruby_position
+  let toString = Witness_generated.string_of_property_ruby_position
+end
+
+module ScrollMargin = struct
+  type t = Witness_generated.property_scroll_margin
+  let toString = Witness_generated.string_of_property_scroll_margin
+end
+
+module ScrollPadding = struct
+  type t = Witness_generated.property_scroll_padding
+  let toString = Witness_generated.string_of_property_scroll_padding
+end
+
+module ScrollSnapAlign = struct
+  type t = Witness_generated.property_scroll_snap_align
+  let toString = Witness_generated.string_of_property_scroll_snap_align
+end
+
+module ScrollSnapCoordinate = struct
+  type t = Witness_generated.property_scroll_snap_coordinate
+  let toString = Witness_generated.string_of_property_scroll_snap_coordinate
+end
+
+module ScrollSnapDestination = struct
+  type t = Witness_generated.property_scroll_snap_destination
+  let toString = Witness_generated.string_of_property_scroll_snap_destination
+end
+
+module ScrollSnapPointsX = struct
+  type t = Witness_generated.property_scroll_snap_points_x
+  let toString = Witness_generated.string_of_property_scroll_snap_points_x
+end
+
+module ScrollSnapPointsY = struct
+  type t = Witness_generated.property_scroll_snap_points_y
+  let toString = Witness_generated.string_of_property_scroll_snap_points_y
+end
+
+module ScrollSnapStop = struct
+  type t = Witness_generated.property_scroll_snap_stop
+  let toString = Witness_generated.string_of_property_scroll_snap_stop
+end
+
+module ScrollSnapType = struct
+  type t = Witness_generated.property_scroll_snap_type
+  let toString = Witness_generated.string_of_property_scroll_snap_type
+end
+
+module Scrollbar3dlightColor = struct
+  type t = Witness_generated.property_scrollbar_3dlight_color
+  let toString = Witness_generated.string_of_property_scrollbar_3dlight_color
+end
+
+module ScrollbarArrowColor = struct
+  type t = Witness_generated.property_scrollbar_arrow_color
+  let toString = Witness_generated.string_of_property_scrollbar_arrow_color
+end
+
+module ScrollbarBaseColor = struct
+  type t = Witness_generated.property_scrollbar_base_color
+  let toString = Witness_generated.string_of_property_scrollbar_base_color
+end
+
+module ScrollbarDarkshadowColor = struct
+  type t = Witness_generated.property_scrollbar_darkshadow_color
+  let toString = Witness_generated.string_of_property_scrollbar_darkshadow_color
+end
+
+module ScrollbarFaceColor = struct
+  type t = Witness_generated.property_scrollbar_face_color
+  let toString = Witness_generated.string_of_property_scrollbar_face_color
+end
+
+module ScrollbarHighlightColor = struct
+  type t = Witness_generated.property_scrollbar_highlight_color
+  let toString = Witness_generated.string_of_property_scrollbar_highlight_color
+end
+
+module ScrollbarShadowColor = struct
+  type t = Witness_generated.property_scrollbar_shadow_color
+  let toString = Witness_generated.string_of_property_scrollbar_shadow_color
+end
+
+module ScrollbarTrackColor = struct
+  type t = Witness_generated.property_scrollbar_track_color
+  let toString = Witness_generated.string_of_property_scrollbar_track_color
+end
+
+module ShapeImageThreshold = struct
+  type t = Witness_generated.property_shape_image_threshold
+  let toString = Witness_generated.string_of_property_shape_image_threshold
+end
+
+module ShapeMargin = struct
+  type t = Witness_generated.property_shape_margin
+  let toString = Witness_generated.string_of_property_shape_margin
+end
+
+module ShapeOutside = struct
+  type t = Witness_generated.property_shape_outside
+  let toString = Witness_generated.string_of_property_shape_outside
+end
+
+module ShapeRendering = struct
+  type t = Witness_generated.property_shape_rendering
+  let toString = Witness_generated.string_of_property_shape_rendering
+end
+
+module Speak = struct
+  type t = Witness_generated.property_speak
+  let toString = Witness_generated.string_of_property_speak
+end
+
+module SpeakAs = struct
+  type t = Witness_generated.property_speak_as
+  let toString = Witness_generated.string_of_property_speak_as
+end
+
+module Src = struct
+  type t = Witness_generated.property_src
+  let toString = Witness_generated.string_of_property_src
+end
+
+module StrokeDashoffset = struct
+  type t = Witness_generated.property_stroke_dashoffset
+  let toString = Witness_generated.string_of_property_stroke_dashoffset
+end
+
+module StrokeLinecap = struct
+  type t = Witness_generated.property_stroke_linecap
+  let toString = Witness_generated.string_of_property_stroke_linecap
+end
+
+module StrokeLinejoin = struct
+  type t = Witness_generated.property_stroke_linejoin
+  let toString = Witness_generated.string_of_property_stroke_linejoin
+end
+
+module StrokeMiterlimit = struct
+  type t = Witness_generated.property_stroke_miterlimit
+  let toString = Witness_generated.string_of_property_stroke_miterlimit
+end
+
+module StrokeOpacity = Opacity
+
+module StrokeWidth = struct
+  type t = Witness_generated.property_stroke_width
+  let toString = Witness_generated.string_of_property_stroke_width
+end
+
+module TextAutospace = struct
+  type t = Witness_generated.property_text_autospace
+  let toString = Witness_generated.string_of_property_text_autospace
+end
+
+module TextBlink = struct
+  type t = Witness_generated.property_text_blink
+  let toString = Witness_generated.string_of_property_text_blink
+end
+
+module TextAnchor = struct
+  type t = Witness_generated.property_text_anchor
+  let toString = Witness_generated.string_of_property_text_anchor
+end
+
+module TextCombineUpright = struct
+  type t = Witness_generated.property_text_combine_upright
+  let toString = Witness_generated.string_of_property_text_combine_upright
+end
+
+module TextJustifyTrim = struct
+  type t = Witness_generated.property_text_justify_trim
+  let toString = Witness_generated.string_of_property_text_justify_trim
+end
+
+module TextKashida = struct
+  type t = Witness_generated.property_text_kashida
+  let toString = Witness_generated.string_of_property_text_kashida
+end
+
+module TextKashidaSpace = struct
+  type t = Witness_generated.property_text_kashida_space
+  let toString = Witness_generated.string_of_property_text_kashida_space
+end
+
+module TextDecorationSkip = struct
+  type t = Witness_generated.property_text_decoration_skip
+  let toString = Witness_generated.string_of_property_text_decoration_skip
+end
+
+module TextDecorationSkipSelf = struct
+  type t = Witness_generated.property_text_decoration_skip_self
+  let toString = Witness_generated.string_of_property_text_decoration_skip_self
+end
+
+module TextDecorationSkipSpaces = struct
+  type t = Witness_generated.property_text_decoration_skip_spaces
+  let toString = Witness_generated.string_of_property_text_decoration_skip_spaces
+end
+
+module TextEmphasis = struct
+  type t = Witness_generated.property_text_emphasis
+  let toString = Witness_generated.string_of_property_text_emphasis
+end
+
+module TextIndent = struct
+  type t = Witness_generated.property_text_indent
+  let toString = Witness_generated.string_of_property_text_indent
+end
+
+module TextOrientation = struct
+  type t = Witness_generated.property_text_orientation
+  let toString = Witness_generated.string_of_property_text_orientation
+end
+
+module TextRendering = struct
+  type t = Witness_generated.property_text_rendering
+  let toString = Witness_generated.string_of_property_text_rendering
+end
+
+module TextSizeAdjust = struct
+  type t = Witness_generated.property_text_size_adjust
+  let toString = Witness_generated.string_of_property_text_size_adjust
+end
+
+module TextUnderlineOffset = struct
+  type t = Witness_generated.property_text_underline_offset
+  let toString = Witness_generated.string_of_property_text_underline_offset
+end
+
+module TextUnderlinePosition = struct
+  type t = Witness_generated.property_text_underline_position
+  let toString = Witness_generated.string_of_property_text_underline_position
+end
+
+module UnicodeBidi = struct
+  type t = Witness_generated.property_unicode_bidi
+  let toString = Witness_generated.string_of_property_unicode_bidi
+end
+
+module UnicodeRange = struct
+  type t = Witness_generated.property_unicode_range
+  let toString = Witness_generated.string_of_property_unicode_range
+end
+
+module VoiceBalance = struct
+  type t = Witness_generated.property_voice_balance
+  let toString = Witness_generated.string_of_property_voice_balance
+end
+
+module VoiceDuration = struct
+  type t = Witness_generated.property_voice_duration
+  let toString = Witness_generated.string_of_property_voice_duration
+end
+
+module VoiceFamily = struct
+  type t = Witness_generated.property_voice_family
+  let toString = Witness_generated.string_of_property_voice_family
+end
+
+module VoicePitch = struct
+  type t = Witness_generated.property_voice_pitch
+  let toString = Witness_generated.string_of_property_voice_pitch
+end
+
+module VoiceRange = struct
+  type t = Witness_generated.property_voice_range
+  let toString = Witness_generated.string_of_property_voice_range
+end
+
+module VoiceRate = struct
+  type t = Witness_generated.property_voice_rate
+  let toString = Witness_generated.string_of_property_voice_rate
+end
+
+module VoiceStress = struct
+  type t = Witness_generated.property_voice_stress
+  let toString = Witness_generated.string_of_property_voice_stress
+end
+
+module VoiceVolume = struct
+  type t = Witness_generated.property_voice_volume
+  let toString = Witness_generated.string_of_property_voice_volume
+end
+
+module Widows = struct
+  type t = Witness_generated.property_widows
+  let toString = Witness_generated.string_of_property_widows
+end
+
+module WillChange = struct
+  type t = Witness_generated.property_will_change
+  let toString = Witness_generated.string_of_property_will_change
+end
+
+module WordWrap = struct
+  type t = Witness_generated.property_word_wrap
+  let toString = Witness_generated.string_of_property_word_wrap
+end
+
+module WritingMode = struct
+  type t = Witness_generated.property_writing_mode
+  let toString = Witness_generated.string_of_property_writing_mode
+end
+
+module Zoom = struct
+  type t = Witness_generated.property_zoom
+  let toString = Witness_generated.string_of_property_zoom
+end
+
+module Container = struct
+  type t = Witness_generated.property_container
+  let toString = Witness_generated.string_of_property_container
+end
+
+module ContainerName = struct
+  type t = Witness_generated.property_container_name
+  let toString = Witness_generated.string_of_property_container_name
+end
+
+module ContainerType = struct
+  type t = Witness_generated.property_container_type
+  let toString = Witness_generated.string_of_property_container_type
+end
+
+module NavDown = struct
+  type t = Witness_generated.property_nav_down
+  let toString = Witness_generated.string_of_property_nav_down
+end
+
+module NavLeft = struct
+  type t = Witness_generated.property_nav_left
+  let toString = Witness_generated.string_of_property_nav_left
+end
+
+module NavRight = struct
+  type t = Witness_generated.property_nav_right
+  let toString = Witness_generated.string_of_property_nav_right
+end
+
+module NavUp = struct
+  type t = Witness_generated.property_nav_up
+  let toString = Witness_generated.string_of_property_nav_up
+end
+
+module AnimationComposition = struct
+  type t = Witness_generated.property_animation_composition
+  let toString = Witness_generated.string_of_property_animation_composition
+end
+
+module AnimationRange = struct
+  type t = Witness_generated.property_animation_range
+  let toString = Witness_generated.string_of_property_animation_range
+end
+
+module AnimationRangeEnd = struct
+  type t = Witness_generated.property_animation_range_end
+  let toString = Witness_generated.string_of_property_animation_range_end
+end
+
+module AnimationRangeStart = struct
+  type t = Witness_generated.property_animation_range_start
+  let toString = Witness_generated.string_of_property_animation_range_start
+end
+
+module AnimationTimeline = struct
+  type t = Witness_generated.property_animation_timeline
+  let toString = Witness_generated.string_of_property_animation_timeline
+end
+
+module FieldSizing = struct
+  type t = Witness_generated.property_field_sizing
+  let toString = Witness_generated.string_of_property_field_sizing
+end
+
+module InterpolateSize = struct
+  type t = Witness_generated.property_interpolate_size
+  let toString = Witness_generated.string_of_property_interpolate_size
+end
+
+module MediaType = struct
+  type t = Witness_generated.property_media_type
+  let toString = Witness_generated.string_of_property_media_type
+end
+
+module Overlay = struct
+  type t = Witness_generated.property_overlay
+  let toString = Witness_generated.string_of_property_overlay
+end
+
+module ScrollTimeline = struct
+  type t = Witness_generated.property_scroll_timeline
+  let toString = Witness_generated.string_of_property_scroll_timeline
+end
+
+module ScrollTimelineAxis = struct
+  type t = Witness_generated.property_scroll_timeline_axis
+  let toString = Witness_generated.string_of_property_scroll_timeline_axis
+end
+
+module ScrollTimelineName = struct
+  type t = Witness_generated.property_scroll_timeline_name
+  let toString = Witness_generated.string_of_property_scroll_timeline_name
+end
+
+module TextWrap = struct
+  type t = Witness_generated.property_text_wrap
+  let toString = Witness_generated.string_of_property_text_wrap
+end
+
+module ViewTimeline = struct
+  type t = Witness_generated.property_view_timeline
+  let toString = Witness_generated.string_of_property_view_timeline
+end
+
+module ViewTimelineAxis = struct
+  type t = Witness_generated.property_view_timeline_axis
+  let toString = Witness_generated.string_of_property_view_timeline_axis
+end
+
+module ViewTimelineInset = struct
+  type t = Witness_generated.property_view_timeline_inset
+  let toString = Witness_generated.string_of_property_view_timeline_inset
+end
+
+module ViewTimelineName = struct
+  type t = Witness_generated.property_view_timeline_name
+  let toString = Witness_generated.string_of_property_view_timeline_name
+end
+
+module ViewTransitionName = struct
+  type t = Witness_generated.property_view_transition_name
+  let toString = Witness_generated.string_of_property_view_transition_name
+end
+
+module AnchorName = struct
+  type t = Witness_generated.property_anchor_name
+  let toString = Witness_generated.string_of_property_anchor_name
+end
+
+module AnchorScope = struct
+  type t = Witness_generated.property_anchor_scope
+  let toString = Witness_generated.string_of_property_anchor_scope
+end
+
+module PositionAnchor = struct
+  type t = Witness_generated.property_position_anchor
+  let toString = Witness_generated.string_of_property_position_anchor
+end
+
+module PositionArea = struct
+  type t = Witness_generated.property_position_area
+  let toString = Witness_generated.string_of_property_position_area
+end
+
+module PositionTry = struct
+  type t = Witness_generated.property_position_try
+  let toString = Witness_generated.string_of_property_position_try
+end
+
+module PositionTryFallbacks = struct
+  type t = Witness_generated.property_position_try_fallbacks
+  let toString = Witness_generated.string_of_property_position_try_fallbacks
+end
+
+module PositionTryOptions = struct
+  type t = Witness_generated.property_position_try_options
+  let toString = Witness_generated.string_of_property_position_try_options
+end
+
+module PositionVisibility = struct
+  type t = Witness_generated.property_position_visibility
+  let toString = Witness_generated.string_of_property_position_visibility
+end
+
+module InsetArea = struct
+  type t = Witness_generated.property_inset_area
+  let toString = Witness_generated.string_of_property_inset_area
+end
+
+module ScrollStart = struct
+  type t = Witness_generated.property_scroll_start
+  let toString = Witness_generated.string_of_property_scroll_start
+end
+
+module ScrollStartBlock = struct
+  type t = Witness_generated.property_scroll_start_block
+  let toString = Witness_generated.string_of_property_scroll_start_block
+end
+
+module ScrollStartInline = struct
+  type t = Witness_generated.property_scroll_start_inline
+  let toString = Witness_generated.string_of_property_scroll_start_inline
+end
+
+module ScrollStartX = struct
+  type t = Witness_generated.property_scroll_start_x
+  let toString = Witness_generated.string_of_property_scroll_start_x
+end
+
+module ScrollStartY = struct
+  type t = Witness_generated.property_scroll_start_y
+  let toString = Witness_generated.string_of_property_scroll_start_y
+end
+
+module ScrollStartTarget = struct
+  type t = Witness_generated.property_scroll_start_target
+  let toString = Witness_generated.string_of_property_scroll_start_target
+end
+
+module ScrollStartTargetBlock = struct
+  type t = Witness_generated.property_scroll_start_target_block
+  let toString = Witness_generated.string_of_property_scroll_start_target_block
+end
+
+module ScrollStartTargetInline = struct
+  type t = Witness_generated.property_scroll_start_target_inline
+  let toString = Witness_generated.string_of_property_scroll_start_target_inline
+end
+
+module ScrollStartTargetX = struct
+  type t = Witness_generated.property_scroll_start_target_x
+  let toString = Witness_generated.string_of_property_scroll_start_target_x
+end
+
+module ScrollStartTargetY = struct
+  type t = Witness_generated.property_scroll_start_target_y
+  let toString = Witness_generated.string_of_property_scroll_start_target_y
+end
+
+module TextSpacingTrim = struct
+  type t = Witness_generated.property_text_spacing_trim
+  let toString = Witness_generated.string_of_property_text_spacing_trim
+end
+
+module WordSpaceTransform = struct
+  type t = Witness_generated.property_word_space_transform
+  let toString = Witness_generated.string_of_property_word_space_transform
+end
+
+module ReadingFlow = struct
+  type t = Witness_generated.property_reading_flow
+  let toString = Witness_generated.string_of_property_reading_flow
+end
+
+module MathDepth = struct
+  type t = Witness_generated.property_math_depth
+  let toString = Witness_generated.string_of_property_math_depth
+end
+
+module MathShift = struct
+  type t = Witness_generated.property_math_shift
+  let toString = Witness_generated.string_of_property_math_shift
+end
+
+module MathStyle = struct
+  type t = Witness_generated.property_math_style
+  let toString = Witness_generated.string_of_property_math_style
+end
+
+module TextWrapMode = struct
+  type t = Witness_generated.property_text_wrap_mode
+  let toString = Witness_generated.string_of_property_text_wrap_mode
+end
+
+module TextWrapStyle = struct
+  type t = Witness_generated.property_text_wrap_style
+  let toString = Witness_generated.string_of_property_text_wrap_style
+end
+
+module WhiteSpaceCollapse = struct
+  type t = Witness_generated.property_white_space_collapse
+  let toString = Witness_generated.string_of_property_white_space_collapse
+end
+
+module TextBoxTrim = struct
+  type t = Witness_generated.property_text_box_trim
+  let toString = Witness_generated.string_of_property_text_box_trim
+end
+
+module TextBoxEdge = struct
+  type t = Witness_generated.property_text_box_edge
+  let toString = Witness_generated.string_of_property_text_box_edge
+end
+
+module Page = struct
+  type t = Witness_generated.property_page
+  let toString = Witness_generated.string_of_property_page
+end
+
+module Size = struct
+  type t = Witness_generated.size
+  let toString = Witness_generated.string_of_size
+end
+
+module Marks = struct
+  type t = Witness_generated.property_marks
+  let toString = Witness_generated.string_of_property_marks
+end
+
+module Bleed = struct
+  type t = Witness_generated.property_bleed
+  let toString = Witness_generated.string_of_property_bleed
+end
+
+module BackdropBlur = struct
+  type t = Witness_generated.property_backdrop_blur
+  let toString = Witness_generated.string_of_property_backdrop_blur
+end
+
+module ScrollbarColorLegacy = struct
+  type t = Witness_generated.property_scrollbar_color_legacy
+  let toString = Witness_generated.string_of_property_scrollbar_color_legacy
+end
+
+module ColorRendering = struct
+  type t = Witness_generated.property_color_rendering
+  let toString = Witness_generated.string_of_property_color_rendering
+end
+
+module VectorEffect = struct
+  type t = Witness_generated.property_vector_effect
+  let toString = Witness_generated.string_of_property_vector_effect
+end
+
+module X = struct
+  type t = Witness_generated.x
+  let toString = Witness_generated.string_of_x
+end
+
+module Y = struct
+  type t = Witness_generated.y
+  let toString = Witness_generated.string_of_y
+end
+
+module ContainIntrinsicSize = struct
+  type t = Witness_generated.property_contain_intrinsic_size
+  let toString = Witness_generated.string_of_property_contain_intrinsic_size
+end
+
+module ContainIntrinsicWidth = struct
+  type t = Witness_generated.property_contain_intrinsic_width
+  let toString = Witness_generated.string_of_property_contain_intrinsic_width
+end
+
+module ContainIntrinsicHeight = struct
+  type t = Witness_generated.property_contain_intrinsic_height
+  let toString = Witness_generated.string_of_property_contain_intrinsic_height
+end
+
+module ContainIntrinsicBlockSize = struct
+  type t = Witness_generated.property_contain_intrinsic_block_size
+  let toString = Witness_generated.string_of_property_contain_intrinsic_block_size
+end
+
+module ContainIntrinsicInlineSize = struct
+  type t = Witness_generated.property_contain_intrinsic_inline_size
+  let toString = Witness_generated.string_of_property_contain_intrinsic_inline_size
+end
+
+module PrintColorAdjust = struct
+  type t = Witness_generated.property_print_color_adjust
+  let toString = Witness_generated.string_of_property_print_color_adjust
+end
+
+module RubyOverhang = struct
+  type t = Witness_generated.property_ruby_overhang
+  let toString = Witness_generated.string_of_property_ruby_overhang
+end
+
+module TimelineScope = struct
+  type t = Witness_generated.property_timeline_scope
+  let toString = Witness_generated.string_of_property_timeline_scope
+end
+
+module AnimationDelayEnd = struct
+  type t = Witness_generated.property_animation_delay_end
+  let toString = Witness_generated.string_of_property_animation_delay_end
+end
+
+module AnimationDelayStart = struct
+  type t = Witness_generated.property_animation_delay_start
+  let toString = Witness_generated.string_of_property_animation_delay_start
+end
+
+module Syntax = struct
+  type t = Witness_generated.syntax
+  let toString = Witness_generated.string_of_syntax
+end
+
+module Inherits = struct
+  type t = Witness_generated.property_inherits
+  let toString = Witness_generated.string_of_property_inherits
+end
+
+module InitialValue = struct
+  type t = Witness_generated.property_initial_value
+  let toString = Witness_generated.string_of_property_initial_value
+end
+
+module ScrollMarkerGroup = struct
+  type t = Witness_generated.property_scroll_marker_group
+  let toString = Witness_generated.string_of_property_scroll_marker_group
+end
+
+module ContainerNameComputed = struct
+  type t = Witness_generated.property_container_name_computed
+  let toString = Witness_generated.string_of_property_container_name_computed
+end
+
+module TextEdge = struct
+  type t = Witness_generated.property_text_edge
+  let toString = Witness_generated.string_of_property_text_edge
+end
+
+module HyphenateLimitLast = struct
+  type t = Witness_generated.property_hyphenate_limit_last
+  let toString = Witness_generated.string_of_property_hyphenate_limit_last
+end
+
+module PseudoClassSelector = struct
+  type t = Witness_generated.pseudo_class_selector
+  let toString = Witness_generated.string_of_pseudo_class_selector
+end
+
+module PseudoElementSelector = struct
+  type t = Witness_generated.pseudo_element_selector
+  let toString = Witness_generated.string_of_pseudo_element_selector
+end
+
+module PseudoPage = struct
+  type t = Witness_generated.pseudo_page
+  let toString = Witness_generated.string_of_pseudo_page
+end
+
+module Quote = struct
+  type t = Witness_generated.quote
+  let toString = Witness_generated.string_of_quote
+end
+
+module Ratio = struct
+  type t = Witness_generated.ratio
+  let toString = Witness_generated.string_of_ratio
+end
+
+module RelativeSelector = struct
+  type t = Witness_generated.relative_selector
+  let toString = Witness_generated.string_of_relative_selector
+end
+
+module RelativeSelectorList = struct
+  type t = Witness_generated.relative_selector_list
+  let toString = Witness_generated.string_of_relative_selector_list
+end
+
+module RelativeSize = struct
+  type t = Witness_generated.relative_size
+  let toString = Witness_generated.string_of_relative_size
+end
+
+module RepeatStyle = struct
+  type t = Witness_generated.repeat_style
+  let toString = Witness_generated.string_of_repeat_style
+end
+
+module SelfPosition = struct
+  type t = Witness_generated.self_position
+  let toString = Witness_generated.string_of_self_position
+end
+
+module Shape = struct
+  type t = Witness_generated.shape
+  let toString = Witness_generated.string_of_shape
+end
+
+module ShapeBox = struct
+  type t = Witness_generated.shape_box
+  let toString = Witness_generated.string_of_shape_box
+end
+
+module ShapeRadius = struct
+  type t = Witness_generated.shape_radius
+  let toString = Witness_generated.string_of_shape_radius
+end
+
+module SingleAnimation = struct
+  type t = Witness_generated.single_animation
+  let toString = Witness_generated.string_of_single_animation
+end
+
+module SingleAnimationNoInterp = struct
+  type t = Witness_generated.single_animation_no_interp
+  let toString = Witness_generated.string_of_single_animation_no_interp
+end
+
+module SingleAnimationDirection = struct
+  type t = Witness_generated.single_animation_direction
+  let toString = Witness_generated.string_of_single_animation_direction
+end
+
+module SingleAnimationFillMode = struct
+  type t = Witness_generated.single_animation_fill_mode
+  let toString = Witness_generated.string_of_single_animation_fill_mode
+end
+
+module SingleAnimationPlayState = struct
+  type t = Witness_generated.single_animation_play_state
+  let toString = Witness_generated.string_of_single_animation_play_state
+end
+
+module SingleTransitionNoInterp = struct
+  type t = Witness_generated.single_transition_no_interp
+  let toString = Witness_generated.string_of_single_transition_no_interp
+end
+
+module SingleTransition = struct
+  type t = Witness_generated.single_transition
+  let toString = Witness_generated.string_of_single_transition
+end
+
+module RaySize = struct
+  type t = Witness_generated.ray_size
+  let toString = Witness_generated.string_of_ray_size
+end
+
+module RadialSize = struct
+  type t = Witness_generated.radial_size
+  let toString = Witness_generated.string_of_radial_size
+end
+
+module StepPosition = struct
+  type t = Witness_generated.step_position
+  let toString = Witness_generated.string_of_step_position
+end
+
+module StepTimingFunction = struct
+  type t = Witness_generated.step_timing_function
+  let toString = Witness_generated.string_of_step_timing_function
+end
+
+module SubclassSelector = struct
+  type t = Witness_generated.subclass_selector
+  let toString = Witness_generated.string_of_subclass_selector
+end
+
+module SupportsCondition = struct
+  type t = Witness_generated.supports_condition
+  let toString = Witness_generated.string_of_supports_condition
+end
+
+module SupportsDecl = struct
+  type t = Witness_generated.supports_decl
+  let toString = Witness_generated.string_of_supports_decl
+end
+
+module SupportsFeature = struct
+  type t = Witness_generated.supports_feature
+  let toString = Witness_generated.string_of_supports_feature
+end
+
+module SupportsInParens = struct
+  type t = Witness_generated.supports_in_parens
+  let toString = Witness_generated.string_of_supports_in_parens
+end
+
+module SupportsSelectorFn = struct
+  type t = Witness_generated.supports_selector_fn
+  let toString = Witness_generated.string_of_supports_selector_fn
+end
+
+module SvgLength = struct
+  type t = Witness_generated.svg_length
+  let toString = Witness_generated.string_of_svg_length
+end
+
+module SvgWritingMode = struct
+  type t = Witness_generated.svg_writing_mode
+  let toString = Witness_generated.string_of_svg_writing_mode
+end
+
+module Symbol = struct
+  type t = Witness_generated.symbol
+  let toString = Witness_generated.string_of_symbol
+end
+
+module Target = struct
+  type t = Witness_generated.target
+  let toString = Witness_generated.string_of_target
+end
+
+module Frequency = struct
+  type t = Witness_generated.extended_frequency
+  let toString = Witness_generated.string_of_extended_frequency
+end
+
+module TimingFunctionNoInterp = struct
+  type t = Witness_generated.timing_function_no_interp
+  let toString = Witness_generated.string_of_timing_function_no_interp
+end
+
+module TryTactic = struct
+  type t = Witness_generated.try_tactic
+  let toString = Witness_generated.string_of_try_tactic
+end
+
+module TrackGroup = struct
+  type t = Witness_generated.track_group
+  let toString = Witness_generated.string_of_track_group
+end
+
+module TrackList = struct
+  type t = Witness_generated.track_list
+  let toString = Witness_generated.string_of_track_list
+end
+
+module TrackListV0 = struct
+  type t = Witness_generated.track_list_v0
+  let toString = Witness_generated.string_of_track_list_v0
+end
+
+module TrackMinmax = struct
+  type t = Witness_generated.track_minmax
+  let toString = Witness_generated.string_of_track_minmax
+end
+
+module TrackRepeat = struct
+  type t = Witness_generated.track_repeat
+  let toString = Witness_generated.string_of_track_repeat
+end
+
+module TransformFunction = struct
+  type t = Witness_generated.transform_function
+  let toString = Witness_generated.string_of_transform_function
+end
+
+module TransformList = struct
+  type t = Witness_generated.transform_list
+  let toString = Witness_generated.string_of_transform_list
+end
+
+module TypeOrUnit = struct
+  type t = Witness_generated.type_or_unit
+  let toString = Witness_generated.string_of_type_or_unit
+end
+
+module TypeSelector = struct
+  type t = Witness_generated.type_selector
+  let toString = Witness_generated.string_of_type_selector
+end
+
+module ViewportLength = struct
+  type t = Witness_generated.viewport_length
+  let toString = Witness_generated.string_of_viewport_length
+end
+
+module WqName = struct
+  type t = Witness_generated.wq_name
+  let toString = Witness_generated.string_of_wq_name
+end
+
+module AttrName = struct
+  type t = Witness_generated.attr_name
+  let toString = Witness_generated.string_of_attr_name
+end
+
+module AttrUnit = struct
+  type t = Witness_generated.attr_unit
+  let toString = Witness_generated.string_of_attr_unit
+end
+
+module SyntaxTypeName = struct
+  type t = Witness_generated.syntax_type_name
+  let toString = Witness_generated.string_of_syntax_type_name
+end
+
+module SyntaxMultiplier = struct
+  type t = Witness_generated.syntax_multiplier
+  let toString = Witness_generated.string_of_syntax_multiplier
+end
+
+module SyntaxSingleComponent = struct
+  type t = Witness_generated.syntax_single_component
+  let toString = Witness_generated.string_of_syntax_single_component
+end
+
+module SyntaxString = struct
+  type t = Witness_generated.syntax_string
+  let toString = Witness_generated.string_of_syntax_string
+end
+
+module SyntaxCombinator = struct
+  type t = Witness_generated.syntax_combinator
+  let toString = Witness_generated.string_of_syntax_combinator
+end
+
+module SyntaxComponent = struct
+  type t = Witness_generated.syntax_component
+  let toString = Witness_generated.string_of_syntax_component
+end
+
+module AttrType = struct
+  type t = Witness_generated.attr_type
+  let toString = Witness_generated.string_of_attr_type
+end
+
+(* END generated witness modules *)
+
+
+
+
+
+
+

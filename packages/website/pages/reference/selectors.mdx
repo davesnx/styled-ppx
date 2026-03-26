@@ -4,9 +4,11 @@ title: Selectors
 
 # Selectors
 
-The extensions `cx` and `styled` support selectors; on the other hand `css` does not because it only generates one Rule.
+The declaration-block APIs `%cx{:rescript}` `[%cx]{:reason}`, `%cx2{:rescript}` `[%cx2]{:reason}`, and `%styled.tag{:rescript}` `[%styled.tag]{:reason}` support nested selectors. `css` does not, because it only generates a single declaration rule.
 
-The syntax is similar to SASS but the only difference is that for nesting you need to use `&` in front of each selector.
+Use `&` when you want to append to or reposition the current generated selector. Bare nested selectors such as `.child`, `#item`, `div`, or `svg path` are also supported and become descendants of the current block.
+
+For the full overview of declaration blocks vs stylesheets, nested at-rules, interpolation, and selector edge cases, see [CSS syntax](./syntax).
 
 ```rescript
 let link = %cx(`
@@ -26,9 +28,7 @@ let link = [%cx {|
   }
 |}];
 ```
-> Note: Selectors can be nested within your CSS which will be attached to the classname generated (in this case by `cx`)
-
-More than one level of selectors is not supported. It might compile but it will generate the wrong result.
+> Note: Selectors can be nested within your CSS and are scoped to the generated classname (in this case by `cx`).
 
 The support for selectors is CSS Selectors Level 3 and the more stable part of level 4 (currently in draft).
 
