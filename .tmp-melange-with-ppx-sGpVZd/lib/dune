@@ -1,0 +1,6 @@
+(library
+ (name demo)
+ (modes melange)
+ (wrapped false)
+ (preprocess
+  (pps melange.ppx server-reason-react.browser_ppx -js -alert -deprecated)))

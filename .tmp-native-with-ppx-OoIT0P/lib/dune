@@ -1,0 +1,4 @@
+(library
+ (name demo)
+ (wrapped false)
+ (preprocess (pps server-reason-react.browser_ppx)))
