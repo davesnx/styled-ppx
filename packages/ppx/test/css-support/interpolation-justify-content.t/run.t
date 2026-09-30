@@ -118,10 +118,6 @@ Test interpolation support for various properties in cx2
   ._a_ek1pdf{z-index:var(--zIndex-umrllj);}
   ._a_eckyy8{width:var(--width-18c1xss);}
   ._a_6lvooa{height:var(--height-1n9troi);}
-  ._a_8c9y0n{min-width:var(--minWidth-lb9cvd);}
-  ._a_88t8nq{max-width:var(--maxWidth-1rew851);}
-  ._a_8ad7lc{min-height:var(--minHeight-1o3pcp1);}
-  ._a_85vy9j{max-height:var(--maxHeight-1xgmjux);}
   ._a_7pc3av{margin:var(--margin-n8c989);}
   ._a_94x5yj{padding:var(--padding-46h8wl);}
   ._a_4esjgz{color:var(--color-1a279q8);}
@@ -167,7 +163,7 @@ Test interpolation support for various properties in cx2
   ._a_43g6ew{break-before:var(--breakBefore-1uz2974);}
   ._a_42h63b{break-after:var(--breakAfter-1ppm471);}
   ._a_441x2b{break-inside:var(--breakInside-1jjp0ej);}
-  ._a_33xzs9{-webkit-appearance:var(--appearance-39c8ha);-moz-appearance:var(--appearance-39c8ha);-ms-appearance:var(--appearance-39c8ha);appearance:var(--appearance-39c8ha);}
+  ._a_33xzs9{-webkit-appearance:var(--appearance-39c8ha);-moz-appearance:var(--appearance-39c8ha);appearance:var(--appearance-39c8ha);}
   ._a_dhpsgl{touch-action:var(--touchAction-1px8y2f);}
   ._a_aa8i0o{scroll-behavior:var(--scrollBehavior-1ji12j4);}
   ._a_8zr0ae{overscroll-behavior:var(--overscrollBehavior-17qcsbs);}
@@ -189,6 +185,10 @@ Test interpolation support for various properties in cx2
   ._a_710040eke{right:var(--right-xeiqea);}
   ._a_71001xtx2{bottom:var(--bottom-q421ib);}
   ._a_71002egw0{left:var(--left-1s2hr3z);}
+  ._a_ga0029y0n{min-width:var(--minWidth-lb9cvd);}
+  ._a_g8002t8nq{max-width:var(--maxWidth-1rew851);}
+  ._a_ga001d7lc{min-height:var(--minHeight-1o3pcp1);}
+  ._a_g8001vy9j{max-height:var(--maxHeight-1xgmjux);}
   ._a_7p008dxtd{margin-top:var(--marginTop-1s6a92v);}
   ._a_7p004x1jv{margin-right:var(--marginRight-9awpa7);}
   ._a_7p0010uhk{margin-bottom:var(--marginBottom-zo090i);}

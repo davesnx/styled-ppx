@@ -35,10 +35,8 @@ If this test fail means that the module is not in sync with the ppx
   [@css "._a_7q001g6i4{margin-block-end:10px;}"];
   [@css "._a_7rwfix{margin-inline:10px;}"];
   [@css "._a_7rtclh{margin-inline:10px 10px;}"];
-  [@css
-    "._a_7r002bip2{-webkit-margin-inline-start:10px;margin-inline-start:10px;}"
-  ];
-  [@css "._a_7r001lgiv{-webkit-margin-inline-end:10px;margin-inline-end:10px;}"];
+  [@css "._a_7r002bip2{-webkit-margin-start:10px;margin-inline-start:10px;}"];
+  [@css "._a_7r001lgiv{-webkit-margin-end:10px;margin-inline-end:10px;}"];
   [@css "._a_712r9d{inset:10px;}"];
   [@css "._a_71sk63{inset:10px 10px;}"];
   [@css "._a_71kvre{inset:10px 10px 10px;}"];
@@ -57,12 +55,8 @@ If this test fail means that the module is not in sync with the ppx
   [@css "._a_95001otoy{padding-block-end:10px;}"];
   [@css "._a_962b2w{padding-inline:10px;}"];
   [@css "._a_969f8q{padding-inline:10px 10px;}"];
-  [@css
-    "._a_96002js84{-webkit-padding-inline-start:10px;padding-inline-start:10px;}"
-  ];
-  [@css
-    "._a_96001ob79{-webkit-padding-inline-end:10px;padding-inline-end:10px;}"
-  ];
+  [@css "._a_96002js84{-webkit-padding-start:10px;padding-inline-start:10px;}"];
+  [@css "._a_96001ob79{-webkit-padding-end:10px;padding-inline-end:10px;}"];
   [@css "._a_3ijynl{border-block:1px;}"];
   [@css "._a_3ig7ep{border-block:2px dotted;}"];
   [@css "._a_3i5w5p{border-block:medium dashed green;}"];
@@ -95,18 +89,18 @@ If this test fail means that the module is not in sync with the ppx
   [@css "._a_3m002859h{border-inline-end-style:dotted;}"];
   [@css "._a_3m001xfh4{border-inline-end-color:navy;}"];
   [@css "._a_3m009bizc{border-inline-color:navy blue;}"];
-  [@css "._a_3qbrnc{border-start-start-radius:0;}"];
-  [@css "._a_3qmh0y{border-start-start-radius:50%;}"];
-  [@css "._a_3q1n85{border-start-start-radius:250px 100px;}"];
-  [@css "._a_3pm2f9{border-start-end-radius:0;}"];
-  [@css "._a_3p9q25{border-start-end-radius:50%;}"];
-  [@css "._a_3phy3x{border-start-end-radius:250px 100px;}"];
-  [@css "._a_3l66ea{border-end-start-radius:0;}"];
-  [@css "._a_3lewnt{border-end-start-radius:50%;}"];
-  [@css "._a_3l2la2{border-end-start-radius:250px 100px;}"];
-  [@css "._a_3k720n{border-end-end-radius:0;}"];
-  [@css "._a_3k9gs1{border-end-end-radius:50%;}"];
-  [@css "._a_3kdnac{border-end-end-radius:250px 100px;}"];
+  [@css "._a_f8008brnc{border-start-start-radius:0;}"];
+  [@css "._a_f8008mh0y{border-start-start-radius:50%;}"];
+  [@css "._a_f80081n85{border-start-start-radius:250px 100px;}"];
+  [@css "._a_f8004m2f9{border-start-end-radius:0;}"];
+  [@css "._a_f80049q25{border-start-end-radius:50%;}"];
+  [@css "._a_f8004hy3x{border-start-end-radius:250px 100px;}"];
+  [@css "._a_f800266ea{border-end-start-radius:0;}"];
+  [@css "._a_f8002ewnt{border-end-start-radius:50%;}"];
+  [@css "._a_f80022la2{border-end-start-radius:250px 100px;}"];
+  [@css "._a_f8001720n{border-end-end-radius:0;}"];
+  [@css "._a_f80019gs1{border-end-end-radius:50%;}"];
+  [@css "._a_f8001dnac{border-end-end-radius:250px 100px;}"];
   
   CSS.make("_a_45900h", []);
   CSS.make("_a_45oysp", []);
@@ -184,15 +178,15 @@ If this test fail means that the module is not in sync with the ppx
   CSS.make("_a_3m001xfh4", []);
   
   CSS.make("_a_3m009bizc", []);
-  CSS.make("_a_3qbrnc", []);
-  CSS.make("_a_3qmh0y", []);
-  CSS.make("_a_3q1n85", []);
-  CSS.make("_a_3pm2f9", []);
-  CSS.make("_a_3p9q25", []);
-  CSS.make("_a_3phy3x", []);
-  CSS.make("_a_3l66ea", []);
-  CSS.make("_a_3lewnt", []);
-  CSS.make("_a_3l2la2", []);
-  CSS.make("_a_3k720n", []);
-  CSS.make("_a_3k9gs1", []);
-  CSS.make("_a_3kdnac", []);
+  CSS.make("_a_f8008brnc", []);
+  CSS.make("_a_f8008mh0y", []);
+  CSS.make("_a_f80081n85", []);
+  CSS.make("_a_f8004m2f9", []);
+  CSS.make("_a_f80049q25", []);
+  CSS.make("_a_f8004hy3x", []);
+  CSS.make("_a_f800266ea", []);
+  CSS.make("_a_f8002ewnt", []);
+  CSS.make("_a_f80022la2", []);
+  CSS.make("_a_f8001720n", []);
+  CSS.make("_a_f80019gs1", []);
+  CSS.make("_a_f8001dnac", []);

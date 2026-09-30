@@ -49,31 +49,31 @@ prefixed its Firefox variant as `-moz-fill-available` instead of the real
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1avdp5t{mask-mode:alpha;}"];
-  [@css ".css-1dn57xj{mask-composite:exclude;}"];
-  [@css ".css-9nozaa{grid-row:1 / 3;}"];
-  [@css ".css-1skzjvj{grid-column:2;}"];
-  [@css ".css-sj8bwf{scroll-snap-type:y mandatory;}"];
-  [@css ".css-14lbip2{-webkit-margin-start:10px;margin-inline-start:10px;}"];
-  [@css ".css-avlgiv{-webkit-margin-end:10px;margin-inline-end:10px;}"];
-  [@css ".css-i5js84{-webkit-padding-start:10px;padding-inline-start:10px;}"];
-  [@css ".css-1kwob79{-webkit-padding-end:10px;padding-inline-end:10px;}"];
+  [@css "._a_7y0e8dp5t{mask-mode:alpha;}"];
+  [@css "._a_7y03k57xj{mask-composite:exclude;}"];
+  [@css "._a_6j00cozaa{grid-row:1 / 3;}"];
+  [@css "._a_6j003zjvj{grid-column:2;}"];
+  [@css "._a_ap8bwf{scroll-snap-type:y mandatory;}"];
+  [@css "._a_7r002bip2{-webkit-margin-start:10px;margin-inline-start:10px;}"];
+  [@css "._a_7r001lgiv{-webkit-margin-end:10px;margin-inline-end:10px;}"];
+  [@css "._a_96002js84{-webkit-padding-start:10px;padding-inline-start:10px;}"];
+  [@css "._a_96001ob79{-webkit-padding-end:10px;padding-inline-end:10px;}"];
   [@css
-    ".css-zorbdf{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;}"
+    "._a_ehrbdf{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;}"
   ];
-  [@css ".css-vlreoz{min-width:-moz-min-content;min-width:min-content;}"];
+  [@css "._a_ga002reoz{min-width:-moz-min-content;min-width:min-content;}"];
   [@css
-    ".css-ath21t{min-width:-webkit-fill-available;min-width:-moz-available;min-width:fill-available;}"
+    "._a_ga002h21t{min-width:-webkit-fill-available;min-width:-moz-available;min-width:fill-available;}"
   ];
-  CSS.make("css-1avdp5t", []);
-  CSS.make("css-1dn57xj", []);
-  CSS.make("css-9nozaa", []);
-  CSS.make("css-1skzjvj", []);
-  CSS.make("css-sj8bwf", []);
-  CSS.make("css-14lbip2", []);
-  CSS.make("css-avlgiv", []);
-  CSS.make("css-i5js84", []);
-  CSS.make("css-1kwob79", []);
-  CSS.make("css-zorbdf", []);
-  CSS.make("css-vlreoz", []);
-  CSS.make("css-ath21t", []);
+  CSS.make("_a_7y0e8dp5t", []);
+  CSS.make("_a_7y03k57xj", []);
+  CSS.make("_a_6j00cozaa", []);
+  CSS.make("_a_6j003zjvj", []);
+  CSS.make("_a_ap8bwf", []);
+  CSS.make("_a_7r002bip2", []);
+  CSS.make("_a_7r001lgiv", []);
+  CSS.make("_a_96002js84", []);
+  CSS.make("_a_96001ob79", []);
+  CSS.make("_a_ehrbdf", []);
+  CSS.make("_a_ga002reoz", []);
+  CSS.make("_a_ga002h21t", []);
