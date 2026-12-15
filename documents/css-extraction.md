@@ -507,11 +507,16 @@ both. Inputs without a library add nothing; with none, the line has no
 libraries, then orders the sheets by dune's graph.
 Regression test: `packages/generate/test/library-header.t`.
 
-Accepted risk: a block's class holds the module name and not the library,
-so modules with the same basename in different libraries can give two
-different blocks one class, and nothing checks it across sheets. Putting
-the library into the module prefix (dune's `library-name` cookie) is
-planned once `copy_files` twins are gone (single-context Melange).
+A block's class holds the module name and not the library, so modules with
+the same basename in different libraries can give two different blocks one
+class. A per-library run cannot see it. One more `generate` run, over the
+`.pp.ml` files of every library and with its stylesheet ignored, applies
+the same class check to all of them. The sheet of that run is not for use:
+the bindings index is keyed by module name, so a `$(M.b)` reference can
+resolve to the wrong one of two modules named `M`.
+Regression test: `packages/generate/test/cross-library-collision.t`.
+Putting the library into the module prefix (dune's `library-name` cookie)
+is planned once `copy_files` twins are gone (single-context Melange).
 
 ## What this design intentionally avoids
 

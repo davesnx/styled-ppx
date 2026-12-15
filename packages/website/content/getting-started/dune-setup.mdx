@@ -161,7 +161,18 @@ A large app can generate one sheet per library instead of one for the whole proj
 
 The `.cmt` files order the modules inside the sheet. The order between sheets is up to the app: **load the library sheets in library dependency order**, a library's sheet after the sheets of the libraries it uses. dune knows that order: `dune describe workspace` lists each library and the libraries it `requires`, so a build script can sort the sheets a page needs.
 
-`styled-ppx.generate` checks one sheet only. A class holds the module name, not the library, so two modules with the same file name in two libraries can give two different blocks one class, and nothing reports it across sheets. Give such modules different names.
+A class holds the module name, not the library, so two modules with the same file name in two libraries can give two different blocks one class. A library's own rule cannot see that. Add one rule that runs `styled-ppx.generate` over the `.pp.ml` files of every library and ignores the stylesheet; it fails on such a pair and names both blocks:
+
+```dune
+(rule
+ (alias runtest)
+ (deps
+  (glob_files_rec design-system/*.pp.ml)
+  (glob_files_rec app/*.pp.ml))
+ (action
+  (ignore-stdout
+   (run styled-ppx.generate %{deps}))))
+```
 
 ## The CLI: `styled-ppx.generate`
 
@@ -262,6 +273,6 @@ Selector references can't cross dune library boundaries. Co-locate the coupled s
 
 **`the .cmt imports of these modules form a cycle`.** The `.cmt` files come from different builds. Rebuild, and check that the `.cmt` globs point at the library's own object directory.
 
-**`styled-ppx.generate` reports `class css-... is used by two different blocks`.** Two different blocks got the same class, for example two modules with the same name in one sheet. The error gives the binding (or says the block is anonymous) and the location of each. Change the content of one block, or bind one of them to a different name.
+**`styled-ppx.generate` reports `class css-... is used by two different blocks`.** Two different blocks got the same class, for example in two modules with the same name. The error gives the binding (or says the block is anonymous) and the location of each. Change the content of one block, or bind one of them to a different name.
 
 **``Selector interpolation `$(M.b)` refers to a function or to a binding with several [%css] blocks``.** A selector references a binding that has no single class. Bind the block you mean to its own name and reference that.
