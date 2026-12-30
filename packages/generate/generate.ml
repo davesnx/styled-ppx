@@ -887,6 +887,274 @@ let rule_depth rule_text =
     | [] -> 0
     | d :: ds -> List.fold_left min d ds)
 
+(* -- Prototype: condition priority (phase 0d, property-merge plan) ---------
+
+   Everything below is scratch, for the phase-0d report only - not wired into
+   any commit. It adds a THIRD and FOURTH sort-key component, after
+   descendant-shape and depth, so a tie between two conditional rules of
+   EQUAL specificity (":hover" vs ":focus"; two different "@media
+   (min-width:...)" breakpoints; "@supports" vs "@media") is decided by a
+   fixed rule, not by which input file the generator happened to read first
+   (see the three "tiers-condition-tie-*.t" RED cram tests this prototype is
+   meant to turn from "documents the bug" into "documents the fix").
+
+   Ported from StyleX's own priority tables
+   (`@stylexjs/shared/utils/property-priorities.js`,
+   `PSEUDO_CLASS_PRIORITIES`/`AT_RULE_PRIORITIES`/`PSEUDO_ELEMENT_PRIORITY`)
+   verbatim where they are just a fixed, already-vetted ordering (LVHA and
+   friends) - no reason to invent our own numbers for that part. What is NOT
+   ported: StyleX turns this same priority number into a CSS layer (or a
+   `:not(#\#)` specificity bump without layers) that can OVERRIDE a real
+   specificity difference; ours is the opposite of that on purpose (bug 11,
+   `direction-cascade-layers.md`) - it only ever breaks a tie between rules
+   the browser already treats as equally specific, which is why it slots in
+   AFTER descendant-shape and AFTER depth, never before: those two protect a
+   real specificity/override relationship (parent-vs-child, shorthand-vs-
+   longhand) that StyleX's flat, no-combinator, no-shorthand model never has
+   to protect in the first place. *)
+
+(** The leading `@...` prelude of an at-rule-wrapped rule (`"@media
+    (min-width:600px)"` from `"@media (min-width:600px){.x{color:red;}}"`),
+    or [None] for a rule with no at-rule wrapper. Only the OUTERMOST prelude -
+    nested at-rules are not a shape this prototype's fixtures exercise, and
+    [rule_tier] already treats any `@`-wrapped atom as one [Conditional]
+    bucket regardless of nesting. *)
+let outermost_at_rule_prelude rule_text =
+  let trimmed = String.trim rule_text in
+  if String.length trimmed = 0 || trimmed.[0] <> '@' then None
+  else Option.map (fun i -> String.trim (String.sub trimmed 0 i))
+    (String.index_opt trimmed '{')
+
+(** Fixed rank per at-rule kind - StyleX's `AT_RULE_PRIORITIES`, in the same
+    relative order (`@supports` < `@media` < `@container`); 0 for no wrapper
+    at all, so it never disturbs a [Base]-tier rule (never `@`-wrapped by
+    [rule_tier]'s own definition). *)
+let at_rule_rank rule_text =
+  match outermost_at_rule_prelude rule_text with
+  | None -> 0
+  | Some p when String.starts_with ~prefix:"@supports" p -> 1
+  | Some p when String.starts_with ~prefix:"@media" p -> 2
+  | Some p when String.starts_with ~prefix:"@container" p -> 3
+  | Some _ -> 0
+
+(** StyleX's `PSEUDO_CLASS_PRIORITIES`, ported verbatim (values unchanged;
+    camelCase keys respelled kebab-case to match real CSS syntax:
+    `focusWithin` -> `:focus-within`). Falls back to StyleX's own default (40,
+    the `:is`/`:where`/`:not` bucket) for anything not in the table, so this
+    is a total function, never a partial one. *)
+let pseudo_class_priority = function
+  | ":is" | ":where" | ":not" -> 40
+  | ":has" -> 45
+  | ":dir" -> 50
+  | ":lang" -> 51
+  | ":first-child" -> 52
+  | ":first-of-type" -> 53
+  | ":last-child" -> 54
+  | ":last-of-type" -> 55
+  | ":only-child" -> 56
+  | ":only-of-type" -> 57
+  | ":nth-child" -> 60
+  | ":nth-last-child" -> 61
+  | ":nth-of-type" -> 62
+  | ":nth-last-of-type" -> 63
+  | ":empty" -> 70
+  | ":link" -> 80
+  | ":any-link" -> 81
+  | ":local-link" -> 82
+  | ":target-within" -> 83
+  | ":target" -> 84
+  | ":visited" -> 85
+  | ":enabled" -> 91
+  | ":disabled" -> 92
+  | ":required" -> 93
+  | ":optional" -> 94
+  | ":read-only" -> 95
+  | ":read-write" -> 96
+  | ":placeholder-shown" -> 97
+  | ":in-range" -> 98
+  | ":out-of-range" -> 99
+  | ":default" -> 100
+  | ":checked" | ":indeterminate" -> 101
+  | ":blank" -> 102
+  | ":valid" -> 103
+  | ":invalid" -> 104
+  | ":user-invalid" -> 105
+  | ":autofill" -> 110
+  | ":picture-in-picture" -> 120
+  | ":modal" -> 121
+  | ":fullscreen" -> 122
+  | ":paused" -> 123
+  | ":playing" -> 124
+  | ":current" -> 125
+  | ":past" -> 126
+  | ":future" -> 127
+  | ":hover" -> 130
+  | ":focus-within" -> 140
+  | ":focus" -> 150
+  | ":focus-visible" -> 160
+  | ":active" -> 170
+  | _ -> 40
+
+(** StyleX's flat `PSEUDO_ELEMENT_PRIORITY`: every pseudo-element (`::before`,
+    `::after`, ...) gets the SAME weight, well above any pseudo-class, and
+    above any at-rule rank too were the two ever compared directly (they are
+    not - see the doc above). StyleX does not distinguish `::before` from
+    `::after` either; a tie between two DIFFERENT pseudo-elements falls
+    through to whatever the next key component leaves unresolved, same as
+    upstream. *)
+let pseudo_element_priority = 5000
+
+(** The chain of pseudo-class/pseudo-element parts directly on [selector]
+    (StyleX's `PSEUDO_PART_REGEX`, hand-rolled without a regex library):
+    split at each top-level `:` (outside a functional pseudo's parenthesised
+    argument, so `:not(:disabled)` stays one part, and `::before` - two
+    colons - is not split in half). *)
+let pseudo_parts selector =
+  let n = String.length selector in
+  let parts = ref [] in
+  let depth = ref 0 in
+  let start = ref (-1) in
+  let flush upto =
+    if !start >= 0 && upto > !start then
+      parts := String.sub selector !start (upto - !start) :: !parts
+  in
+  let i = ref 0 in
+  while !i < n do
+    (match selector.[!i] with
+    | '(' ->
+      incr depth;
+      incr i
+    | ')' ->
+      decr depth;
+      incr i
+    | ':' when !depth = 0 ->
+      flush !i;
+      start := !i;
+      i := !i + if !i + 1 < n && selector.[!i + 1] = ':' then 2 else 1
+    | _ -> incr i)
+  done;
+  flush n;
+  List.rev !parts
+
+(** The part's own weight: a pseudo-element (leading `::`) always scores
+    {!pseudo_element_priority}; a pseudo-class looks up {!pseudo_class_priority}
+    on its name with any functional argument stripped (`:not(:disabled)` ->
+    `:not`), exactly as StyleX's `getPseudoClassPriority` does. *)
+let pseudo_part_weight part =
+  if String.length part >= 2 && part.[0] = ':' && part.[1] = ':' then
+    pseudo_element_priority
+  else (
+    match String.index_opt part '(' with
+    | Some i -> pseudo_class_priority (String.sub part 0 i)
+    | None -> pseudo_class_priority part)
+
+(** Sum of {!pseudo_part_weight} over the pseudo chain directly suffixed to
+    the ATOM'S OWN class token (StyleX's `getCompoundPseudoPriority`) - 0 for
+    no such suffix at all. This must read the chain starting exactly where
+    {!rule_tier} itself looks (immediately after {!atom_class_and_end}'s own
+    class, when that next character is `:`) - NOT [rightmost_compound] of the
+    whole selector, which for a descendant/child rule (".x > div:not(:last-
+    child)") is a DIFFERENT element's pseudo entirely, one {!rule_tier}
+    already classifies as [Base] (the atom's own class has no combinator or
+    pseudo suffix; the child's own [:not(...)] is a structural selector, not
+    this atom's condition) - `selector-ref-atom-collision.t` is exactly this
+    shape, and reordering it by a child's unrelated pseudo was this
+    prototype's own first bug, caught by running the full suite (see the
+    phase-0d report). A lone part's own weight for a single pseudo, and the
+    sum for a chain of two or more SIMPLE parts (`:hover:focus-within`). A
+    chain that mixes in any FUNCTIONAL pseudo-class (contains `(`) opts out
+    of summing, same as StyleX ("only handle chains of simple pseudo-
+    classes... opt out of functional pseudo-classes") - falls back to the
+    shared default (40) rather than a number that would misrepresent the
+    chain. *)
+let pseudo_rank rule_text =
+  match atom_class_and_end rule_text with
+  | None -> 0
+  | Some (_, after) ->
+    if after >= String.length rule_text || rule_text.[after] <> ':' then 0
+    else (
+      match String.index_from_opt rule_text after '{' with
+      | None -> 0
+      | Some brace ->
+        (match pseudo_parts (String.sub rule_text after (brace - after)) with
+        | [] -> 0
+        | [ only ] -> pseudo_part_weight only
+        | many when List.exists (fun p -> String.contains p '(') many -> 40
+        | many -> List.fold_left (fun acc p -> acc + pseudo_part_weight p) 0 many))
+
+(** [true] when [needle] occurs in [haystack] starting at or after [from]
+    (linear scan - preludes are a handful of bytes, no need for a search
+    library). *)
+let contains_from haystack needle from =
+  let hn = String.length haystack and nn = String.length needle in
+  let rec loop i =
+    if i + nn > hn then false
+    else if String.sub haystack i nn = needle then true
+    else loop (i + 1)
+  in
+  from <= hn && loop from
+
+(** The single `min-width`/`max-width` px bound an `@media` prelude sorts by,
+    or [None] when the prelude combines features (`and`/`or`/`not` - a range
+    or a redundant pair has no single value to sort by, same bail-out as
+    StyleX's `collectWidthBounds`) or uses no width feature at all. Unlike
+    StyleX's real `MediaQuery` parser, this is a plain substring scan - good
+    enough for the one-feature preludes this prototype's fixtures use;
+    anything else falls back to [None] (no width-based tie-break, not a wrong
+    one) rather than a hand-rolled CSS parser. Encoded as [(kind_rank,
+    signed_value)]: `min` = [(0, value)] (ascending - a wider, later-declared
+    breakpoint wins a tie, same direction the "desktop query, textually LAST,
+    wins" convention already documented in `tiers-slider.t` uses); `max` =
+    [(1, -value)] (kind mismatch always separates min from max first; within
+    `max`, negating flips plain ascending compare into the "narrower,
+    later-declared breakpoint wins" direction max-width needs). *)
+let media_width_bound prelude =
+  let lower = String.lowercase_ascii prelude in
+  if
+    contains_from lower " and " 0 || contains_from lower " or " 0
+    || contains_from lower "not " 0
+  then None
+  else (
+    let try_kind key kind_rank sign =
+      match
+        let hn = String.length lower and nn = String.length key in
+        let rec loop i =
+          if i + nn > hn then None
+          else if String.sub lower i nn = key then Some (i + nn)
+          else loop (i + 1)
+        in
+        loop 0
+      with
+      | None -> None
+      | Some after ->
+        let n = String.length lower in
+        let j = ref after in
+        while !j < n && lower.[!j] >= '0' && lower.[!j] <= '9' do
+          incr j
+        done;
+        if !j = after then None
+        else Some (kind_rank, sign * int_of_string (String.sub lower after (!j - after)))
+    in
+    match try_kind "min-width:" 0 1 with
+    | Some v -> Some v
+    | None -> try_kind "max-width:" 1 (-1))
+
+(** [None] sorts before (loses a tie against) any [Some] bound - a rule whose
+    width this prototype cannot read never outranks one it can read cleanly;
+    the reverse of StyleX's own choice there (`compareWidthSortKeys`: null
+    wins), simplicity over fidelity for an edge case neither codebase's real
+    traffic is expected to hit often. Two [Some] bounds compare structurally:
+    "compilation context" (which other at-rules wrap this one - StyleX's
+    `context` field) is out of scope for this prototype (every fixture here
+    has `@media` as the only wrapper), so this only compares
+    [(kind_rank, signed_value)] directly. *)
+let compare_media_width_bound a b =
+  match a, b with
+  | None, None -> 0
+  | None, Some _ -> -1
+  | Some _, None -> 1
+  | Some a, Some b -> compare a b
+
 (** Sort key: descendant-shape first (see {!is_descendant_shape}'s doc),
     shorthand depth (see [Slot_key.depth_of]/{!rule_depth}) second - a TOTAL key
     computed once per rule, not a pairwise "do these two rules share a family"
@@ -924,6 +1192,8 @@ let rule_depth rule_text =
     removal exists for, so it must not be overridden by depth's narrower concern
     (restoring one binding's own shorthand-then-longhand override intent across
     atoms `CSS.merge` can't see inside a bundle to compare directly). Rules that
+    are equally descendant-shaped (both, or neither) fall through to depth.
+
     are equally descendant-shaped (both, or neither) fall through to depth. *)
 let compare_descendant_first_then_depth (is_descendant_a, depth_a, _)
   (is_descendant_b, depth_b, _) =
@@ -933,13 +1203,63 @@ let compare_descendant_first_then_depth (is_descendant_a, depth_a, _)
 
 (** Sort [rules] by {!compare_descendant_first_then_depth}, precomputing each
     rule's descendant-shape and depth once ("decorate-sort-undecorate") instead
-    of re-parsing its text on every comparison a stable sort makes. *)
+    of re-parsing its text on every comparison a stable sort makes. Used for
+    the [global] and [base] groups; see {!sort_conditional_rules} for the
+    (PROTOTYPE) extended key the [conditional] group alone uses. *)
 let sort_by_shorthand_first rules =
   rules
   |> List.map (fun rule_text ->
     is_descendant_shape rule_text, rule_depth rule_text, rule_text)
   |> List.stable_sort compare_descendant_first_then_depth
   |> List.map (fun (_, _, r) -> r)
+
+(** PROTOTYPE (phase 0d): {!sort_by_shorthand_first}'s own two components,
+    then two more - at-rule rank ({!at_rule_rank}), pseudo rank
+    ({!pseudo_rank}) - then the media width bound
+    ({!media_width_bound}/{!compare_media_width_bound}). The new components
+    come AFTER descendant-shape and depth for the same reason depth comes
+    after descendant-shape: they protect a DIFFERENT, narrower concern (a
+    fixed, deterministic answer for two conditions of otherwise-equal
+    specificity) that must not reopen a real shorthand/longhand override
+    depth already decided. Reordering by condition can only ever change the
+    winner between two rules that were ALREADY tied on specificity,
+    descendant-shape and depth - exactly the residual gap the three
+    "tiers-condition-tie-*.t" fixtures document as "whichever file the
+    generator reads first, alphabetically" today.
+
+    Applied ONLY to the [conditional] group, not [global] or [base] - unlike
+    {!at_rule_rank} and {!pseudo_rank} (which read the SAME "is this rule
+    `@`-wrapped / immediately pseudo-suffixed" facts {!rule_tier} itself uses
+    to route a rule into [Conditional] in the first place, so they are
+    already 0/neutral for anything {!rule_tier} calls [Base]), a [global]
+    rule is NEVER routed through {!rule_tier} at all - it can still be
+    `@`-wrapped (`@media (...){ body{margin:0;} }` is a real, legal
+    [%styled.global] shape) or carry a bare `:root`/`:hover` selector with no
+    atom class in sight. Running the extended key over [global] too reordered
+    two unrelated, non-competing global rules in `at-rule-statement-forms.t`
+    and `reason-cx-full-integration.t` (`:root` vs `body`, `body` vs a
+    `@media`-wrapped `[%styled.global]` rule) - harmless (they share no
+    selector or property) but outside what phase 0d's three RED fixtures are
+    about, so the prototype does not touch [global]'s own sort at all. *)
+let sort_conditional_rules rules =
+  rules
+  |> List.map (fun rule_text ->
+    let at_rule = at_rule_rank rule_text in
+    ( is_descendant_shape rule_text,
+      rule_depth rule_text,
+      at_rule,
+      pseudo_rank rule_text,
+      (match outermost_at_rule_prelude rule_text with
+      | Some p when at_rule = 2 -> media_width_bound p
+      | _ -> None),
+      rule_text ))
+  |> List.stable_sort (fun (da, deptha, ata, pa, wa, _) (db, depthb, atb, pb, wb, _) ->
+    if da <> db then compare db da
+    else if deptha <> depthb then compare deptha depthb
+    else if ata <> atb then compare ata atb
+    else if pa <> pb then compare pa pb
+    else compare_media_width_bound wa wb)
+  |> List.map (fun (_, _, _, _, _, r) -> r)
 
 (** Collect, index, resolve, dedup, output. *)
 let run ~output_file ~order input_files =
@@ -1103,7 +1423,7 @@ let run ~output_file ~order input_files =
     List.iter emit registrations;
     List.iter emit (sort_by_shorthand_first global_rules);
     List.iter emit (sort_by_shorthand_first base_rules);
-    List.iter emit (sort_by_shorthand_first conditional_rules);
+    List.iter emit (sort_conditional_rules conditional_rules);
     Buffer.contents buffer
   in
   Logger.debug "stylesheet:\n%s" stylesheet;
