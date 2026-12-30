@@ -208,8 +208,34 @@ let css_error_expr = (~payload_loc) => {
   );
 };
 
+let scaffold_binding_id = (~main_module, ~scope, name) =>
+  Option.map(
+    name =>
+      Hash_class.binding_id(
+        ~library="",
+        ~module_name=main_module,
+        ~scope,
+        ~name,
+        ~occurrence=0,
+      ),
+    name,
+  );
+
 let record_css_binding = (~file, ~main_module, ~scope, ~name, ~classNames) => {
-  Local_selector_environment.register(~file, ~scope, ~name, ~classNames);
+  let registered =
+    switch (classNames) {
+    | [id, ..._]
+        when String.length(id) == 10 && String.sub(id, 0, 2) == "_i" => [
+        id,
+      ]
+    | _ => classNames
+    };
+  Local_selector_environment.register(
+    ~file,
+    ~scope,
+    ~name,
+    ~classNames=registered,
+  );
   let longident = String.concat(".", [main_module, ...scope] @ [name]);
   let class_string = String.concat(" ", classNames);
   Css_bindings.record(~longident, ~class_string);
@@ -255,6 +281,8 @@ let expand_css_expression =
             ~source_position_start,
             ~binding_name=?label_name,
             ~label?,
+            ~binding_id=?
+              scaffold_binding_id(~main_module, ~scope, registry_name),
             rule_list,
           );
         switch (registry_name) {
@@ -530,6 +558,8 @@ let expand_styled_module =
             ~source_position_start,
             ~binding_name=name,
             ~label=name,
+            ~binding_id=?
+              scaffold_binding_id(~main_module, ~scope, Some(name)),
             rule_list,
           );
         record_component_binding(classNames);
@@ -975,6 +1005,11 @@ let () = {
     let main_module = module_name_of_file(file);
     let str = map_ordered_structure(~file, ~main_module, ~scope=[], str);
     let rules = Css_file.get();
+    let atom_items =
+      switch (Css_file.get_atoms()) {
+      | [] => []
+      | atoms => [Css_extraction.atoms_attribute(atoms)]
+      };
     let rule_items = List.map(Css_extraction.css_attribute, rules);
     let binding_entries = Css_bindings.drain();
     let bindings_items =
@@ -1007,7 +1042,13 @@ let () = {
        - cross-module refs descriptor
        - dep-tracking synthetic lets
        - user's source. */
-    config_items @ rule_items @ bindings_items @ refs_items @ dep_items @ str;
+    config_items
+    @ atom_items
+    @ rule_items
+    @ bindings_items
+    @ refs_items
+    @ dep_items
+    @ str;
   };
 
   Ppxlib.Driver.V2.register_transformation(
