@@ -1009,6 +1009,18 @@ module Css_transform = {
       |> List.rev;
     };
 
+    /* ponytail prototype (phase 0b, bundle removal) - PROTOTYPE B: every
+       interpolated declaration mints its own real, slot-keyed `_a_` atom
+       (no shared `_in_` bundle class), but the variable namespace is left
+       EXACTLY as today - a plain function of the atom's own full rendered
+       content, wrapper included. So `color: $(x)` in base, `&:hover`, and
+       `@media` mint three real classes AND three separate `var(--...)`
+       names, each set from the SAME `$(x)` value in the styles carrier
+       (three entries in `CSS.make`'s vars list instead of one). No new
+       hash input, no cross-binding sharing, so none of PROTOTYPE A's two
+       risks (merge value collision, unsound `@property{inherits:false}`)
+       apply - see the phase 0b report for both. */
+
     /* Wrap a same-family `Declaration` group (see
        `group_declarations_by_family`) as one atom. No parent:
        singleton keeps the historical bare `Declaration` atom (hash
@@ -1313,141 +1325,28 @@ module Css_transform = {
     let atomic_rules =
       atomize_rules(~source_position_start, selector_resolved_rules);
 
-    /* Selective atomization: of a block's SINGLETON interpolating atoms
-       (`atom_has_value_interpolation` - a multi-declaration group from
-       `group_declarations_by_family`'s leaf-overlap pass is never a
-       candidate here, see `atom_declaration`'s own doc: it already shares
-       one namespace for whatever it groups), only those that reference the
-       SAME `$(name)` source path as another one actually need to share
-       anything - one variable, one inline custom property for that value
-       across base/`:hover`/`@media` (see Hash_class.ml). Two atoms that
-       merely both happen to interpolate, but different, unrelated paths,
-       do not: `color: $(a); background-color: $(b);` used to force both
-       into one bundle for no reason neither value needed.
-
-       Grouped by shared path with union-find - same technique
-       `group_declarations_by_family` already uses for leaf overlap,
-       transitively: an atom interpolating two paths (`border: $(a) solid
-       $(b);`) bridges both into one group, same reasoning a declaration
-       bridging two leaf sets does there. A group of exactly one atom is
-       not a bundle at all: it already got a real, structural slot-keyed
-       class from `atomize_rules` above (via `Hash_class.class_and_namespace`
-       / `Slot_key.of_atom`, same path a static atom uses), so it merges
-       normally like any other atom - `CSS.merge` only stays blind to an
-       atom that genuinely shares its class with an unrelated sibling, not
-       to every interpolated declaration on principle. A group of two or
-       more gets today's bundle mechanism (class `in-<B>`/var namespace
-       `css-<B>` - same bundle content hash, different literal prefix, see
-       Hash_class.ml's "Prefix rename"), scoped to that group's own members
-       only, so a block can now mint more than one independent bundle.
-
-       Static declarations keep their own per-content atom class (still
-       shared across blocks). A block with no interpolation, or where no
-       two interpolating atoms share a path, mints no bundle at all and is
-       byte-for-byte identical to the pre-bundle output. */
-    let interpolating_atoms =
-      atomic_rules
-      |> List.mapi((i, atom) => (i, atom))
-      |> List.filter(((_i, (_cn, _ns, rule))) =>
-           atom_has_value_interpolation(rule)
-         )
-      |> Array.of_list;
-    let interpolating_count = Array.length(interpolating_atoms);
-    let paths_of = i => {
-      let (_atomic_index, (_cn, _ns, rule)) = interpolating_atoms[i];
-      switch (atom_declaration(rule)) {
-      | Some(decl) => declaration_interpolation_paths(decl)
-      | None => [] /* unreachable: atom_has_value_interpolation implies Some */
-      };
-    };
-    let paths = Array.init(interpolating_count, paths_of);
-    /* Union-find over positions [0, interpolating_count) - path-compressed,
-       no union-by-rank (a block's interpolating-atom count is always
-       small). Connects i and j when their path sets intersect. */
-    let parent = Array.init(interpolating_count, i => i);
-    let rec find = i =>
-      if (parent[i] == i) {
-        i;
-      } else {
-        let root = find(parent[i]);
-        parent[i] = root;
-        root;
-      };
-    let union = (i, j) => {
-      let (ri, rj) = (find(i), find(j));
-      if (ri != rj) {
-        parent[max(ri, rj)] = min(ri, rj);
-      };
-    };
-    for (i in 0 to interpolating_count - 1) {
-      for (j in i + 1 to interpolating_count - 1) {
-        if (List.exists(p => List.mem(p, paths[j]), paths[i])) {
-          union(i, j);
-        };
-      };
-    };
-    let members_by_root: Hashtbl.t(int, ref(list(int))) =
-      Hashtbl.create(8);
-    for (i in 0 to interpolating_count - 1) {
-      let root = find(i);
-      switch (Hashtbl.find_opt(members_by_root, root)) {
-      | Some(members) => members := [i, ...members^]
-      | None => Hashtbl.add(members_by_root, root, ref([i]))
-      };
-    };
-    /* Only a root with 2+ members mints a bundle; a singleton root's atom
-       keeps the real class `atomic_rules` already gave it (no entry here). */
-    let bundle_by_atomic_index: Hashtbl.t(int, (string, string)) =
-      Hashtbl.create(8);
-    Hashtbl.iter(
-      (_root, members) =>
-        switch (List.rev(members^)) {
-        | []
-        | [_] => ()
-        | member_positions =>
-          let seeds =
-            member_positions
-            |> List.map(k => {
-                 let (_atomic_index, (_cn, _ns, rule)) = interpolating_atoms[k];
-                 render_rule(rule);
-               });
-          let bundle_class_and_namespace =
-            Hash_class.bundle_class_and_namespace(
-              ~namespace=Settings.Get.namespace(),
-              String.concat("", seeds),
-            );
-          List.iter(
-            k => {
-              let (atomic_index, _) = interpolating_atoms[k];
-              Hashtbl.replace(
-                bundle_by_atomic_index,
-                atomic_index,
-                bundle_class_and_namespace,
-              );
-            },
-            member_positions,
-          );
-        },
-      members_by_root,
-    );
-
+    /* ponytail prototype (phase 0b, bundle removal) - PROTOTYPE B: no
+       bundling pass. Every atom keeps the real, slot-keyed class
+       `atomize_rules` gave it above, AND its variable name exactly as
+       `Hash_class.class_and_namespace` derives it today (full atom
+       content, wrapper included - unchanged from mainline). Two atoms of
+       one property in different conditions (base/`:hover`/`@media`) are
+       now two real classes with TWO SEPARATE variables, each fed the same
+       `$(x)` value from the styles carrier - see the phase 0b report,
+       "Prototype B" section, for the byte cost this avoids-a-risk-by
+       accepting. */
     let (shipped_rev, classes_rev, atom_infos_rev) =
       atomic_rules
-      |> List.mapi((i, atom) => (i, atom))
       |> List.fold_left(
            (
              (shipped_acc, classes_acc, atom_infos_acc),
-             (i, (className, var_namespace, rule)),
+             (className, var_namespace, rule),
            ) => {
-             let (effective_class, effective_namespace, dedup_key) =
-               switch (Hashtbl.find_opt(bundle_by_atomic_index, i)) {
-               | Some((bundle_class, bundle_namespace)) => (
-                   bundle_class,
-                   bundle_namespace,
-                   None /* content-keyed: many bundle rules share one class */,
-                 )
-               | None => (className, var_namespace, Some(className))
-               };
+             let (effective_class, effective_namespace, dedup_key) = (
+               className,
+               var_namespace,
+               Some(className),
+             );
 
              let processed =
                lower_atom(
