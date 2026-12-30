@@ -1,6 +1,7 @@
 type entry = {
   longident: string,
   class_string: string,
+  binding_id: string,
 };
 
 /* Insertion-ordered list of entries; reversed on drain. The companion
@@ -11,12 +12,29 @@ type entry = {
 let entries: ref(list(entry)) = ref([]);
 let seen: Hashtbl.t(string, unit) = Hashtbl.create(16);
 
+let occurrences: Hashtbl.t((string, string), int) = Hashtbl.create(16);
+
 let reset = () => {
   entries := [];
   Hashtbl.clear(seen);
+  Hashtbl.clear(occurrences);
 };
 
-let record = (~longident: string, ~class_string: string) =>
+let mint_id = (~main_module: string, ~scope: list(string), ~name: string) => {
+  let key = (String.concat(".", scope), name);
+  let occurrence =
+    Option.value(Hashtbl.find_opt(occurrences, key), ~default=0);
+  Hashtbl.replace(occurrences, key, occurrence + 1);
+  Hash_class.binding_id(
+    ~library="",
+    ~module_name=main_module,
+    ~scope,
+    ~name,
+    ~occurrence,
+  );
+};
+
+let record = (~longident: string, ~class_string: string, ~binding_id: string) =>
   if (longident != "") {
     if (Hashtbl.mem(seen, longident)) {
       /* Last-write-wins: replace the older entry in-place instead of
@@ -28,6 +46,7 @@ let record = (~longident: string, ~class_string: string) =>
               ? {
                 longident,
                 class_string,
+                binding_id,
               }
               : e,
           entries^,
@@ -39,6 +58,7 @@ let record = (~longident: string, ~class_string: string) =>
           {
             longident,
             class_string,
+            binding_id,
           },
           ...entries^,
         ];
