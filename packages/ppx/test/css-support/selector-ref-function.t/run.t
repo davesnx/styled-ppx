@@ -36,11 +36,11 @@ value binding or a string. A function is an error.
   $ refmt --parse re --print ml fd.re > fd.ml
   $ ../../standalone.exe --impl fd.ml -o fd.ml
   $ refmt --parse ml --print re fd.ml
-  [@css ".css-uayuzs.foo{color:red;}"];
-  [@css.classes [("css-uayuzs", 0, "Fd.d", "fd.ml", 2, 15, 2, 37)]];
-  [@css.bindings [("Fd.d", "css-uayuzs")]];
+  [@css ".css-2n6nuzs.foo{color:red;}"];
+  [@css.classes [("css-2n6nuzs", 0, "Fd.d", "fd.ml", 2, 15, 2, 37)]];
+  [@css.bindings [("Fd.d", "css-2n6nuzs")]];
   let b = "foo";
-  let d = CSS.make("css-uayuzs", []);
+  let d = CSS.make("css-2n6nuzs", []);
 
 (e) not a [%css] binding: an int, a record field, a value of a local module.
 
@@ -57,14 +57,14 @@ value binding or a string. A function is an error.
   $ refmt --parse re --print ml fe2.re > fe2.ml
   $ ../../standalone.exe --impl fe2.ml -o fe2.ml
   $ refmt --parse ml --print re fe2.ml
-  [@css ".css-rr6e6e.\000r.cls\000{color:red;}"];
-  [@css.classes [("css-rr6e6e", 0, "Fe2.e", "fe2.ml", 4, 15, 4, 41)]];
-  [@css.bindings [("Fe2.e", "css-rr6e6e")]];
+  [@css ".css-5vqte6e.\000r.cls\000{color:red;}"];
+  [@css.classes [("css-5vqte6e", 0, "Fe2.e", "fe2.ml", 4, 15, 4, 41)]];
+  [@css.bindings [("Fe2.e", "css-5vqte6e")]];
   [@css.refs [("r.cls", "fe2.ml", 4, 19, 24)]];
   let _: CSS.styles = r.cls;
   type r = {cls: string};
   let r = { cls: "x" };
-  let e = CSS.make("css-rr6e6e", []);
+  let e = CSS.make("css-5vqte6e", []);
 
   $ refmt --parse re --print ml fe3.re > fe3.ml
   $ ../../standalone.exe --impl fe3.ml -o fe3.ml
@@ -162,11 +162,11 @@ function. A value binding compiles.
       cookies: [("library-name", "lib_native")],
     }
   ];
-  [@css ".css-9phg70.\000Target.tone\000{padding:1px;}"];
+  [@css ".css-hh0tg70.\000Target.tone\000{padding:1px;}"];
   [@css.classes
-    [("css-9phg70", 0, "Ref_tone.a", "lib/ref_tone.re", 1, 15, 1, 49)]
+    [("css-hh0tg70", 0, "Ref_tone.a", "lib/ref_tone.re", 1, 15, 1, 49)]
   ];
-  [@css.bindings [("Ref_tone.a", "css-9phg70")]];
+  [@css.bindings [("Ref_tone.a", "css-hh0tg70")]];
   [@css.refs [("Target.tone", "lib/ref_tone.re", 1, 19, 30)]];
   let _: CSS.styles = Target.tone;
-  let a = CSS.make("css-9phg70", []);
+  let a = CSS.make("css-hh0tg70", []);

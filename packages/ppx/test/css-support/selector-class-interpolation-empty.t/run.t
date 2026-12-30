@@ -27,43 +27,43 @@ on the element.
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
   [@css
-    ".css-1m9rf13{background:red;}.css-1m9rf13.css-zlnhoy{background:blue;}"
+    ".css-ivpcxxf{background:red;}.css-ivpcxxf.css-ivpchoy{background:blue;}"
   ];
   [@css
-    ".css-15jd6vo{padding:1rem;}.css-15jd6vo.css-1jcvpdb{border-color:blue;}.css-15jd6vo.css-1t9q4wc{background:yellow;}"
+    ".css-ivpcdxl{padding:1rem;}.css-ivpcdxl.css-ivpcpdb{border-color:blue;}.css-ivpcdxl.css-ivpc4wc{background:yellow;}"
   ];
-  [@css ".css-1kdj4sx{display:flex;}.css-1kdj4sx .css-1x56c2i{color:black;}"];
+  [@css ".css-ivpcc39{display:flex;}.css-ivpcc39 .css-ivpcc2i{color:black;}"];
   [@css.classes
     [
-      ("css-1m9rf13", 0, "Input.container", "input.re", 19, 2, 24, 0),
-      ("css-15jd6vo", 1, "Input.card", "input.re", 35, 2, 44, 0),
-      ("css-1kdj4sx", 2, "Input.panel", "input.re", 54, 2, 59, 0),
+      ("css-ivpcxxf", 0, "Input.container", "input.re", 19, 2, 24, 0),
+      ("css-ivpcdxl", 1, "Input.card", "input.re", 35, 2, 44, 0),
+      ("css-ivpcc39", 2, "Input.panel", "input.re", 54, 2, 59, 0),
     ]
   ];
   [@css.bindings
     [
-      ("Input.active", "css-zlnhoy"),
-      ("Input.container", "css-1m9rf13"),
-      ("Input.selected", "css-1jcvpdb"),
-      ("Input.highlighted", "css-1t9q4wc"),
-      ("Input.card", "css-15jd6vo"),
-      ("Input.actionButton", "css-1x56c2i"),
-      ("Input.panel", "css-1kdj4sx"),
+      ("Input.active", "css-ivpchoy"),
+      ("Input.container", "css-ivpcxxf"),
+      ("Input.selected", "css-ivpcpdb"),
+      ("Input.highlighted", "css-ivpc4wc"),
+      ("Input.card", "css-ivpcdxl"),
+      ("Input.actionButton", "css-ivpcc2i"),
+      ("Input.panel", "css-ivpcc39"),
     ]
   ];
   
-  let active = CSS.make("css-zlnhoy", []);
+  let active = CSS.make("css-ivpchoy", []);
   
-  let container = CSS.make("css-1m9rf13", []);
+  let container = CSS.make("css-ivpcxxf", []);
   
-  let selected = CSS.make("css-1jcvpdb", []);
-  let highlighted = CSS.make("css-1t9q4wc", []);
+  let selected = CSS.make("css-ivpcpdb", []);
+  let highlighted = CSS.make("css-ivpc4wc", []);
   
-  let card = CSS.make("css-15jd6vo", []);
+  let card = CSS.make("css-ivpcdxl", []);
   
-  let actionButton = CSS.make("css-1x56c2i", []);
+  let actionButton = CSS.make("css-ivpcc2i", []);
   
-  let panel = CSS.make("css-1kdj4sx", []);
+  let panel = CSS.make("css-ivpcc39", []);
   
   let _ = (active, container, selected, highlighted, card, actionButton, panel);
 

@@ -14,18 +14,18 @@ before popping, so the popped segment is always the rightmost compound.
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
   [@@@css
-    ".css-pegnde tbody tr:first-child td{border-top:1px solid gray;}.css-pegnde tbody tr:first-child td:first-child{border-top:1px solid transparent;}.css-pegnde tbody tr:first-child td:last-child{border-top:1px solid transparent;}"]
-  [@@@css ".css-qlgz15 tbody tr:first-child td:first-child{color:red;}"]
+    ".css-ivpcnde tbody tr:first-child td{border-top:1px solid gray;}.css-ivpcnde tbody tr:first-child td:first-child{border-top:1px solid transparent;}.css-ivpcnde tbody tr:first-child td:last-child{border-top:1px solid transparent;}"]
+  [@@@css ".css-ivpcz15 tbody tr:first-child td:first-child{color:red;}"]
   [@@@css
-    ".css-1277kt2 ul li:hover::before{content:\"\";}.css-1277kt2 ul li:hover::after{content:\"\";}"]
+    ".css-ivpckt2 ul li:hover::before{content:\"\";}.css-ivpckt2 ul li:hover::after{content:\"\";}"]
   [@@@css.classes
-    [("css-pegnde", 0, "Input.table", "input.ml", 13, 2, 21, 0);
-    ("css-qlgz15", 1, "Input.single", "input.ml", 27, 2, 34, 0);
-    ("css-1277kt2", 2, "Input.compoundParent", "input.ml", 40, 2, 47, 0)]]
+    [("css-ivpcnde", 0, "Input.table", "input.ml", 13, 2, 21, 0);
+    ("css-ivpcz15", 1, "Input.single", "input.ml", 27, 2, 34, 0);
+    ("css-ivpckt2", 2, "Input.compoundParent", "input.ml", 40, 2, 47, 0)]]
   [@@@css.bindings
-    [("Input.table", "css-pegnde");
-    ("Input.single", "css-qlgz15");
-    ("Input.compoundParent", "css-1277kt2")]]
-  let table = CSS.make "css-pegnde" []
-  let single = CSS.make "css-qlgz15" []
-  let compoundParent = CSS.make "css-1277kt2" []
+    [("Input.table", "css-ivpcnde");
+    ("Input.single", "css-ivpcz15");
+    ("Input.compoundParent", "css-ivpckt2")]]
+  let table = CSS.make "css-ivpcnde" []
+  let single = CSS.make "css-ivpcz15" []
+  let compoundParent = CSS.make "css-ivpckt2" []

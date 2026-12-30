@@ -15,21 +15,21 @@ Shadowing: the new `a` can reference the `a` it replaces.
   > EOF
   $ ../../standalone.exe --impl shadow.ml -o shadow.out.ml
   $ refmt --parse ml --print re shadow.out.ml
-  [@css ".css-vwcp0u{color:red;}"];
-  [@css ".css-y9q6oj .css-vwcp0u{color:blue;}"];
-  [@css ".css-1bad5fb .foo{color:blue;}"];
+  [@css ".css-8inpp0u{color:red;}"];
+  [@css ".css-8inpn4e .css-8inpp0u{color:blue;}"];
+  [@css ".css-8inp5fb .foo{color:blue;}"];
   [@css.classes
     [
-      ("css-vwcp0u", 0, "Shadow.a", "shadow.ml", 1, 15, 1, 25),
-      ("css-y9q6oj", 1, "Shadow.a", "shadow.ml", 2, 15, 2, 39),
-      ("css-1bad5fb", 2, "Shadow.b", "shadow.ml", 4, 15, 4, 39),
+      ("css-8inpp0u", 0, "Shadow.a", "shadow.ml", 1, 15, 1, 25),
+      ("css-8inpn4e", 1, "Shadow.a", "shadow.ml", 2, 15, 2, 39),
+      ("css-8inp5fb", 2, "Shadow.b", "shadow.ml", 4, 15, 4, 39),
     ]
   ];
-  [@css.bindings [("Shadow.a", "css-y9q6oj"), ("Shadow.b", "css-1bad5fb")]];
-  let a = CSS.make("css-vwcp0u", []);
-  let a = CSS.make("css-y9q6oj", []);
+  [@css.bindings [("Shadow.a", "css-8inpn4e"), ("Shadow.b", "css-8inp5fb")]];
+  let a = CSS.make("css-8inpp0u", []);
+  let a = CSS.make("css-8inpn4e", []);
   let b = "foo";
-  let b = CSS.make("css-1bad5fb", []);
+  let b = CSS.make("css-8inp5fb", []);
 
 `let rec`: the binding is not defined yet inside its own body.
 
@@ -56,38 +56,38 @@ inside `let ... in`, a sequence, a local open or a type constraint.
   > EOF
   $ ../../standalone.exe --impl actions.ml -o actions.out.ml
   $ refmt --parse ml --print re actions.out.ml
-  [@css ".css-17qsgv5{color:red;}"];
-  [@css ".css-2cft91{color:blue;}"];
-  [@css ".css-u6lwzg{color:green;}"];
+  [@css ".css-2bdlgv5{color:red;}"];
+  [@css ".css-2bdlt91{color:blue;}"];
+  [@css ".css-2bdlwzg{color:green;}"];
   [@css
-    ".css-1yumumb .css-17qsgv5{padding:1px;}.css-1yumumb .css-2cft91{padding:1px;}.css-1yumumb .css-u6lwzg{padding:1px;}"
+    ".css-2bdlgq0 .css-2bdlgv5{padding:1px;}.css-2bdlgq0 .css-2bdlt91{padding:1px;}.css-2bdlgq0 .css-2bdlwzg{padding:1px;}"
   ];
   [@css.classes
     [
-      ("css-17qsgv5", 0, "Actions.actions", "actions.ml", 3, 21, 3, 31),
-      ("css-2cft91", 1, "Actions.merged", "actions.ml", 4, 30, 4, 41),
-      ("css-u6lwzg", 2, "Actions.wrapped", "actions.ml", 5, 49, 5, 61),
-      ("css-1yumumb", 3, "Actions.row", "actions.ml", 6, 17, 6, 77),
+      ("css-2bdlgv5", 0, "Actions.actions", "actions.ml", 3, 21, 3, 31),
+      ("css-2bdlt91", 1, "Actions.merged", "actions.ml", 4, 30, 4, 41),
+      ("css-2bdlwzg", 2, "Actions.wrapped", "actions.ml", 5, 49, 5, 61),
+      ("css-2bdlgq0", 3, "Actions.row", "actions.ml", 6, 17, 6, 77),
     ]
   ];
   [@css.bindings
     [
-      ("Actions.actions", "css-17qsgv5"),
-      ("Actions.merged", "css-2cft91"),
-      ("Actions.wrapped", "css-u6lwzg"),
-      ("Actions.row", "css-1yumumb"),
+      ("Actions.actions", "css-2bdlgv5"),
+      ("Actions.merged", "css-2bdlt91"),
+      ("Actions.wrapped", "css-2bdlwzg"),
+      ("Actions.row", "css-2bdlgq0"),
     ]
   ];
   let (+++) = (a, _) => a;
   let other = "z-layer";
-  let actions = CSS.make("css-17qsgv5", []) +++ other;
-  let merged = CSS.merge(CSS.make("css-2cft91", []), CSS.empty);
+  let actions = CSS.make("css-2bdlgv5", []) +++ other;
+  let merged = CSS.merge(CSS.make("css-2bdlt91", []), CSS.empty);
   let wrapped = {
     let k = 1;
     ignore(k);
-    M.((CSS.make("css-u6lwzg", []): CSS.styles));
+    M.((CSS.make("css-2bdlwzg", []): CSS.styles));
   };
-  let row = CSS.make("css-1yumumb", []);
+  let row = CSS.make("css-2bdlgq0", []);
 
 Known limit, as on main: a conditional whose branches are another binding
 and one inline block holds one block, so `.$(x)` resolves to the inline
@@ -101,31 +101,31 @@ does not follow names.
   > EOF
   $ ../../standalone.exe --impl cond.ml -o cond.out.ml
   $ refmt --parse ml --print re cond.out.ml
-  [@css ".css-1b29lro{color:red;}"];
-  [@css ".css-pcs2bf{color:blue;}"];
-  [@css ".css-xhvs24 .css-pcs2bf{color:green;}"];
+  [@css ".css-wtublro{color:red;}"];
+  [@css ".css-wtub2bf{color:blue;}"];
+  [@css ".css-wtubn42 .css-wtub2bf{color:green;}"];
   [@css.classes
     [
-      ("css-1b29lro", 0, "Cond.a", "cond.ml", 1, 15, 1, 25),
-      ("css-pcs2bf", 1, "Cond.x", "cond.ml", 2, 35, 2, 46),
-      ("css-xhvs24", 2, "Cond.y", "cond.ml", 3, 15, 3, 40),
+      ("css-wtublro", 0, "Cond.a", "cond.ml", 1, 15, 1, 25),
+      ("css-wtub2bf", 1, "Cond.x", "cond.ml", 2, 35, 2, 46),
+      ("css-wtubn42", 2, "Cond.y", "cond.ml", 3, 15, 3, 40),
     ]
   ];
   [@css.bindings
     [
-      ("Cond.a", "css-1b29lro"),
-      ("Cond.x", "css-pcs2bf"),
-      ("Cond.y", "css-xhvs24"),
+      ("Cond.a", "css-wtublro"),
+      ("Cond.x", "css-wtub2bf"),
+      ("Cond.y", "css-wtubn42"),
     ]
   ];
-  let a = CSS.make("css-1b29lro", []);
+  let a = CSS.make("css-wtublro", []);
   let x =
     if (true) {
       a;
     } else {
-      CSS.make("css-pcs2bf", []);
+      CSS.make("css-wtub2bf", []);
     };
-  let y = CSS.make("css-xhvs24", []);
+  let y = CSS.make("css-wtubn42", []);
 
 Two blocks in one binding.
 
@@ -249,39 +249,39 @@ export nothing.
   > EOF
   $ ../../standalone.exe --impl g.ml -o out/g.ml
   $ refmt --parse ml --print re out/g.ml
-  [@css ".css-1xhgjuy{color:red;}"];
-  [@css ".css-1n8wwht{color:blue;}"];
-  [@css ".css-zi400i{color:green;}"];
-  [@css ".css-c96qmi{color:black;}"];
-  [@css ".css-4yxeg1{color:red;}"];
+  [@css ".css-zpuhjuy{color:red;}"];
+  [@css ".css-zpuhwht{color:blue;}"];
+  [@css ".css-zpuh00i{color:green;}"];
+  [@css ".css-zpuhqmi{color:black;}"];
+  [@css ".css-zpuheg1{color:red;}"];
   [@css.classes
     [
-      ("css-1xhgjuy", 0, "G.a", "g.ml", 1, 15, 1, 25),
-      ("css-1n8wwht", 1, "G.one", "g.ml", 3, 27, 3, 38),
-      ("css-zi400i", 2, "G.two", "g.ml", 4, 29, 4, 41),
-      ("css-c96qmi", 3, "G.two", "g.ml", 4, 64, 4, 76),
-      ("css-4yxeg1", 4, "G.f", "g.ml", 5, 27, 5, 37),
+      ("css-zpuhjuy", 0, "G.a", "g.ml", 1, 15, 1, 25),
+      ("css-zpuhwht", 1, "G.one", "g.ml", 3, 27, 3, 38),
+      ("css-zpuh00i", 2, "G.two", "g.ml", 4, 29, 4, 41),
+      ("css-zpuhqmi", 3, "G.two", "g.ml", 4, 64, 4, 76),
+      ("css-zpuheg1", 4, "G.f", "g.ml", 5, 27, 5, 37),
     ]
   ];
   [@css.bindings
     [
-      ("G.a", "css-1xhgjuy"),
-      ("G.one", "css-1n8wwht"),
+      ("G.a", "css-zpuhjuy"),
+      ("G.one", "css-zpuhwht"),
       ("G.two", ""),
       ("G.f", ""),
     ]
   ];
-  let a = CSS.make("css-1xhgjuy", []);
+  let a = CSS.make("css-zpuhjuy", []);
   let b = a;
-  let one = CSS.merge(CSS.make("css-1n8wwht", []), CSS.empty);
+  let one = CSS.merge(CSS.make("css-zpuhwht", []), CSS.empty);
   let two =
-    CSS.merge(a, CSS.make("css-zi400i", []))
-    |> CSS.merge(CSS.make("css-c96qmi", []));
+    CSS.merge(a, CSS.make("css-zpuh00i", []))
+    |> CSS.merge(CSS.make("css-zpuhqmi", []));
   let f = c =>
     if (c) {
-      CSS.make("css-4yxeg1", []);
+      CSS.make("css-zpuheg1", []);
     } else {
-      CSS.make("css-4yxeg1", []);
+      CSS.make("css-zpuheg1", []);
     };
   let s = "plain";
   $ cat > h.ml <<EOF
@@ -324,5 +324,5 @@ reference in it is not checked.
   > EOF
   $ ../../standalone.exe --impl empty.ml -o empty.out.ml
   $ refmt --parse ml --print re empty.out.ml
-  [@css.bindings [("Empty.y", "css-1821kyq")]];
-  let y = CSS.make("css-1821kyq", []);
+  [@css.bindings [("Empty.y", "css-b1bskyq")]];
+  let y = CSS.make("css-b1bskyq", []);

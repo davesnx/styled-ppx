@@ -27,27 +27,27 @@ of the same name: the reference resolves to its class.
   > EOF
   $ ../../standalone.exe --impl b.ml -o b.out.ml
   $ refmt --parse ml --print re b.out.ml
-  [@css "@property --wpabno-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-wpabno{color:var(--wpabno-0);}"];
-  [@css ".css-lhhywx{color:blue;}"];
-  [@css ".css-16osdnb.css-lhhywx{padding:1px;}"];
+  [@css "@property --lgciybn{syntax:\"*\";inherits:false;}"];
+  [@css ".css-lgcindd{color:var(--lgciybn);}"];
+  [@css ".css-lgciywx{color:blue;}"];
+  [@css ".css-lgcisa1.css-lgciywx{padding:1px;}"];
   [@css.classes
     [
-      ("css-wpabno", 1, "B.tone", "b.ml", 1, 20, 1, 31),
-      ("css-lhhywx", 2, "B.S.tone", "b.ml", 2, 36, 2, 47),
-      ("css-16osdnb", 3, "B.user", "b.ml", 4, 18, 4, 45),
+      ("css-lgcindd", 1, "B.tone", "b.ml", 1, 20, 1, 31),
+      ("css-lgciywx", 2, "B.S.tone", "b.ml", 2, 36, 2, 47),
+      ("css-lgcisa1", 3, "B.user", "b.ml", 4, 18, 4, 45),
     ]
   ];
   [@css.bindings
-    [("B.tone", ""), ("B.S.tone", "css-lhhywx"), ("B.user", "css-16osdnb")]
+    [("B.tone", ""), ("B.S.tone", "css-lgciywx"), ("B.user", "css-lgcisa1")]
   ];
   let tone = c =>
-    CSS.make("css-wpabno", [("--wpabno-0", CSS.Types.Color.toString(c))]);
+    CSS.make("css-lgcindd", [("--lgciybn", CSS.Types.Color.toString(c))]);
   module S = {
-    let tone = CSS.make("css-lhhywx", []);
+    let tone = CSS.make("css-lgciywx", []);
   };
   include S;
-  let user = CSS.make("css-16osdnb", []);
+  let user = CSS.make("css-lgcisa1", []);
 
 (c) A function is recognised through `M.(...)`, `let ... in`,
 `let module ... in` and `(e1; e2)`.

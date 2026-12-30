@@ -14,27 +14,27 @@ Same-file submodule binding shadowing follows structure order: a later
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-17viirv{color:red;}"];
-  [@css ".css-icpkmd{color:green;}"];
-  [@css ".css-18ypuov.css-icpkmd{color:blue;}"];
+  [@css ".css-ivpcirv{color:red;}"];
+  [@css ".css-ivpckmd{color:green;}"];
+  [@css ".css-ivpcs2j.css-ivpckmd{color:blue;}"];
   [@css.classes
     [
-      ("css-17viirv", 0, "Input.Css.marker", "input.re", 2, 24, 2, 36),
-      ("css-icpkmd", 1, "Input.Css.marker", "input.re", 5, 24, 5, 38),
-      ("css-18ypuov", 2, "Input.wrapper", "input.re", 9, 2, 10, 0),
+      ("css-ivpcirv", 0, "Input.Css.marker", "input.re", 2, 24, 2, 36),
+      ("css-ivpckmd", 1, "Input.Css.marker", "input.re", 5, 24, 5, 38),
+      ("css-ivpcs2j", 2, "Input.wrapper", "input.re", 9, 2, 10, 0),
     ]
   ];
   [@css.bindings
-    [("Input.Css.marker", "css-icpkmd"), ("Input.wrapper", "css-18ypuov")]
+    [("Input.Css.marker", "css-ivpckmd"), ("Input.wrapper", "css-ivpcs2j")]
   ];
   module Css = {
-    let marker = CSS.make("css-17viirv", []);
+    let marker = CSS.make("css-ivpcirv", []);
     let _ = marker;
   
-    let marker = CSS.make("css-icpkmd", []);
+    let marker = CSS.make("css-ivpckmd", []);
   };
   
-  let wrapper = CSS.make("css-18ypuov", []);
+  let wrapper = CSS.make("css-ivpcs2j", []);
   
   let _ = (Css.marker, wrapper);
 

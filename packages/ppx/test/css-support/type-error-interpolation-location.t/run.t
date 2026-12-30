@@ -31,24 +31,24 @@ If this test fail means that the module is not in sync with the ppx
   [1]
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --1bs88ve-0{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc7mj{syntax:\"*\";inherits:false;}"];
   [@css
-    ".css-1p1cd7i{width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;grid-template-columns:fit-content(20px) fit-content(10%);}"
+    ".css-ivpcd7i{width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;grid-template-columns:fit-content(20px) fit-content(10%);}"
   ];
   [@css
-    ".css-1bs88ve{-webkit-text-decoration:var(--1bs88ve-0);text-decoration:var(--1bs88ve-0);}"
+    ".css-ivpcbpx{-webkit-text-decoration:var(--ivpc7mj);text-decoration:var(--ivpc7mj);}"
   ];
   [@css.classes
     [
-      ("css-1p1cd7i", 1, "", "input.re", 5, 4, 7, 2),
-      ("css-1bs88ve", 2, "", "input.re", 11, 4, 12, 2),
+      ("css-ivpcd7i", 1, "", "input.re", 5, 4, 7, 2),
+      ("css-ivpcbpx", 2, "", "input.re", 11, 4, 12, 2),
     ]
   ];
   let cosas = `bold;
   
-  CSS.make("css-1p1cd7i", []);
+  CSS.make("css-ivpcd7i", []);
   
   CSS.make(
-    "css-1bs88ve",
-    [("--1bs88ve-0", CSS.Types.TextDecoration.toString(cosas))],
+    "css-ivpcbpx",
+    [("--ivpc7mj", CSS.Types.TextDecoration.toString(cosas))],
   );

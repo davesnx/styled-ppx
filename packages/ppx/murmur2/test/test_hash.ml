@@ -74,6 +74,25 @@ let distinct_tests =
           (List.length (List.sort_uniq compare hashes))))
     distinct_inputs
 
+let base36_data =
+  [
+    4, 0, "0000";
+    4, 35, "000z";
+    3, 36 * 36 * 36, "000";
+    3, (36 * 36 * 36) + 37, "011";
+    7, Murmur2.murmur2 "something", "0crsxd7";
+    3, Murmur2.murmur2 "something", "xd7";
+  ]
+
+let base36_tests =
+  List.map
+    (fun (width, n, expected) ->
+      Alcotest_extra.test (Printf.sprintf "base36 ~width:%d %d" width n)
+        (fun () ->
+        (Alcotest.check Alcotest.string)
+          "padded base36" expected (Murmur2.base36 ~width n)))
+    base36_data
+
 let () =
   Alcotest.run ~show_errors:true ~compact:true ~tail_errors:`Unlimited "murmur2"
-    (tests @ distinct_tests)
+    (tests @ distinct_tests @ base36_tests)

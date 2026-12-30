@@ -19,17 +19,17 @@ had no branch for the `of` keyword.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1c5u7cw::part(foo){color:red;}"];
-  [@css ".css-onulzn::slotted(.bar){color:blue;}"];
-  [@css ".css-67wgxj:nth-child(2n+1 of .x){color:green;}"];
-  [@css ".css-175fuhq:nth-last-child(odd of .a,.b){color:yellow;}"];
+  [@css ".css-ivpc7cw::part(foo){color:red;}"];
+  [@css ".css-ivpclzn::slotted(.bar){color:blue;}"];
+  [@css ".css-ivpcgxj:nth-child(2n+1 of .x){color:green;}"];
+  [@css ".css-ivpcuhq:nth-last-child(odd of .a,.b){color:yellow;}"];
   [@css.classes
     [
-      ("css-1c5u7cw", 0, "Input._part", "input.re", 9, 2, 10, 0),
-      ("css-onulzn", 1, "Input._slotted", "input.re", 15, 2, 16, 0),
-      ("css-67wgxj", 2, "Input._nth_child_of", "input.re", 21, 2, 22, 0),
+      ("css-ivpc7cw", 0, "Input._part", "input.re", 9, 2, 10, 0),
+      ("css-ivpclzn", 1, "Input._slotted", "input.re", 15, 2, 16, 0),
+      ("css-ivpcgxj", 2, "Input._nth_child_of", "input.re", 21, 2, 22, 0),
       (
-        "css-175fuhq",
+        "css-ivpcuhq",
         3,
         "Input._nth_last_child_of_list",
         "input.re",
@@ -42,19 +42,19 @@ had no branch for the `of` keyword.
   ];
   [@css.bindings
     [
-      ("Input._part", "css-1c5u7cw"),
-      ("Input._slotted", "css-onulzn"),
-      ("Input._nth_child_of", "css-67wgxj"),
-      ("Input._nth_last_child_of_list", "css-175fuhq"),
+      ("Input._part", "css-ivpc7cw"),
+      ("Input._slotted", "css-ivpclzn"),
+      ("Input._nth_child_of", "css-ivpcgxj"),
+      ("Input._nth_last_child_of_list", "css-ivpcuhq"),
     ]
   ];
   
-  let _part = CSS.make("css-1c5u7cw", []);
+  let _part = CSS.make("css-ivpc7cw", []);
   
-  let _slotted = CSS.make("css-onulzn", []);
+  let _slotted = CSS.make("css-ivpclzn", []);
   
-  let _nth_child_of = CSS.make("css-67wgxj", []);
+  let _nth_child_of = CSS.make("css-ivpcgxj", []);
   
-  let _nth_last_child_of_list = CSS.make("css-175fuhq", []);
+  let _nth_last_child_of_list = CSS.make("css-ivpcuhq", []);
 
   $ dune build

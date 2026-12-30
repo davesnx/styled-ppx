@@ -1,16 +1,16 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --18tf9wt-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --18tf9wt-1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --18tf9wt-2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdiv1cs{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdiv6zn{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdivx7m{syntax:\"*\";inherits:false;}"];
   [@css
-    ".css-18tf9wt{color:var(--18tf9wt-0);background-color:var(--18tf9wt-1);border-color:var(--18tf9wt-2);display:block;}"
+    ".css-vdivfey{color:var(--vdiv1cs);background-color:var(--vdiv6zn);border-color:var(--vdivx7m);display:block;}"
   ];
   [@css.classes
     [
       (
-        "css-18tf9wt",
+        "css-vdivfey",
         3,
         "Output.StringInterpolation",
         "output.ml",
@@ -21,7 +21,7 @@
       ),
     ]
   ];
-  [@css.bindings [("Output.StringInterpolation", "css-18tf9wt")]];
+  [@css.bindings [("Output.StringInterpolation", "css-vdivfey")]];
   module Theme = {
     let var = CSS.hex("333333");
     module Border = {
@@ -1014,11 +1014,11 @@
       "Object.assign";
     let styles =
       CSS.make(
-        "css-18tf9wt",
+        "css-vdivfey",
         [
-          ("--18tf9wt-0", CSS.Types.Color.toString(Theme.var)),
-          ("--18tf9wt-1", CSS.Types.Color.toString(black)),
-          ("--18tf9wt-2", CSS.Types.Color.toString(Theme.Border.black)),
+          ("--vdiv1cs", CSS.Types.Color.toString(Theme.var)),
+          ("--vdiv6zn", CSS.Types.Color.toString(black)),
+          ("--vdivx7m", CSS.Types.Color.toString(Theme.Border.black)),
         ],
       );
     let make = (props: makeProps) => {

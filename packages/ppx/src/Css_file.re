@@ -46,6 +46,12 @@ module Buffer = {
 
   let block_classes: ref(list((string, int, string, Ppxlib.Location.t))) =
     ref([]);
+  /* Class name -> (the block's key, see [Hash_class.block_key]; the
+     block's binding path, "" if anonymous; its location). */
+  let class_owners: Hashtbl.t(string, (string, string, Ppxlib.Location.t)) =
+    Hashtbl.create(64);
+  /* Variable name -> the variable's key, see [Hash_class.variable_key]. */
+  let variable_owners: Hashtbl.t(string, string) = Hashtbl.create(64);
   let rule_index = className =>
     Hashtbl.find(accumulated_rules.seen, className);
   let add_rule = add_to(accumulated_rules);
@@ -63,7 +69,71 @@ module Buffer = {
     Hashtbl.reset(accumulated_rules.seen);
     Hashtbl.reset(global_rules.seen);
     block_classes := [];
+    Hashtbl.reset(class_owners);
+    Hashtbl.reset(variable_owners);
   };
+};
+
+/* A class is a module prefix and a three-character suffix, so two
+   different blocks of one module can get the same class. The later block
+   widens its own suffix, one character at a time, until its class is free
+   or already its own (the same block pushed twice). Earlier blocks keep
+   their classes, so names depend only on the module's text. */
+let max_suffix_width = 6;
+
+let claim_block_hash = (~module_name, ~key, ~binding, loc) => {
+  let rec claim = width => {
+    let hash = Hash_class.block_hash(~width, ~module_name, key);
+    let class_name = "css-" ++ hash;
+    switch (Hashtbl.find_opt(Buffer.class_owners, class_name)) {
+    | None =>
+      Hashtbl.add(Buffer.class_owners, class_name, (key, binding, loc));
+      hash;
+    | Some((owner, _, _)) when owner == key => hash
+    | Some(_) when width < max_suffix_width => claim(width + 1)
+    | Some((_, other_binding, other_loc)) =>
+      let describe = (binding, loc: Ppxlib.Location.t) =>
+        Printf.sprintf(
+          "%s (line %d)",
+          binding == "" ? "an anonymous block" : "`" ++ binding ++ "`",
+          loc.loc_start.pos_lnum,
+        );
+      Ppxlib.Location.raise_errorf(
+        ~loc,
+        "styled-ppx: blocks %s and %s in this module get the same class %s. %s",
+        describe(other_binding, other_loc),
+        describe(binding, loc),
+        class_name,
+        binding == "" || other_binding == ""
+          ? "Rename one of the bindings, or bind an anonymous block to a name."
+          : "Rename one of the bindings.",
+      );
+    };
+  };
+  claim(3);
+};
+
+/* A block variable is named like a class, `--<module prefix><suffix>`, and
+   widens the same way when a different variable of the module holds the
+   name. */
+let claim_variable = (~module_name, ~loc, key) => {
+  let rec claim = width => {
+    let name = Hash_class.block_hash(~width, ~module_name, key);
+    switch (Hashtbl.find_opt(Buffer.variable_owners, name)) {
+    | None =>
+      Hashtbl.add(Buffer.variable_owners, name, key);
+      name;
+    | Some(owner) when owner == key => name
+    | Some(_) when width < max_suffix_width => claim(width + 1)
+    | Some(_) =>
+      Ppxlib.Location.raise_errorf(
+        ~loc,
+        "styled-ppx: two interpolations in this module get the same variable --%s. Rename one of the interpolated values.",
+        name,
+      )
+    };
+  };
+  claim(3);
 };
 
 let self_placeholder_char = '\001';
@@ -812,6 +882,39 @@ module Css_transform = {
       };
     };
 
+  /* The seed main gave a block's variables: each interpolated declaration,
+     after the selectors and at-rules around it. */
+  let rec interpolated_declarations = (~context="", rule) =>
+    switch (rule) {
+    | Declaration(decl) when declaration_has_value_interpolation(decl) => [
+        context ++ render_declaration(decl),
+      ]
+    | Declaration(_)
+    | At_rule({ block: Empty, _ }) => []
+    | Style_rule({ block: (rules, loc), _ } as style_rule) =>
+      let context =
+        context
+        ++ render_rule(
+             Style_rule({
+               ...style_rule,
+               block: ([], loc),
+             }),
+           );
+      List.concat_map(interpolated_declarations(~context), rules);
+    | At_rule(
+        { block: Rule_list((rules, loc)) | Stylesheet((rules, loc)), _ } as at_rule,
+      ) =>
+      let context =
+        context
+        ++ render_rule(
+             At_rule({
+               ...at_rule,
+               block: Rule_list(([], loc)),
+             }),
+           );
+      List.concat_map(interpolated_declarations(~context), rules);
+    };
+
   let rec declarations = rule =>
     switch (rule) {
     | Declaration(decl) => [decl]
@@ -887,8 +990,36 @@ let push =
       ~source_position_start,
       ~binding_name=?,
       ~binding_display=?,
-      (_, block_loc) as declarations: Styled_ppx_css_parser.Ast.rule_list,
+      (rules, block_loc) as declarations: Styled_ppx_css_parser.Ast.rule_list,
     ) => {
+  let loc =
+    Styled_ppx_css_parser.Parser_location.to_file_location(
+      ~source_position_start,
+      block_loc,
+    );
+  let context =
+    Hash_class.hash(
+      String.concat(
+        "",
+        List.concat_map(
+          rule => Css_transform.interpolated_declarations(rule),
+          rules,
+        ),
+      ),
+    );
+  let name_var = (~type_key, ~occurrence, ~total, path) =>
+    claim_variable(
+      ~module_name=main_module,
+      ~loc,
+      Hash_class.variable_key(
+        ~module_name=main_module,
+        ~context,
+        ~type_key,
+        ~occurrence,
+        ~total,
+        path,
+      ),
+    );
   let (shipped_rules, dynamic_vars, safe_inherits_false_vars) =
     Css_transform.transform_rule_list(
       ~file,
@@ -896,11 +1027,11 @@ let push =
       ~opens,
       ~source_position_start,
       ~class_name="css-" ++ self_placeholder,
-      ~name_var=Hash_class.block_variables(~block_hash=self_placeholder),
+      ~name_var,
       declarations,
     );
-  let block_hash =
-    Hash_class.block_hash(
+  let key =
+    Hash_class.block_key(
       ~module_name=main_module,
       ~scope,
       ~binding=Option.value(binding_name, ~default=""),
@@ -916,6 +1047,21 @@ let push =
         ],
       ),
     );
+  let binding =
+    switch (
+      Option.fold(~none=binding_name, ~some=Option.some, binding_display)
+    ) {
+    | Some(name) when name != "_" =>
+      String.concat(".", [main_module, ...scope] @ [name])
+    | _ => ""
+    };
+  let rendered =
+    String.concat("", List.map(render_prefixed_rule, shipped_rules));
+  /* An empty block has no rule, so only its marker (if any) takes a class. */
+  let block_hash =
+    rendered == ""
+      ? Hash_class.block_hash(~width=3, ~module_name=main_module, key)
+      : claim_block_hash(~module_name=main_module, ~key, ~binding, loc);
   let fill = text =>
     String.concat(
       block_hash,
@@ -932,31 +1078,12 @@ let push =
       dynamic_vars,
     );
   let safe_inherits_false_vars = List.map(fill, safe_inherits_false_vars);
-  let block_css =
-    fill(String.concat("", List.map(render_prefixed_rule, shipped_rules)));
+  let block_css = fill(rendered);
   if (block_css != "") {
     Buffer.add_rule(block_css, block_css);
     Buffer.block_classes :=
       [
-        (
-          class_name,
-          Buffer.rule_index(block_css),
-          switch (
-            Option.fold(
-              ~none=binding_name,
-              ~some=Option.some,
-              binding_display,
-            )
-          ) {
-          | Some(name) when name != "_" =>
-            String.concat(".", [main_module, ...scope] @ [name])
-          | _ => ""
-          },
-          Styled_ppx_css_parser.Parser_location.to_file_location(
-            ~source_position_start,
-            block_loc,
-          ),
-        ),
+        (class_name, Buffer.rule_index(block_css), binding, loc),
         ...Buffer.block_classes^,
       ];
   };
@@ -970,9 +1097,12 @@ let push =
   );
   let classNames =
     switch (block_css, binding_name) {
-    | ("", Some(name)) when name != "_" => [
-        Hash_class.marker_class(~module_name=main_module, ~scope, name),
-      ]
+    | ("", Some(name)) when name != "_" =>
+      let key = Hash_class.marker_key(~module_name=main_module, ~scope, name);
+      [
+        "css-"
+        ++ claim_block_hash(~module_name=main_module, ~key, ~binding, loc),
+      ];
     | ("", _) => []
     | _ => [class_name]
     };

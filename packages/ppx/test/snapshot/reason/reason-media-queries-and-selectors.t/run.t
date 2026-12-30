@@ -2,12 +2,12 @@
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
   [@css
-    "@media (min-width: 600px) {.css-ajyi50{background:blue;}}.css-ajyi50:hover{background:green;}.css-ajyi50 > p{color:pink;font-size:24px;}"
+    "@media (min-width: 600px) {.css-vdivi50{background:blue;}}.css-vdivi50:hover{background:green;}.css-vdivi50 > p{color:pink;font-size:24px;}"
   ];
   [@css.classes
     [
       (
-        "css-ajyi50",
+        "css-vdivi50",
         0,
         "Output.SelectorsMediaQueries",
         "output.ml",
@@ -18,7 +18,7 @@
       ),
     ]
   ];
-  [@css.bindings [("Output.SelectorsMediaQueries", "css-ajyi50")]];
+  [@css.bindings [("Output.SelectorsMediaQueries", "css-vdivi50")]];
   module SelectorsMediaQueries = {
     [@deriving abstract]
     [@warning "-69"]
@@ -1002,7 +1002,7 @@
       "Reflect.deleteProperty";
     external assign2: (Js.t({..}), makeProps, Js.t({..})) => Js.t({..}) =
       "Object.assign";
-    let styles = CSS.make("css-ajyi50", []);
+    let styles = CSS.make("css-vdivi50", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))
       and style = snd(styles);

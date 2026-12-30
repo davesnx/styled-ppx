@@ -15,21 +15,21 @@ a CSS rule.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1992jrt{display:flex;padding:12px;}"];
-  [@css ".css-1y4lziy{color:red;}"];
+  [@css ".css-ivpcjrt{display:flex;padding:12px;}"];
+  [@css ".css-ivpcziy{color:red;}"];
   [@css.classes
     [
-      ("css-1992jrt", 0, "Input.layout", "input.re", 6, 22, 6, 52),
-      ("css-1y4lziy", 1, "Input.button", "input.re", 8, 22, 8, 34),
+      ("css-ivpcjrt", 0, "Input.layout", "input.re", 6, 22, 6, 52),
+      ("css-ivpcziy", 1, "Input.button", "input.re", 8, 22, 8, 34),
     ]
   ];
   [@css.bindings
-    [("Input.layout", "css-1992jrt"), ("Input.button", "css-1y4lziy")]
+    [("Input.layout", "css-ivpcjrt"), ("Input.button", "css-ivpcziy")]
   ];
   
-  let layout = CSS.make("cx-layout css-1992jrt", []);
+  let layout = CSS.make("cx-layout css-ivpcjrt", []);
   
-  let button = CSS.make("cx-button css-1y4lziy", []);
+  let button = CSS.make("cx-button css-ivpcziy", []);
   
   let _ = (layout, button);
 

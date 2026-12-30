@@ -25,10 +25,9 @@ subject is outside `&`'s subtree — slipped through and shipped a dead
   [1]
   $ ../../../standalone.exe --impl input_is_ok.ml -o output.ml
   $ cat output.ml
-  [@@@css ":is(.css-1nvjvop div){color:var(--1nvjvop-0);}"]
+  [@@@css ":is(.css-lhfo23c div){color:var(--lhfoi37);}"]
   [@@@css.classes
-    [("css-1nvjvop", 0, "Input_is_ok.ok", "input_is_ok.ml", 4, 16, 4, 43)]]
-  [@@@css.bindings [("Input_is_ok.ok", "css-1nvjvop")]]
+    [("css-lhfo23c", 0, "Input_is_ok.ok", "input_is_ok.ml", 4, 16, 4, 43)]]
+  [@@@css.bindings [("Input_is_ok.ok", "css-lhfo23c")]]
   let c = "red"
-  let ok =
-    CSS.make "css-1nvjvop" [("--1nvjvop-0", (CSS.Types.Color.toString c))]
+  let ok = CSS.make "css-lhfo23c" [("--lhfoi37", (CSS.Types.Color.toString c))]

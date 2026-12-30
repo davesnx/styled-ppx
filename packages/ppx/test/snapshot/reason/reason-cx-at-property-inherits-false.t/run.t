@@ -4,36 +4,36 @@ vars (top-level / &:hover / @media) and withheld for descendant-read vars.
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --tbo6db-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1nwsrnf-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --t7ir21-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1jq0xkw-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --j23bpj-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-tbo6db{color:var(--tbo6db-0);}"];
-  [@css ".css-1nwsrnf:hover{color:var(--1nwsrnf-0);}"];
-  [@css "@media (max-width: 768px) {.css-t7ir21{color:var(--t7ir21-0);}}"];
-  [@css ".css-ayrq8n .child{color:var(--ayrq8n-0);}"];
+  [@css "@property --vdiv5yh{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdivxz4{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdivuab{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdivwoc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vdivik3{syntax:\"*\";inherits:false;}"];
+  [@css ".css-vdiv5va{color:var(--vdiv5yh);}"];
+  [@css ".css-vdiv1m4:hover{color:var(--vdivxz4);}"];
+  [@css "@media (max-width: 768px) {.css-vdiv8qx{color:var(--vdivuab);}}"];
+  [@css ".css-vdiv0ye .child{color:var(--vdiv4aa);}"];
   [@css
-    ".css-an466{color:var(--an466-0);}.css-an466 .child{color:var(--an466-0);}"
+    ".css-vdivorz{color:var(--vdivdce);}.css-vdivorz .child{color:var(--vdivdce);}"
   ];
-  [@css ".css-1jq0xkw{--brand:var(--1jq0xkw-0);}"];
-  [@css ".css-17egz3b::placeholder{color:var(--17egz3b-0);}"];
-  [@css ".css-ankr2b:before{color:var(--ankr2b-0);}"];
+  [@css ".css-vdivnay{--brand:var(--vdivwoc);}"];
+  [@css ".css-vdiv1ea::placeholder{color:var(--vdivdpb);}"];
+  [@css ".css-vdivprh:before{color:var(--vdivbcs);}"];
   [@css
-    ".css-1nz5l2a{color:var(--1nz5l2a-0);}.css-1nz5l2a::before{color:var(--1nz5l2a-0);}"
+    ".css-vdiv24y{color:var(--vdiv3g0);}.css-vdiv24y::before{color:var(--vdiv3g0);}"
   ];
-  [@css ".css-j23bpj:focus-visible:not(:disabled){color:var(--j23bpj-0);}"];
+  [@css ".css-vdiv5cb:focus-visible:not(:disabled){color:var(--vdivik3);}"];
   [@css.classes
     [
-      ("css-tbo6db", 5, "Output.topLevel", "output.ml", 3, 24, 3, 40),
-      ("css-1nwsrnf", 6, "Output.hover", "output.ml", 4, 21, 4, 49),
-      ("css-t7ir21", 7, "Output.media", "output.ml", 5, 21, 5, 67),
-      ("css-ayrq8n", 8, "Output.descendant", "output.ml", 6, 26, 6, 55),
-      ("css-an466", 9, "Output.bundleSpan", "output.ml", 7, 26, 7, 72),
-      ("css-1jq0xkw", 10, "Output.customFeeder", "output.ml", 8, 28, 8, 44),
-      ("css-17egz3b", 11, "Output.pseudoElement", "output.ml", 9, 29, 9, 64),
+      ("css-vdiv5va", 5, "Output.topLevel", "output.ml", 3, 24, 3, 40),
+      ("css-vdiv1m4", 6, "Output.hover", "output.ml", 4, 21, 4, 49),
+      ("css-vdiv8qx", 7, "Output.media", "output.ml", 5, 21, 5, 67),
+      ("css-vdiv0ye", 8, "Output.descendant", "output.ml", 6, 26, 6, 55),
+      ("css-vdivorz", 9, "Output.bundleSpan", "output.ml", 7, 26, 7, 72),
+      ("css-vdivnay", 10, "Output.customFeeder", "output.ml", 8, 28, 8, 44),
+      ("css-vdiv1ea", 11, "Output.pseudoElement", "output.ml", 9, 29, 9, 64),
       (
-        "css-ankr2b",
+        "css-vdivprh",
         12,
         "Output.legacyPseudoElement",
         "output.ml",
@@ -42,66 +42,78 @@ vars (top-level / &:hover / @media) and withheld for descendant-read vars.
         10,
         64,
       ),
-      ("css-1nz5l2a", 13, "Output.mixedPseudo", "output.ml", 11, 27, 11, 74),
-      ("css-j23bpj", 14, "Output.pseudoClassOnly", "output.ml", 13, 11, 13, 62),
+      ("css-vdiv24y", 13, "Output.mixedPseudo", "output.ml", 11, 27, 11, 74),
+      (
+        "css-vdiv5cb",
+        14,
+        "Output.pseudoClassOnly",
+        "output.ml",
+        13,
+        11,
+        13,
+        62,
+      ),
     ]
   ];
   [@css.bindings
     [
-      ("Output.topLevel", "css-tbo6db"),
-      ("Output.hover", "css-1nwsrnf"),
-      ("Output.media", "css-t7ir21"),
-      ("Output.descendant", "css-ayrq8n"),
-      ("Output.bundleSpan", "css-an466"),
-      ("Output.customFeeder", "css-1jq0xkw"),
-      ("Output.pseudoElement", "css-17egz3b"),
-      ("Output.legacyPseudoElement", "css-ankr2b"),
-      ("Output.mixedPseudo", "css-1nz5l2a"),
-      ("Output.pseudoClassOnly", "css-j23bpj"),
+      ("Output.topLevel", "css-vdiv5va"),
+      ("Output.hover", "css-vdiv1m4"),
+      ("Output.media", "css-vdiv8qx"),
+      ("Output.descendant", "css-vdiv0ye"),
+      ("Output.bundleSpan", "css-vdivorz"),
+      ("Output.customFeeder", "css-vdivnay"),
+      ("Output.pseudoElement", "css-vdiv1ea"),
+      ("Output.legacyPseudoElement", "css-vdivprh"),
+      ("Output.mixedPseudo", "css-vdiv24y"),
+      ("Output.pseudoClassOnly", "css-vdiv5cb"),
     ]
   ];
   let color = CSS.Types.Color.toString(`hex("3A57FC"));
   let str = "literal";
   let topLevel =
     CSS.make(
-      "css-tbo6db",
-      [("--tbo6db-0", CSS.Types.Color.toString(color))],
+      "css-vdiv5va",
+      [("--vdiv5yh", CSS.Types.Color.toString(color))],
     );
   let hover =
     CSS.make(
-      "css-1nwsrnf",
-      [("--1nwsrnf-0", CSS.Types.Color.toString(color))],
+      "css-vdiv1m4",
+      [("--vdivxz4", CSS.Types.Color.toString(color))],
     );
   let media =
     CSS.make(
-      "css-t7ir21",
-      [("--t7ir21-0", CSS.Types.Color.toString(color))],
+      "css-vdiv8qx",
+      [("--vdivuab", CSS.Types.Color.toString(color))],
     );
   let descendant =
     CSS.make(
-      "css-ayrq8n",
-      [("--ayrq8n-0", CSS.Types.Color.toString(color))],
+      "css-vdiv0ye",
+      [("--vdiv4aa", CSS.Types.Color.toString(color))],
     );
   let bundleSpan =
-    CSS.make("css-an466", [("--an466-0", CSS.Types.Color.toString(color))]);
-  let customFeeder = CSS.make("css-1jq0xkw", [("--1jq0xkw-0", str)]);
+    CSS.make(
+      "css-vdivorz",
+      [("--vdivdce", CSS.Types.Color.toString(color))],
+    );
+  let customFeeder = CSS.make("css-vdivnay", [("--vdivwoc", str)]);
   let pseudoElement =
     CSS.make(
-      "css-17egz3b",
-      [("--17egz3b-0", CSS.Types.Color.toString(color))],
+      "css-vdiv1ea",
+      [("--vdivdpb", CSS.Types.Color.toString(color))],
     );
   let legacyPseudoElement =
     CSS.make(
-      "css-ankr2b",
-      [("--ankr2b-0", CSS.Types.Color.toString(color))],
+      "css-vdivprh",
+      [("--vdivbcs", CSS.Types.Color.toString(color))],
     );
   let mixedPseudo =
     CSS.make(
-      "css-1nz5l2a",
-      [("--1nz5l2a-0", CSS.Types.Color.toString(color))],
+      "css-vdiv24y",
+      [("--vdiv3g0", CSS.Types.Color.toString(color))],
     );
   let pseudoClassOnly =
     CSS.make(
-      "css-j23bpj",
-      [("--j23bpj-0", CSS.Types.Color.toString(color))],
+      "css-vdiv5cb",
+      [("--vdivik3", CSS.Types.Color.toString(color))],
     );

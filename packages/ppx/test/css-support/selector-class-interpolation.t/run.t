@@ -15,20 +15,20 @@ and the runtime `CSS.make` call must carry an empty list (no phantom
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-13dtv01{color:red;}"];
-  [@css ".css-123fdlm.css-13dtv01{color:blue;}"];
+  [@css ".css-ivpcv01{color:red;}"];
+  [@css ".css-ivpcutd.css-ivpcv01{color:blue;}"];
   [@css
-    ".css-czniaf{background-size:1rem 1rem;-webkit-animation-duration:1000ms;animation-duration:1000ms;}"
+    ".css-ivpciaf{background-size:1rem 1rem;-webkit-animation-duration:1000ms;animation-duration:1000ms;}"
   ];
   [@css
-    ".css-gte91w{background-color:blue;}.css-gte91w:disabled:not(.css-gte91w.css-czniaf){background-color:gray;}"
+    ".css-ivpcq9y{background-color:blue;}.css-ivpcq9y:disabled:not(.css-ivpcq9y.css-ivpciaf){background-color:gray;}"
   ];
   [@css.classes
     [
-      ("css-13dtv01", 0, "Input.foo", "input.re", 7, 19, 7, 31),
-      ("css-123fdlm", 1, "Input.bar", "input.re", 10, 2, 11, 0),
+      ("css-ivpcv01", 0, "Input.foo", "input.re", 7, 19, 7, 31),
+      ("css-ivpcutd", 1, "Input.bar", "input.re", 10, 2, 11, 0),
       (
-        "css-czniaf",
+        "css-ivpciaf",
         2,
         "Input.buttonLoadingAnimation",
         "input.re",
@@ -37,25 +37,25 @@ and the runtime `CSS.make` call must carry an empty list (no phantom
         18,
         0,
       ),
-      ("css-gte91w", 3, "Input.colorAccent", "input.re", 23, 2, 28, 0),
+      ("css-ivpcq9y", 3, "Input.colorAccent", "input.re", 23, 2, 28, 0),
     ]
   ];
   [@css.bindings
     [
-      ("Input.foo", "css-13dtv01"),
-      ("Input.bar", "css-123fdlm"),
-      ("Input.buttonLoadingAnimation", "css-czniaf"),
-      ("Input.colorAccent", "css-gte91w"),
+      ("Input.foo", "css-ivpcv01"),
+      ("Input.bar", "css-ivpcutd"),
+      ("Input.buttonLoadingAnimation", "css-ivpciaf"),
+      ("Input.colorAccent", "css-ivpcq9y"),
     ]
   ];
   
-  let foo = CSS.make("css-13dtv01", []);
+  let foo = CSS.make("css-ivpcv01", []);
   
-  let bar = CSS.make("css-123fdlm", []);
+  let bar = CSS.make("css-ivpcutd", []);
   
-  let buttonLoadingAnimation = CSS.make("css-czniaf", []);
+  let buttonLoadingAnimation = CSS.make("css-ivpciaf", []);
   
-  let colorAccent = CSS.make("css-gte91w", []);
+  let colorAccent = CSS.make("css-ivpcq9y", []);
   
   let _ = (foo, bar, buttonLoadingAnimation, colorAccent);
 

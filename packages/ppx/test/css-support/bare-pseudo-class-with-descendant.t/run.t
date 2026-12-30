@@ -26,18 +26,18 @@ deep nesting, and mixed compound/descendant inner chains.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1og7fxs:hover .child{color:red;}"];
-  [@css ".css-u4npw1:hover span{color:blue;}"];
-  [@css ".css-5cfure:hover .child{color:green;}"];
-  [@css ".css-k34zdr:hover:focus{color:yellow;}"];
-  [@css ".css-11zzjks:hover::after{color:orange;}"];
-  [@css ".css-1cgp68t:hover .child .grandchild{color:purple;}"];
-  [@css ".css-1lrguki:hover .a .b .c .d{color:pink;}"];
-  [@css ".css-19kdzew:hover .a:focus .b{color:brown;}"];
+  [@css ".css-ivpcfxs:hover .child{color:red;}"];
+  [@css ".css-ivpcpw1:hover span{color:blue;}"];
+  [@css ".css-ivpcure:hover .child{color:green;}"];
+  [@css ".css-ivpczdr:hover:focus{color:yellow;}"];
+  [@css ".css-ivpcjks:hover::after{color:orange;}"];
+  [@css ".css-ivpc68t:hover .child .grandchild{color:purple;}"];
+  [@css ".css-ivpcuki:hover .a .b .c .d{color:pink;}"];
+  [@css ".css-ivpczew:hover .a:focus .b{color:brown;}"];
   [@css.classes
     [
       (
-        "css-1og7fxs",
+        "css-ivpcfxs",
         0,
         "Input._amp_pseudo_with_class_descendant",
         "input.re",
@@ -47,7 +47,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-u4npw1",
+        "css-ivpcpw1",
         1,
         "Input._amp_pseudo_with_type_descendant",
         "input.re",
@@ -57,7 +57,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-5cfure",
+        "css-ivpcure",
         2,
         "Input._amp_pseudo_with_explicit_ampersand_descendant",
         "input.re",
@@ -67,7 +67,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-k34zdr",
+        "css-ivpczdr",
         3,
         "Input._amp_pseudo_with_compound_inner",
         "input.re",
@@ -77,7 +77,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-11zzjks",
+        "css-ivpcjks",
         4,
         "Input._amp_pseudo_with_pseudo_element_inner",
         "input.re",
@@ -87,7 +87,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-1cgp68t",
+        "css-ivpc68t",
         5,
         "Input._amp_pseudo_three_levels",
         "input.re",
@@ -97,7 +97,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-1lrguki",
+        "css-ivpcuki",
         6,
         "Input._amp_pseudo_five_levels",
         "input.re",
@@ -107,7 +107,7 @@ deep nesting, and mixed compound/descendant inner chains.
         0,
       ),
       (
-        "css-19kdzew",
+        "css-ivpczew",
         7,
         "Input._amp_pseudo_mixed_inner",
         "input.re",
@@ -120,30 +120,30 @@ deep nesting, and mixed compound/descendant inner chains.
   ];
   [@css.bindings
     [
-      ("Input._amp_pseudo_with_class_descendant", "css-1og7fxs"),
-      ("Input._amp_pseudo_with_type_descendant", "css-u4npw1"),
-      ("Input._amp_pseudo_with_explicit_ampersand_descendant", "css-5cfure"),
-      ("Input._amp_pseudo_with_compound_inner", "css-k34zdr"),
-      ("Input._amp_pseudo_with_pseudo_element_inner", "css-11zzjks"),
-      ("Input._amp_pseudo_three_levels", "css-1cgp68t"),
-      ("Input._amp_pseudo_five_levels", "css-1lrguki"),
-      ("Input._amp_pseudo_mixed_inner", "css-19kdzew"),
+      ("Input._amp_pseudo_with_class_descendant", "css-ivpcfxs"),
+      ("Input._amp_pseudo_with_type_descendant", "css-ivpcpw1"),
+      ("Input._amp_pseudo_with_explicit_ampersand_descendant", "css-ivpcure"),
+      ("Input._amp_pseudo_with_compound_inner", "css-ivpczdr"),
+      ("Input._amp_pseudo_with_pseudo_element_inner", "css-ivpcjks"),
+      ("Input._amp_pseudo_three_levels", "css-ivpc68t"),
+      ("Input._amp_pseudo_five_levels", "css-ivpcuki"),
+      ("Input._amp_pseudo_mixed_inner", "css-ivpczew"),
     ]
   ];
   
-  let _amp_pseudo_with_class_descendant = CSS.make("css-1og7fxs", []);
+  let _amp_pseudo_with_class_descendant = CSS.make("css-ivpcfxs", []);
   
-  let _amp_pseudo_with_type_descendant = CSS.make("css-u4npw1", []);
+  let _amp_pseudo_with_type_descendant = CSS.make("css-ivpcpw1", []);
   
   let _amp_pseudo_with_explicit_ampersand_descendant =
-    CSS.make("css-5cfure", []);
+    CSS.make("css-ivpcure", []);
   
-  let _amp_pseudo_with_compound_inner = CSS.make("css-k34zdr", []);
+  let _amp_pseudo_with_compound_inner = CSS.make("css-ivpczdr", []);
   
-  let _amp_pseudo_with_pseudo_element_inner = CSS.make("css-11zzjks", []);
+  let _amp_pseudo_with_pseudo_element_inner = CSS.make("css-ivpcjks", []);
   
-  let _amp_pseudo_three_levels = CSS.make("css-1cgp68t", []);
+  let _amp_pseudo_three_levels = CSS.make("css-ivpc68t", []);
   
-  let _amp_pseudo_five_levels = CSS.make("css-1lrguki", []);
+  let _amp_pseudo_five_levels = CSS.make("css-ivpcuki", []);
   
-  let _amp_pseudo_mixed_inner = CSS.make("css-19kdzew", []);
+  let _amp_pseudo_mixed_inner = CSS.make("css-ivpczew", []);

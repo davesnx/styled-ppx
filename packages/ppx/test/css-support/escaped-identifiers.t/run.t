@@ -21,18 +21,18 @@ carries valid CSS. A non-ASCII identifier such as "héllo" is left untouched.
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
   [@css
-    ".css-9g1ibu .\\31 a{color:red;}.css-9g1ibu .-\\31 a{color:red;}.css-9g1ibu #\\31 a{color:red;}.css-9g1ibu .a\\.b{color:red;}.css-9g1ibu .foo\\:bar{color:red;}.css-9g1ibu .a\\/b{color:red;}.css-9g1ibu .foo\\ bar{color:red;}.css-9g1ibu .héllo{color:red;}.css-9g1ibu .foo:not(.a\\.b){color:red;}"
+    ".css-ivpcibu .\\31 a{color:red;}.css-ivpcibu .-\\31 a{color:red;}.css-ivpcibu #\\31 a{color:red;}.css-ivpcibu .a\\.b{color:red;}.css-ivpcibu .foo\\:bar{color:red;}.css-ivpcibu .a\\/b{color:red;}.css-ivpcibu .foo\\ bar{color:red;}.css-ivpcibu .héllo{color:red;}.css-ivpcibu .foo:not(.a\\.b){color:red;}"
   ];
-  [@css ".css-1cxbe3a{--custom\\ prop:red;}"];
+  [@css ".css-ivpce3a{--custom\\ prop:red;}"];
   [@css.classes
     [
-      ("css-9g1ibu", 0, "Input._test", "input.re", 3, 2, 12, 0),
-      ("css-1cxbe3a", 1, "", "input.re", 15, 8, 15, 28),
+      ("css-ivpcibu", 0, "Input._test", "input.re", 3, 2, 12, 0),
+      ("css-ivpce3a", 1, "", "input.re", 15, 8, 15, 28),
     ]
   ];
-  [@css.bindings [("Input._test", "css-9g1ibu")]];
-  let _test = CSS.make("css-9g1ibu", []);
+  [@css.bindings [("Input._test", "css-ivpcibu")]];
+  let _test = CSS.make("css-ivpcibu", []);
   
-  CSS.make("css-1cxbe3a", []);
+  CSS.make("css-ivpce3a", []);
 
   $ dune build

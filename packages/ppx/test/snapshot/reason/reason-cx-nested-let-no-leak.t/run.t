@@ -5,13 +5,13 @@ function args, and other inner expressions stay private.
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css "@property --11j2eur-0{syntax:\"*\";inherits:false;}"]
-  [@@@css ".css-1ytlvso{color:red;}"]
-  [@@@css ".css-11j2eur{color:var(--11j2eur-0);}"]
+  [@@@css "@property --ivpc29y{syntax:\"*\";inherits:false;}"]
+  [@@@css ".css-ivpcvso{color:red;}"]
+  [@@@css ".css-ivpcs77{color:var(--ivpc29y);}"]
   [@@@css.classes
-    [("css-1ytlvso", 1, "Input.outer.inner", "input.ml", 10, 23, 10, 35);
-    ("css-11j2eur", 2, "Input.make_button", "input.ml", 15, 34, 15, 52)]]
-  [@@@css.bindings [("Input.outer", "css-1ytlvso"); ("Input.make_button", "")]]
-  let outer = let inner = CSS.make "css-1ytlvso" [] in inner
+    [("css-ivpcvso", 1, "Input.outer.inner", "input.ml", 10, 23, 10, 35);
+    ("css-ivpcs77", 2, "Input.make_button", "input.ml", 15, 34, 15, 52)]]
+  [@@@css.bindings [("Input.outer", "css-ivpcvso"); ("Input.make_button", "")]]
+  let outer = let inner = CSS.make "css-ivpcvso" [] in inner
   let make_button active =
-    CSS.make "css-11j2eur" [("--11j2eur-0", (CSS.Types.Color.toString active))]
+    CSS.make "css-ivpcs77" [("--ivpc29y", (CSS.Types.Color.toString active))]

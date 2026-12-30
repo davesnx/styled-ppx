@@ -82,3 +82,13 @@ let murmur2 str =
   h
 
 let default str = str |> murmur2 |> to_base36
+
+let base36 ~width n =
+  let digits = Bytes.make width '0' in
+  let rec fill i n =
+    if i >= 0 then (
+      Bytes.set digits i char_map_36.[n mod 36];
+      fill (i - 1) (n / 36))
+  in
+  fill (width - 1) n;
+  Bytes.to_string digits

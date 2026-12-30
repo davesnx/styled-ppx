@@ -1,23 +1,23 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "body:not(.css-cq28w1){margin:0;}"];
-  [@css ".css-cq28w1{background:var(--1rdts9a);}"];
-  [@css ".css-1v2z76b.css-cq28w1{color:white;}"];
-  [@css ".container .css-cq28w1{color:var(--raax3p);}"];
-  [@css ".css-cq28w1{padding:10px;}"];
-  [@css ".css-1v2z76b{border:1px solid;}"];
+  [@css "body:not(.css-vdiv8w1){margin:0;}"];
+  [@css ".css-vdiv8w1{background:var(--1rdts9a);}"];
+  [@css ".css-vdiv76b.css-vdiv8w1{color:white;}"];
+  [@css ".container .css-vdiv8w1{color:var(--raax3p);}"];
+  [@css ".css-vdiv8w1{padding:10px;}"];
+  [@css ".css-vdiv76b{border:1px solid;}"];
   [@css.classes
     [
-      ("css-cq28w1", 4, "Output.card", "output.ml", 1, 18, 1, 32),
-      ("css-1v2z76b", 5, "Output.active", "output.ml", 2, 20, 2, 38),
+      ("css-vdiv8w1", 4, "Output.card", "output.ml", 1, 18, 1, 32),
+      ("css-vdiv76b", 5, "Output.active", "output.ml", 2, 20, 2, 38),
     ]
   ];
   [@css.bindings
-    [("Output.card", "css-cq28w1"), ("Output.active", "css-1v2z76b")]
+    [("Output.card", "css-vdiv8w1"), ("Output.active", "css-vdiv76b")]
   ];
-  let card = CSS.make("css-cq28w1", []);
-  let active = CSS.make("css-1v2z76b", []);
+  let card = CSS.make("css-vdiv8w1", []);
+  let active = CSS.make("css-vdiv76b", []);
   let bg = CSS.red;
   module CardGlobals = {
     let to_string = () =>

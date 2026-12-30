@@ -13,14 +13,14 @@ Same-file submodule selector interpolation resolves locally in
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "body .css-17viirv{font-weight:bold;}"];
-  [@css ".css-17viirv{color:red;}"];
+  [@css "body .css-ivpcirv{font-weight:bold;}"];
+  [@css ".css-ivpcirv{color:red;}"];
   [@css.classes
-    [("css-17viirv", 1, "Input.Css.marker", "input.re", 2, 24, 2, 36)]
+    [("css-ivpcirv", 1, "Input.Css.marker", "input.re", 2, 24, 2, 36)]
   ];
-  [@css.bindings [("Input.Css.marker", "css-17viirv")]];
+  [@css.bindings [("Input.Css.marker", "css-ivpcirv")]];
   module Css = {
-    let marker = CSS.make("css-17viirv", []);
+    let marker = CSS.make("css-ivpcirv", []);
   };
   
   module Globals = {

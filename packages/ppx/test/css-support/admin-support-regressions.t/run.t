@@ -11,32 +11,32 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --1f7daho-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1tjdhi0-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --x57zxu-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1g80dd9-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1ho8aii-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-1f7daho{border-top:1px solid var(--1f7daho-0);}"];
-  [@css ".css-1tjdhi0{border-bottom:1px solid var(--1tjdhi0-0);}"];
-  [@css ".css-x57zxu{border-left:1px solid var(--x57zxu-0);}"];
-  [@css ".css-1g80dd9{box-shadow:var(--1g80dd9-0);}"];
-  [@css ".css-1ho8aii{height:calc(100vh + var(--1ho8aii-0));}"];
+  [@css "@property --ivpc8c6{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcqav{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcl1r{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc1dk{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcdo3{syntax:\"*\";inherits:false;}"];
+  [@css ".css-ivpcngi{border-top:1px solid var(--ivpc8c6);}"];
+  [@css ".css-ivpcf04{border-bottom:1px solid var(--ivpcqav);}"];
+  [@css ".css-ivpc8bn{border-left:1px solid var(--ivpcl1r);}"];
+  [@css ".css-ivpcbi6{box-shadow:var(--ivpc1dk);}"];
+  [@css ".css-ivpcj45{height:calc(100vh + var(--ivpcdo3));}"];
   [@css.classes
     [
-      ("css-1f7daho", 5, "Input._borderTop", "input.re", 35, 25, 35, 67),
-      ("css-1tjdhi0", 6, "Input._borderBottom", "input.re", 37, 4, 37, 54),
-      ("css-x57zxu", 7, "Input._borderLeft", "input.re", 39, 26, 39, 74),
-      ("css-1g80dd9", 8, "Input._boxShadow1", "input.re", 41, 26, 41, 73),
-      ("css-1ho8aii", 9, "Input._heightPlus", "input.re", 43, 26, 43, 64),
+      ("css-ivpcngi", 5, "Input._borderTop", "input.re", 35, 25, 35, 67),
+      ("css-ivpcf04", 6, "Input._borderBottom", "input.re", 37, 4, 37, 54),
+      ("css-ivpc8bn", 7, "Input._borderLeft", "input.re", 39, 26, 39, 74),
+      ("css-ivpcbi6", 8, "Input._boxShadow1", "input.re", 41, 26, 41, 73),
+      ("css-ivpcj45", 9, "Input._heightPlus", "input.re", 43, 26, 43, 64),
     ]
   ];
   [@css.bindings
     [
-      ("Input._borderTop", "css-1f7daho"),
-      ("Input._borderBottom", "css-1tjdhi0"),
-      ("Input._borderLeft", "css-x57zxu"),
-      ("Input._boxShadow1", "css-1g80dd9"),
-      ("Input._heightPlus", "css-1ho8aii"),
+      ("Input._borderTop", "css-ivpcngi"),
+      ("Input._borderBottom", "css-ivpcf04"),
+      ("Input._borderLeft", "css-ivpc8bn"),
+      ("Input._boxShadow1", "css-ivpcbi6"),
+      ("Input._heightPlus", "css-ivpcj45"),
     ]
   ];
   module Alias = {
@@ -75,26 +75,26 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   
   let _borderTop =
     CSS.make(
-      "css-1f7daho",
-      [("--1f7daho-0", CSS.Types.Color.toString(Color.Border.line))],
+      "css-ivpcngi",
+      [("--ivpc8c6", CSS.Types.Color.toString(Color.Border.line))],
     );
   let _borderBottom =
     CSS.make(
-      "css-1tjdhi0",
-      [("--1tjdhi0-0", CSS.Types.Color.toString(Color.Border.lineAlpha))],
+      "css-ivpcf04",
+      [("--ivpcqav", CSS.Types.Color.toString(Color.Border.lineAlpha))],
     );
   let _borderLeft =
     CSS.make(
-      "css-x57zxu",
-      [("--x57zxu-0", CSS.Types.Color.toString(Color.Border.lineAlpha))],
+      "css-ivpc8bn",
+      [("--ivpcl1r", CSS.Types.Color.toString(Color.Border.lineAlpha))],
     );
   
   let _boxShadow1 =
     CSS.make(
-      "css-1g80dd9",
+      "css-ivpcbi6",
       [
         (
-          "--1g80dd9-0",
+          "--ivpc1dk",
           CSS.Types.BoxShadows.toString(BoxShadow.deprecated__elevation1),
         ),
       ],
@@ -102,8 +102,8 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   
   let _heightPlus =
     CSS.make(
-      "css-1ho8aii",
-      [("--1ho8aii-0", CSS.Types.Length.toString(topMenuHeight))],
+      "css-ivpcj45",
+      [("--ivpcdo3", CSS.Types.Length.toString(topMenuHeight))],
     );
 
   $ dune build

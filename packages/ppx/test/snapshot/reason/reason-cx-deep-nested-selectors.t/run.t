@@ -17,26 +17,27 @@ Selectors covered here:
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css ".css-18ytvmo{color:red;}.css-18ytvmo:hover{color:blue;}"]
+  [@@@css ".css-ivpcvmo{color:red;}.css-ivpcvmo:hover{color:blue;}"]
   [@@@css
-    ".css-1i1u80y{color:red;}.css-1i1u80y:focus-visible::after{content:\"\";}"]
-  [@@@css ".css-1ieqvcf{color:red;}.css-1ieqvcf:hover:focus{color:green;}"]
-  [@@@css ".css-2i4e5{color:red;}.css-2i4e5:hover .child:focus{color:green;}"]
-  [@@@css ".css-1optnb0{color:red;}.css-1optnb0:hover .child{color:blue;}"]
+    ".css-ivpc80y{color:red;}.css-ivpc80y:focus-visible::after{content:\"\";}"]
+  [@@@css ".css-ivpcvcf{color:red;}.css-ivpcvcf:hover:focus{color:green;}"]
+  [@@@css
+    ".css-ivpc4e5{color:red;}.css-ivpc4e5:hover .child:focus{color:green;}"]
+  [@@@css ".css-ivpcnb0{color:red;}.css-ivpcnb0:hover .child{color:blue;}"]
   [@@@css.classes
-    [("css-18ytvmo", 0, "Input.single", "input.ml", 10, 2, 14, 0);
-    ("css-1i1u80y", 1, "Input.twoLevel", "input.ml", 20, 2, 26, 0);
-    ("css-1ieqvcf", 2, "Input.twoLevelPseudoClass", "input.ml", 32, 2, 38, 0);
-    ("css-2i4e5", 3, "Input.threeLevel", "input.ml", 44, 2, 52, 0);
-    ("css-1optnb0", 4, "Input.descendantUnderPseudo", "input.ml", 58, 2, 64, 0)]]
+    [("css-ivpcvmo", 0, "Input.single", "input.ml", 10, 2, 14, 0);
+    ("css-ivpc80y", 1, "Input.twoLevel", "input.ml", 20, 2, 26, 0);
+    ("css-ivpcvcf", 2, "Input.twoLevelPseudoClass", "input.ml", 32, 2, 38, 0);
+    ("css-ivpc4e5", 3, "Input.threeLevel", "input.ml", 44, 2, 52, 0);
+    ("css-ivpcnb0", 4, "Input.descendantUnderPseudo", "input.ml", 58, 2, 64, 0)]]
   [@@@css.bindings
-    [("Input.single", "css-18ytvmo");
-    ("Input.twoLevel", "css-1i1u80y");
-    ("Input.twoLevelPseudoClass", "css-1ieqvcf");
-    ("Input.threeLevel", "css-2i4e5");
-    ("Input.descendantUnderPseudo", "css-1optnb0")]]
-  let single = CSS.make "css-18ytvmo" []
-  let twoLevel = CSS.make "css-1i1u80y" []
-  let twoLevelPseudoClass = CSS.make "css-1ieqvcf" []
-  let threeLevel = CSS.make "css-2i4e5" []
-  let descendantUnderPseudo = CSS.make "css-1optnb0" []
+    [("Input.single", "css-ivpcvmo");
+    ("Input.twoLevel", "css-ivpc80y");
+    ("Input.twoLevelPseudoClass", "css-ivpcvcf");
+    ("Input.threeLevel", "css-ivpc4e5");
+    ("Input.descendantUnderPseudo", "css-ivpcnb0")]]
+  let single = CSS.make "css-ivpcvmo" []
+  let twoLevel = CSS.make "css-ivpc80y" []
+  let twoLevelPseudoClass = CSS.make "css-ivpcvcf" []
+  let threeLevel = CSS.make "css-ivpc4e5" []
+  let descendantUnderPseudo = CSS.make "css-ivpcnb0" []

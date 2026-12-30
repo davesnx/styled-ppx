@@ -14,14 +14,14 @@ only indexes [%css] class handles.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-k70mno.external-marker{color:blue;}"];
-  [@css.classes [("css-k70mno", 0, "Input.wrapper", "input.re", 6, 2, 7, 0)]];
-  [@css.bindings [("Input.wrapper", "css-k70mno")]];
+  [@css ".css-ivpcmno.external-marker{color:blue;}"];
+  [@css.classes [("css-ivpcmno", 0, "Input.wrapper", "input.re", 6, 2, 7, 0)]];
+  [@css.bindings [("Input.wrapper", "css-ivpcmno")]];
   module Css = {
     let marker = "external-marker";
   };
   
-  let wrapper = CSS.make("css-k70mno", []);
+  let wrapper = CSS.make("css-ivpcmno", []);
   
   let _ = (Css.marker, wrapper);
 

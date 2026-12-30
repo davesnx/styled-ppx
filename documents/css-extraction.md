@@ -362,17 +362,33 @@ declarations, in source order. A block with nested selectors or
 at-rules produces one rule for each, all on the block's class. The
 runtime `CSS.make` call carries the class.
 
-Class names are `css-<hash>`: a murmur2 hash of the module name, the
-submodule path, the binding name and the block's transformed rules (see
-below). An empty
-block has a class too, which selectors can reference. Minting lives in
-`packages/ppx/src/Hash_class.ml`.
+Class names are `css-<hash>`, where the hash is seven base36 characters:
+four from a murmur2 hash of the module name, then three from a murmur2
+hash of the module name, the submodule path, the binding name and the
+block's transformed rules (see below). Every class of a module shares the
+four-character prefix, which keeps stylesheets and bundles small after
+compression. An empty block has a class too, which selectors can
+reference. Minting lives in `packages/ppx/src/Hash_class.ml`.
 
-Each block has its own custom properties, named `--<class hash>-<n>`: `n`
-numbers the block's distinct interpolations (path, type, and position when
-one declaration reads the same path twice) in first-occurrence order. Two
-blocks never share a variable, and a class collision is the only way two
-variables could get one name, which `generate` already reports.
+Three characters leave room for two different blocks of one module to get
+the same class. The PPX reports that at the later block (`Css_file.push`),
+naming both blocks; renaming one of the bindings, or binding an anonymous
+block to a name, changes its class. Two blocks with the same class and the
+same rules share the class and the rule. `generate` still checks for
+collisions across modules.
+
+Interpolations become custom properties named like classes:
+`--<module prefix><suffix>`, the same four characters as the module's
+classes, then three base36 characters of a hash of the module, the block's
+interpolated declarations with their selectors and at-rules, the
+interpolated path, its type, and its position when one declaration reads
+the same path twice. That is main's variable seed plus the module. So the
+same path in a block's base, `:hover` and `@media` rules is one variable,
+and two blocks of one module with the same interpolated text share it:
+`CSS.merge` of the two sets it twice and the later operand wins, as on
+main. Blocks of different modules never share a variable. When a different
+variable of the module already holds the name, the later one widens its
+suffix, as a class does.
 
 The hash input is the block's rules after the transform, with a placeholder
 for the block's own hash: selector references are already resolved (a
@@ -392,7 +408,9 @@ Two consequences worth knowing:
 
 1. **`CSS.merge` concatenates classes.** When two merged blocks set the
    same property, the block later in the stylesheet wins; the argument
-   order of `CSS.merge` has no effect.
+   order of `CSS.merge` has no effect, unless the two blocks share the
+   variable (same module, same interpolated text), where the later
+   operand's value wins.
 2. **Cross-module `$(M.marker)` resolves to one class.** A function or a
    binding with several blocks has no single class, so a reference to it
    is an error.

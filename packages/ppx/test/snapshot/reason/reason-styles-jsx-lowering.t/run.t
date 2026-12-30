@@ -3,8 +3,8 @@ Default mode expands `styles` on lowercase JSX and leaves other calls alone.
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css ".css-1smrodm{margin-top:32px;}"];
-  [@css.classes [("css-1smrodm", 0, "", "output.ml", 18, 42, 18, 60)]];
+  [@css ".css-vdivodm{margin-top:32px;}"];
+  [@css.classes [("css-vdivodm", 0, "", "output.ml", 18, 42, 18, 60)]];
   let buttonStyles = ("button", ReactDOM.Style.make());
   let bodyLg = ("body-lg", ReactDOM.Style.make());
   let baseStyle = ReactDOM.Style.make();
@@ -27,9 +27,9 @@ Default mode expands `styles` on lowercase JSX and leaves other calls alone.
   let _ =
     <p
       className={CSS.className(
-        Cn2.(Css.bodyLg +++ CSS.make("css-1smrodm", [])),
+        Cn2.(Css.bodyLg +++ CSS.make("css-vdivodm", [])),
       )}
-      style={CSS.styles(Cn2.(Css.bodyLg +++ CSS.make("css-1smrodm", [])))}
+      style={CSS.styles(Cn2.(Css.bodyLg +++ CSS.make("css-vdivodm", [])))}
     />;
   let _ =
     <div
@@ -44,8 +44,8 @@ Native mode keeps the same `styles` expansion contract before native JSX lowerin
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --native --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css ".css-1smrodm{margin-top:32px;}"];
-  [@css.classes [("css-1smrodm", 0, "", "output.ml", 18, 42, 18, 60)]];
+  [@css ".css-vdivodm{margin-top:32px;}"];
+  [@css.classes [("css-vdivodm", 0, "", "output.ml", 18, 42, 18, 60)]];
   let buttonStyles = ("button", ReactDOM.Style.make());
   let bodyLg = ("body-lg", ReactDOM.Style.make());
   let baseStyle = ReactDOM.Style.make();
@@ -68,9 +68,9 @@ Native mode keeps the same `styles` expansion contract before native JSX lowerin
   let _ =
     <p
       className={CSS.className(
-        Cn2.(Css.bodyLg +++ CSS.make("css-1smrodm", [])),
+        Cn2.(Css.bodyLg +++ CSS.make("css-vdivodm", [])),
       )}
-      style={CSS.styles(Cn2.(Css.bodyLg +++ CSS.make("css-1smrodm", [])))}
+      style={CSS.styles(Cn2.(Css.bodyLg +++ CSS.make("css-vdivodm", [])))}
     />;
   let _ =
     <div

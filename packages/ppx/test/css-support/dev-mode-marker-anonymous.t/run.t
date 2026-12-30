@@ -15,23 +15,23 @@ behavior; this keeps the two debug affordances symmetric.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-iug1x9{color:red;}"];
-  [@css ".css-fylqy{color:blue;}"];
-  [@css ".css-wkeppf{color:green;}"];
+  [@css ".css-ivpc1x9{color:red;}"];
+  [@css ".css-ivpclqy{color:blue;}"];
+  [@css ".css-ivpcppf{color:green;}"];
   [@css.classes
     [
-      ("css-iug1x9", 0, "", "input.re", 9, 17, 9, 29),
-      ("css-fylqy", 1, "", "input.re", 11, 9, 11, 22),
-      ("css-wkeppf", 2, "Input.named", "input.re", 14, 21, 14, 35),
+      ("css-ivpc1x9", 0, "", "input.re", 9, 17, 9, 29),
+      ("css-ivpclqy", 1, "", "input.re", 11, 9, 11, 22),
+      ("css-ivpcppf", 2, "Input.named", "input.re", 14, 21, 14, 35),
     ]
   ];
-  [@css.bindings [("Input.named", "css-wkeppf")]];
+  [@css.bindings [("Input.named", "css-ivpcppf")]];
   
-  let _ = CSS.make("css-iug1x9", []);
+  let _ = CSS.make("css-ivpc1x9", []);
   
-  CSS.make("css-fylqy", []);
+  CSS.make("css-ivpclqy", []);
   
-  let named = CSS.make("cx-named css-wkeppf", []);
+  let named = CSS.make("cx-named css-ivpcppf", []);
   
   let _ = named;
 

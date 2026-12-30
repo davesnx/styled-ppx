@@ -1,11 +1,11 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css ".css-nqdaql{display:flex;justify-content:center;}"];
+  [@css ".css-vdivaql{display:flex;justify-content:center;}"];
   [@css.classes
-    [("css-nqdaql", 0, "Output.SingleQuoteStrings", "output.ml", 3, 2, 5, 0)]
+    [("css-vdivaql", 0, "Output.SingleQuoteStrings", "output.ml", 3, 2, 5, 0)]
   ];
-  [@css.bindings [("Output.SingleQuoteStrings", "css-nqdaql")]];
+  [@css.bindings [("Output.SingleQuoteStrings", "css-vdivaql")]];
   module SingleQuoteStrings = {
     [@deriving abstract]
     [@warning "-69"]
@@ -989,7 +989,7 @@
       "Reflect.deleteProperty";
     external assign2: (Js.t({..}), makeProps, Js.t({..})) => Js.t({..}) =
       "Object.assign";
-    let styles = CSS.make("css-nqdaql", []);
+    let styles = CSS.make("css-vdivaql", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))
       and style = snd(styles);

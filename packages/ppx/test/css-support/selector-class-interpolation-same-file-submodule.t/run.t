@@ -13,19 +13,19 @@ emitted as a cross-module sentinel.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-17viirv{color:red;}"];
-  [@css ".css-4z026w.css-17viirv{color:orange;}"];
-  [@css ".css-dkrqj9.css-17viirv{font-weight:bold;}"];
-  [@css ".css-xq0zog{color:green;}"];
-  [@css ".css-pmdyxz.css-xq0zog{color:blue;}"];
+  [@css ".css-ivpcirv{color:red;}"];
+  [@css ".css-ivpco0n.css-ivpcirv{color:orange;}"];
+  [@css ".css-ivpc6bm.css-ivpcirv{font-weight:bold;}"];
+  [@css ".css-ivpczog{color:green;}"];
+  [@css ".css-ivpcz4n.css-ivpczog{color:blue;}"];
   [@css.classes
     [
-      ("css-17viirv", 0, "Input.Css.marker", "input.re", 2, 24, 2, 36),
-      ("css-4z026w", 1, "Input.Css.wrapper", "input.re", 5, 4, 6, 2),
-      ("css-dkrqj9", 2, "Input.wrapper", "input.re", 10, 2, 11, 0),
-      ("css-xq0zog", 3, "Input.Theme.Css.marker", "input.re", 15, 26, 15, 40),
+      ("css-ivpcirv", 0, "Input.Css.marker", "input.re", 2, 24, 2, 36),
+      ("css-ivpco0n", 1, "Input.Css.wrapper", "input.re", 5, 4, 6, 2),
+      ("css-ivpc6bm", 2, "Input.wrapper", "input.re", 10, 2, 11, 0),
+      ("css-ivpczog", 3, "Input.Theme.Css.marker", "input.re", 15, 26, 15, 40),
       (
-        "css-pmdyxz",
+        "css-ivpcz4n",
         4,
         "Input.Theme.Components.wrapper",
         "input.re",
@@ -38,28 +38,28 @@ emitted as a cross-module sentinel.
   ];
   [@css.bindings
     [
-      ("Input.Css.marker", "css-17viirv"),
-      ("Input.Css.wrapper", "css-4z026w"),
-      ("Input.wrapper", "css-dkrqj9"),
-      ("Input.Theme.Css.marker", "css-xq0zog"),
-      ("Input.Theme.Components.wrapper", "css-pmdyxz"),
+      ("Input.Css.marker", "css-ivpcirv"),
+      ("Input.Css.wrapper", "css-ivpco0n"),
+      ("Input.wrapper", "css-ivpc6bm"),
+      ("Input.Theme.Css.marker", "css-ivpczog"),
+      ("Input.Theme.Components.wrapper", "css-ivpcz4n"),
     ]
   ];
   module Css = {
-    let marker = CSS.make("css-17viirv", []);
+    let marker = CSS.make("css-ivpcirv", []);
   
-    let wrapper = CSS.make("css-4z026w", []);
+    let wrapper = CSS.make("css-ivpco0n", []);
   };
   
-  let wrapper = CSS.make("css-dkrqj9", []);
+  let wrapper = CSS.make("css-ivpc6bm", []);
   
   module Theme = {
     module Css = {
-      let marker = CSS.make("css-xq0zog", []);
+      let marker = CSS.make("css-ivpczog", []);
     };
   
     module Components = {
-      let wrapper = CSS.make("css-pmdyxz", []);
+      let wrapper = CSS.make("css-ivpcz4n", []);
     };
   };
   

@@ -61,10 +61,13 @@ If this test fail means that the module is not in sync with the ppx
   [1]
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --94l21-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-94l21{display:var(--94l21-0);}"];
-  [@css.classes [("css-94l21", 1, "Input.a", "input.re", 2, 17, 2, 35)]];
-  [@css.bindings [("Input.a", "css-94l21")]];
+  [@css "@property --ivpc3je{syntax:\"*\";inherits:false;}"];
+  [@css ".css-ivpcdvl{display:var(--ivpc3je);}"];
+  [@css.classes [("css-ivpcdvl", 1, "Input.a", "input.re", 2, 17, 2, 35)]];
+  [@css.bindings [("Input.a", "css-ivpcdvl")]];
   let grid = `gri;
   let a =
-    CSS.make("css-94l21", [("--94l21-0", CSS.Types.Display.toString(grid))]);
+    CSS.make(
+      "css-ivpcdvl",
+      [("--ivpc3je", CSS.Types.Display.toString(grid))],
+    );

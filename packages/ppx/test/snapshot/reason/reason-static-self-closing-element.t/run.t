@@ -1,7 +1,7 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css.bindings [("Output.SelfClosingElement", "css-dujvxv")]];
+  [@css.bindings [("Output.SelfClosingElement", "css-vdivvxv")]];
   module SelfClosingElement = {
     [@deriving abstract]
     [@warning "-69"]
@@ -985,7 +985,7 @@
       "Reflect.deleteProperty";
     external assign2: (Js.t({..}), makeProps, Js.t({..})) => Js.t({..}) =
       "Object.assign";
-    let styles = CSS.make("css-dujvxv", []);
+    let styles = CSS.make("css-vdivvxv", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))
       and style = snd(styles);

@@ -14,121 +14,119 @@ Interpolation native PPX transformations are checked as a cram snapshot.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --1hz1c5n-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --q0l7lx-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --q0l7lx-1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --7bualb-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --kx9a3h-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --4qsc91-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1g0k6ue-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1mgx49-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --186km4s-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --987e1l-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1wtdg4x-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --ntongu-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --2t2ysq-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --lk6bnn-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1jekzhu-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1ukjsbj-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --peo5os-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --3cd14j-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --efmmw3-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --hma37p-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --hma37p-1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --hma37p-2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --hma37p-3{syntax:\"*\";inherits:false;}"];
-  [@css "@property --d13iep-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1r1mm6z-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1r1mm6z-1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1r1mm6z-2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1r1mm6z-3{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1r1mm6z-4{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1gbmc9t-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1gbmc9t-1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1ystsg7-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1s1ugq4-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --1g4auh6-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --11ho36f-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --wndpqe-0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --w9rn21-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-1hz1c5n{color:var(--1hz1c5n-0);}"];
-  [@css ".css-q0l7lx{margin:var(--q0l7lx-0) var(--q0l7lx-1);}"];
-  [@css ".css-7bualb{padding:var(--7bualb-0) 0px;}"];
-  [@css ".css-kx9a3h{border:1px solid var(--kx9a3h-0);}"];
-  [@css ".css-4qsc91{outline:1px solid var(--4qsc91-0);}"];
-  [@css ".css-1g0k6ue{border-bottom:0px solid var(--1g0k6ue-0);}"];
-  [@css ".css-1mgx49{width:var(--1mgx49-0);}"];
-  [@css ".css-186km4s{max-width:var(--186km4s-0);}"];
-  [@css ".css-987e1l{height:var(--987e1l-0);}"];
-  [@css ".css-1wtdg4x{border-radius:var(--1wtdg4x-0);}"];
-  [@css ".css-ntongu{font-size:var(--ntongu-0);}"];
-  [@css ".css-2t2ysq{font-family:var(--2t2ysq-0);}"];
-  [@css ".css-lk6bnn{line-height:var(--lk6bnn-0);}"];
-  [@css ".css-1jekzhu{z-index:var(--1jekzhu-0);}"];
-  [@css ".css-1ukjsbj{left:var(--1ukjsbj-0);}"];
-  [@css ".css-peo5os{text-decoration-color:var(--peo5os-0);}"];
-  [@css ".css-3cd14j{background-image:var(--3cd14j-0);}"];
+  [@css "@property --ivpcipf{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc6rn{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc85e{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcegk{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcxfj{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpctcz{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcawq{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpclur{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpceau{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc4j1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc9qc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcmj7{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcm4m{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcq7c{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpceab{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcr5a{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc4cc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpckm4{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc8es{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcgax{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpccf9{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcqb7{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcvro{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcaet{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcq3e{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpch4h{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc7pw{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpc4bc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcy50{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcy7j{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcehe{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcxzg{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcjlo{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcih1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcnw2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpcdjr{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivpch0q{syntax:\"*\";inherits:false;}"];
+  [@css ".css-ivpcbiv{color:var(--ivpcipf);}"];
+  [@css ".css-ivpccz1{margin:var(--ivpc6rn) var(--ivpc85e);}"];
+  [@css ".css-ivpchb6{padding:var(--ivpcegk) 0px;}"];
+  [@css ".css-ivpcs46{border:1px solid var(--ivpcxfj);}"];
+  [@css ".css-ivpcat8{outline:1px solid var(--ivpctcz);}"];
+  [@css ".css-ivpc570{border-bottom:0px solid var(--ivpcawq);}"];
+  [@css ".css-ivpcc09{width:var(--ivpclur);}"];
+  [@css ".css-ivpcnlv{max-width:var(--ivpceau);}"];
+  [@css ".css-ivpc0is{height:var(--ivpc4j1);}"];
+  [@css ".css-ivpcjog{border-radius:var(--ivpc9qc);}"];
+  [@css ".css-ivpcbg8{font-size:var(--ivpcmj7);}"];
+  [@css ".css-ivpc7s5{font-family:var(--ivpcm4m);}"];
+  [@css ".css-ivpcci4{line-height:var(--ivpcq7c);}"];
+  [@css ".css-ivpcirk{z-index:var(--ivpceab);}"];
+  [@css ".css-ivpcy8w{left:var(--ivpcr5a);}"];
+  [@css ".css-ivpch3p{text-decoration-color:var(--ivpc4cc);}"];
+  [@css ".css-ivpc9gr{background-image:var(--ivpckm4);}"];
   [@css
-    ".css-efmmw3{-webkit-mask-image:var(--efmmw3-0);mask-image:var(--efmmw3-0);}"
+    ".css-ivpcagu{-webkit-mask-image:var(--ivpc8es);mask-image:var(--ivpc8es);}"
   ];
   [@css
-    ".css-hma37p{text-shadow:var(--hma37p-0) var(--hma37p-1) var(--hma37p-2) var(--hma37p-3);}"
+    ".css-ivpcgku{text-shadow:var(--ivpcgax) var(--ivpccf9) var(--ivpcqb7) var(--ivpcvro);}"
   ];
-  [@css ".css-d13iep{color:var(--d13iep-0);}"];
+  [@css ".css-ivpc7fz{color:var(--ivpcaet);}"];
   [@css
-    ".css-1r1mm6z{box-shadow:var(--1r1mm6z-0) var(--1r1mm6z-1) var(--1r1mm6z-2) var(--1r1mm6z-3) var(--1r1mm6z-4);}"
+    ".css-ivpcpfc{box-shadow:var(--ivpcq3e) var(--ivpch4h) var(--ivpc7pw) var(--ivpc4bc) var(--ivpcy50);}"
   ];
+  [@css ".css-ivpcdvi{box-shadow:10px 10px 0px var(--ivpcy7j) var(--ivpcehe);}"];
+  [@css ".css-ivpcrps{box-shadow:var(--ivpcxzg);}"];
+  [@css ".css-ivpc71f{box-shadow:none;}"];
+  [@css ".css-ivpcsua{text-overflow:var(--ivpcjlo);}"];
+  [@css ".css-ivpcpnw{transition-duration:500ms;}"];
+  [@css ".css-ivpcdwi{transition-duration:var(--ivpcih1);}"];
   [@css
-    ".css-1gbmc9t{box-shadow:10px 10px 0px var(--1gbmc9t-0) var(--1gbmc9t-1);}"
-  ];
-  [@css ".css-1ystsg7{box-shadow:var(--1ystsg7-0);}"];
-  [@css ".css-hlv71f{box-shadow:none;}"];
-  [@css ".css-1s1ugq4{text-overflow:var(--1s1ugq4-0);}"];
-  [@css ".css-15jmpnw{transition-duration:500ms;}"];
-  [@css ".css-1g4auh6{transition-duration:var(--1g4auh6-0);}"];
-  [@css
-    ".css-11ho36f{-webkit-animation-play-state:var(--11ho36f-0);animation-play-state:var(--11ho36f-0);}"
+    ".css-ivpcxsv{-webkit-animation-play-state:var(--ivpcnw2);animation-play-state:var(--ivpcnw2);}"
   ];
   [@css
-    ".css-vaxj99{-webkit-animation-play-state:paused;animation-play-state:paused;}"
+    ".css-ivpcj99{-webkit-animation-play-state:paused;animation-play-state:paused;}"
   ];
   [@css
-    ".css-wndpqe{-webkit-column-gap:var(--wndpqe-0);column-gap:var(--wndpqe-0);}"
+    ".css-ivpcc4w{-webkit-column-gap:var(--ivpcdjr);column-gap:var(--ivpcdjr);}"
   ];
-  [@css ".css-w9rn21{-webkit-text-fill-color:var(--w9rn21-0);}"];
+  [@css ".css-ivpcj93{-webkit-text-fill-color:var(--ivpch0q);}"];
   [@css.classes
     [
-      ("css-1hz1c5n", 37, "", "input.re", 52, 15, 52, 32),
-      ("css-q0l7lx", 38, "", "input.re", 53, 15, 53, 48),
-      ("css-7bualb", 39, "", "input.re", 55, 15, 55, 41),
-      ("css-kx9a3h", 40, "", "input.re", 56, 15, 56, 54),
-      ("css-4qsc91", 41, "", "input.re", 57, 15, 57, 55),
-      ("css-1g0k6ue", 42, "", "input.re", 58, 15, 58, 61),
-      ("css-1mgx49", 43, "", "input.re", 59, 15, 59, 30),
-      ("css-186km4s", 44, "", "input.re", 60, 15, 60, 32),
-      ("css-987e1l", 45, "", "input.re", 61, 15, 61, 32),
-      ("css-1wtdg4x", 46, "", "input.re", 62, 15, 62, 39),
-      ("css-ntongu", 47, "", "input.re", 63, 15, 63, 33),
-      ("css-2t2ysq", 48, "", "input.re", 64, 15, 64, 35),
-      ("css-lk6bnn", 49, "", "input.re", 65, 15, 65, 33),
-      ("css-1jekzhu", 50, "", "input.re", 66, 15, 66, 33),
-      ("css-1ukjsbj", 51, "", "input.re", 67, 15, 67, 28),
-      ("css-peo5os", 52, "", "input.re", 68, 15, 68, 56),
-      ("css-3cd14j", 53, "", "input.re", 69, 15, 69, 40),
-      ("css-efmmw3", 54, "", "input.re", 70, 15, 70, 47),
-      ("css-hma37p", 55, "", "input.re", 71, 15, 71, 54),
-      ("css-d13iep", 56, "", "input.re", 72, 15, 72, 35),
-      ("css-1r1mm6z", 57, "", "input.re", 73, 15, 73, 63),
-      ("css-1gbmc9t", 58, "", "input.re", 74, 15, 74, 59),
-      ("css-1ystsg7", 59, "", "input.re", 75, 15, 75, 49),
-      ("css-hlv71f", 60, "", "input.re", 76, 15, 76, 31),
-      ("css-1s1ugq4", 61, "", "input.re", 77, 15, 77, 37),
-      ("css-15jmpnw", 62, "", "input.re", 78, 15, 78, 41),
-      ("css-1g4auh6", 63, "", "input.re", 79, 15, 79, 47),
-      ("css-11ho36f", 64, "", "input.re", 80, 15, 80, 45),
-      ("css-vaxj99", 65, "", "input.re", 81, 15, 81, 43),
-      ("css-wndpqe", 66, "", "input.re", 82, 15, 82, 39),
-      ("css-w9rn21", 67, "", "input.re", 83, 15, 83, 52),
+      ("css-ivpcbiv", 37, "", "input.re", 52, 15, 52, 32),
+      ("css-ivpccz1", 38, "", "input.re", 53, 15, 53, 48),
+      ("css-ivpchb6", 39, "", "input.re", 55, 15, 55, 41),
+      ("css-ivpcs46", 40, "", "input.re", 56, 15, 56, 54),
+      ("css-ivpcat8", 41, "", "input.re", 57, 15, 57, 55),
+      ("css-ivpc570", 42, "", "input.re", 58, 15, 58, 61),
+      ("css-ivpcc09", 43, "", "input.re", 59, 15, 59, 30),
+      ("css-ivpcnlv", 44, "", "input.re", 60, 15, 60, 32),
+      ("css-ivpc0is", 45, "", "input.re", 61, 15, 61, 32),
+      ("css-ivpcjog", 46, "", "input.re", 62, 15, 62, 39),
+      ("css-ivpcbg8", 47, "", "input.re", 63, 15, 63, 33),
+      ("css-ivpc7s5", 48, "", "input.re", 64, 15, 64, 35),
+      ("css-ivpcci4", 49, "", "input.re", 65, 15, 65, 33),
+      ("css-ivpcirk", 50, "", "input.re", 66, 15, 66, 33),
+      ("css-ivpcy8w", 51, "", "input.re", 67, 15, 67, 28),
+      ("css-ivpch3p", 52, "", "input.re", 68, 15, 68, 56),
+      ("css-ivpc9gr", 53, "", "input.re", 69, 15, 69, 40),
+      ("css-ivpcagu", 54, "", "input.re", 70, 15, 70, 47),
+      ("css-ivpcgku", 55, "", "input.re", 71, 15, 71, 54),
+      ("css-ivpc7fz", 56, "", "input.re", 72, 15, 72, 35),
+      ("css-ivpcpfc", 57, "", "input.re", 73, 15, 73, 63),
+      ("css-ivpcdvi", 58, "", "input.re", 74, 15, 74, 59),
+      ("css-ivpcrps", 59, "", "input.re", 75, 15, 75, 49),
+      ("css-ivpc71f", 60, "", "input.re", 76, 15, 76, 31),
+      ("css-ivpcsua", 61, "", "input.re", 77, 15, 77, 37),
+      ("css-ivpcpnw", 62, "", "input.re", 78, 15, 78, 41),
+      ("css-ivpcdwi", 63, "", "input.re", 79, 15, 79, 47),
+      ("css-ivpcxsv", 64, "", "input.re", 80, 15, 80, 45),
+      ("css-ivpcj99", 65, "", "input.re", 81, 15, 81, 43),
+      ("css-ivpcc4w", 66, "", "input.re", 82, 15, 82, 39),
+      ("css-ivpcj93", 67, "", "input.re", 83, 15, 83, 52),
     ]
   ];
   module Size = {
@@ -179,166 +177,163 @@ Interpolation native PPX transformations are checked as a cram snapshot.
   
   let _ =
     CSS.make(
-      "css-1hz1c5n",
-      [("--1hz1c5n-0", CSS.Types.Color.toString(mono100))],
+      "css-ivpcbiv",
+      [("--ivpcipf", CSS.Types.Color.toString(mono100))],
     );
   let _ =
     CSS.make(
-      "css-q0l7lx",
+      "css-ivpccz1",
       [
-        ("--q0l7lx-0", CSS.Types.Margin.toString(Size.big)),
-        ("--q0l7lx-1", CSS.Types.Margin.toString(Size.small)),
+        ("--ivpc6rn", CSS.Types.Margin.toString(Size.big)),
+        ("--ivpc85e", CSS.Types.Margin.toString(Size.small)),
       ],
     );
   let _ =
     CSS.make(
-      "css-1hz1c5n",
-      [("--1hz1c5n-0", CSS.Types.Color.toString(mono100))],
+      "css-ivpcbiv",
+      [("--ivpcipf", CSS.Types.Color.toString(mono100))],
     );
   let _ =
     CSS.make(
-      "css-7bualb",
-      [("--7bualb-0", CSS.Types.Padding.toString(Size.small))],
+      "css-ivpchb6",
+      [("--ivpcegk", CSS.Types.Padding.toString(Size.small))],
     );
   let _ =
     CSS.make(
-      "css-kx9a3h",
-      [("--kx9a3h-0", CSS.Types.Color.toString(Color.Border.alpha))],
+      "css-ivpcs46",
+      [("--ivpcxfj", CSS.Types.Color.toString(Color.Border.alpha))],
     );
   let _ =
     CSS.make(
-      "css-4qsc91",
-      [("--4qsc91-0", CSS.Types.Color.toString(Color.Border.alpha))],
+      "css-ivpcat8",
+      [("--ivpctcz", CSS.Types.Color.toString(Color.Border.alpha))],
     );
   let _ =
     CSS.make(
-      "css-1g0k6ue",
-      [("--1g0k6ue-0", CSS.Types.Color.toString(Color.Border.alpha))],
+      "css-ivpc570",
+      [("--ivpcawq", CSS.Types.Color.toString(Color.Border.alpha))],
     );
   let _ =
     CSS.make(
-      "css-1mgx49",
-      [("--1mgx49-0", CSS.Types.Width.toString(width))],
+      "css-ivpcc09",
+      [("--ivpclur", CSS.Types.Width.toString(width))],
     );
   let _ =
     CSS.make(
-      "css-186km4s",
-      [("--186km4s-0", CSS.Types.MaxWidth.toString(max))],
+      "css-ivpcnlv",
+      [("--ivpceau", CSS.Types.MaxWidth.toString(max))],
     );
   let _ =
     CSS.make(
-      "css-987e1l",
-      [("--987e1l-0", CSS.Types.Height.toString(height))],
+      "css-ivpc0is",
+      [("--ivpc4j1", CSS.Types.Height.toString(height))],
     );
   let _ =
     CSS.make(
-      "css-1wtdg4x",
-      [("--1wtdg4x-0", CSS.Types.BorderRadius.toString(border))],
+      "css-ivpcjog",
+      [("--ivpc9qc", CSS.Types.BorderRadius.toString(border))],
     );
   let _ =
     CSS.make(
-      "css-ntongu",
-      [("--ntongu-0", CSS.Types.FontSize.toString(font))],
+      "css-ivpcbg8",
+      [("--ivpcmj7", CSS.Types.FontSize.toString(font))],
     );
   let _ =
     CSS.make(
-      "css-2t2ysq",
-      [("--2t2ysq-0", CSS.Types.FontFamilies.toString(mono))],
+      "css-ivpc7s5",
+      [("--ivpcm4m", CSS.Types.FontFamilies.toString(mono))],
     );
   let _ =
     CSS.make(
-      "css-lk6bnn",
-      [("--lk6bnn-0", CSS.Types.LineHeight.toString(lh))],
+      "css-ivpcci4",
+      [("--ivpcq7c", CSS.Types.LineHeight.toString(lh))],
     );
   let _ =
     CSS.make(
-      "css-1jekzhu",
-      [("--1jekzhu-0", CSS.Types.ZIndex.toString(zLevel))],
+      "css-ivpcirk",
+      [("--ivpceab", CSS.Types.ZIndex.toString(zLevel))],
+    );
+  let _ =
+    CSS.make("css-ivpcy8w", [("--ivpcr5a", CSS.Types.Left.toString(left))]);
+  let _ =
+    CSS.make(
+      "css-ivpch3p",
+      [("--ivpc4cc", CSS.Types.Color.toString(decorationColor))],
     );
   let _ =
     CSS.make(
-      "css-1ukjsbj",
-      [("--1ukjsbj-0", CSS.Types.Left.toString(left))],
+      "css-ivpc9gr",
+      [("--ivpckm4", CSS.Types.BackgroundImage.toString(wat))],
     );
   let _ =
     CSS.make(
-      "css-peo5os",
-      [("--peo5os-0", CSS.Types.Color.toString(decorationColor))],
+      "css-ivpcagu",
+      [("--ivpc8es", CSS.Types.MaskImage.toString(externalImageUrl))],
     );
   let _ =
     CSS.make(
-      "css-3cd14j",
-      [("--3cd14j-0", CSS.Types.BackgroundImage.toString(wat))],
-    );
-  let _ =
-    CSS.make(
-      "css-efmmw3",
-      [("--efmmw3-0", CSS.Types.MaskImage.toString(externalImageUrl))],
-    );
-  let _ =
-    CSS.make(
-      "css-hma37p",
+      "css-ivpcgku",
       [
-        ("--hma37p-0", CSS.Types.Length.toString(h)),
-        ("--hma37p-1", CSS.Types.Length.toString(v)),
-        ("--hma37p-2", CSS.Types.Length.toString(blur)),
-        ("--hma37p-3", CSS.Types.Color.toString(color)),
+        ("--ivpcgax", CSS.Types.Length.toString(h)),
+        ("--ivpccf9", CSS.Types.Length.toString(v)),
+        ("--ivpcqb7", CSS.Types.Length.toString(blur)),
+        ("--ivpcvro", CSS.Types.Color.toString(color)),
       ],
     );
   let _ =
     CSS.make(
-      "css-d13iep",
-      [("--d13iep-0", CSS.Types.Color.toString(Theme.blue))],
+      "css-ivpc7fz",
+      [("--ivpcaet", CSS.Types.Color.toString(Theme.blue))],
     );
   let _ =
     CSS.make(
-      "css-1r1mm6z",
+      "css-ivpcpfc",
       [
-        ("--1r1mm6z-0", CSS.Types.Length.toString(h)),
-        ("--1r1mm6z-1", CSS.Types.Length.toString(v)),
-        ("--1r1mm6z-2", CSS.Types.Length.toString(blur)),
-        ("--1r1mm6z-3", CSS.Types.Length.toString(spread)),
-        ("--1r1mm6z-4", CSS.Types.Color.toString(color)),
+        ("--ivpcq3e", CSS.Types.Length.toString(h)),
+        ("--ivpch4h", CSS.Types.Length.toString(v)),
+        ("--ivpc7pw", CSS.Types.Length.toString(blur)),
+        ("--ivpc4bc", CSS.Types.Length.toString(spread)),
+        ("--ivpcy50", CSS.Types.Color.toString(color)),
       ],
     );
   let _ =
     CSS.make(
-      "css-1gbmc9t",
+      "css-ivpcdvi",
       [
-        ("--1gbmc9t-0", CSS.Types.Length.toString(spread)),
-        ("--1gbmc9t-1", CSS.Types.Color.toString(color)),
+        ("--ivpcy7j", CSS.Types.Length.toString(spread)),
+        ("--ivpcehe", CSS.Types.Color.toString(color)),
       ],
     );
   let _ =
     CSS.make(
-      "css-1ystsg7",
-      [("--1ystsg7-0", CSS.Types.BoxShadows.toString(BoxShadow.elevation))],
+      "css-ivpcrps",
+      [("--ivpcxzg", CSS.Types.BoxShadows.toString(BoxShadow.elevation))],
     );
-  let _ = CSS.make("css-hlv71f", []);
+  let _ = CSS.make("css-ivpc71f", []);
   let _ =
     CSS.make(
-      "css-1s1ugq4",
-      [("--1s1ugq4-0", CSS.Types.TextOverflow.toString(clip))],
+      "css-ivpcsua",
+      [("--ivpcjlo", CSS.Types.TextOverflow.toString(clip))],
     );
-  let _ = CSS.make("css-15jmpnw", []);
+  let _ = CSS.make("css-ivpcpnw", []);
   let _ =
     CSS.make(
-      "css-1g4auh6",
-      [("--1g4auh6-0", CSS.Types.TransitionDuration.toString(duration))],
-    );
-  let _ =
-    CSS.make(
-      "css-11ho36f",
-      [("--11ho36f-0", CSS.Types.AnimationPlayState.toString(state))],
-    );
-  let _ = CSS.make("css-vaxj99", []);
-  let _ =
-    CSS.make(
-      "css-wndpqe",
-      [("--wndpqe-0", CSS.Types.Gap.toString(Size.px30))],
+      "css-ivpcdwi",
+      [("--ivpcih1", CSS.Types.TransitionDuration.toString(duration))],
     );
   let _ =
     CSS.make(
-      "css-w9rn21",
-      [("--w9rn21-0", CSS.Types.WebkitTextFillColor.toString(Color.red))],
+      "css-ivpcxsv",
+      [("--ivpcnw2", CSS.Types.AnimationPlayState.toString(state))],
+    );
+  let _ = CSS.make("css-ivpcj99", []);
+  let _ =
+    CSS.make(
+      "css-ivpcc4w",
+      [("--ivpcdjr", CSS.Types.Gap.toString(Size.px30))],
+    );
+  let _ =
+    CSS.make(
+      "css-ivpcj93",
+      [("--ivpch0q", CSS.Types.WebkitTextFillColor.toString(Color.red))],
     );

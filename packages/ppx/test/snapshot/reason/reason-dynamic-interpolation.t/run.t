@@ -1,12 +1,12 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --qni3t2-0{syntax:\"*\";inherits:false;}"];
-  [@css ".css-qni3t2{color:var(--qni3t2-0);display:block;}"];
+  [@css "@property --vdivni9{syntax:\"*\";inherits:false;}"];
+  [@css ".css-vdiv7se{color:var(--vdivni9);display:block;}"];
   [@css.classes
-    [("css-qni3t2", 1, "Output.DynamicComponent", "output.ml", 3, 4, 5, 2)]
+    [("css-vdiv7se", 1, "Output.DynamicComponent", "output.ml", 3, 4, 5, 2)]
   ];
-  [@css.bindings [("Output.DynamicComponent", "css-qni3t2")]];
+  [@css.bindings [("Output.DynamicComponent", "css-vdiv7se")]];
   module DynamicComponent = {
     [@deriving abstract]
     [@warning "-69"]
@@ -996,8 +996,8 @@
       "Object.assign";
     let styles = (~var, _) =>
       CSS.make(
-        "css-qni3t2",
-        [("--qni3t2-0", CSS.Types.Color.toString(var))],
+        "css-vdiv7se",
+        [("--vdivni9", CSS.Types.Color.toString(var))],
       );
     let make = (props: makeProps('var)) => {
       let className =

@@ -63207,7 +63207,7 @@ var AppGlobalStyles = {
   make: make8
 };
 var stack = make7(
-  "css-7r8b34",
+  "css-9ce3b34",
   /* [] */
   0
 );
@@ -63220,9 +63220,9 @@ function getOrEmpty(str) {
 }
 function styles2(lolaOpt, param) {
   const lola = lolaOpt !== void 0 ? lolaOpt : px2(0);
-  return make7("css-1y54i4q", {
+  return make7("css-9ce3caf", {
     hd: [
-      "--1y54i4q-0",
+      "--9ce3tfk",
       Gap.toString(lola)
     ],
     tl: (
@@ -63252,41 +63252,41 @@ var Cositas = {
   make: make$12
 };
 var selectors = make7(
-  "css-6bsgc8",
+  "css-9ce3gc8",
   /* [] */
   0
 );
 var bounce = AnimationName.make(void 0, "keyframe-deb5ee");
 var clx = make7(
-  "css-1tvj7bo",
+  "css-9ce37bo",
   /* [] */
   0
 );
 var post = make7(
-  "css-uglrwk",
+  "css-9ce3rwk",
   /* [] */
   0
 );
 var card = make7(
-  "css-1attsqa",
+  "css-9ce3sqa",
   /* [] */
   0
 );
 var container = make7(
-  "css-tpj1xl",
+  "css-9ce31xl",
   /* [] */
   0
 );
 var gradiend = make7(
-  "css-tx17uk",
+  "css-9ce37uk",
   /* [] */
   0
 );
 var primary = hex2("141414");
 function keyframeDemoShell(color) {
-  return make7("css-1qbdz9z", {
+  return make7("css-9ce3zhr", {
     hd: [
-      "--1qbdz9z-0",
+      "--9ce34nn",
       Color.toString(color)
     ],
     tl: (
@@ -63319,7 +63319,7 @@ var resize2 = AnimationName.make({
     )
   }
 }, "keyframe-1bwl2l1");
-var keyframeDemoCard = make7("css-djkt5h", AnimationName.toStyleVars("--djkt5h-0", resize2));
+var keyframeDemoCard = make7("css-9ce3bg6", AnimationName.toStyleVars("--9ce3ofh", resize2));
 function Main(Props) {
   return JsxRuntime.jsxs("main", {
     children: [
