@@ -15,161 +15,208 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --fullTransition-ahh0or{syntax:\"*\";inherits:false;}"];
-  [@css "@property --fullTransition2-ezh8oo{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-18qplnj{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-1iddlz{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-vob4pv{syntax:\"*\";inherits:false;}"];
-  [@css "@property --delay-cibt83{syntax:\"*\";inherits:false;}"];
-  [@css "@property --behavior-108fus4{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-14kilfb{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-1ejdhyh{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-1j1h4k7{syntax:\"*\";inherits:false;}"];
-  [@css "@property --delay-pqgx10{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property3-s110ja{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-h7mj8c{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-1skeegy{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-1ftkhfa{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-ivu2ul{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-kgrecx{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-1p09x3l{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-oa45ow{syntax:\"*\";inherits:false;}"];
-  [@css "@property --delay-dgz948{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-1fgs2tm{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-1n1s912{syntax:\"*\";inherits:false;}"];
-  [@css "@property --delay-1ba13bw{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-1tn5ly2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --delay-16ruk7g{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-11bcg03{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-dpf9r8{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-5iq5eh{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-sueb4i{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-87e7ig{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-1rwycv{syntax:\"*\";inherits:false;}"];
-  [@css "@property --timingFunction-7aarh0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --property-1f94jkq{syntax:\"*\";inherits:false;}"];
-  [@css "@property --duration-fvn1cf{syntax:\"*\";inherits:false;}"];
-  [@css ".css-3elsnu{transition-property:none;}"];
-  [@css ".css-1827oni{transition-property:all;}"];
-  [@css ".css-rf2vzd{transition-property:width;}"];
-  [@css ".css-vw2xp0{transition-property:width, height;}"];
-  [@css ".css-mrqcio{transition-duration:0s;}"];
-  [@css ".css-yowvco{transition-duration:1s;}"];
-  [@css ".css-1k8abun{transition-duration:100ms;}"];
-  [@css ".css-llwbyo{transition-duration:10s, 30s, 230ms;}"];
-  [@css ".css-v62sr{transition-timing-function:ease;}"];
-  [@css ".css-opk20j{transition-timing-function:linear;}"];
-  [@css ".css-qfm6mw{transition-timing-function:ease-in;}"];
-  [@css ".css-1j6wco7{transition-timing-function:ease-out;}"];
-  [@css ".css-1ufrnz4{transition-timing-function:ease-in-out;}"];
+  [@css "@property --1k5nkqd{syntax:\"*\";inherits:false;}"];
+  [@css "@property --5hjr5g{syntax:\"*\";inherits:false;}"];
+  [@css "@property --10mjkou{syntax:\"*\";inherits:false;}"];
+  [@css "@property --14ygdww{syntax:\"*\";inherits:false;}"];
+  [@css "@property --12cyna9{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1x2gp5k{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1khtlpk{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1ezk5l2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1s6yp34{syntax:\"*\";inherits:false;}"];
+  [@css "@property --x9o0rp{syntax:\"*\";inherits:false;}"];
+  [@css "@property --fz6edc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --pmgqix{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1r4ih55{syntax:\"*\";inherits:false;}"];
+  [@css "@property --18wd64n{syntax:\"*\";inherits:false;}"];
+  [@css "@property --zj4ay3{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1vzjt6z{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1pxcgve{syntax:\"*\";inherits:false;}"];
+  [@css "@property --k7e8e8{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1fdd4v9{syntax:\"*\";inherits:false;}"];
+  [@css "@property --zcyyh0{syntax:\"*\";inherits:false;}"];
+  [@css "@property --12p6ipc{syntax:\"*\";inherits:false;}"];
+  [@css "@property --qfxuca{syntax:\"*\";inherits:false;}"];
+  [@css "@property --15543cw{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1fc86n3{syntax:\"*\";inherits:false;}"];
+  [@css "@property --g06xju{syntax:\"*\";inherits:false;}"];
+  [@css "@property --j6qcsa{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1tos5uo{syntax:\"*\";inherits:false;}"];
+  [@css "@property --175ktpi{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1nkke1s{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1vwwkv0{syntax:\"*\";inherits:false;}"];
+  [@css "@property --13dsuph{syntax:\"*\";inherits:false;}"];
+  [@css "@property --xb2yhd{syntax:\"*\";inherits:false;}"];
+  [@css "@property --19hpf4z{syntax:\"*\";inherits:false;}"];
+  [@css "@property --17pfo6z{syntax:\"*\";inherits:false;}"];
+  [@css ".css-1l6si8l{transition-property:none;}"];
+  [@css ".css-1kettqy{transition-property:all;}"];
+  [@css ".css-16ir9wl{transition-property:width;}"];
+  [@css ".css-u1efrk{transition-property:width, height;}"];
+  [@css ".css-ovzn6e{transition-duration:0s;}"];
+  [@css ".css-1ptcpp5{transition-duration:1s;}"];
+  [@css ".css-1xguq4g{transition-duration:100ms;}"];
+  [@css ".css-vesbv4{transition-duration:10s, 30s, 230ms;}"];
+  [@css ".css-pqg0vc{transition-timing-function:ease;}"];
+  [@css ".css-x3cs8n{transition-timing-function:linear;}"];
+  [@css ".css-r789ap{transition-timing-function:ease-in;}"];
+  [@css ".css-fblnoh{transition-timing-function:ease-out;}"];
+  [@css ".css-ex0r5q{transition-timing-function:ease-in-out;}"];
   [@css
-    ".css-t5ucrr{transition-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);}"
+    ".css-te2593{transition-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);}"
   ];
   [@css
-    ".css-1xrhuiw{transition-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);}"
+    ".css-1dbe2vg{transition-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);}"
   ];
-  [@css ".css-i4kmi5{transition-timing-function:step-start;}"];
-  [@css ".css-r6glpi{transition-timing-function:step-end;}"];
-  [@css ".css-zrh31g{transition-timing-function:steps(3, start);}"];
-  [@css ".css-wj6kkr{transition-timing-function:steps(5, end);}"];
+  [@css ".css-1hkv6ob{transition-timing-function:step-start;}"];
+  [@css ".css-jqemen{transition-timing-function:step-end;}"];
+  [@css ".css-uwdxm3{transition-timing-function:steps(3, start);}"];
+  [@css ".css-1cg8hoq{transition-timing-function:steps(5, end);}"];
   [@css
-    ".css-1fej2vv{transition-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);}"
+    ".css-1fap94b{transition-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);}"
   ];
-  [@css ".css-1fgnxui{transition-delay:1s;}"];
-  [@css ".css-k3h2bu{transition-delay:-1s;}"];
-  [@css ".css-1xiw8mt{transition-delay:2s, 4ms;}"];
-  [@css ".css-pgszc2{transition-behavior:normal;}"];
-  [@css ".css-1grg4wh{transition-behavior:allow-discrete;}"];
-  [@css ".css-sp58if{transition-behavior:allow-discrete, normal;}"];
-  [@css ".css-iqmma2{transition:margin-right 2s, opacity 0.5s;}"];
-  [@css ".css-65zmc5{transition:1s 2s width linear;}"];
-  [@css ".css-3dmdqb{transition:none;}"];
-  [@css ".css-1a5cb8v{transition:margin-right;}"];
-  [@css ".css-eccwj8{transition:margin-right ease-in;}"];
-  [@css ".css-ysny5s{transition:0.5s;}"];
-  [@css ".css-41n6u7{transition:200ms 0.5s;}"];
-  [@css ".css-v6ixva{transition:linear;}"];
-  [@css ".css-1i5ed1j{transition:1s 0.5s linear margin-right;}"];
-  [@css ".css-1c2e7j{transition:display 4s allow-discrete;}"];
-  [@css ".css-1c8vjvi{transition:all 0.5s ease-out allow-discrete;}"];
-  [@css ".css-1s53f4o{transition:var(--fullTransition-ahh0or);}"];
-  [@css ".css-7av9kq{transition:var(--fullTransition2-ezh8oo);}"];
+  [@css ".css-1g14djn{transition-delay:1s;}"];
+  [@css ".css-1elmmi3{transition-delay:-1s;}"];
+  [@css ".css-q6907j{transition-delay:2s, 4ms;}"];
+  [@css ".css-5lm79a{transition-behavior:normal;}"];
+  [@css ".css-1h2nssu{transition-behavior:allow-discrete;}"];
+  [@css ".css-1xl3d25{transition-behavior:allow-discrete, normal;}"];
+  [@css ".css-fxt6jp{transition:margin-right 2s, opacity 0.5s;}"];
+  [@css ".css-14fj5nz{transition:1s 2s width linear;}"];
+  [@css ".css-12kvy9a{transition:none;}"];
+  [@css ".css-puzlvo{transition:margin-right;}"];
+  [@css ".css-1c2axhb{transition:margin-right ease-in;}"];
+  [@css ".css-30rcuc{transition:0.5s;}"];
+  [@css ".css-4whznp{transition:200ms 0.5s;}"];
+  [@css ".css-194161v{transition:linear;}"];
+  [@css ".css-1lxiw91{transition:1s 0.5s linear margin-right;}"];
+  [@css ".css-1ku91p0{transition:display 4s allow-discrete;}"];
+  [@css ".css-1mtj2oi{transition:all 0.5s ease-out allow-discrete;}"];
+  [@css ".css-7ojpzy{transition:var(--1k5nkqd);}"];
+  [@css ".css-a548s{transition:var(--5hjr5g);}"];
   [@css
-    ".css-vo6ojv{transition:var(--property-18qplnj) var(--duration-1iddlz) var(--timingFunction-vob4pv) var(--delay-cibt83) var(--behavior-108fus4);}"
-  ];
-  [@css
-    ".css-7fw6lg{transition:var(--property-14kilfb) var(--duration-1ejdhyh) var(--timingFunction-1j1h4k7) var(--delay-pqgx10), var(--property3-s110ja) 0s;}"
-  ];
-  [@css ".css-mpxtlc{transition:var(--property-h7mj8c) 0.2s ease-out 3s;}"];
-  [@css
-    ".css-1inf0xc{transition:var(--property-1skeegy) 0.2s var(--timingFunction-1ftkhfa) 3s;}"
+    ".css-oenqum{transition:var(--10mjkou) var(--14ygdww) var(--12cyna9) var(--1x2gp5k) var(--1khtlpk);}"
   ];
   [@css
-    ".css-g7n3fb{transition:var(--property-ivu2ul) var(--duration-kgrecx) var(--timingFunction-1p09x3l) 3s;}"
+    ".css-x5g54m{transition:var(--1ezk5l2) var(--1s6yp34) var(--x9o0rp) var(--fz6edc), var(--pmgqix) 0s;}"
+  ];
+  [@css ".css-c4ejjw{transition:var(--1r4ih55) 0.2s ease-out 3s;}"];
+  [@css ".css-qu4qej{transition:var(--18wd64n) 0.2s var(--zj4ay3) 3s;}"];
+  [@css
+    ".css-6s8jn9{transition:var(--1vzjt6z) var(--1pxcgve) var(--k7e8e8) 3s;}"
   ];
   [@css
-    ".css-exsj4v{transition:margin-right var(--duration-oa45ow) ease-out var(--delay-dgz948);}"
+    ".css-vcrx16{transition:margin-right var(--1fdd4v9) ease-out var(--zcyyh0);}"
   ];
   [@css
-    ".css-5zoj59{transition:var(--property-1fgs2tm) var(--duration-1n1s912) ease-out var(--delay-1ba13bw);}"
+    ".css-pr3v8h{transition:var(--12p6ipc) var(--qfxuca) ease-out var(--15543cw);}"
   ];
-  [@css
-    ".css-1bqhenj{transition:margin-right 0.2s var(--timingFunction-1tn5ly2) 3s;}"
+  [@css ".css-1565bv4{transition:margin-right 0.2s var(--1fc86n3) 3s;}"];
+  [@css ".css-x8ag94{transition:margin-right 0.2s ease-out var(--g06xju);}"];
+  [@css ".css-50q4g6{transition:var(--j6qcsa) 0.2s ease-in;}"];
+  [@css ".css-12adh8y{transition:var(--1tos5uo) 0.2s var(--175ktpi);}"];
+  [@css ".css-1dr21kh{transition:margin-right var(--1nkke1s) ease-in;}"];
+  [@css ".css-3bsrz2{transition:var(--1vwwkv0) var(--13dsuph) ease-in;}"];
+  [@css ".css-93d0r7{transition:margin-right 0.2s var(--xb2yhd);}"];
+  [@css ".css-njht1l{transition:var(--19hpf4z) 0.2s;}"];
+  [@css ".css-1tim1xj{transition:margin-right var(--17pfo6z);}"];
+  [@css.classes
+    [
+      ("css-1l6si8l", 34, "input.re:2"),
+      ("css-1kettqy", 35, "input.re:3"),
+      ("css-16ir9wl", 36, "input.re:4"),
+      ("css-u1efrk", 37, "input.re:5"),
+      ("css-ovzn6e", 38, "input.re:6"),
+      ("css-1ptcpp5", 39, "input.re:7"),
+      ("css-1xguq4g", 40, "input.re:8"),
+      ("css-vesbv4", 41, "input.re:9"),
+      ("css-pqg0vc", 42, "input.re:10"),
+      ("css-x3cs8n", 43, "input.re:11"),
+      ("css-r789ap", 44, "input.re:12"),
+      ("css-fblnoh", 45, "input.re:13"),
+      ("css-ex0r5q", 46, "input.re:14"),
+      ("css-te2593", 47, "input.re:15"),
+      ("css-1dbe2vg", 48, "input.re:16"),
+      ("css-1hkv6ob", 49, "input.re:17"),
+      ("css-jqemen", 50, "input.re:18"),
+      ("css-uwdxm3", 51, "input.re:19"),
+      ("css-1cg8hoq", 52, "input.re:20"),
+      ("css-1fap94b", 53, "input.re:22"),
+      ("css-1g14djn", 54, "input.re:24"),
+      ("css-1elmmi3", 55, "input.re:25"),
+      ("css-q6907j", 56, "input.re:26"),
+      ("css-5lm79a", 57, "input.re:27"),
+      ("css-1h2nssu", 58, "input.re:28"),
+      ("css-1xl3d25", 59, "input.re:29"),
+      ("css-fxt6jp", 60, "input.re:30"),
+      ("css-14fj5nz", 61, "input.re:31"),
+      ("css-12kvy9a", 62, "input.re:32"),
+      ("css-puzlvo", 63, "input.re:33"),
+      ("css-1c2axhb", 64, "input.re:34"),
+      ("css-30rcuc", 65, "input.re:35"),
+      ("css-4whznp", 66, "input.re:36"),
+      ("css-194161v", 67, "input.re:37"),
+      ("css-1lxiw91", 68, "input.re:38"),
+      ("css-1ku91p0", 69, "input.re:39"),
+      ("css-1mtj2oi", 70, "input.re:40"),
+      ("css-7ojpzy", 71, "input.re:58"),
+      ("css-a548s", 72, "input.re:65"),
+      ("css-oenqum", 73, "input.re:69"),
+      ("css-x5g54m", 74, "input.re:72"),
+      ("css-c4ejjw", 75, "input.re:74"),
+      ("css-qu4qej", 76, "input.re:75"),
+      ("css-6s8jn9", 77, "input.re:76"),
+      ("css-vcrx16", 78, "input.re:77"),
+      ("css-pr3v8h", 79, "input.re:78"),
+      ("css-1565bv4", 80, "input.re:79"),
+      ("css-x8ag94", 81, "input.re:80"),
+      ("css-50q4g6", 82, "input.re:81"),
+      ("css-12adh8y", 83, "input.re:82"),
+      ("css-1dr21kh", 84, "input.re:83"),
+      ("css-3bsrz2", 85, "input.re:84"),
+      ("css-93d0r7", 86, "input.re:85"),
+      ("css-njht1l", 87, "input.re:89"),
+      ("css-1tim1xj", 88, "input.re:90"),
+    ]
   ];
-  [@css
-    ".css-9qix23{transition:margin-right 0.2s ease-out var(--delay-16ruk7g);}"
-  ];
-  [@css ".css-13ygdrt{transition:var(--property-11bcg03) 0.2s ease-in;}"];
-  [@css
-    ".css-1ytrew9{transition:var(--property-dpf9r8) 0.2s var(--timingFunction-5iq5eh);}"
-  ];
-  [@css ".css-usxeae{transition:margin-right var(--duration-sueb4i) ease-in;}"];
-  [@css
-    ".css-zo5bqb{transition:var(--property-87e7ig) var(--duration-1rwycv) ease-in;}"
-  ];
-  [@css
-    ".css-1np81bt{transition:margin-right 0.2s var(--timingFunction-7aarh0);}"
-  ];
-  [@css ".css-2kvqcx{transition:var(--property-1f94jkq) 0.2s;}"];
-  [@css ".css-sw4q0n{transition:margin-right var(--duration-fvn1cf);}"];
   
-  CSS.make("css-3elsnu", []);
-  CSS.make("css-1827oni", []);
-  CSS.make("css-rf2vzd", []);
-  CSS.make("css-vw2xp0", []);
-  CSS.make("css-mrqcio", []);
-  CSS.make("css-yowvco", []);
-  CSS.make("css-1k8abun", []);
-  CSS.make("css-llwbyo", []);
-  CSS.make("css-v62sr", []);
-  CSS.make("css-opk20j", []);
-  CSS.make("css-qfm6mw", []);
-  CSS.make("css-1j6wco7", []);
-  CSS.make("css-1ufrnz4", []);
-  CSS.make("css-t5ucrr", []);
-  CSS.make("css-1xrhuiw", []);
-  CSS.make("css-i4kmi5", []);
-  CSS.make("css-r6glpi", []);
-  CSS.make("css-zrh31g", []);
-  CSS.make("css-wj6kkr", []);
-  CSS.make("css-1fej2vv", []);
-  CSS.make("css-1fgnxui", []);
-  CSS.make("css-k3h2bu", []);
-  CSS.make("css-1xiw8mt", []);
-  CSS.make("css-pgszc2", []);
-  CSS.make("css-1grg4wh", []);
-  CSS.make("css-sp58if", []);
-  CSS.make("css-iqmma2", []);
-  CSS.make("css-65zmc5", []);
-  CSS.make("css-3dmdqb", []);
-  CSS.make("css-1a5cb8v", []);
-  CSS.make("css-eccwj8", []);
-  CSS.make("css-ysny5s", []);
-  CSS.make("css-41n6u7", []);
-  CSS.make("css-v6ixva", []);
-  CSS.make("css-1i5ed1j", []);
-  CSS.make("css-1c2e7j", []);
-  CSS.make("css-1c8vjvi", []);
+  CSS.make("css-1l6si8l", []);
+  CSS.make("css-1kettqy", []);
+  CSS.make("css-16ir9wl", []);
+  CSS.make("css-u1efrk", []);
+  CSS.make("css-ovzn6e", []);
+  CSS.make("css-1ptcpp5", []);
+  CSS.make("css-1xguq4g", []);
+  CSS.make("css-vesbv4", []);
+  CSS.make("css-pqg0vc", []);
+  CSS.make("css-x3cs8n", []);
+  CSS.make("css-r789ap", []);
+  CSS.make("css-fblnoh", []);
+  CSS.make("css-ex0r5q", []);
+  CSS.make("css-te2593", []);
+  CSS.make("css-1dbe2vg", []);
+  CSS.make("css-1hkv6ob", []);
+  CSS.make("css-jqemen", []);
+  CSS.make("css-uwdxm3", []);
+  CSS.make("css-1cg8hoq", []);
+  CSS.make("css-1fap94b", []);
+  CSS.make("css-1g14djn", []);
+  CSS.make("css-1elmmi3", []);
+  CSS.make("css-q6907j", []);
+  CSS.make("css-5lm79a", []);
+  CSS.make("css-1h2nssu", []);
+  CSS.make("css-1xl3d25", []);
+  CSS.make("css-fxt6jp", []);
+  CSS.make("css-14fj5nz", []);
+  CSS.make("css-12kvy9a", []);
+  CSS.make("css-puzlvo", []);
+  CSS.make("css-1c2axhb", []);
+  CSS.make("css-30rcuc", []);
+  CSS.make("css-4whznp", []);
+  CSS.make("css-194161v", []);
+  CSS.make("css-1lxiw91", []);
+  CSS.make("css-1ku91p0", []);
+  CSS.make("css-1mtj2oi", []);
   
   let property = CSS.Types.TransitionProperty.make("margin-right");
   let timingFunction = `easeOut;
@@ -185,13 +232,8 @@ If this test fail means that the module is not in sync with the ppx
       (),
     );
   CSS.make(
-    "css-1s53f4o",
-    [
-      (
-        "--fullTransition-ahh0or",
-        CSS.Types.Transition.toString(fullTransition),
-      ),
-    ],
+    "css-7ojpzy",
+    [("--1k5nkqd", CSS.Types.Transition.toString(fullTransition))],
   );
   
   let fullTransition2 =
@@ -200,150 +242,136 @@ If this test fail means that the module is not in sync with the ppx
       (),
     );
   CSS.make(
-    "css-7av9kq",
-    [
-      (
-        "--fullTransition2-ezh8oo",
-        CSS.Types.Transition.toString(fullTransition2),
-      ),
-    ],
+    "css-a548s",
+    [("--5hjr5g", CSS.Types.Transition.toString(fullTransition2))],
   );
   
   CSS.make(
-    "css-vo6ojv",
+    "css-oenqum",
     [
-      ("--property-18qplnj", CSS.Types.TransitionProperty.toString(property)),
-      ("--duration-1iddlz", CSS.Types.Time.toString(duration)),
+      ("--10mjkou", CSS.Types.TransitionProperty.toString(property)),
+      ("--14ygdww", CSS.Types.Time.toString(duration)),
       (
-        "--timingFunction-vob4pv",
+        "--12cyna9",
         CSS.Types.TransitionTimingFunction.toString(timingFunction),
       ),
-      ("--delay-cibt83", CSS.Types.Time.toString(delay)),
-      ("--behavior-108fus4", CSS.Types.TransitionBehavior.toString(behavior)),
+      ("--1x2gp5k", CSS.Types.Time.toString(delay)),
+      ("--1khtlpk", CSS.Types.TransitionBehavior.toString(behavior)),
     ],
   );
   CSS.make(
-    "css-7fw6lg",
+    "css-x5g54m",
     [
-      ("--property-14kilfb", CSS.Types.TransitionProperty.toString(property)),
-      ("--duration-1ejdhyh", CSS.Types.Time.toString(duration)),
+      ("--1ezk5l2", CSS.Types.TransitionProperty.toString(property)),
+      ("--1s6yp34", CSS.Types.Time.toString(duration)),
       (
-        "--timingFunction-1j1h4k7",
+        "--x9o0rp",
         CSS.Types.TransitionTimingFunction.toString(timingFunction),
       ),
-      ("--delay-pqgx10", CSS.Types.Time.toString(delay)),
-      ("--property3-s110ja", CSS.Types.TransitionProperty.toString(property3)),
+      ("--fz6edc", CSS.Types.Time.toString(delay)),
+      ("--pmgqix", CSS.Types.TransitionProperty.toString(property3)),
     ],
   );
   CSS.make(
-    "css-mpxtlc",
-    [("--property-h7mj8c", CSS.Types.TransitionProperty.toString(property))],
+    "css-c4ejjw",
+    [("--1r4ih55", CSS.Types.TransitionProperty.toString(property))],
   );
   CSS.make(
-    "css-1inf0xc",
+    "css-qu4qej",
     [
-      ("--property-1skeegy", CSS.Types.TransitionProperty.toString(property)),
+      ("--18wd64n", CSS.Types.TransitionProperty.toString(property)),
       (
-        "--timingFunction-1ftkhfa",
-        CSS.Types.TransitionTimingFunction.toString(timingFunction),
-      ),
-    ],
-  );
-  CSS.make(
-    "css-g7n3fb",
-    [
-      ("--property-ivu2ul", CSS.Types.TransitionProperty.toString(property)),
-      ("--duration-kgrecx", CSS.Types.Time.toString(duration)),
-      (
-        "--timingFunction-1p09x3l",
+        "--zj4ay3",
         CSS.Types.TransitionTimingFunction.toString(timingFunction),
       ),
     ],
   );
   CSS.make(
-    "css-exsj4v",
+    "css-6s8jn9",
     [
-      ("--duration-oa45ow", CSS.Types.Time.toString(duration)),
-      ("--delay-dgz948", CSS.Types.Time.toString(delay)),
-    ],
-  );
-  CSS.make(
-    "css-5zoj59",
-    [
-      ("--property-1fgs2tm", CSS.Types.TransitionProperty.toString(property)),
-      ("--duration-1n1s912", CSS.Types.Time.toString(duration)),
-      ("--delay-1ba13bw", CSS.Types.Time.toString(delay)),
-    ],
-  );
-  CSS.make(
-    "css-1bqhenj",
-    [
+      ("--1vzjt6z", CSS.Types.TransitionProperty.toString(property)),
+      ("--1pxcgve", CSS.Types.Time.toString(duration)),
       (
-        "--timingFunction-1tn5ly2",
+        "--k7e8e8",
         CSS.Types.TransitionTimingFunction.toString(timingFunction),
       ),
     ],
   );
   CSS.make(
-    "css-9qix23",
-    [("--delay-16ruk7g", CSS.Types.Time.toString(delay))],
-  );
-  CSS.make(
-    "css-13ygdrt",
-    [("--property-11bcg03", CSS.Types.TransitionProperty.toString(property))],
-  );
-  CSS.make(
-    "css-1ytrew9",
+    "css-vcrx16",
     [
-      ("--property-dpf9r8", CSS.Types.TransitionProperty.toString(property)),
+      ("--1fdd4v9", CSS.Types.Time.toString(duration)),
+      ("--zcyyh0", CSS.Types.Time.toString(delay)),
+    ],
+  );
+  CSS.make(
+    "css-pr3v8h",
+    [
+      ("--12p6ipc", CSS.Types.TransitionProperty.toString(property)),
+      ("--qfxuca", CSS.Types.Time.toString(duration)),
+      ("--15543cw", CSS.Types.Time.toString(delay)),
+    ],
+  );
+  CSS.make(
+    "css-1565bv4",
+    [
       (
-        "--timingFunction-5iq5eh",
+        "--1fc86n3",
+        CSS.Types.TransitionTimingFunction.toString(timingFunction),
+      ),
+    ],
+  );
+  CSS.make("css-x8ag94", [("--g06xju", CSS.Types.Time.toString(delay))]);
+  CSS.make(
+    "css-50q4g6",
+    [("--j6qcsa", CSS.Types.TransitionProperty.toString(property))],
+  );
+  CSS.make(
+    "css-12adh8y",
+    [
+      ("--1tos5uo", CSS.Types.TransitionProperty.toString(property)),
+      (
+        "--175ktpi",
         CSS.Types.TransitionTimingFunction.toString(timingFunction),
       ),
     ],
   );
   CSS.make(
-    "css-usxeae",
-    [("--duration-sueb4i", CSS.Types.Time.toString(duration))],
+    "css-1dr21kh",
+    [("--1nkke1s", CSS.Types.Time.toString(duration))],
   );
   CSS.make(
-    "css-zo5bqb",
+    "css-3bsrz2",
     [
-      ("--property-87e7ig", CSS.Types.TransitionProperty.toString(property)),
-      ("--duration-1rwycv", CSS.Types.Time.toString(duration)),
+      ("--1vwwkv0", CSS.Types.TransitionProperty.toString(property)),
+      ("--13dsuph", CSS.Types.Time.toString(duration)),
     ],
   );
   CSS.make(
-    "css-1np81bt",
+    "css-93d0r7",
     [
-      (
-        "--timingFunction-7aarh0",
-        CSS.Types.TransitionTimingFunction.toString(timingFunction),
-      ),
+      ("--xb2yhd", CSS.Types.TransitionTimingFunction.toString(timingFunction)),
     ],
   );
   CSS.make(
-    "css-13ygdrt",
-    [("--property-11bcg03", CSS.Types.TransitionProperty.toString(property))],
+    "css-50q4g6",
+    [("--j6qcsa", CSS.Types.TransitionProperty.toString(property))],
   );
   CSS.make(
-    "css-usxeae",
-    [("--duration-sueb4i", CSS.Types.Time.toString(duration))],
+    "css-1dr21kh",
+    [("--1nkke1s", CSS.Types.Time.toString(duration))],
   );
   CSS.make(
-    "css-1np81bt",
+    "css-93d0r7",
     [
-      (
-        "--timingFunction-7aarh0",
-        CSS.Types.TransitionTimingFunction.toString(timingFunction),
-      ),
+      ("--xb2yhd", CSS.Types.TransitionTimingFunction.toString(timingFunction)),
     ],
   );
   CSS.make(
-    "css-2kvqcx",
-    [("--property-1f94jkq", CSS.Types.TransitionProperty.toString(property))],
+    "css-njht1l",
+    [("--19hpf4z", CSS.Types.TransitionProperty.toString(property))],
   );
   CSS.make(
-    "css-sw4q0n",
-    [("--duration-fvn1cf", CSS.Types.Time.toString(duration))],
+    "css-1tim1xj",
+    [("--17pfo6z", CSS.Types.Time.toString(duration))],
   );

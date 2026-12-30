@@ -14,21 +14,18 @@ before popping, so the popped segment is always the rightmost compound.
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
   [@@@css
-    ".css-1meebco-table tbody tr:first-child td{border-top:1px solid gray;}"]
+    ".css-15btxau tbody tr:first-child td{border-top:1px solid gray;}.css-15btxau tbody tr:first-child td:first-child{border-top:1px solid transparent;}.css-15btxau tbody tr:first-child td:last-child{border-top:1px solid transparent;}"]
+  [@@@css ".css-1tsy52q tbody tr:first-child td:first-child{color:red;}"]
   [@@@css
-    ".css-1rhtv1h-table tbody tr:first-child td:first-child{border-top:1px solid transparent;}"]
-  [@@@css
-    ".css-r3cuwt-table tbody tr:first-child td:last-child{border-top:1px solid transparent;}"]
-  [@@@css ".css-x5n7y2-single tbody tr:first-child td:first-child{color:red;}"]
-  [@@@css ".css-1wfoysu-compoundParent ul li:hover::before{content:\"\";}"]
-  [@@@css ".css-1ikqg0-compoundParent ul li:hover::after{content:\"\";}"]
+    ".css-1vaqfvn ul li:hover::before{content:\"\";}.css-1vaqfvn ul li:hover::after{content:\"\";}"]
+  [@@@css.classes
+    [("css-15btxau", 0, "input.ml:12");
+    ("css-1tsy52q", 1, "input.ml:26");
+    ("css-1vaqfvn", 2, "input.ml:39")]]
   [@@@css.bindings
-    [("Input.table", "css-1meebco-table css-1rhtv1h-table css-r3cuwt-table");
-    ("Input.single", "css-x5n7y2-single");
-    ("Input.compoundParent",
-      "css-1wfoysu-compoundParent css-1ikqg0-compoundParent")]]
-  let table =
-    CSS.make "css-1meebco-table css-1rhtv1h-table css-r3cuwt-table" []
-  let single = CSS.make "css-x5n7y2-single" []
-  let compoundParent =
-    CSS.make "css-1wfoysu-compoundParent css-1ikqg0-compoundParent" []
+    [("Input.table", "css-15btxau");
+    ("Input.single", "css-1tsy52q");
+    ("Input.compoundParent", "css-1vaqfvn")]]
+  let table = CSS.make "css-15btxau" []
+  let single = CSS.make "css-1tsy52q" []
+  let compoundParent = CSS.make "css-1vaqfvn" []

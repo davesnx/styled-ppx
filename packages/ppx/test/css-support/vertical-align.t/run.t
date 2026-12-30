@@ -15,19 +15,31 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1wj9eo6{vertical-align:baseline;}"];
-  [@css ".css-c6kzuz{vertical-align:sub;}"];
-  [@css ".css-9z1ck9{vertical-align:super;}"];
-  [@css ".css-1hgawz4{vertical-align:top;}"];
-  [@css ".css-ezbbe2{vertical-align:text-top;}"];
-  [@css ".css-uk6cul{vertical-align:middle;}"];
-  [@css ".css-1170n61{vertical-align:bottom;}"];
-  [@css ".css-i6dzq1{vertical-align:text-bottom;}"];
-  CSS.make("css-1wj9eo6", []);
-  CSS.make("css-c6kzuz", []);
-  CSS.make("css-9z1ck9", []);
-  CSS.make("css-1hgawz4", []);
-  CSS.make("css-ezbbe2", []);
-  CSS.make("css-uk6cul", []);
-  CSS.make("css-1170n61", []);
-  CSS.make("css-i6dzq1", []);
+  [@css ".css-1lzsso6{vertical-align:baseline;}"];
+  [@css ".css-1kb797{vertical-align:sub;}"];
+  [@css ".css-13n0aiy{vertical-align:super;}"];
+  [@css ".css-z3hhsk{vertical-align:top;}"];
+  [@css ".css-1u4t2nn{vertical-align:text-top;}"];
+  [@css ".css-1yjnbz6{vertical-align:middle;}"];
+  [@css ".css-m0c44d{vertical-align:bottom;}"];
+  [@css ".css-r3t17j{vertical-align:text-bottom;}"];
+  [@css.classes
+    [
+      ("css-1lzsso6", 0, "input.re:1"),
+      ("css-1kb797", 1, "input.re:2"),
+      ("css-13n0aiy", 2, "input.re:3"),
+      ("css-z3hhsk", 3, "input.re:4"),
+      ("css-1u4t2nn", 4, "input.re:5"),
+      ("css-1yjnbz6", 5, "input.re:6"),
+      ("css-m0c44d", 6, "input.re:7"),
+      ("css-r3t17j", 7, "input.re:8"),
+    ]
+  ];
+  CSS.make("css-1lzsso6", []);
+  CSS.make("css-1kb797", []);
+  CSS.make("css-13n0aiy", []);
+  CSS.make("css-z3hhsk", []);
+  CSS.make("css-1u4t2nn", []);
+  CSS.make("css-1yjnbz6", []);
+  CSS.make("css-m0c44d", []);
+  CSS.make("css-r3t17j", []);

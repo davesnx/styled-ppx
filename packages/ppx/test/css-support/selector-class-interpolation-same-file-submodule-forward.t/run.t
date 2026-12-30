@@ -14,21 +14,21 @@ referenced submodule binding above the selector interpolation.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-59bkuc-wrapper.\000Css.marker\000{color:blue;}"];
-  [@css ".css-tokvmb-marker{color:red;}"];
+  [@css ".css-1h2p2kp.\000Css.marker\000{color:blue;}"];
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css.classes
+    [("css-1h2p2kp", 0, "input.re:1"), ("css-1qxdqvx", 1, "input.re:6")]
+  ];
   [@css.bindings
-    [
-      ("Input.wrapper", "css-59bkuc-wrapper"),
-      ("Input.Css.marker", "css-tokvmb-marker"),
-    ]
+    [("Input.wrapper", "css-1h2p2kp"), ("Input.Css.marker", "css-1qxdqvx")]
   ];
   [@css.refs [("Css.marker", "input.re", 2, 6, 16)]];
   
-  let _ = Css.marker;
-  let wrapper = CSS.make("css-59bkuc-wrapper", []);
+  let _: CSS.styles = Css.marker;
+  let wrapper = CSS.make("css-1h2p2kp", []);
   
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
   };
   
   let _ = (wrapper, Css.marker);

@@ -1,16 +1,9 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css ".css-k008qs-MultiLineStrings{display:flex;}"];
-  [@css ".css-1tyndxa-MultiLineStrings{justify-content:center;}"];
-  [@css.bindings
-    [
-      (
-        "Output.MultiLineStrings",
-        "css-k008qs-MultiLineStrings css-1tyndxa-MultiLineStrings",
-      ),
-    ]
-  ];
+  [@css ".css-z5f56t{display:flex;justify-content:center;}"];
+  [@css.classes [("css-z5f56t", 0, "output.ml:2")]];
+  [@css.bindings [("Output.MultiLineStrings", "css-z5f56t")]];
   module MultiLineStrings = {
     [@deriving abstract]
     [@warning "-69"]
@@ -994,8 +987,7 @@
       "Reflect.deleteProperty";
     external assign2: (Js.t({..}), makeProps, Js.t({..})) => Js.t({..}) =
       "Object.assign";
-    let styles =
-      CSS.make("css-k008qs-MultiLineStrings css-1tyndxa-MultiLineStrings", []);
+    let styles = CSS.make("css-z5f56t", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))
       and style = snd(styles);

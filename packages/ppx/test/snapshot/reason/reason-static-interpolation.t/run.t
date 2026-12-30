@@ -1,23 +1,14 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --var-16tzllb{syntax:\"*\";inherits:false;}"];
-  [@css "@property --black-11zsw44{syntax:\"*\";inherits:false;}"];
-  [@css "@property --black-1e15k1a{syntax:\"*\";inherits:false;}"];
-  [@css ".css-1oz3n15-StringInterpolation{color:var(--var-16tzllb);}"];
+  [@css "@property --f66w6n{syntax:\"*\";inherits:false;}"];
+  [@css "@property --wkp7kl{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1et7j8k{syntax:\"*\";inherits:false;}"];
   [@css
-    ".css-1oz3n15-StringInterpolation{background-color:var(--black-11zsw44);}"
+    ".css-e0wwtx{color:var(--f66w6n);background-color:var(--wkp7kl);border-color:var(--1et7j8k);display:block;}"
   ];
-  [@css ".css-1oz3n15-StringInterpolation{border-color:var(--black-1e15k1a);}"];
-  [@css ".css-13o7eu2-StringInterpolation{display:block;}"];
-  [@css.bindings
-    [
-      (
-        "Output.StringInterpolation",
-        "css-1oz3n15-StringInterpolation css-13o7eu2-StringInterpolation",
-      ),
-    ]
-  ];
+  [@css.classes [("css-e0wwtx", 3, "output.ml:9")]];
+  [@css.bindings [("Output.StringInterpolation", "css-e0wwtx")]];
   module Theme = {
     let var = CSS.hex("333333");
     module Border = {
@@ -1010,11 +1001,11 @@
       "Object.assign";
     let styles =
       CSS.make(
-        "css-1oz3n15-StringInterpolation css-13o7eu2-StringInterpolation",
+        "css-e0wwtx",
         [
-          ("--var-16tzllb", CSS.Types.Color.toString(Theme.var)),
-          ("--black-11zsw44", CSS.Types.Color.toString(black)),
-          ("--black-1e15k1a", CSS.Types.Color.toString(Theme.Border.black)),
+          ("--f66w6n", CSS.Types.Color.toString(Theme.var)),
+          ("--wkp7kl", CSS.Types.Color.toString(black)),
+          ("--1et7j8k", CSS.Types.Color.toString(Theme.Border.black)),
         ],
       );
     let make = (props: makeProps) => {

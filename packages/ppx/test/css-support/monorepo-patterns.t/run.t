@@ -15,103 +15,144 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --lineAlpha-14x2350{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-16iaxxw{syntax:\"*\";inherits:false;}"];
-  [@css "@property --selectedMuted-coapl4{syntax:\"*\";inherits:false;}"];
-  [@css "@property --flag-r97mq{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation1-10w4q1l{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation1Bottom-1jgyvpw{syntax:\"*\";inherits:false;}"];
-  [@css "@property --border-16e6nb4{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation2-a9z6ve{syntax:\"*\";inherits:false;}"];
-  [@css "@property --border-1pvcfai{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation3-u89uz4{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1fm6v6v_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1fm6v6v_2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1fm6v6v_3{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-110y8m6_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-110y8m6_2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation1-s7j1om{syntax:\"*\";inherits:false;}"];
-  [@css "@property --elevation3-1tt1uog{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-10u4hbk{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-17j5in5{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-jfym6t{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-2dnuub{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-doha9t{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-uf1ggy{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1i61so0{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-18cgk19{syntax:\"*\";inherits:false;}"];
-  [@css "@property --accent-1w0inj7{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-9kmuhm_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-9kmuhm_2{syntax:\"*\";inherits:false;}"];
-  [@css ".css-tjsoaq{transition:all 200ms ease 0ms;}"];
-  [@css ".css-9an52v{transition:all 300ms ease-in-out 0ms;}"];
-  [@css ".css-9gb0kb{transition:opacity 300ms ease-in-out 0ms;}"];
-  [@css ".css-1d2ga4{transition:left 0.15s;}"];
-  [@css ".css-9lk53a{transition:opacity 0.5s ease-in-out;}"];
+  [@css "@property --1cdj55v{syntax:\"*\";inherits:false;}"];
+  [@css "@property --18sofd6{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1ikityp{syntax:\"*\";inherits:false;}"];
+  [@css "@property --qwm3nn{syntax:\"*\";inherits:false;}"];
+  [@css "@property --vl7bqs{syntax:\"*\";inherits:false;}"];
+  [@css "@property --on1tyv{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1lhsgne{syntax:\"*\";inherits:false;}"];
+  [@css "@property --17wdzun{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1l8rl78{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1hgvbmb{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivsngh_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivsngh_2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ivsngh_3{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1usvg5r_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1usvg5r_2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1rxgq2c{syntax:\"*\";inherits:false;}"];
+  [@css "@property --82tvad{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1nq0ymd{syntax:\"*\";inherits:false;}"];
+  [@css "@property --wks4qt{syntax:\"*\";inherits:false;}"];
+  [@css "@property --17jm2hv{syntax:\"*\";inherits:false;}"];
+  [@css "@property --144mbke{syntax:\"*\";inherits:false;}"];
+  [@css "@property --zzdyox{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1ju30mf{syntax:\"*\";inherits:false;}"];
+  [@css "@property --acxwe{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1sgj1li{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1wvgfom{syntax:\"*\";inherits:false;}"];
+  [@css "@property --rjjda0_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --rjjda0_2{syntax:\"*\";inherits:false;}"];
+  [@css ".css-2kjh2o{transition:all 200ms ease 0ms;}"];
+  [@css ".css-1rgi5zy{transition:all 300ms ease-in-out 0ms;}"];
+  [@css ".css-2m61za{transition:opacity 300ms ease-in-out 0ms;}"];
+  [@css ".css-1jllh81{transition:left 0.15s;}"];
+  [@css ".css-ozw4m{transition:opacity 0.5s ease-in-out;}"];
   [@css
-    ".css-1hwm8mm{transition:opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;}"
+    ".css-1nf2txh{transition:opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;}"
   ];
   [@css
-    ".css-1dfmtix{transition:width 200ms ease, height 200ms ease, background-color 200ms ease;}"
+    ".css-1ib67zr{transition:width 200ms ease, height 200ms ease, background-color 200ms ease;}"
   ];
-  [@css ".css-2jhocq{transition:transform 0.3s;}"];
-  [@css ".css-z1xaab{box-shadow:inset 0 -1px 0 0 var(--lineAlpha-14x2350);}"];
-  [@css ".css-k42oj0{box-shadow:inset 1px 0 0 0 var(--line-16iaxxw);}"];
+  [@css ".css-100a1zo{transition:transform 0.3s;}"];
+  [@css ".css-74uvp{box-shadow:inset 0 -1px 0 0 var(--1cdj55v);}"];
+  [@css ".css-hg9hau{box-shadow:inset 1px 0 0 0 var(--18sofd6);}"];
+  [@css ".css-jkztwz{box-shadow:inset 0 0 0 1000px var(--1ikityp);}"];
+  [@css ".css-10yu15a{box-shadow:inset 0 0 0 0.5px var(--qwm3nn);}"];
   [@css
-    ".css-jfxwmt{box-shadow:inset 0 0 0 1000px var(--selectedMuted-coapl4);}"
-  ];
-  [@css ".css-lirt76{box-shadow:inset 0 0 0 0.5px var(--flag-r97mq);}"];
-  [@css
-    ".css-1iayzvr{box-shadow:0 0 0 1px var(--elevation1-10w4q1l), 0 1px 0 0 var(--elevation1Bottom-1jgyvpw);}"
+    ".css-191j9sy{box-shadow:0 0 0 1px var(--vl7bqs), 0 1px 0 0 var(--on1tyv);}"
   ];
   [@css
-    ".css-13ydyrw{box-shadow:0 0 0 1px var(--border-16e6nb4), 0 2px 4px 0 var(--elevation2-a9z6ve);}"
+    ".css-jq0olj{box-shadow:0 0 0 1px var(--1lhsgne), 0 2px 4px 0 var(--17wdzun);}"
   ];
   [@css
-    ".css-1ga3v0v{box-shadow:0 0 0 1px var(--border-1pvcfai), 0 3px 18px 0 var(--elevation3-u89uz4);}"
+    ".css-dc3tdo{box-shadow:0 0 0 1px var(--1l8rl78), 0 3px 18px 0 var(--1hgvbmb);}"
   ];
   [@css
-    ".css-w2f2bw{box-shadow:1px 0 0 0 var(--line-1fm6v6v_1), inset 1px 0 0 0 var(--line-1fm6v6v_2), inset 0 -1px 0 0 var(--line-1fm6v6v_3);}"
+    ".css-t6snd6{box-shadow:1px 0 0 0 var(--ivsngh_1), inset 1px 0 0 0 var(--ivsngh_2), inset 0 -1px 0 0 var(--ivsngh_3);}"
   ];
   [@css
-    ".css-uatfq{box-shadow:inset 0 1px 0 0 var(--line-110y8m6_1), inset 0 -1px 0 0 var(--line-110y8m6_2);}"
+    ".css-1gmivel{box-shadow:inset 0 1px 0 0 var(--1usvg5r_1), inset 0 -1px 0 0 var(--1usvg5r_2);}"
   ];
-  [@css ".css-k4sr4i{box-shadow:0 1px 3px 0 rgba(0, 0, 0, 0.1);}"];
-  [@css ".css-2ptrw{box-shadow:0px 0px 1px 0 rgba(255, 255, 255, 0.5);}"];
+  [@css ".css-djf4z9{box-shadow:0 1px 3px 0 rgba(0, 0, 0, 0.1);}"];
+  [@css ".css-tnkcn5{box-shadow:0px 0px 1px 0 rgba(255, 255, 255, 0.5);}"];
   [@css
-    ".css-itknjr{box-shadow:0px 1px 1px 0px rgba(49, 46, 29, 0.06), 0px 2px 2px 0px rgba(49, 46, 29, 0.04), 0px 4px 3px 0px rgba(49, 46, 29, 0.02);}"
-  ];
-  [@css
-    ".css-x09jpc{box-shadow:0 0 0 1px var(--elevation1-s7j1om), 0 3px 18px 0 var(--elevation3-1tt1uog);}"
-  ];
-  [@css ".css-1q2o3yi{border:1px solid var(--line-10u4hbk);}"];
-  [@css ".css-192yc9x{border:0px none transparent;}"];
-  [@css ".css-11h9vd4{border-top:1px solid var(--line-17j5in5);}"];
-  [@css ".css-pkcjyn{border-bottom:1px solid var(--line-jfym6t);}"];
-  [@css ".css-1ry65jw{border-left:1px solid var(--line-2dnuub);}"];
-  [@css ".css-ypjvaq{border-right:1px solid var(--line-doha9t);}"];
-  [@css ".css-1ismcmj{border:1px dashed var(--line-uf1ggy);}"];
-  [@css ".css-150towz{border:1px none var(--line-1i61so0);}"];
-  [@css ".css-188ct1l{outline:1px solid var(--line-18cgk19);}"];
-  [@css ".css-1xnyi32{outline:2px solid var(--accent-1w0inj7);}"];
-  [@css
-    ".css-w1ep28{-webkit-animation:helpMenuFadeIn 0.18s ease-in-out forwards;animation:helpMenuFadeIn 0.18s ease-in-out forwards;}"
+    ".css-1tbu25h{box-shadow:0px 1px 1px 0px rgba(49, 46, 29, 0.06), 0px 2px 2px 0px rgba(49, 46, 29, 0.04), 0px 4px 3px 0px rgba(49, 46, 29, 0.02);}"
   ];
   [@css
-    ".css-d9hwlt{-webkit-animation:helpMenuFadeOut 0.08s ease-out forwards;animation:helpMenuFadeOut 0.08s ease-out forwards;}"
+    ".css-xxbcfw{box-shadow:0 0 0 1px var(--1rxgq2c), 0 3px 18px 0 var(--82tvad);}"
+  ];
+  [@css ".css-184rg7r{border:1px solid var(--1nq0ymd);}"];
+  [@css ".css-6fgt5n{border:0px none transparent;}"];
+  [@css ".css-jiwt0{border-top:1px solid var(--wks4qt);}"];
+  [@css ".css-1llyv6d{border-bottom:1px solid var(--17jm2hv);}"];
+  [@css ".css-5707lp{border-left:1px solid var(--144mbke);}"];
+  [@css ".css-1jf443g{border-right:1px solid var(--zzdyox);}"];
+  [@css ".css-dkcqz{border:1px dashed var(--1ju30mf);}"];
+  [@css ".css-17af0pr{border:1px none var(--acxwe);}"];
+  [@css ".css-j4t9w3{outline:1px solid var(--1sgj1li);}"];
+  [@css ".css-hqlasa{outline:2px solid var(--1wvgfom);}"];
+  [@css
+    ".css-12s7vtw{-webkit-animation:helpMenuFadeIn 0.18s ease-in-out forwards;animation:helpMenuFadeIn 0.18s ease-in-out forwards;}"
   ];
   [@css
-    ".css-1ir9788{transition:height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);}"
+    ".css-13gny0a{-webkit-animation:helpMenuFadeOut 0.08s ease-out forwards;animation:helpMenuFadeOut 0.08s ease-out forwards;}"
   ];
   [@css
-    ".css-fwdrfx{transition:height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);}"
+    ".css-far9q3{transition:height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);}"
   ];
-  [@css ".css-t2slgw{box-shadow:inset 1px 0 0 0 transparent !important;}"];
-  [@css ".css-2se9zy{box-shadow:1px 0 0 0 black !important;}"];
   [@css
-    ".css-1rh80o9{box-shadow:1px 0 0 0 var(--line-9kmuhm_1), inset 0 -1px 0 0 var(--line-9kmuhm_2) !important;}"
+    ".css-1lqfu2o{transition:height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);}"
   ];
-  [@css ".css-keq5th{transition:transform 0.3s !important;}"];
+  [@css ".css-61xyvv{box-shadow:inset 1px 0 0 0 transparent !important;}"];
+  [@css ".css-j8ubio{box-shadow:1px 0 0 0 black !important;}"];
+  [@css
+    ".css-wlctgh{box-shadow:1px 0 0 0 var(--rjjda0_1), inset 0 -1px 0 0 var(--rjjda0_2) !important;}"
+  ];
+  [@css ".css-z9jdrb{transition:transform 0.3s !important;}"];
+  [@css.classes
+    [
+      ("css-2kjh2o", 28, "input.re:25"),
+      ("css-1rgi5zy", 29, "input.re:26"),
+      ("css-2m61za", 30, "input.re:27"),
+      ("css-1jllh81", 31, "input.re:30"),
+      ("css-ozw4m", 32, "input.re:31"),
+      ("css-1nf2txh", 33, "input.re:32"),
+      ("css-1ib67zr", 34, "input.re:33"),
+      ("css-100a1zo", 35, "input.re:34"),
+      ("css-74uvp", 36, "input.re:41"),
+      ("css-hg9hau", 37, "input.re:42"),
+      ("css-jkztwz", 38, "input.re:43"),
+      ("css-10yu15a", 39, "input.re:44"),
+      ("css-191j9sy", 40, "input.re:47"),
+      ("css-jq0olj", 41, "input.re:48"),
+      ("css-dc3tdo", 42, "input.re:49"),
+      ("css-t6snd6", 43, "input.re:52"),
+      ("css-1gmivel", 44, "input.re:53"),
+      ("css-djf4z9", 45, "input.re:56"),
+      ("css-tnkcn5", 46, "input.re:57"),
+      ("css-1tbu25h", 47, "input.re:58"),
+      ("css-xxbcfw", 48, "input.re:59"),
+      ("css-184rg7r", 49, "input.re:65"),
+      ("css-6fgt5n", 50, "input.re:66"),
+      ("css-jiwt0", 51, "input.re:67"),
+      ("css-1llyv6d", 52, "input.re:68"),
+      ("css-5707lp", 53, "input.re:69"),
+      ("css-1jf443g", 54, "input.re:70"),
+      ("css-dkcqz", 55, "input.re:71"),
+      ("css-17af0pr", 56, "input.re:72"),
+      ("css-j4t9w3", 57, "input.re:78"),
+      ("css-hqlasa", 58, "input.re:79"),
+      ("css-12s7vtw", 59, "input.re:85"),
+      ("css-13gny0a", 60, "input.re:86"),
+      ("css-far9q3", 61, "input.re:92"),
+      ("css-1lqfu2o", 62, "input.re:93"),
+      ("css-61xyvv", 63, "input.re:100"),
+      ("css-j8ubio", 64, "input.re:101"),
+      ("css-wlctgh", 65, "input.re:102"),
+      ("css-z9jdrb", 66, "input.re:105"),
+    ]
+  ];
   module Color = {
     module Border = {
       let line = `rgba((0, 0, 0, `num(0.1)));
@@ -131,163 +172,138 @@ If this test fail means that the module is not in sync with the ppx
     };
   };
   
-  CSS.make("css-tjsoaq", []);
-  CSS.make("css-9an52v", []);
-  CSS.make("css-9gb0kb", []);
+  CSS.make("css-2kjh2o", []);
+  CSS.make("css-1rgi5zy", []);
+  CSS.make("css-2m61za", []);
   
-  CSS.make("css-1d2ga4", []);
-  CSS.make("css-9lk53a", []);
-  CSS.make("css-1hwm8mm", []);
-  CSS.make("css-1dfmtix", []);
-  CSS.make("css-2jhocq", []);
+  CSS.make("css-1jllh81", []);
+  CSS.make("css-ozw4m", []);
+  CSS.make("css-1nf2txh", []);
+  CSS.make("css-1ib67zr", []);
+  CSS.make("css-100a1zo", []);
   
   CSS.make(
-    "css-z1xaab",
-    [
-      ("--lineAlpha-14x2350", CSS.Types.Color.toString(Color.Border.lineAlpha)),
-    ],
+    "css-74uvp",
+    [("--1cdj55v", CSS.Types.Color.toString(Color.Border.lineAlpha))],
   );
   CSS.make(
-    "css-k42oj0",
-    [("--line-16iaxxw", CSS.Types.Color.toString(Color.Border.line))],
+    "css-hg9hau",
+    [("--18sofd6", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-jfxwmt",
-    [
-      (
-        "--selectedMuted-coapl4",
-        CSS.Types.Color.toString(Color.Background.selectedMuted),
-      ),
-    ],
+    "css-jkztwz",
+    [("--1ikityp", CSS.Types.Color.toString(Color.Background.selectedMuted))],
   );
   CSS.make(
-    "css-lirt76",
-    [("--flag-r97mq", CSS.Types.Color.toString(Color.Shadow.flag))],
+    "css-10yu15a",
+    [("--qwm3nn", CSS.Types.Color.toString(Color.Shadow.flag))],
   );
   
   CSS.make(
-    "css-1iayzvr",
+    "css-191j9sy",
     [
-      (
-        "--elevation1-10w4q1l",
-        CSS.Types.Color.toString(Color.Shadow.elevation1),
-      ),
-      (
-        "--elevation1Bottom-1jgyvpw",
-        CSS.Types.Color.toString(Color.Shadow.elevation1Bottom),
-      ),
+      ("--vl7bqs", CSS.Types.Color.toString(Color.Shadow.elevation1)),
+      ("--on1tyv", CSS.Types.Color.toString(Color.Shadow.elevation1Bottom)),
     ],
   );
   CSS.make(
-    "css-13ydyrw",
+    "css-jq0olj",
     [
-      ("--border-16e6nb4", CSS.Types.Color.toString(Color.Shadow.border)),
-      (
-        "--elevation2-a9z6ve",
-        CSS.Types.Color.toString(Color.Shadow.elevation2),
-      ),
+      ("--1lhsgne", CSS.Types.Color.toString(Color.Shadow.border)),
+      ("--17wdzun", CSS.Types.Color.toString(Color.Shadow.elevation2)),
     ],
   );
   CSS.make(
-    "css-1ga3v0v",
+    "css-dc3tdo",
     [
-      ("--border-1pvcfai", CSS.Types.Color.toString(Color.Shadow.border)),
-      (
-        "--elevation3-u89uz4",
-        CSS.Types.Color.toString(Color.Shadow.elevation3),
-      ),
+      ("--1l8rl78", CSS.Types.Color.toString(Color.Shadow.border)),
+      ("--1hgvbmb", CSS.Types.Color.toString(Color.Shadow.elevation3)),
     ],
   );
   
   CSS.make(
-    "css-w2f2bw",
+    "css-t6snd6",
     [
-      ("--line-1fm6v6v_1", CSS.Types.Color.toString(Color.Border.line)),
-      ("--line-1fm6v6v_2", CSS.Types.Color.toString(Color.Border.line)),
-      ("--line-1fm6v6v_3", CSS.Types.Color.toString(Color.Border.line)),
+      ("--ivsngh_1", CSS.Types.Color.toString(Color.Border.line)),
+      ("--ivsngh_2", CSS.Types.Color.toString(Color.Border.line)),
+      ("--ivsngh_3", CSS.Types.Color.toString(Color.Border.line)),
     ],
   );
   CSS.make(
-    "css-uatfq",
+    "css-1gmivel",
     [
-      ("--line-110y8m6_1", CSS.Types.Color.toString(Color.Border.line)),
-      ("--line-110y8m6_2", CSS.Types.Color.toString(Color.Border.line)),
+      ("--1usvg5r_1", CSS.Types.Color.toString(Color.Border.line)),
+      ("--1usvg5r_2", CSS.Types.Color.toString(Color.Border.line)),
     ],
   );
   
-  CSS.make("css-k4sr4i", []);
-  CSS.make("css-2ptrw", []);
-  CSS.make("css-itknjr", []);
+  CSS.make("css-djf4z9", []);
+  CSS.make("css-tnkcn5", []);
+  CSS.make("css-1tbu25h", []);
   CSS.make(
-    "css-x09jpc",
+    "css-xxbcfw",
     [
-      (
-        "--elevation1-s7j1om",
-        CSS.Types.Color.toString(Color.Shadow.elevation1),
-      ),
-      (
-        "--elevation3-1tt1uog",
-        CSS.Types.Color.toString(Color.Shadow.elevation3),
-      ),
+      ("--1rxgq2c", CSS.Types.Color.toString(Color.Shadow.elevation1)),
+      ("--82tvad", CSS.Types.Color.toString(Color.Shadow.elevation3)),
     ],
   );
   
   CSS.make(
-    "css-1q2o3yi",
-    [("--line-10u4hbk", CSS.Types.Color.toString(Color.Border.line))],
+    "css-184rg7r",
+    [("--1nq0ymd", CSS.Types.Color.toString(Color.Border.line))],
   );
-  CSS.make("css-192yc9x", []);
+  CSS.make("css-6fgt5n", []);
   CSS.make(
-    "css-11h9vd4",
-    [("--line-17j5in5", CSS.Types.Color.toString(Color.Border.line))],
-  );
-  CSS.make(
-    "css-pkcjyn",
-    [("--line-jfym6t", CSS.Types.Color.toString(Color.Border.line))],
+    "css-jiwt0",
+    [("--wks4qt", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-1ry65jw",
-    [("--line-2dnuub", CSS.Types.Color.toString(Color.Border.line))],
+    "css-1llyv6d",
+    [("--17jm2hv", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-ypjvaq",
-    [("--line-doha9t", CSS.Types.Color.toString(Color.Border.line))],
+    "css-5707lp",
+    [("--144mbke", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-1ismcmj",
-    [("--line-uf1ggy", CSS.Types.Color.toString(Color.Border.line))],
+    "css-1jf443g",
+    [("--zzdyox", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-150towz",
-    [("--line-1i61so0", CSS.Types.Color.toString(Color.Border.line))],
-  );
-  
-  CSS.make(
-    "css-188ct1l",
-    [("--line-18cgk19", CSS.Types.Color.toString(Color.Border.line))],
+    "css-dkcqz",
+    [("--1ju30mf", CSS.Types.Color.toString(Color.Border.line))],
   );
   CSS.make(
-    "css-1xnyi32",
-    [("--accent-1w0inj7", CSS.Types.Color.toString(Color.Border.accent))],
+    "css-17af0pr",
+    [("--acxwe", CSS.Types.Color.toString(Color.Border.line))],
   );
   
-  CSS.make("css-w1ep28", []);
-  CSS.make("css-d9hwlt", []);
-  
-  CSS.make("css-1ir9788", []);
-  CSS.make("css-fwdrfx", []);
-  
-  CSS.make("css-t2slgw", []);
-  CSS.make("css-2se9zy", []);
   CSS.make(
-    "css-1rh80o9",
+    "css-j4t9w3",
+    [("--1sgj1li", CSS.Types.Color.toString(Color.Border.line))],
+  );
+  CSS.make(
+    "css-hqlasa",
+    [("--1wvgfom", CSS.Types.Color.toString(Color.Border.accent))],
+  );
+  
+  CSS.make("css-12s7vtw", []);
+  CSS.make("css-13gny0a", []);
+  
+  CSS.make("css-far9q3", []);
+  CSS.make("css-1lqfu2o", []);
+  
+  CSS.make("css-61xyvv", []);
+  CSS.make("css-j8ubio", []);
+  CSS.make(
+    "css-wlctgh",
     [
-      ("--line-9kmuhm_1", CSS.Types.Color.toString(Color.Border.line)),
-      ("--line-9kmuhm_2", CSS.Types.Color.toString(Color.Border.line)),
+      ("--rjjda0_1", CSS.Types.Color.toString(Color.Border.line)),
+      ("--rjjda0_2", CSS.Types.Color.toString(Color.Border.line)),
     ],
   );
   
-  CSS.make("css-keq5th", []);
+  CSS.make("css-z9jdrb", []);
   
   let _shadow1: CSS.Shadow.box =
     CSS.Shadow.box(~blur=`px(100), `hex("000000"), ~inset=true);

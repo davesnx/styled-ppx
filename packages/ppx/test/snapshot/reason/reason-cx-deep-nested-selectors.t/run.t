@@ -19,30 +19,27 @@ Selectors covered here:
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css ".css-tokvmb-single{color:red;}"]
-  [@@@css ".css-12qnfjo-single:hover{color:blue;}"]
-  [@@@css ".css-tokvmb-twoLevel{color:red;}"]
-  [@@@css ".css-11jzudz-twoLevel:focus-visible::after{content:\"\";}"]
-  [@@@css ".css-tokvmb-twoLevelPseudoClass{color:red;}"]
-  [@@@css ".css-1srf6vm-twoLevelPseudoClass:hover:focus{color:green;}"]
-  [@@@css ".css-tokvmb-threeLevel{color:red;}"]
-  [@@@css ".css-1tfmvqw-threeLevel:hover .child:focus{color:green;}"]
-  [@@@css ".css-tokvmb-descendantUnderPseudo{color:red;}"]
-  [@@@css ".css-nqbkm2-descendantUnderPseudo:hover .child{color:blue;}"]
+  [@@@css ".css-ixekk8{color:red;}.css-ixekk8:hover{color:blue;}"]
+  [@@@css
+    ".css-1ced2gf{color:red;}.css-1ced2gf:focus-visible::after{content:\"\";}"]
+  [@@@css ".css-xhiglj{color:red;}.css-xhiglj:hover:focus{color:green;}"]
+  [@@@css
+    ".css-unsy0d{color:red;}.css-unsy0d:hover .child:focus{color:green;}"]
+  [@@@css ".css-10n0osl{color:red;}.css-10n0osl:hover .child{color:blue;}"]
+  [@@@css.classes
+    [("css-ixekk8", 0, "input.ml:9");
+    ("css-1ced2gf", 1, "input.ml:19");
+    ("css-xhiglj", 2, "input.ml:31");
+    ("css-unsy0d", 3, "input.ml:43");
+    ("css-10n0osl", 4, "input.ml:57")]]
   [@@@css.bindings
-    [("Input.single", "css-tokvmb-single css-12qnfjo-single");
-    ("Input.twoLevel", "css-tokvmb-twoLevel css-11jzudz-twoLevel");
-    ("Input.twoLevelPseudoClass",
-      "css-tokvmb-twoLevelPseudoClass css-1srf6vm-twoLevelPseudoClass");
-    ("Input.threeLevel", "css-tokvmb-threeLevel css-1tfmvqw-threeLevel");
-    ("Input.descendantUnderPseudo",
-      "css-tokvmb-descendantUnderPseudo css-nqbkm2-descendantUnderPseudo")]]
-  let single = CSS.make "css-tokvmb-single css-12qnfjo-single" []
-  let twoLevel = CSS.make "css-tokvmb-twoLevel css-11jzudz-twoLevel" []
-  let twoLevelPseudoClass =
-    CSS.make "css-tokvmb-twoLevelPseudoClass css-1srf6vm-twoLevelPseudoClass"
-      []
-  let threeLevel = CSS.make "css-tokvmb-threeLevel css-1tfmvqw-threeLevel" []
-  let descendantUnderPseudo =
-    CSS.make
-      "css-tokvmb-descendantUnderPseudo css-nqbkm2-descendantUnderPseudo" []
+    [("Input.single", "css-ixekk8");
+    ("Input.twoLevel", "css-1ced2gf");
+    ("Input.twoLevelPseudoClass", "css-xhiglj");
+    ("Input.threeLevel", "css-unsy0d");
+    ("Input.descendantUnderPseudo", "css-10n0osl")]]
+  let single = CSS.make "css-ixekk8" []
+  let twoLevel = CSS.make "css-1ced2gf" []
+  let twoLevelPseudoClass = CSS.make "css-xhiglj" []
+  let threeLevel = CSS.make "css-unsy0d" []
+  let descendantUnderPseudo = CSS.make "css-10n0osl" []

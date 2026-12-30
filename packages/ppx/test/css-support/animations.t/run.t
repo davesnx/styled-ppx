@@ -16,195 +16,244 @@ If this test fail means that the module is not in sync with the ppx
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
   [@css "@keyframes keyframe-m6pt8e{0%{opacity:0;}100%{opacity:1;}}"];
-  [@css ".css-13g9u50{-webkit-animation-name:random;animation-name:random;}"];
+  [@css ".css-19jubc4{-webkit-animation-name:random;animation-name:random;}"];
+  [@css ".css-cmc89o{-webkit-animation-name:foo, bar;animation-name:foo, bar;}"];
   [@css
-    ".css-1b4du2s{-webkit-animation-name:foo, bar;animation-name:foo, bar;}"
+    ".css-1h4cubo{-webkit-animation-name:var(--o5g2e3);animation-name:var(--o5g2e3);}"
   ];
   [@css
-    ".css-ixbkch{-webkit-animation-name:var(--foo-ucoxjj);animation-name:var(--foo-ucoxjj);}"
+    ".css-w478ox{-webkit-animation-name:var(--15epws3), var(--k2x469);animation-name:var(--15epws3), var(--k2x469);}"
+  ];
+  [@css ".css-1rug5cl{-webkit-animation-duration:0s;animation-duration:0s;}"];
+  [@css ".css-10wms8v{-webkit-animation-duration:1s;animation-duration:1s;}"];
+  [@css
+    ".css-1ypza25{-webkit-animation-duration:100ms;animation-duration:100ms;}"
   ];
   [@css
-    ".css-bcfqed{-webkit-animation-name:var(--foo-qnewyj), var(--bar-1nj9014);animation-name:var(--foo-qnewyj), var(--bar-1nj9014);}"
-  ];
-  [@css ".css-k2nfq1{-webkit-animation-duration:0s;animation-duration:0s;}"];
-  [@css ".css-kniaw8{-webkit-animation-duration:1s;animation-duration:1s;}"];
-  [@css
-    ".css-2rwveq{-webkit-animation-duration:100ms;animation-duration:100ms;}"
+    ".css-1c2xhbe{-webkit-animation-duration:1.64s, 15.22s;animation-duration:1.64s, 15.22s;}"
   ];
   [@css
-    ".css-15rtj8j{-webkit-animation-duration:1.64s, 15.22s;animation-duration:1.64s, 15.22s;}"
+    ".css-1wt5dew{-webkit-animation-duration:10s, 35s, 230ms;animation-duration:10s, 35s, 230ms;}"
   ];
   [@css
-    ".css-1ehoaxk{-webkit-animation-duration:10s, 35s, 230ms;animation-duration:10s, 35s, 230ms;}"
+    ".css-1vaapuz{-webkit-animation-timing-function:ease;animation-timing-function:ease;}"
   ];
   [@css
-    ".css-1qgt0tu{-webkit-animation-timing-function:ease;animation-timing-function:ease;}"
+    ".css-qu6i4s{-webkit-animation-timing-function:linear;animation-timing-function:linear;}"
   ];
   [@css
-    ".css-1lywp0a{-webkit-animation-timing-function:linear;animation-timing-function:linear;}"
+    ".css-1o0cqku{-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;}"
   ];
   [@css
-    ".css-1hyviul{-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;}"
+    ".css-1h5n1sa{-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out;}"
   ];
   [@css
-    ".css-3wf3zo{-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out;}"
+    ".css-1d9g9dy{-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out;}"
   ];
   [@css
-    ".css-3pa72f{-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out;}"
+    ".css-1rv3kar{-webkit-animation-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);animation-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);}"
   ];
   [@css
-    ".css-17l4e4x{-webkit-animation-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);animation-timing-function:cubic-bezier(0.5, 0.5, 0.5, 0.5);}"
+    ".css-1trgjmj{-webkit-animation-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);animation-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);}"
   ];
   [@css
-    ".css-ktf1tj{-webkit-animation-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);animation-timing-function:cubic-bezier(0.5, 1.5, 0.5, -2.5);}"
+    ".css-1detm0x{-webkit-animation-timing-function:step-start;animation-timing-function:step-start;}"
   ];
   [@css
-    ".css-l6j52{-webkit-animation-timing-function:step-start;animation-timing-function:step-start;}"
+    ".css-dg5sfz{-webkit-animation-timing-function:step-end;animation-timing-function:step-end;}"
   ];
   [@css
-    ".css-c4w8e9{-webkit-animation-timing-function:step-end;animation-timing-function:step-end;}"
+    ".css-1w5hiv2{-webkit-animation-timing-function:steps(3, start);animation-timing-function:steps(3, start);}"
   ];
   [@css
-    ".css-1stl2sx{-webkit-animation-timing-function:steps(3, start);animation-timing-function:steps(3, start);}"
+    ".css-1fiyr2s{-webkit-animation-timing-function:steps(5, end);animation-timing-function:steps(5, end);}"
   ];
   [@css
-    ".css-11mldx6{-webkit-animation-timing-function:steps(5, end);animation-timing-function:steps(5, end);}"
+    ".css-1y236n2{-webkit-animation-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);animation-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);}"
   ];
   [@css
-    ".css-1x6lnxf{-webkit-animation-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);animation-timing-function:ease, step-start, cubic-bezier(0.1, 0.7, 1, 0.1);}"
+    ".css-h1tdvu{-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;}"
   ];
   [@css
-    ".css-17p8nyb{-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;}"
+    ".css-7pryp3{-webkit-animation-iteration-count:8;animation-iteration-count:8;}"
   ];
   [@css
-    ".css-18cslxe{-webkit-animation-iteration-count:8;animation-iteration-count:8;}"
+    ".css-1x04hro{-webkit-animation-iteration-count:4.35;animation-iteration-count:4.35;}"
   ];
   [@css
-    ".css-1rrgpcx{-webkit-animation-iteration-count:4.35;animation-iteration-count:4.35;}"
+    ".css-1yo4q98{-webkit-animation-iteration-count:2, 0, infinite;animation-iteration-count:2, 0, infinite;}"
   ];
   [@css
-    ".css-13pnpot{-webkit-animation-iteration-count:2, 0, infinite;animation-iteration-count:2, 0, infinite;}"
+    ".css-1hck51i{-webkit-animation-direction:normal;animation-direction:normal;}"
   ];
   [@css
-    ".css-iqjqic{-webkit-animation-direction:normal;animation-direction:normal;}"
+    ".css-gwcaup{-webkit-animation-direction:alternate;animation-direction:alternate;}"
   ];
   [@css
-    ".css-1dji1sk{-webkit-animation-direction:alternate;animation-direction:alternate;}"
+    ".css-q7gxy2{-webkit-animation-direction:reverse;animation-direction:reverse;}"
   ];
   [@css
-    ".css-1ah6c5b{-webkit-animation-direction:reverse;animation-direction:reverse;}"
+    ".css-1dpv0c{-webkit-animation-direction:alternate-reverse;animation-direction:alternate-reverse;}"
   ];
   [@css
-    ".css-6b5c2u{-webkit-animation-direction:alternate-reverse;animation-direction:alternate-reverse;}"
+    ".css-18308ey{-webkit-animation-direction:normal, reverse;animation-direction:normal, reverse;}"
   ];
   [@css
-    ".css-qf2f1p{-webkit-animation-direction:normal, reverse;animation-direction:normal, reverse;}"
+    ".css-1nu7z0p{-webkit-animation-direction:alternate, reverse, normal;animation-direction:alternate, reverse, normal;}"
   ];
   [@css
-    ".css-yl5ztj{-webkit-animation-direction:alternate, reverse, normal;animation-direction:alternate, reverse, normal;}"
+    ".css-s1yfop{-webkit-animation-play-state:running;animation-play-state:running;}"
   ];
   [@css
-    ".css-1x3r8bj{-webkit-animation-play-state:running;animation-play-state:running;}"
+    ".css-3f5luw{-webkit-animation-play-state:paused;animation-play-state:paused;}"
   ];
   [@css
-    ".css-1i5bnre{-webkit-animation-play-state:paused;animation-play-state:paused;}"
+    ".css-ma1lg3{-webkit-animation-play-state:paused, running, running;animation-play-state:paused, running, running;}"
+  ];
+  [@css ".css-d5dbwa{-webkit-animation-delay:1s;animation-delay:1s;}"];
+  [@css ".css-16f6sf0{-webkit-animation-delay:-1s;animation-delay:-1s;}"];
+  [@css
+    ".css-1bdk71i{-webkit-animation-delay:2.1s, 480ms;animation-delay:2.1s, 480ms;}"
   ];
   [@css
-    ".css-1ejgcqk{-webkit-animation-play-state:paused, running, running;animation-play-state:paused, running, running;}"
-  ];
-  [@css ".css-lndlyv{-webkit-animation-delay:1s;animation-delay:1s;}"];
-  [@css ".css-5q6y00{-webkit-animation-delay:-1s;animation-delay:-1s;}"];
-  [@css
-    ".css-vz2h4y{-webkit-animation-delay:2.1s, 480ms;animation-delay:2.1s, 480ms;}"
+    ".css-1jx7hed{-webkit-animation-fill-mode:none;animation-fill-mode:none;}"
   ];
   [@css
-    ".css-kjy95r{-webkit-animation-fill-mode:none;animation-fill-mode:none;}"
+    ".css-184onc9{-webkit-animation-fill-mode:forwards;animation-fill-mode:forwards;}"
   ];
   [@css
-    ".css-144nmjc{-webkit-animation-fill-mode:forwards;animation-fill-mode:forwards;}"
+    ".css-11rli5m{-webkit-animation-fill-mode:backwards;animation-fill-mode:backwards;}"
   ];
   [@css
-    ".css-1wl5fpo{-webkit-animation-fill-mode:backwards;animation-fill-mode:backwards;}"
+    ".css-toihy7{-webkit-animation-fill-mode:both;animation-fill-mode:both;}"
   ];
   [@css
-    ".css-iovuyg{-webkit-animation-fill-mode:both;animation-fill-mode:both;}"
+    ".css-126xhr7{-webkit-animation-fill-mode:both, forwards, none;animation-fill-mode:both, forwards, none;}"
   ];
   [@css
-    ".css-rar2w3{-webkit-animation-fill-mode:both, forwards, none;animation-fill-mode:both, forwards, none;}"
+    ".css-1x8ce5g{-webkit-animation:foo 1s 2s infinite linear alternate both;animation:foo 1s 2s infinite linear alternate both;}"
   ];
   [@css
-    ".css-bshgs5{-webkit-animation:foo 1s 2s infinite linear alternate both;animation:foo 1s 2s infinite linear alternate both;}"
+    ".css-1kc3seh{-webkit-animation:4s ease-in 1s infinite reverse both paused;animation:4s ease-in 1s infinite reverse both paused;}"
   ];
   [@css
-    ".css-1jo1me1{-webkit-animation:4s ease-in 1s infinite reverse both paused;animation:4s ease-in 1s infinite reverse both paused;}"
+    ".css-b4vy2u{-webkit-animation:a 300ms linear 400ms infinite reverse forwards running;animation:a 300ms linear 400ms infinite reverse forwards running;}"
   ];
   [@css
-    ".css-1e29gym{-webkit-animation:a 300ms linear 400ms infinite reverse forwards running;animation:a 300ms linear 400ms infinite reverse forwards running;}"
+    "@keyframes keyframe-1n426j4{0%{height:var(--135wur0);}100%{height:var(--18ewl8i);}}"
   ];
   [@css
-    "@keyframes keyframe-kuv9ix{0%{height:var(--previous-135wur0);}100%{height:var(--current-18ewl8i);}}"
+    ".css-1peq41y{-webkit-animation-name:var(--s3co8k);animation-name:var(--s3co8k);}"
   ];
   [@css
-    ".css-1h7bkao{-webkit-animation-name:var(--resize-1jz21hk);animation-name:var(--resize-1jz21hk);}"
+    ".css-12crld0{-webkit-animation:var(--1ibue14) 180ms ease-out 0s 1 normal both;animation:var(--1ibue14) 180ms ease-out 0s 1 normal both;}"
   ];
-  [@css
-    ".css-1bi7afk{-webkit-animation:var(--resize-1aiquq7) 180ms ease-out 0s 1 normal both;animation:var(--resize-1aiquq7) 180ms ease-out 0s 1 normal both;}"
+  [@css.classes
+    [
+      ("css-19jubc4", 1, "input.re:5"),
+      ("css-cmc89o", 2, "input.re:6"),
+      ("css-1h4cubo", 3, "input.re:7"),
+      ("css-w478ox", 4, "input.re:8"),
+      ("css-1rug5cl", 5, "input.re:9"),
+      ("css-10wms8v", 6, "input.re:10"),
+      ("css-1ypza25", 7, "input.re:11"),
+      ("css-1c2xhbe", 8, "input.re:12"),
+      ("css-1wt5dew", 9, "input.re:13"),
+      ("css-1vaapuz", 10, "input.re:14"),
+      ("css-qu6i4s", 11, "input.re:15"),
+      ("css-1o0cqku", 12, "input.re:16"),
+      ("css-1h5n1sa", 13, "input.re:17"),
+      ("css-1d9g9dy", 14, "input.re:18"),
+      ("css-1rv3kar", 15, "input.re:19"),
+      ("css-1trgjmj", 16, "input.re:20"),
+      ("css-1detm0x", 17, "input.re:21"),
+      ("css-dg5sfz", 18, "input.re:22"),
+      ("css-1w5hiv2", 19, "input.re:23"),
+      ("css-1fiyr2s", 20, "input.re:24"),
+      ("css-1y236n2", 21, "input.re:26"),
+      ("css-h1tdvu", 22, "input.re:28"),
+      ("css-7pryp3", 23, "input.re:29"),
+      ("css-1x04hro", 24, "input.re:30"),
+      ("css-1yo4q98", 25, "input.re:31"),
+      ("css-1hck51i", 26, "input.re:32"),
+      ("css-gwcaup", 27, "input.re:33"),
+      ("css-q7gxy2", 28, "input.re:34"),
+      ("css-1dpv0c", 29, "input.re:35"),
+      ("css-18308ey", 30, "input.re:36"),
+      ("css-1nu7z0p", 31, "input.re:37"),
+      ("css-s1yfop", 32, "input.re:38"),
+      ("css-3f5luw", 33, "input.re:39"),
+      ("css-ma1lg3", 34, "input.re:40"),
+      ("css-d5dbwa", 35, "input.re:41"),
+      ("css-16f6sf0", 36, "input.re:42"),
+      ("css-1bdk71i", 37, "input.re:43"),
+      ("css-1jx7hed", 38, "input.re:44"),
+      ("css-184onc9", 39, "input.re:45"),
+      ("css-11rli5m", 40, "input.re:46"),
+      ("css-toihy7", 41, "input.re:47"),
+      ("css-126xhr7", 42, "input.re:48"),
+      ("css-1x8ce5g", 43, "input.re:49"),
+      ("css-1kc3seh", 44, "input.re:50"),
+      ("css-b4vy2u", 45, "input.re:51"),
+      ("css-1peq41y", 47, "input.re:66"),
+      ("css-12crld0", 48, "input.re:67"),
+    ]
   ];
   let foo = CSS.Types.AnimationName.make("keyframe-m6pt8e");
   let bar = CSS.Types.AnimationName.make("keyframe-m6pt8e");
   
-  CSS.make("css-13g9u50", []);
-  CSS.make("css-1b4du2s", []);
+  CSS.make("css-19jubc4", []);
+  CSS.make("css-cmc89o", []);
   CSS.make(
-    "css-ixbkch",
-    CSS.Types.AnimationName.toStyleVars("--foo-ucoxjj", foo),
+    "css-1h4cubo",
+    CSS.Types.AnimationName.toStyleVars("--o5g2e3", foo),
   );
   CSS.make(
-    "css-bcfqed",
-    CSS.Types.AnimationName.toStyleVars("--foo-qnewyj", foo)
-    @ CSS.Types.AnimationName.toStyleVars("--bar-1nj9014", bar),
+    "css-w478ox",
+    CSS.Types.AnimationName.toStyleVars("--15epws3", foo)
+    @ CSS.Types.AnimationName.toStyleVars("--k2x469", bar),
   );
-  CSS.make("css-k2nfq1", []);
-  CSS.make("css-kniaw8", []);
-  CSS.make("css-2rwveq", []);
-  CSS.make("css-15rtj8j", []);
-  CSS.make("css-1ehoaxk", []);
-  CSS.make("css-1qgt0tu", []);
-  CSS.make("css-1lywp0a", []);
-  CSS.make("css-1hyviul", []);
-  CSS.make("css-3wf3zo", []);
-  CSS.make("css-3pa72f", []);
-  CSS.make("css-17l4e4x", []);
-  CSS.make("css-ktf1tj", []);
-  CSS.make("css-l6j52", []);
-  CSS.make("css-c4w8e9", []);
-  CSS.make("css-1stl2sx", []);
-  CSS.make("css-11mldx6", []);
-  CSS.make("css-1x6lnxf", []);
-  CSS.make("css-17p8nyb", []);
-  CSS.make("css-18cslxe", []);
-  CSS.make("css-1rrgpcx", []);
-  CSS.make("css-13pnpot", []);
-  CSS.make("css-iqjqic", []);
-  CSS.make("css-1dji1sk", []);
-  CSS.make("css-1ah6c5b", []);
-  CSS.make("css-6b5c2u", []);
-  CSS.make("css-qf2f1p", []);
-  CSS.make("css-yl5ztj", []);
-  CSS.make("css-1x3r8bj", []);
-  CSS.make("css-1i5bnre", []);
-  CSS.make("css-1ejgcqk", []);
-  CSS.make("css-lndlyv", []);
-  CSS.make("css-5q6y00", []);
-  CSS.make("css-vz2h4y", []);
-  CSS.make("css-kjy95r", []);
-  CSS.make("css-144nmjc", []);
-  CSS.make("css-1wl5fpo", []);
-  CSS.make("css-iovuyg", []);
-  CSS.make("css-rar2w3", []);
-  CSS.make("css-bshgs5", []);
-  CSS.make("css-1jo1me1", []);
-  CSS.make("css-1e29gym", []);
+  CSS.make("css-1rug5cl", []);
+  CSS.make("css-10wms8v", []);
+  CSS.make("css-1ypza25", []);
+  CSS.make("css-1c2xhbe", []);
+  CSS.make("css-1wt5dew", []);
+  CSS.make("css-1vaapuz", []);
+  CSS.make("css-qu6i4s", []);
+  CSS.make("css-1o0cqku", []);
+  CSS.make("css-1h5n1sa", []);
+  CSS.make("css-1d9g9dy", []);
+  CSS.make("css-1rv3kar", []);
+  CSS.make("css-1trgjmj", []);
+  CSS.make("css-1detm0x", []);
+  CSS.make("css-dg5sfz", []);
+  CSS.make("css-1w5hiv2", []);
+  CSS.make("css-1fiyr2s", []);
+  CSS.make("css-1y236n2", []);
+  CSS.make("css-h1tdvu", []);
+  CSS.make("css-7pryp3", []);
+  CSS.make("css-1x04hro", []);
+  CSS.make("css-1yo4q98", []);
+  CSS.make("css-1hck51i", []);
+  CSS.make("css-gwcaup", []);
+  CSS.make("css-q7gxy2", []);
+  CSS.make("css-1dpv0c", []);
+  CSS.make("css-18308ey", []);
+  CSS.make("css-1nu7z0p", []);
+  CSS.make("css-s1yfop", []);
+  CSS.make("css-3f5luw", []);
+  CSS.make("css-ma1lg3", []);
+  CSS.make("css-d5dbwa", []);
+  CSS.make("css-16f6sf0", []);
+  CSS.make("css-1bdk71i", []);
+  CSS.make("css-1jx7hed", []);
+  CSS.make("css-184onc9", []);
+  CSS.make("css-11rli5m", []);
+  CSS.make("css-toihy7", []);
+  CSS.make("css-126xhr7", []);
+  CSS.make("css-1x8ce5g", []);
+  CSS.make("css-1kc3seh", []);
+  CSS.make("css-b4vy2u", []);
   
   let previousHeight = 20;
   let currentHeight = 80;
@@ -213,17 +262,17 @@ If this test fail means that the module is not in sync with the ppx
   let resize =
     CSS.Types.AnimationName.make(
       ~vars=[
-        ("--previous-135wur0", CSS.Types.Height.toString(previous)),
-        ("--current-18ewl8i", CSS.Types.Height.toString(current)),
+        ("--135wur0", CSS.Types.Height.toString(previous)),
+        ("--18ewl8i", CSS.Types.Height.toString(current)),
       ],
-      "keyframe-kuv9ix",
+      "keyframe-1n426j4",
     );
   
   CSS.make(
-    "css-1h7bkao",
-    CSS.Types.AnimationName.toStyleVars("--resize-1jz21hk", resize),
+    "css-1peq41y",
+    CSS.Types.AnimationName.toStyleVars("--s3co8k", resize),
   );
   CSS.make(
-    "css-1bi7afk",
-    CSS.Types.AnimationName.toStyleVars("--resize-1aiquq7", resize),
+    "css-12crld0",
+    CSS.Types.AnimationName.toStyleVars("--1ibue14", resize),
   );

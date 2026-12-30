@@ -1,8 +1,9 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --native --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css ".css-tokvmb-Box{color:red;}"];
-  [@css.bindings [("Output.Box", "css-tokvmb-Box")]];
+  [@css ".css-e01y2t{color:red;}"];
+  [@css.classes [("css-e01y2t", 0, "output.ml:1")]];
+  [@css.bindings [("Output.Box", "css-e01y2t")]];
   module Box: {
     type makeProps;
     let make: makeProps => React.element;
@@ -960,7 +961,7 @@
       | Some(str) => " " ++ str
       | None => ""
       };
-    let styles = CSS.make("css-tokvmb-Box", []);
+    let styles = CSS.make("css-e01y2t", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(props.className)
       and style = snd(styles);

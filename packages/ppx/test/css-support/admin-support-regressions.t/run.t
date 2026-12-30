@@ -11,33 +11,32 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --line-17j5in5{syntax:\"*\";inherits:false;}"];
-  [@css "@property --lineAlpha-1tmd8aq{syntax:\"*\";inherits:false;}"];
-  [@css "@property --lineAlpha-k1tpqj{syntax:\"*\";inherits:false;}"];
-  [@css
-    "@property --deprecated__elevation1-1jpikyl{syntax:\"*\";inherits:false;}"
-  ];
-  [@css "@property --topMenuHeight-10ob2p1{syntax:\"*\";inherits:false;}"];
-  [@css ".css-11h9vd4-_borderTop{border-top:1px solid var(--line-17j5in5);}"];
-  [@css
-    ".css-epkb5g-_borderBottom{border-bottom:1px solid var(--lineAlpha-1tmd8aq);}"
-  ];
-  [@css
-    ".css-ob4w3j-_borderLeft{border-left:1px solid var(--lineAlpha-k1tpqj);}"
-  ];
-  [@css
-    ".css-1070dz6-_boxShadow1{box-shadow:var(--deprecated__elevation1-1jpikyl);}"
-  ];
-  [@css
-    ".css-1y8ttxg-_heightPlus{height:calc(100vh + var(--topMenuHeight-10ob2p1));}"
+  [@css "@property --am0clo{syntax:\"*\";inherits:false;}"];
+  [@css "@property --147fmm9{syntax:\"*\";inherits:false;}"];
+  [@css "@property --10h104z{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1wetl4h{syntax:\"*\";inherits:false;}"];
+  [@css "@property --ui1d2n{syntax:\"*\";inherits:false;}"];
+  [@css ".css-198fw95{border-top:1px solid var(--am0clo);}"];
+  [@css ".css-1qkzmo7{border-bottom:1px solid var(--147fmm9);}"];
+  [@css ".css-103edrm{border-left:1px solid var(--10h104z);}"];
+  [@css ".css-y6lfji{box-shadow:var(--1wetl4h);}"];
+  [@css ".css-wb3cbg{height:calc(100vh + var(--ui1d2n));}"];
+  [@css.classes
+    [
+      ("css-198fw95", 5, "input.re:35"),
+      ("css-1qkzmo7", 6, "input.re:37"),
+      ("css-103edrm", 7, "input.re:39"),
+      ("css-y6lfji", 8, "input.re:41"),
+      ("css-wb3cbg", 9, "input.re:43"),
+    ]
   ];
   [@css.bindings
     [
-      ("Input._borderTop", "css-11h9vd4-_borderTop"),
-      ("Input._borderBottom", "css-epkb5g-_borderBottom"),
-      ("Input._borderLeft", "css-ob4w3j-_borderLeft"),
-      ("Input._boxShadow1", "css-1070dz6-_boxShadow1"),
-      ("Input._heightPlus", "css-1y8ttxg-_heightPlus"),
+      ("Input._borderTop", "css-198fw95"),
+      ("Input._borderBottom", "css-1qkzmo7"),
+      ("Input._borderLeft", "css-103edrm"),
+      ("Input._boxShadow1", "css-y6lfji"),
+      ("Input._heightPlus", "css-wb3cbg"),
     ]
   ];
   module Alias = {
@@ -76,36 +75,26 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   
   let _borderTop =
     CSS.make(
-      "css-11h9vd4-_borderTop",
-      [("--line-17j5in5", CSS.Types.Color.toString(Color.Border.line))],
+      "css-198fw95",
+      [("--am0clo", CSS.Types.Color.toString(Color.Border.line))],
     );
   let _borderBottom =
     CSS.make(
-      "css-epkb5g-_borderBottom",
-      [
-        (
-          "--lineAlpha-1tmd8aq",
-          CSS.Types.Color.toString(Color.Border.lineAlpha),
-        ),
-      ],
+      "css-1qkzmo7",
+      [("--147fmm9", CSS.Types.Color.toString(Color.Border.lineAlpha))],
     );
   let _borderLeft =
     CSS.make(
-      "css-ob4w3j-_borderLeft",
-      [
-        (
-          "--lineAlpha-k1tpqj",
-          CSS.Types.Color.toString(Color.Border.lineAlpha),
-        ),
-      ],
+      "css-103edrm",
+      [("--10h104z", CSS.Types.Color.toString(Color.Border.lineAlpha))],
     );
   
   let _boxShadow1 =
     CSS.make(
-      "css-1070dz6-_boxShadow1",
+      "css-y6lfji",
       [
         (
-          "--deprecated__elevation1-1jpikyl",
+          "--1wetl4h",
           CSS.Types.BoxShadows.toString(BoxShadow.deprecated__elevation1),
         ),
       ],
@@ -113,8 +102,8 @@ This test captures the admin-support cx2 regressions from the monorepo: border-s
   
   let _heightPlus =
     CSS.make(
-      "css-1y8ttxg-_heightPlus",
-      [("--topMenuHeight-10ob2p1", CSS.Types.Length.toString(topMenuHeight))],
+      "css-wb3cbg",
+      [("--ui1d2n", CSS.Types.Length.toString(topMenuHeight))],
     );
 
   $ dune build

@@ -14,34 +14,42 @@ chain as `$(Css.marker)` without emitting a cross-module sentinel.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-marker{color:red;}"];
-  [@css ".css-155k9s5-wrapper.css-tokvmb-marker{color:blue;}"];
-  [@css ".css-bjcoli-marker{color:green;}"];
-  [@css ".css-1ejq12w-wrapper.css-bjcoli-marker{color:purple;}"];
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css ".css-1l8vj5.css-1qxdqvx{color:blue;}"];
+  [@css ".css-181b3jb{color:green;}"];
+  [@css ".css-hhcrdh.css-181b3jb{color:purple;}"];
+  [@css.classes
+    [
+      ("css-1qxdqvx", 0, "input.re:2"),
+      ("css-1l8vj5", 1, "input.re:7"),
+      ("css-181b3jb", 2, "input.re:13"),
+      ("css-hhcrdh", 3, "input.re:18"),
+    ]
+  ];
   [@css.bindings
     [
-      ("Input.Css.marker", "css-tokvmb-marker"),
-      ("Input.wrapper", "css-155k9s5-wrapper"),
-      ("Input.Theme.Css.marker", "css-bjcoli-marker"),
-      ("Input.Theme.wrapper", "css-1ejq12w-wrapper"),
+      ("Input.Css.marker", "css-1qxdqvx"),
+      ("Input.wrapper", "css-1l8vj5"),
+      ("Input.Theme.Css.marker", "css-181b3jb"),
+      ("Input.Theme.wrapper", "css-hhcrdh"),
     ]
   ];
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
   };
   
   module Styles = Css;
   
-  let wrapper = CSS.make("css-155k9s5-wrapper", []);
+  let wrapper = CSS.make("css-1l8vj5", []);
   
   module Theme = {
     module Css = {
-      let marker = CSS.make("css-bjcoli-marker", []);
+      let marker = CSS.make("css-181b3jb", []);
     };
   
     module Styles = Css;
   
-    let wrapper = CSS.make("css-1ejq12w-wrapper", []);
+    let wrapper = CSS.make("css-hhcrdh", []);
   };
   
   let _ = (Css.marker, wrapper, Theme.Css.marker, Theme.wrapper);

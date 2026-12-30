@@ -4,20 +4,26 @@ nested `var()`, length values — anything goes inside the fallback slot).
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css ".css-51tc9m-plain{color:var(--theme);}"]
-  [@@@css ".css-1c6bdk9-withFallback{color:var(--theme-color, blue);}"]
-  [@@@css ".css-11h5tjf-lengthFallback{margin:var(--gap, 16px);}"]
+  [@@@css ".css-gum2my{color:var(--theme);}"]
+  [@@@css ".css-1ikes9m{color:var(--theme-color, blue);}"]
+  [@@@css ".css-1nnshtx{margin:var(--gap, 16px);}"]
   [@@@css
-    ".css-chb3vj-complexFallback{background:var(--bg, linear-gradient(0deg, red, blue));}"]
-  [@@@css ".css-1cn5a9q-nested{color:var(--theme, var(--fallback, red));}"]
+    ".css-1flja6l{background:var(--bg, linear-gradient(0deg, red, blue));}"]
+  [@@@css ".css-1m8dt31{color:var(--theme, var(--fallback, red));}"]
+  [@@@css.classes
+    [("css-gum2my", 0, "input.ml:8");
+    ("css-1ikes9m", 1, "input.ml:9");
+    ("css-1nnshtx", 2, "input.ml:10");
+    ("css-1flja6l", 3, "input.ml:13");
+    ("css-1m8dt31", 4, "input.ml:17")]]
   [@@@css.bindings
-    [("Input.plain", "css-51tc9m-plain");
-    ("Input.withFallback", "css-1c6bdk9-withFallback");
-    ("Input.lengthFallback", "css-11h5tjf-lengthFallback");
-    ("Input.complexFallback", "css-chb3vj-complexFallback");
-    ("Input.nested", "css-1cn5a9q-nested")]]
-  let plain = CSS.make "css-51tc9m-plain" []
-  let withFallback = CSS.make "css-1c6bdk9-withFallback" []
-  let lengthFallback = CSS.make "css-11h5tjf-lengthFallback" []
-  let complexFallback = CSS.make "css-chb3vj-complexFallback" []
-  let nested = CSS.make "css-1cn5a9q-nested" []
+    [("Input.plain", "css-gum2my");
+    ("Input.withFallback", "css-1ikes9m");
+    ("Input.lengthFallback", "css-1nnshtx");
+    ("Input.complexFallback", "css-1flja6l");
+    ("Input.nested", "css-1m8dt31")]]
+  let plain = CSS.make "css-gum2my" []
+  let withFallback = CSS.make "css-1ikes9m" []
+  let lengthFallback = CSS.make "css-1nnshtx" []
+  let complexFallback = CSS.make "css-1flja6l" []
+  let nested = CSS.make "css-1m8dt31" []

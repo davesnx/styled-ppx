@@ -25,5 +25,5 @@ free of development labels. Needs server-reason-react at 82c52e8a or later
   $ dune build
 
   $ ./_build/default/input.exe
-  <div class="css-k008qs" style="">ok</div>
-  <div class="css-k008qs base" style="">ok</div>
+  <div class="css-10ntscp" style="">ok</div>
+  <div class="css-10ntscp base" style="">ok</div>

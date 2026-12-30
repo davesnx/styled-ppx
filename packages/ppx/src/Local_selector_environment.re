@@ -7,6 +7,7 @@ let table: Hashtbl.t((string, string), list(string)) = Hashtbl.create(64);
 let local_modules: Hashtbl.t((string, string), unit) = Hashtbl.create(64);
 let aliases: Hashtbl.t((string, string), list(string)) =
   Hashtbl.create(32);
+let functions: Hashtbl.t((string, string), unit) = Hashtbl.create(16);
 
 let join_path = (segments: list(string)): string =>
   String.concat(".", segments);
@@ -53,6 +54,13 @@ let register =
 
 let lookup = (~file: string, ~path: list(string)): option(list(string)) =>
   Hashtbl.find_opt(table, (file, join_path(path)));
+
+let mark_function = (~file, ~scope, ~name, is_function) =>
+  if (is_function) {
+    Hashtbl.replace(functions, (file, join_path(scope @ [name])), ());
+  } else {
+    Hashtbl.remove(functions, (file, join_path(scope @ [name])));
+  };
 
 let module_exists = (~file: string, ~path: list(string)): bool =>
   Hashtbl.mem(local_modules, (file, join_path(path)));
@@ -197,7 +205,9 @@ let local_candidates = (~file, ~scope, ~opens, segments) => {
 let lookup_local_class_ref = (~file, ~scope, ~opens, path_str) => {
   let segments = path_segments(path_str);
   local_candidates(~file, ~scope, ~opens, segments)
-  |> List.find_map(path => lookup(~file, ~path));
+  |> List.find_map(path =>
+       Option.map(classNames => (path, classNames), lookup(~file, ~path))
+     );
 };
 
 let ref_matches_local_module = (~file, ~scope, ~opens, path_str) => {
@@ -233,7 +243,14 @@ let resolve_selector_class_ref =
       path_str: string,
     ) => {
   switch (lookup_local_class_ref(~file, ~scope, ~opens, path_str)) {
-  | Some(classNames) => classNames
+  | Some((path, _)) when Hashtbl.mem(functions, (file, join_path(path))) =>
+    Ppxlib.Location.raise_errorf(
+      ~loc,
+      "Selector interpolation `$(%s)` refers to a function. A selector needs a class name: bind one [%%css] block to a value (`let %s = [%%css \"...\"]`) or a string, and reference that.",
+      path_str,
+      List.nth(path, List.length(path) - 1),
+    )
+  | Some((_, classNames)) => classNames
   | None
       when
         String.contains(path_str, '.')
@@ -265,4 +282,5 @@ let clear = () => {
   Hashtbl.clear(table);
   Hashtbl.clear(local_modules);
   Hashtbl.clear(aliases);
+  Hashtbl.clear(functions);
 };

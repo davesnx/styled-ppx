@@ -20,6 +20,9 @@ let register:
   ) =>
   unit;
 
+let mark_function:
+  (~file: string, ~scope: list(string), ~name: string, bool) => unit;
+
 let include_module:
   (~file: string, ~scope: list(string), ~module_path: list(string)) => unit;
 

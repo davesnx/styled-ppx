@@ -20,30 +20,16 @@ carries valid CSS. A non-ASCII identifier such as "héllo" is left untouched.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-14kiwtd-_test .\\31 a{color:red;}"];
-  [@css ".css-10mby7r-_test .-\\31 a{color:red;}"];
-  [@css ".css-1vlbr1m-_test #\\31 a{color:red;}"];
-  [@css ".css-1klhelx-_test .a\\.b{color:red;}"];
-  [@css ".css-1jd2wma-_test .foo\\:bar{color:red;}"];
-  [@css ".css-67142b-_test .a\\/b{color:red;}"];
-  [@css ".css-nxfkpb-_test .foo\\ bar{color:red;}"];
-  [@css ".css-r5hrsz-_test .héllo{color:red;}"];
-  [@css ".css-hufzp0-_test .foo:not(.a\\.b){color:red;}"];
-  [@css ".css-1x6t703{--custom\\ prop:red;}"];
-  [@css.bindings
-    [
-      (
-        "Input._test",
-        "css-14kiwtd-_test css-10mby7r-_test css-1vlbr1m-_test css-1klhelx-_test css-1jd2wma-_test css-67142b-_test css-nxfkpb-_test css-r5hrsz-_test css-hufzp0-_test",
-      ),
-    ]
+  [@css
+    ".css-k1qop .\\31 a{color:red;}.css-k1qop .-\\31 a{color:red;}.css-k1qop #\\31 a{color:red;}.css-k1qop .a\\.b{color:red;}.css-k1qop .foo\\:bar{color:red;}.css-k1qop .a\\/b{color:red;}.css-k1qop .foo\\ bar{color:red;}.css-k1qop .héllo{color:red;}.css-k1qop .foo:not(.a\\.b){color:red;}"
   ];
-  let _test =
-    CSS.make(
-      "css-14kiwtd-_test css-10mby7r-_test css-1vlbr1m-_test css-1klhelx-_test css-1jd2wma-_test css-67142b-_test css-nxfkpb-_test css-r5hrsz-_test css-hufzp0-_test",
-      [],
-    );
+  [@css ".css-1hhq13k{--custom\\ prop:red;}"];
+  [@css.classes
+    [("css-k1qop", 0, "input.re:2"), ("css-1hhq13k", 1, "input.re:15")]
+  ];
+  [@css.bindings [("Input._test", "css-k1qop")]];
+  let _test = CSS.make("css-k1qop", []);
   
-  CSS.make("css-1x6t703", []);
+  CSS.make("css-1hhq13k", []);
 
   $ dune build

@@ -14,19 +14,18 @@ the flag omitted, locking in that the marker is purely opt-in.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-k008qs-layout{display:flex;}"];
-  [@css ".css-38zrbw-layout{padding:12px;}"];
-  [@css ".css-tokvmb-button{color:red;}"];
+  [@css ".css-13p9j4n{display:flex;padding:12px;}"];
+  [@css ".css-lxnd5r{color:red;}"];
+  [@css.classes
+    [("css-13p9j4n", 0, "input.re:6"), ("css-lxnd5r", 1, "input.re:8")]
+  ];
   [@css.bindings
-    [
-      ("Input.layout", "css-k008qs-layout css-38zrbw-layout"),
-      ("Input.button", "css-tokvmb-button"),
-    ]
+    [("Input.layout", "css-13p9j4n"), ("Input.button", "css-lxnd5r")]
   ];
   
-  let layout = CSS.make("css-k008qs-layout css-38zrbw-layout", []);
+  let layout = CSS.make("css-13p9j4n", []);
   
-  let button = CSS.make("css-tokvmb-button", []);
+  let button = CSS.make("css-lxnd5r", []);
   
   let _ = (layout, button);
 

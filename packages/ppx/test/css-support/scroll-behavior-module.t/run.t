@@ -15,8 +15,11 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-89hc5w{scroll-behavior:auto;}"];
-  [@css ".css-pdjuhq{scroll-behavior:smooth;}"];
+  [@css ".css-10931kw{scroll-behavior:auto;}"];
+  [@css ".css-vb1oh5{scroll-behavior:smooth;}"];
+  [@css.classes
+    [("css-10931kw", 0, "input.re:2"), ("css-vb1oh5", 1, "input.re:3")]
+  ];
   
-  CSS.make("css-89hc5w", []);
-  CSS.make("css-pdjuhq", []);
+  CSS.make("css-10931kw", []);
+  CSS.make("css-vb1oh5", []);

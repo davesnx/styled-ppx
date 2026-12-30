@@ -14,15 +14,16 @@ extracted CSS, and resolved selectors are byte-identical between
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-foo{color:red;}"];
-  [@css ".css-11o9qin-bar.css-tokvmb-foo{color:blue;}"];
-  [@css.bindings
-    [("Input.foo", "css-tokvmb-foo"), ("Input.bar", "css-11o9qin-bar")]
+  [@css ".css-14bkack{color:red;}"];
+  [@css ".css-ksc9gf.css-14bkack{color:blue;}"];
+  [@css.classes
+    [("css-14bkack", 0, "input.re:8"), ("css-ksc9gf", 1, "input.re:10")]
   ];
+  [@css.bindings [("Input.foo", "css-14bkack"), ("Input.bar", "css-ksc9gf")]];
   
-  let foo = CSS.make("cx-foo css-tokvmb-foo", []);
+  let foo = CSS.make("cx-foo css-14bkack", []);
   
-  let bar = CSS.make("cx-bar css-11o9qin-bar", []);
+  let bar = CSS.make("cx-bar css-ksc9gf", []);
   
   let _ = (foo, bar);
 

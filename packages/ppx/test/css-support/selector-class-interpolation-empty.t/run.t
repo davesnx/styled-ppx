@@ -27,37 +27,44 @@ so `background: blue` only applies when the class is actually present
 on the element.
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1443u2l-container{background:red;}"];
-  [@css ".css-g57662-container.css-babivq-active{background:blue;}"];
-  [@css ".css-q5fqw0-card{padding:1rem;}"];
-  [@css ".css-19ehxda-card.css-2v8kj1-selected{border-color:blue;}"];
-  [@css ".css-17nqvvb-card.css-1fl51yv-highlighted{background:yellow;}"];
-  [@css ".css-k008qs-panel{display:flex;}"];
-  [@css ".css-62yfsj-panel .css-1azu0vx-actionButton{color:black;}"];
+  [@css
+    ".css-1269osb{background:red;}.css-1269osb.css-zlnhoy{background:blue;}"
+  ];
+  [@css
+    ".css-185k63{padding:1rem;}.css-185k63.css-1jcvpdb{border-color:blue;}.css-185k63.css-1t9q4wc{background:yellow;}"
+  ];
+  [@css ".css-1btjwui{display:flex;}.css-1btjwui .css-1x56c2i{color:black;}"];
+  [@css.classes
+    [
+      ("css-1269osb", 0, "input.re:18"),
+      ("css-185k63", 1, "input.re:34"),
+      ("css-1btjwui", 2, "input.re:53"),
+    ]
+  ];
   [@css.bindings
     [
-      ("Input.active", "css-babivq-active"),
-      ("Input.container", "css-1443u2l-container css-g57662-container"),
-      ("Input.selected", "css-2v8kj1-selected"),
-      ("Input.highlighted", "css-1fl51yv-highlighted"),
-      ("Input.card", "css-q5fqw0-card css-19ehxda-card css-17nqvvb-card"),
-      ("Input.actionButton", "css-1azu0vx-actionButton"),
-      ("Input.panel", "css-k008qs-panel css-62yfsj-panel"),
+      ("Input.active", "css-zlnhoy"),
+      ("Input.container", "css-1269osb"),
+      ("Input.selected", "css-1jcvpdb"),
+      ("Input.highlighted", "css-1t9q4wc"),
+      ("Input.card", "css-185k63"),
+      ("Input.actionButton", "css-1x56c2i"),
+      ("Input.panel", "css-1btjwui"),
     ]
   ];
   
-  let active = CSS.make("css-babivq-active", []);
+  let active = CSS.make("css-zlnhoy", []);
   
-  let container = CSS.make("css-1443u2l-container css-g57662-container", []);
+  let container = CSS.make("css-1269osb", []);
   
-  let selected = CSS.make("css-2v8kj1-selected", []);
-  let highlighted = CSS.make("css-1fl51yv-highlighted", []);
+  let selected = CSS.make("css-1jcvpdb", []);
+  let highlighted = CSS.make("css-1t9q4wc", []);
   
-  let card = CSS.make("css-q5fqw0-card css-19ehxda-card css-17nqvvb-card", []);
+  let card = CSS.make("css-185k63", []);
   
-  let actionButton = CSS.make("css-1azu0vx-actionButton", []);
+  let actionButton = CSS.make("css-1x56c2i", []);
   
-  let panel = CSS.make("css-k008qs-panel css-62yfsj-panel", []);
+  let panel = CSS.make("css-1btjwui", []);
   
   let _ = (active, container, selected, highlighted, card, actionButton, panel);
 

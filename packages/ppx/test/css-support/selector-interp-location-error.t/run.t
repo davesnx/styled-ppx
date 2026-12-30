@@ -20,8 +20,9 @@ If this test fail means that the module is not in sync with the ppx
   [1]
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1c21bcw-_className .lolaso :nth-child(2n){color:red;}"];
-  [@css.bindings [("Input._className", "css-1c21bcw-_className")]];
-  let _className = CSS.make("css-1c21bcw-_className", []);
+  [@css ".css-jlh7lq .lolaso :nth-child(2n){color:red;}"];
+  [@css.classes [("css-jlh7lq", 0, "input.re:1")]];
+  [@css.bindings [("Input._className", "css-jlh7lq")]];
+  let _className = CSS.make("css-jlh7lq", []);
   
   let _className = [%ocaml.error "Parse error while reading token '2'"];

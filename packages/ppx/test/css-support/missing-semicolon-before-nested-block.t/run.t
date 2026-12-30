@@ -14,114 +14,105 @@ This test ensures declaration lists accept nested selectors and `@media` blocks 
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --borderColor-knlnef{syntax:\"*\";inherits:false;}"];
-  [@css ".css-f5yfbg-_case1{background-color:red;}"];
-  [@css ".css-dtjebq-_case1:nth-child(2n){background-color:blue;}"];
-  [@css ".css-1mzhirp-_case2{transition:max-height 400ms ease-in-out 0ms;}"];
-  [@css ".css-lwctui-_case2 > *{opacity:0;}"];
-  [@css ".css-15xyb5v-_case2 > *{transition-duration:400ms;}"];
-  [@css ".css-i3pbo-_case3{margin-bottom:24px;}"];
-  [@css "@media (min-width: 1024px) {.css-1h5ewfy-_case3{width:50%;}}"];
-  [@css ".css-xrfqgp-_case4{transition:transform 200ms ease-in-out 0ms;}"];
+  [@css "@property --18w12qt{syntax:\"*\";inherits:false;}"];
   [@css
-    ".css-19gg2jl-_case4.contentAfterOpen{-webkit-transform:translateY(16px);-moz-transform:translateY(16px);-ms-transform:translateY(16px);transform:translateY(16px);}"
-  ];
-  [@css ".css-ycfik3-_case5{border-bottom:1px solid black;}"];
-  [@css ".css-yhnnmp-_case5:last-child{padding-bottom:0;}"];
-  [@css ".css-dyk6wi-_case5:last-child{border-bottom-width:0;}"];
-  [@css ".css-x4dmss-_case6{justify-content:space-between;}"];
-  [@css
-    "@media (min-width: 768px) {.css-iaynwb-_case6{justify-content:center;}}"
+    ".css-a41hh6{background-color:red;}.css-a41hh6:nth-child(2n){background-color:blue;}"
   ];
   [@css
-    ".css-17hckkm-_case7{width:-webkit-min-content;width:-moz-min-content;width:min-content;}"
+    ".css-1shca5e{transition:max-height 400ms ease-in-out 0ms;}.css-1shca5e > *{opacity:0;transition-duration:400ms;}"
   ];
-  [@css "@media (min-width: 1200px) {.css-1ffl96r-_case7{padding-top:8px;}}"];
-  [@css ".css-10klw3m-_case8{height:100%;}"];
-  [@css ".css-xkam5k-_case8 h4{padding:0;}"];
-  [@css ".css-tjsoaq-_case9{transition:all 200ms ease 0ms;}"];
-  [@css ".css-jvb0jf-_case9.sidebarClosed{min-width:0;}"];
-  [@css ".css-18jcclb-_case9.sidebarClosed{max-width:0;}"];
-  [@css ".css-v8p7lg-_case9.sidebarClosed{opacity:0;}"];
-  [@css ".css-8asth4-_case9.sidebarClosed{overflow:hidden;}"];
-  [@css ".css-cs7psf-_case9.sidebarClosed{padding-left:0;}"];
-  [@css ".css-1u700a4-_case9.sidebarClosed{padding-right:0;}"];
-  [@css ".css-tokvmb-_case10{color:red;}"];
-  [@css ".css-1bx01wv-_case10 .child{color:blue;}"];
-  [@css ".css-tokvmb-_case11{color:red;}"];
-  [@css ".css-1rwzcut-_case11 div{color:blue;}"];
-  [@css ".css-tokvmb-_case12{color:red;}"];
-  [@css ".css-zvekaf-_case12 #child{color:blue;}"];
-  [@css ".css-tokvmb-_case13{color:red;}"];
-  [@css ".css-1jt3q3v-_case13 svg path{fill:blue;}"];
   [@css
-    ".css-17mmn6x-_case14{border-bottom:1px solid var(--borderColor-knlnef);}"
+    ".css-h9nq20{margin-bottom:24px;}@media (min-width: 1024px) {.css-h9nq20{width:50%;}}"
   ];
-  [@css ".css-yhnnmp-_case14:last-child{padding-bottom:0;}"];
-  [@css ".css-dyk6wi-_case14:last-child{border-bottom-width:0;}"];
-  [@css.bindings
+  [@css
+    ".css-poq5p5{transition:transform 200ms ease-in-out 0ms;}.css-poq5p5.contentAfterOpen{-webkit-transform:translateY(16px);-moz-transform:translateY(16px);-ms-transform:translateY(16px);transform:translateY(16px);}"
+  ];
+  [@css
+    ".css-1cw7g8k{border-bottom:1px solid black;}.css-1cw7g8k:last-child{padding-bottom:0;border-bottom-width:0;}"
+  ];
+  [@css
+    ".css-ri584u{justify-content:space-between;}@media (min-width: 768px) {.css-ri584u{justify-content:center;}}"
+  ];
+  [@css
+    ".css-pqg4dc{width:-webkit-min-content;width:-moz-min-content;width:min-content;}@media (min-width: 1200px) {.css-pqg4dc{padding-top:8px;}}"
+  ];
+  [@css ".css-drdn6e{height:100%;}.css-drdn6e h4{padding:0;}"];
+  [@css
+    ".css-1si5s9w{transition:all 200ms ease 0ms;}.css-1si5s9w.sidebarClosed{min-width:0;max-width:0;opacity:0;overflow:hidden;padding-left:0;padding-right:0;}"
+  ];
+  [@css ".css-1uooot3{color:red;}.css-1uooot3 .child{color:blue;}"];
+  [@css ".css-1nsmnoj{color:red;}.css-1nsmnoj div{color:blue;}"];
+  [@css ".css-1gvwoak{color:red;}.css-1gvwoak #child{color:blue;}"];
+  [@css ".css-yvbq6s{color:red;}.css-yvbq6s svg path{fill:blue;}"];
+  [@css
+    ".css-1r6wyr{border-bottom:1px solid var(--18w12qt);}.css-1r6wyr:last-child{padding-bottom:0;border-bottom-width:0;}"
+  ];
+  [@css.classes
     [
-      ("Input._case1", "css-f5yfbg-_case1 css-dtjebq-_case1"),
-      (
-        "Input._case2",
-        "css-1mzhirp-_case2 css-lwctui-_case2 css-15xyb5v-_case2",
-      ),
-      ("Input._case3", "css-i3pbo-_case3 css-1h5ewfy-_case3"),
-      ("Input._case4", "css-xrfqgp-_case4 css-19gg2jl-_case4"),
-      ("Input._case5", "css-ycfik3-_case5 css-yhnnmp-_case5 css-dyk6wi-_case5"),
-      ("Input._case6", "css-x4dmss-_case6 css-iaynwb-_case6"),
-      ("Input._case7", "css-17hckkm-_case7 css-1ffl96r-_case7"),
-      ("Input._case8", "css-10klw3m-_case8 css-xkam5k-_case8"),
-      (
-        "Input._case9",
-        "css-tjsoaq-_case9 css-jvb0jf-_case9 css-18jcclb-_case9 css-v8p7lg-_case9 css-8asth4-_case9 css-cs7psf-_case9 css-1u700a4-_case9",
-      ),
-      ("Input._case10", "css-tokvmb-_case10 css-1bx01wv-_case10"),
-      ("Input._case11", "css-tokvmb-_case11 css-1rwzcut-_case11"),
-      ("Input._case12", "css-tokvmb-_case12 css-zvekaf-_case12"),
-      ("Input._case13", "css-tokvmb-_case13 css-1jt3q3v-_case13"),
-      (
-        "Input._case14",
-        "css-17mmn6x-_case14 css-yhnnmp-_case14 css-dyk6wi-_case14",
-      ),
+      ("css-a41hh6", 1, "input.re:2"),
+      ("css-1shca5e", 2, "input.re:12"),
+      ("css-h9nq20", 3, "input.re:21"),
+      ("css-poq5p5", 4, "input.re:29"),
+      ("css-1cw7g8k", 5, "input.re:38"),
+      ("css-ri584u", 6, "input.re:49"),
+      ("css-pqg4dc", 7, "input.re:57"),
+      ("css-drdn6e", 8, "input.re:65"),
+      ("css-1si5s9w", 9, "input.re:73"),
+      ("css-1uooot3", 10, "input.re:86"),
+      ("css-1nsmnoj", 11, "input.re:95"),
+      ("css-1gvwoak", 12, "input.re:104"),
+      ("css-yvbq6s", 13, "input.re:113"),
+      ("css-1r6wyr", 14, "input.re:122"),
     ]
   ];
-  let _case1 = CSS.make("css-f5yfbg-_case1 css-dtjebq-_case1", []);
+  [@css.bindings
+    [
+      ("Input._case1", "css-a41hh6"),
+      ("Input._case2", "css-1shca5e"),
+      ("Input._case3", "css-h9nq20"),
+      ("Input._case4", "css-poq5p5"),
+      ("Input._case5", "css-1cw7g8k"),
+      ("Input._case6", "css-ri584u"),
+      ("Input._case7", "css-pqg4dc"),
+      ("Input._case8", "css-drdn6e"),
+      ("Input._case9", "css-1si5s9w"),
+      ("Input._case10", "css-1uooot3"),
+      ("Input._case11", "css-1nsmnoj"),
+      ("Input._case12", "css-1gvwoak"),
+      ("Input._case13", "css-yvbq6s"),
+      ("Input._case14", "css-1r6wyr"),
+    ]
+  ];
+  let _case1 = CSS.make("css-a41hh6", []);
   
-  let _case2 =
-    CSS.make("css-1mzhirp-_case2 css-lwctui-_case2 css-15xyb5v-_case2", []);
+  let _case2 = CSS.make("css-1shca5e", []);
   
-  let _case3 = CSS.make("css-i3pbo-_case3 css-1h5ewfy-_case3", []);
+  let _case3 = CSS.make("css-h9nq20", []);
   
-  let _case4 = CSS.make("css-xrfqgp-_case4 css-19gg2jl-_case4", []);
+  let _case4 = CSS.make("css-poq5p5", []);
   
-  let _case5 =
-    CSS.make("css-ycfik3-_case5 css-yhnnmp-_case5 css-dyk6wi-_case5", []);
+  let _case5 = CSS.make("css-1cw7g8k", []);
   
-  let _case6 = CSS.make("css-x4dmss-_case6 css-iaynwb-_case6", []);
+  let _case6 = CSS.make("css-ri584u", []);
   
-  let _case7 = CSS.make("css-17hckkm-_case7 css-1ffl96r-_case7", []);
+  let _case7 = CSS.make("css-pqg4dc", []);
   
-  let _case8 = CSS.make("css-10klw3m-_case8 css-xkam5k-_case8", []);
+  let _case8 = CSS.make("css-drdn6e", []);
   
-  let _case9 =
-    CSS.make(
-      "css-tjsoaq-_case9 css-jvb0jf-_case9 css-18jcclb-_case9 css-v8p7lg-_case9 css-8asth4-_case9 css-cs7psf-_case9 css-1u700a4-_case9",
-      [],
-    );
+  let _case9 = CSS.make("css-1si5s9w", []);
   
-  let _case10 = CSS.make("css-tokvmb-_case10 css-1bx01wv-_case10", []);
+  let _case10 = CSS.make("css-1uooot3", []);
   
-  let _case11 = CSS.make("css-tokvmb-_case11 css-1rwzcut-_case11", []);
+  let _case11 = CSS.make("css-1nsmnoj", []);
   
-  let _case12 = CSS.make("css-tokvmb-_case12 css-zvekaf-_case12", []);
+  let _case12 = CSS.make("css-1gvwoak", []);
   
-  let _case13 = CSS.make("css-tokvmb-_case13 css-1jt3q3v-_case13", []);
+  let _case13 = CSS.make("css-yvbq6s", []);
   
   let _case14 = borderColor =>
     CSS.make(
-      "css-17mmn6x-_case14 css-yhnnmp-_case14 css-dyk6wi-_case14",
-      [("--borderColor-knlnef", CSS.Types.Color.toString(borderColor))],
+      "css-1r6wyr",
+      [("--18w12qt", CSS.Types.Color.toString(borderColor))],
     );
 
 

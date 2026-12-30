@@ -20,20 +20,28 @@ with no trailing space.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-k008qs{display:flex;}"];
-  [@css ".css-1d33txl > *{min-height:0;}"];
-  [@css "@media (min-width: 100px) {.css-oi5e8m{display:flex;}}"];
-  [@css ".css-ehba41{cursor:-webkit-grab;cursor:grab;}"];
+  [@css ".css-1xs35i1{display:flex;}"];
+  [@css ".css-1rphjg5 > *{min-height:0;}"];
+  [@css "@media (min-width: 100px) {.css-6r3lss{display:flex;}}"];
+  [@css ".css-1u1ksmx{cursor:-webkit-grab;cursor:grab;}"];
+  [@css.classes
+    [
+      ("css-1xs35i1", 0, "input.re:3"),
+      ("css-1rphjg5", 1, "input.re:11"),
+      ("css-6r3lss", 2, "input.re:15"),
+      ("css-1u1ksmx", 3, "input.re:20"),
+    ]
+  ];
   
-  CSS.make("css-k008qs", []);
+  CSS.make("css-1xs35i1", []);
   
-  CSS.make("css-k008qs", []);
+  CSS.make("css-1xs35i1", []);
   
-  CSS.make("css-1d33txl", []);
-  CSS.make("css-1d33txl", []);
+  CSS.make("css-1rphjg5", []);
+  CSS.make("css-1rphjg5", []);
   
-  CSS.make("css-oi5e8m", []);
-  CSS.make("css-oi5e8m", []);
+  CSS.make("css-6r3lss", []);
+  CSS.make("css-6r3lss", []);
   
-  CSS.make("css-ehba41", []);
-  CSS.make("css-ehba41", []);
+  CSS.make("css-1u1ksmx", []);
+  CSS.make("css-1u1ksmx", []);

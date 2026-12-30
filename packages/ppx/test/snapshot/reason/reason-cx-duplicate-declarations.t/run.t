@@ -13,50 +13,53 @@ atom shape and hash.
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css "@property --c-kv4uq2{syntax:\"*\";inherits:false;}"]
-  [@@@css ".css-ztpkbn-dup{color:blue;color:red;color:blue;}"]
-  [@@@css ".css-17ax8u2-fallback{display:-webkit-box;display:flex;}"]
-  [@@@css ".css-1uk1gs8-interleaved{margin:0;}"]
-  [@@@css ".css-dhb7kq-interleaved{color:blue;color:red;}"]
+  [@@@css "@property --ghjwlu{syntax:\"*\";inherits:false;}"]
+  [@@@css ".css-f2pviz{color:blue;color:red;color:blue;}"]
+  [@@@css ".css-7t2bin{display:-webkit-box;display:flex;}"]
+  [@@@css ".css-jlqubq{color:blue;margin:0;color:red;}"]
   [@@@css
-    "@media (min-width: 600px) {.css-1g5p0x6-mediaInterleaved{color:green;}}"]
-  [@@@css ".css-dhb7kq-mediaInterleaved{color:blue;color:red;}"]
-  [@@@css ".css-odz94x-shorthandReset{margin-top:5px;}"]
-  [@@@css ".css-19xrixt-shorthandReset{margin:0;margin:10px;}"]
-  [@@@css ".css-1e7bukr-nested:hover{color:blue;color:red;}"]
-  [@@@css ".css-mngo80-twice:hover{color:red;}"]
-  [@@@css ".css-zkbrel-custom{--Foo:1px;}"]
-  [@@@css ".css-1r75vyo-custom{--foo:2px;}"]
-  [@@@css ".css-tokvmb-x{color:red;}"]
-  [@@@css ".css-dhb7kq-x{color:blue;color:red;}"]
-  [@@@css ".css-zwzjs7-vars{margin:0;margin:var(--c-kv4uq2);}"]
+    ".css-1sxakjv{color:blue;}@media (min-width: 600px) {.css-1sxakjv{color:green;}}.css-1sxakjv{color:red;}"]
+  [@@@css ".css-2czq8h{margin:0;margin-top:5px;margin:10px;}"]
+  [@@@css ".css-zmvoi1:hover{color:blue;color:red;}"]
+  [@@@css ".css-l3135n:hover{color:red;}.css-l3135n:hover{color:red;}"]
+  [@@@css ".css-1j73dor{--Foo:1px;--foo:2px;}"]
+  [@@@css ".css-1u5b6oa{color:red;}"]
+  [@@@css ".css-kdl1zc{color:blue;color:red;}"]
+  [@@@css ".css-guwzns{margin:0;margin:var(--ghjwlu);}"]
+  [@@@css.classes
+    [("css-f2pviz", 1, "input.ml:7");
+    ("css-7t2bin", 2, "input.ml:11");
+    ("css-jlqubq", 3, "input.ml:15");
+    ("css-1sxakjv", 4, "input.ml:23");
+    ("css-2czq8h", 5, "input.ml:28");
+    ("css-zmvoi1", 6, "input.ml:31");
+    ("css-l3135n", 7, "input.ml:35");
+    ("css-1j73dor", 8, "input.ml:38");
+    ("css-1u5b6oa", 9, "input.ml:44");
+    ("css-kdl1zc", 10, "input.ml:48");
+    ("css-guwzns", 11, "input.ml:53")]]
   [@@@css.bindings
-    [("Input.dup", "css-ztpkbn-dup");
-    ("Input.fallback", "css-17ax8u2-fallback");
-    ("Input.interleaved", "css-1uk1gs8-interleaved css-dhb7kq-interleaved");
-    ("Input.mediaInterleaved",
-      "css-1g5p0x6-mediaInterleaved css-dhb7kq-mediaInterleaved");
-    ("Input.shorthandReset",
-      "css-odz94x-shorthandReset css-19xrixt-shorthandReset");
-    ("Input.nested", "css-1e7bukr-nested");
-    ("Input.twice", "css-mngo80-twice");
-    ("Input.custom", "css-zkbrel-custom css-1r75vyo-custom");
-    ("Input.A.x", "css-tokvmb-x");
-    ("Input.B.x", "css-dhb7kq-x");
-    ("Input.vars", "css-zwzjs7-vars")]]
-  let dup = CSS.make "css-ztpkbn-dup" []
-  let fallback = CSS.make "css-17ax8u2-fallback" []
-  let interleaved =
-    CSS.make "css-1uk1gs8-interleaved css-dhb7kq-interleaved" []
-  let mediaInterleaved =
-    CSS.make "css-1g5p0x6-mediaInterleaved css-dhb7kq-mediaInterleaved" []
-  let shorthandReset =
-    CSS.make "css-odz94x-shorthandReset css-19xrixt-shorthandReset" []
-  let nested = CSS.make "css-1e7bukr-nested" []
-  let twice = CSS.make "css-mngo80-twice" []
-  let custom = CSS.make "css-zkbrel-custom css-1r75vyo-custom" []
-  module A = struct let x = CSS.make "css-tokvmb-x" [] end
-  module B = struct let x = CSS.make "css-dhb7kq-x" [] end
+    [("Input.dup", "css-f2pviz");
+    ("Input.fallback", "css-7t2bin");
+    ("Input.interleaved", "css-jlqubq");
+    ("Input.mediaInterleaved", "css-1sxakjv");
+    ("Input.shorthandReset", "css-2czq8h");
+    ("Input.nested", "css-zmvoi1");
+    ("Input.twice", "css-l3135n");
+    ("Input.custom", "css-1j73dor");
+    ("Input.A.x", "css-1u5b6oa");
+    ("Input.B.x", "css-kdl1zc");
+    ("Input.vars", "css-guwzns")]]
+  let dup = CSS.make "css-f2pviz" []
+  let fallback = CSS.make "css-7t2bin" []
+  let interleaved = CSS.make "css-jlqubq" []
+  let mediaInterleaved = CSS.make "css-1sxakjv" []
+  let shorthandReset = CSS.make "css-2czq8h" []
+  let nested = CSS.make "css-zmvoi1" []
+  let twice = CSS.make "css-l3135n" []
+  let custom = CSS.make "css-1j73dor" []
+  module A = struct let x = CSS.make "css-1u5b6oa" [] end
+  module B = struct let x = CSS.make "css-kdl1zc" [] end
   let c = "10px"
   let vars =
-    CSS.make "css-zwzjs7-vars" [("--c-kv4uq2", (CSS.Types.Margin.toString c))]
+    CSS.make "css-guwzns" [("--ghjwlu", (CSS.Types.Margin.toString c))]

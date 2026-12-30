@@ -1,17 +1,11 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css
-    "body .css-k008qs-multi.css-tokvmb-multi.css-eaeacs-multi{font-weight:bold;}"
-  ];
-  [@css ".css-k008qs-multi{display:flex;}"];
-  [@css ".css-tokvmb-multi{color:red;}"];
-  [@css ".css-eaeacs-multi{margin:10px;}"];
-  [@css.bindings
-    [("Output.multi", "css-k008qs-multi css-tokvmb-multi css-eaeacs-multi")]
-  ];
-  let multi =
-    CSS.make("css-k008qs-multi css-tokvmb-multi css-eaeacs-multi", []);
+  [@css "body .css-xm55jo{font-weight:bold;}"];
+  [@css ".css-xm55jo{display:flex;color:red;margin:10px;}"];
+  [@css.classes [("css-xm55jo", 1, "output.ml:1")]];
+  [@css.bindings [("Output.multi", "css-xm55jo")]];
+  let multi = CSS.make("css-xm55jo", []);
   module Globals = {
     let to_string = () => "";
     [@warning "-27-32"]

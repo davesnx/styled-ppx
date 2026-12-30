@@ -1,0 +1,391 @@
+File "packages/ppx/test/css-support/selector-class-interpolation-cross-module-alias.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-alias.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-alias.t/run.t.corrected
+index f0823f80..2ece8bd4 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-alias.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-alias.t/run.t.corrected
+@@ -12,7 +12,7 @@ can resolve it against M's exported [@@@css.bindings].
+   [@@@css.classes [("css-1hyivu7", 0, "n.ml:2")]]
+   [@@@css.bindings [("N.wrapper", "css-1hyivu7")]]
+   [@@@css.refs [("M.Css.marker", "n.ml", 3, 6, 19)]]
+-  let _ = M.Css.marker
++  let _ : CSS.styles = M.Css.marker
+   module Styles = M.Css
+   let wrapper = CSS.make "css-1hyivu7" []
+ 
+File "packages/ppx/test/css-support/selector-class-interpolation-cross-module-mixed.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-mixed.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-mixed.t/run.t.corrected
+index e18cdf07..1c96edea 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-mixed.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-mixed.t/run.t.corrected
+@@ -18,7 +18,7 @@ same-module `localFlag` is already resolved to its class.
+     [("N.localFlag", "css-1l27xrz"), ("N.container", "css-ckxxjl")]
+   ];
+   [@css.refs [("M.marker", "n.ml", 4, 19, 27)]];
+-  let _ = M.marker;
++  let _: CSS.styles = M.marker;
+   let localFlag = CSS.make("css-1l27xrz", []);
+   let container = CSS.make("css-ckxxjl", []);
+ 
+File "packages/ppx/test/css-support/selector-class-interpolation-cross-module-empty-marker.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-empty-marker.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-empty-marker.t/run.t.corrected
+index 7b281e7e..89b0925b 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-empty-marker.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module-empty-marker.t/run.t.corrected
+@@ -19,8 +19,8 @@ distinct longident.
+   [@css.refs
+     [("M.isOpen", "n.ml", 6, 6, 14), ("M.isHovered", "n.ml", 7, 6, 17)]
+   ];
+-  let _ = M.isOpen;
+-  let _ = M.isHovered;
++  let _: CSS.styles = M.isOpen;
++  let _: CSS.styles = M.isHovered;
+   let modal = CSS.make("css-1kk26zb", []);
+ 
+   $ styled-ppx.generate m.ml n.ml > styles.css
+File "packages/ppx/test/css-support/selector-class-interpolation-cross-module.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module.t/run.t.corrected
+index f835f8dc..f53ce38a 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-cross-module.t/run.t.corrected
+@@ -18,7 +18,7 @@ location and a synthetic dep-tracking `let`.
+   [@@@css.classes [("css-xze3ci", 0, "n.ml:3")]]
+   [@@@css.bindings [("N.container", "css-xze3ci")]]
+   [@@@css.refs [("M.marker", "n.ml", 6, 6, 14)]]
+-  let _ = M.marker
++  let _ : CSS.styles = M.marker
+   let container = CSS.make "css-xze3ci" []
+ 
+ The aggregator resolves the sentinel against the class minted by `m.ml`.
+File "packages/ppx/test/css-support/styled-global2-selector-interp-cross-module.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/styled-global2-selector-interp-cross-module.t/run.t b/_build/default/packages/ppx/test/css-support/styled-global2-selector-interp-cross-module.t/run.t.corrected
+index 225436cf..debda617 100644
+--- a/_build/default/packages/ppx/test/css-support/styled-global2-selector-interp-cross-module.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/styled-global2-selector-interp-cross-module.t/run.t.corrected
+@@ -18,8 +18,8 @@ synthetic dep markers. The styled.global module shell is preserved.
+   [@@@css "body .\000M.marker\000{color:red;}"]
+   [@@@css ".\000M.card\000:hover{cursor:pointer;}"]
+   [@@@css.refs [("M.marker", "n.ml", 4, 10, 18); ("M.card", "n.ml", 8, 5, 11)]]
+-  let _ = M.marker
+-  let _ = M.card
++  let _ : CSS.styles = M.marker
++  let _ : CSS.styles = M.card
+   module Globals =
+     struct
+       let to_string () = ""
+File "packages/ppx/test/css-support/interpolation-errors.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/interpolation-errors.t/run.t b/_build/default/packages/ppx/test/css-support/interpolation-errors.t/run.t.corrected
+index 2b38dca8..05efbcb6 100644
+--- a/_build/default/packages/ppx/test/css-support/interpolation-errors.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/interpolation-errors.t/run.t.corrected
+@@ -9,7 +9,7 @@ it has no single class.
+   File "local.ml", line 3, characters 23-27:
+   3 | let user = [%css "& .$(pick) { color: red; }"]
+                              ^^^^
+-  Error: `$(pick)` names a binding with 2 [%css] blocks. A selector can only reference a binding with one block; bind the block you mean to its own name, or use an empty marker binding.
++  Error: Selector interpolation `$(pick)` refers to a function. A selector needs a class name: bind one [%css] block to a value (`let pick = [%css "..."]`) or a string, and reference that.
+   [1]
+ 
+ The same through a cross-module reference fails in `generate`.
+@@ -35,30 +35,16 @@ selector.
+ 
+   $ refmt --parse re --print ml refs.re > refs.ml
+   $ ../../standalone.exe --impl refs.ml -o refs.ml
++  File "refs.ml", line 2, characters 22-26:
++  2 | let host = [%css "&.$(tone) { padding: 1px; }"]
++                            ^^^^
++  Error: Selector interpolation `$(tone)` refers to a function. A selector needs a class name: bind one [%css] block to a value (`let tone = [%css "..."]`) or a string, and reference that.
++  [1]
+   $ refmt --parse ml --print re refs.ml
+-  [@css "@property --1608kbe{syntax:\"*\";inherits:false;}"];
+-  [@css ".css-592hej{color:var(--1608kbe);}"];
+-  [@css ".css-f5hw46.css-592hej{padding:1px;}"];
+-  [@css ".css-1nfyawc .span{color:red;}"];
+-  [@css.classes
+-    [
+-      ("css-592hej", 1, "refs.ml:1"),
+-      ("css-f5hw46", 2, "refs.ml:2"),
+-      ("css-1nfyawc", 3, "refs.ml:4"),
+-    ]
+-  ];
+-  [@css.bindings
+-    [
+-      ("Refs.tone", "css-592hej"),
+-      ("Refs.host", "css-f5hw46"),
+-      ("Refs.tagged", "css-1nfyawc"),
+-    ]
+-  ];
+-  let tone = c =>
+-    CSS.make("css-592hej", [("--1608kbe", CSS.Types.Color.toString(c))]);
+-  let host = CSS.make("css-f5hw46", []);
++  let tone = c => [%css "color: $(c)"];
++  let host = [%css "&.$(tone) { padding: 1px; }"];
+   let tag = "span";
+-  let tagged = CSS.make("css-1nfyawc", []);
++  let tagged = [%css "& $(tag) { color: red; }"];
+ 
+ Interpolation in an at-rule prelude and in a pseudo-class argument:
+ 
+File "packages/ppx/test/css-support/empty-marker-identity.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/empty-marker-identity.t/run.t b/_build/default/packages/ppx/test/css-support/empty-marker-identity.t/run.t.corrected
+index 96c5f81b..c2b9fd4e 100644
+--- a/_build/default/packages/ppx/test/css-support/empty-marker-identity.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/empty-marker-identity.t/run.t.corrected
+@@ -48,8 +48,8 @@ Development:
+       ("Box.Box", "n.ml", 8, 6, 13),
+     ]
+   ];
+-  let _ = M.m;
+-  let _ = M.Inner.m;
++  let _: CSS.styles = M.m;
++  let _: CSS.styles = M.Inner.m;
+   let _ = Box.Box;
+   let m = CSS.make("cx-m css-1sem5bw", []);
+   let panel = CSS.make("cx-panel css-adepf9", []);
+@@ -113,8 +113,8 @@ Production. Labels are off, but every marker keeps a class and every
+       ("Box.Box", "prod/n.ml", 8, 6, 13),
+     ]
+   ];
+-  let _ = M.m;
+-  let _ = M.Inner.m;
++  let _: CSS.styles = M.m;
++  let _: CSS.styles = M.Inner.m;
+   let _ = Box.Box;
+   let m = CSS.make("css-1sem5bw", []);
+   let panel = CSS.make("css-adepf9", []);
+File "packages/ppx/test/css-support/selector-class-interpolation-same-file-submodule-forward.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-same-file-submodule-forward.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-same-file-submodule-forward.t/run.t.corrected
+index c285d1e3..0b05e420 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-same-file-submodule-forward.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-same-file-submodule-forward.t/run.t.corrected
+@@ -24,7 +24,7 @@ referenced submodule binding above the selector interpolation.
+   ];
+   [@css.refs [("Css.marker", "input.re", 2, 6, 16)]];
+   
+-  let _ = Css.marker;
++  let _: CSS.styles = Css.marker;
+   let wrapper = CSS.make("css-1h2p2kp", []);
+   
+   module Css = {
+File "packages/ppx/test/css-support/selector-class-interpolation-self-submodule-cross-module.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-self-submodule-cross-module.t/run.t b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-self-submodule-cross-module.t/run.t.corrected
+index fd3883fb..12ef537c 100644
+--- a/_build/default/packages/ppx/test/css-support/selector-class-interpolation-self-submodule-cross-module.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/selector-class-interpolation-self-submodule-cross-module.t/run.t.corrected
+@@ -27,7 +27,7 @@ as an external path unless another enclosing `Css` module exists.
+   ];
+   [@css.refs [("Css.marker", "input.re", 5, 8, 18)]];
+   
+-  let _ = Css.marker;
++  let _: CSS.styles = Css.marker;
+   module Css = {
+     let marker = CSS.make("css-1qxdqvx", []);
+   
+File "packages/ppx/test/css-support/interpolation-cases.t/run.t", line 1, characters 0-0:
+diff --git a/_build/default/packages/ppx/test/css-support/interpolation-cases.t/run.t b/_build/default/packages/ppx/test/css-support/interpolation-cases.t/run.t.corrected
+index 08fbd19a..a4cdfe16 100644
+--- a/_build/default/packages/ppx/test/css-support/interpolation-cases.t/run.t
++++ b/_build/default/packages/ppx/test/css-support/interpolation-cases.t/run.t.corrected
+@@ -35,6 +35,15 @@ Melange library; both must give the same classes and variable names.
+   > EOF
+ 
+   $ dune build
++  File "js/cases.re", line 20, characters 22-26:
++  20 | let host = [%css "&.$(tone) { outline-color: $(red) }"];
++                             ^^^^
++  Error: Selector interpolation `$(tone)` refers to a function. A selector needs a class name: bind one [%css] block to a value (`let tone = [%css "..."]`) or a string, and reference that.
++  File "native/cases.re", line 20, characters 22-26:
++  20 | let host = [%css "&.$(tone) { outline-color: $(red) }"];
++                             ^^^^
++  Error: Selector interpolation `$(tone)` refers to a function. A selector needs a class name: bind one [%css] block to a value (`let tone = [%css "..."]`) or a string, and reference that.
++  [1]
+ 
+ Native markup. Each element carries its own values in `style`. A merge
+ lists both pairs. Each block has its own variables: one block used twice
+@@ -43,33 +52,15 @@ lists both pairs. Each block has its own variables: one block used twice
+ sheet order decides.
+ 
+   $ ./_build/default/native/main.exe
+-  <div><div class="css-1nd9xiv css-2s44o0" style="--ytca7e:#FF0000;--1suzq69:#0000FF" id="a1_rb"></div><div class="css-2s44o0 css-1nd9xiv" style="--1suzq69:#0000FF;--ytca7e:#FF0000" id="a1_br"></div><div class="css-bd0tcn css-wihma" style="--sby4tp:#FF0000;--chhkrn:#0000FF" id="a2_rb"></div><div class="css-wihma css-bd0tcn" style="--chhkrn:#0000FF;--sby4tp:#FF0000" id="a2_br"></div><div class="css-1nd9xiv css-xtmw8o" style="--ytca7e:#FF0000;--1npze0c:#0000FF" id="a3_rb"></div><div class="css-xtmw8o css-1nd9xiv" style="--1npze0c:#0000FF;--ytca7e:#FF0000" id="a3_br"></div><div class="css-1xu7cog" style="--1qc5iq9:#FF0000" id="b_parent"><div class="css-1xu7cog" style="--1qc5iq9:#0000FF" id="b_child"></div></div><div class="css-11h9ca8" style="--1obd8aa:#FF0000" id="c_direct_outer"><span id="c_direct_mid"></span><div class="css-11h9ca8" style="--1obd8aa:#0000FF" id="c_direct_inner"><span id="c_direct_leaf"></span></div></div><div class="css-1y3nd4g" style="--1dctmui:#FF0000" id="c_desc_outer"><div class="child" id="c_desc_mid"></div><div class="css-1y3nd4g" style="--1dctmui:#0000FF" id="c_desc_inner"><div class="child" id="c_desc_leaf"></div></div></div><div class="css-185rxw6 css-185rxw6" style="--r56n8j:#FF0000;--r56n8j:#0000FF" id="d_rb"></div><div class="css-185rxw6 css-185rxw6" style="--r56n8j:#0000FF;--r56n8j:#FF0000" id="d_br"></div><div class="css-1nd9xiv css-18ggvu6" style="--ytca7e:#FF0000;--1ah7caj:#0000FF" id="e_rb"></div><div class="css-18ggvu6 css-1nd9xiv" style="--1ah7caj:#0000FF;--ytca7e:#FF0000" id="e_br"></div><div class="css-1y3nd4g" style="--1dctmui:#FF0000" id="e_outer"><div class="css-5gzi2i" style="--11tjdjd:#0000FF" id="e_inner"><div class="child" id="e_leaf"></div></div><div class="child" id="e_mid"></div></div><div class="css-f5jem4 css-hhital" style="--am59sk:#FF0000;--ak3let:#0000FF" id="f_host"></div></div>
++  /tmp/claude-2020/dune_cram_7e10c4_.cram.sh/main.sh: 1: /tmp/claude-2020/dune_cram_7e10c4_.cram.sh/5.sh: ./_build/default/native/main.exe: not found
++  [127]
+ 
+ Native sheet:
+ 
+   $ styled-ppx.generate _build/default/native/cases.re.pp.ml _build/default/native/other.re.pp.ml > native.css
++  styled-ppx: cannot read _build/default/native/cases.re.pp.ml: _build/default/native/cases.re.pp.ml: No such file or directory
+   $ cat native.css
+   /* This file is generated by styled-ppx, do not edit manually */
+-  @property --ytca7e{syntax:"*";inherits:false;}
+-  @property --1suzq69{syntax:"*";inherits:false;}
+-  @property --sby4tp{syntax:"*";inherits:false;}
+-  @property --chhkrn{syntax:"*";inherits:false;}
+-  @property --1npze0c{syntax:"*";inherits:false;}
+-  @property --1qc5iq9{syntax:"*";inherits:false;}
+-  @property --r56n8j{syntax:"*";inherits:false;}
+-  @property --ak3let{syntax:"*";inherits:false;}
+-  @property --am59sk{syntax:"*";inherits:false;}
+-  .css-1nd9xiv{color:var(--ytca7e);}
+-  .css-2s44o0{color:var(--1suzq69);}
+-  .css-bd0tcn{color:var(--sby4tp);}
+-  .css-wihma{color:var(--chhkrn);}
+-  .css-xtmw8o{color:var(--1npze0c);background-color:var(--1npze0c);}
+-  .css-1xu7cog{border-color:var(--1qc5iq9);}
+-  .css-11h9ca8 > *{color:var(--1obd8aa);}
+-  .css-1y3nd4g .child{color:var(--1dctmui);}
+-  .css-185rxw6{color:var(--r56n8j);}
+-  .css-hhital{color:var(--ak3let);}
+-  .css-f5jem4.css-hhital{outline-color:var(--am59sk);}
+   @property --1ah7caj{syntax:"*";inherits:false;}
+   .css-18ggvu6{color:var(--1ah7caj);}
+   .css-5gzi2i .child{color:var(--11tjdjd);}
+@@ -77,6 +68,7 @@ Native sheet:
+ Melange sheet from the same sources, and from the styled components:
+ 
+   $ styled-ppx.generate _build/default/js/.melange_src/cases.re.pp.ml _build/default/js/.melange_src/other.re.pp.ml > js.css
++  styled-ppx: cannot read _build/default/js/.melange_src/cases.re.pp.ml: _build/default/js/.melange_src/cases.re.pp.ml: No such file or directory
+   $ diff native.css js.css
+ 
+   $ styled-ppx.generate _build/default/js/.melange_src/styled.re.pp.ml
+@@ -91,140 +83,8 @@ Melange output of the blocks: class strings and variable keys equal the
+ native ones above.
+ 
+   $ cat _build/default/js/out/js/cases.js
+-  // Generated by Melange
+-  'use strict';
+-  
+-  const $$CSS = require("styled-ppx.melange/CSS.js");
+-  const Css_types = require("styled-ppx.melange/Css_types.js");
+-  
+-  function a1(c) {
+-    return $$CSS.make("css-1nd9xiv", {
+-      hd: [
+-        "--ytca7e",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function b1(c) {
+-    return $$CSS.make("css-2s44o0", {
+-      hd: [
+-        "--1suzq69",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function a2(x) {
+-    return $$CSS.make("css-bd0tcn", {
+-      hd: [
+-        "--sby4tp",
+-        Css_types.Color.toString(x)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function b2(y) {
+-    return $$CSS.make("css-wihma", {
+-      hd: [
+-        "--chhkrn",
+-        Css_types.Color.toString(y)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function b3(c) {
+-    return $$CSS.make("css-xtmw8o", {
+-      hd: [
+-        "--1npze0c",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function own(c) {
+-    return $$CSS.make("css-1xu7cog", {
+-      hd: [
+-        "--1qc5iq9",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function direct(c) {
+-    return $$CSS.make("css-11h9ca8", {
+-      hd: [
+-        "--1obd8aa",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function desc(c) {
+-    return $$CSS.make("css-1y3nd4g", {
+-      hd: [
+-        "--1dctmui",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function f(x) {
+-    return $$CSS.make("css-185rxw6", {
+-      hd: [
+-        "--r56n8j",
+-        Css_types.Color.toString(x)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  function tone(c) {
+-    return $$CSS.make("css-hhital", {
+-      hd: [
+-        "--ak3let",
+-        Css_types.Color.toString(c)
+-      ],
+-      tl: /* [] */ 0
+-    });
+-  }
+-  
+-  const host = $$CSS.make("css-f5jem4", {
+-    hd: [
+-      "--am59sk",
+-      Css_types.Color.toString($$CSS.red)
+-    ],
+-    tl: /* [] */ 0
+-  });
+-  
+-  const red = $$CSS.red;
+-  
+-  const blue = $$CSS.blue;
+-  
+-  module.exports = {
+-    red,
+-    blue,
+-    a1,
+-    b1,
+-    a2,
+-    b2,
+-    b3,
+-    own,
+-    direct,
+-    desc,
+-    f,
+-    tone,
+-    host,
+-  }
+-  /* host Not a pure module */
++  cat: _build/default/js/out/js/cases.js: No such file or directory
++  [1]
+   $ cat _build/default/js/out/js/other.js
+   // Generated by Melange
+   'use strict';

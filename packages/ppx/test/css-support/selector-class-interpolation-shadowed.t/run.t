@@ -13,19 +13,24 @@ Shadowing follows OCaml semantics: `&.$(foo)` resolves to the second
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-foo{color:red;}"];
-  [@css ".css-14ksm7b-foo{color:blue;}"];
-  [@css ".css-191lhl1-bar.css-14ksm7b-foo{font-weight:bold;}"];
-  [@css.bindings
-    [("Input.foo", "css-14ksm7b-foo"), ("Input.bar", "css-191lhl1-bar")]
+  [@css ".css-14bkack{color:red;}"];
+  [@css ".css-17cpyfb{color:blue;}"];
+  [@css ".css-7jtvnx.css-17cpyfb{font-weight:bold;}"];
+  [@css.classes
+    [
+      ("css-14bkack", 0, "input.re:5"),
+      ("css-17cpyfb", 1, "input.re:8"),
+      ("css-7jtvnx", 2, "input.re:10"),
+    ]
   ];
+  [@css.bindings [("Input.foo", "css-17cpyfb"), ("Input.bar", "css-7jtvnx")]];
   
-  let foo = CSS.make("css-tokvmb-foo", []);
+  let foo = CSS.make("css-14bkack", []);
   let _ = foo;
   
-  let foo = CSS.make("css-14ksm7b-foo", []);
+  let foo = CSS.make("css-17cpyfb", []);
   
-  let bar = CSS.make("css-191lhl1-bar", []);
+  let bar = CSS.make("css-7jtvnx", []);
   
   let _ = (foo, bar);
 

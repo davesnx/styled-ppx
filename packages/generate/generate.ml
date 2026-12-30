@@ -109,6 +109,7 @@ end
 type harvest = {
   filename : string;
   rules : string list;
+  classes : (string * int * string) list;
   refs : Refs.ref_loc list;
   env : string option;
   protocol_errors : string list;
@@ -116,6 +117,7 @@ type harvest = {
 
 let harvest_structure ~filename ~idx structure : harvest =
   let rules = ref [] in
+  let classes = ref [] in
   let refs = ref [] in
   let env = ref None in
   let protocol_errors = ref [] in
@@ -131,6 +133,11 @@ let harvest_structure ~filename ~idx structure : harvest =
         (match Css_extraction.decode_css_payload value with
         | Ok v -> rules := v :: !rules
         | Error msg -> add_protocol_error Css_extraction.css_attribute_name msg)
+      | [%stri [@@@css.classes [%e? value]]] ->
+        (match Css_extraction.decode_classes_payload value with
+        | Ok entries -> classes := entries @ !classes
+        | Error msg ->
+          add_protocol_error Css_extraction.classes_attribute_name msg)
       | [%stri [@@@css.refs [%e? value]]] ->
         (match Refs.of_list_expr value with
         | Ok entries -> refs := entries @ !refs
@@ -153,6 +160,7 @@ let harvest_structure ~filename ~idx structure : harvest =
   {
     filename;
     rules = List.rev !rules;
+    classes = !classes;
     refs = List.rev !refs;
     env = !env;
     protocol_errors = List.rev !protocol_errors;
@@ -275,6 +283,34 @@ let production_mode harvests =
       Css_extraction.config_attribute_name prod.filename dev.filename;
     false
 
+let check_class_collisions harvests =
+  let seen = Hashtbl.create 256 in
+  List.concat_map
+    (fun harvest ->
+      List.filter_map
+        (fun (class_name, index, source) ->
+          match List.nth_opt harvest.rules index with
+          | None ->
+            Some
+              (Printf.sprintf
+                 "%s: malformed [@@@%s]: rule index %d out of range"
+                 harvest.filename Css_extraction.classes_attribute_name index)
+          | Some text ->
+            (match Hashtbl.find_opt seen class_name with
+            | Some (other_text, other_source, other_file)
+              when other_text <> text ->
+              Some
+                (Printf.sprintf
+                   "class %s is used by two different blocks: %s (in %s) and \
+                    %s (in %s). Rename one of the bindings."
+                   class_name other_source other_file source harvest.filename)
+            | Some _ -> None
+            | None ->
+              Hashtbl.add seen class_name (text, source, harvest.filename);
+              None))
+        harvest.classes)
+    harvests
+
 (** Collect, index, resolve, dedup, output. *)
 let run ~output_file input_files =
   Logger.info "output file: %s"
@@ -324,13 +360,27 @@ let run ~output_file input_files =
                 Css_extraction.css_attribute_name msg
               :: !errors
           in
+          let lookup longident =
+            match Hashtbl.find_opt idx longident with
+            | Some class_string when String.contains class_string ' ' ->
+              errors :=
+                Printf.sprintf
+                  "%s: selector reference `%s` names a binding with several \
+                   [%%css] blocks (%s). A selector can only reference a \
+                   binding with one block."
+                  harvest.filename longident class_string
+                :: !errors;
+              Some class_string
+            | found -> found
+          in
           let resolved =
-            Css_extraction.resolve_sentinels ~lookup:(Hashtbl.find_opt idx)
-              ~on_unresolved:on_error ~on_malformed rule
+            Css_extraction.resolve_sentinels ~lookup ~on_unresolved:on_error
+              ~on_malformed rule
           in
           resolved_rules := resolved :: !resolved_rules)
         harvest.rules)
     harvests;
+  errors := List.rev_append (check_class_collisions harvests) !errors;
 
   (match !errors with
   | [] -> ()

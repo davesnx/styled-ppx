@@ -5,13 +5,13 @@ function args, and other inner expressions stay private.
 
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css "@property --active-f7rv17{syntax:\"*\";inherits:false;}"]
-  [@@@css ".css-tokvmb-inner{color:red;}"]
-  [@@@css ".css-ythpkc-make_button{color:var(--active-f7rv17);}"]
+  [@@@css "@property --o7pgr5{syntax:\"*\";inherits:false;}"]
+  [@@@css ".css-1jee521{color:red;}"]
+  [@@@css ".css-1f1f9w6{color:var(--o7pgr5);}"]
+  [@@@css.classes
+    [("css-1jee521", 1, "input.ml:10"); ("css-1f1f9w6", 2, "input.ml:15")]]
   [@@@css.bindings
-    [("Input.outer", "css-tokvmb-inner");
-    ("Input.make_button", "css-ythpkc-make_button")]]
-  let outer = let inner = CSS.make "css-tokvmb-inner" [] in inner
+    [("Input.outer", "css-1jee521"); ("Input.make_button", "css-1f1f9w6")]]
+  let outer = let inner = CSS.make "css-1jee521" [] in inner
   let make_button active =
-    CSS.make "css-ythpkc-make_button"
-      [("--active-f7rv17", (CSS.Types.Color.toString active))]
+    CSS.make "css-1f1f9w6" [("--o7pgr5", (CSS.Types.Color.toString active))]

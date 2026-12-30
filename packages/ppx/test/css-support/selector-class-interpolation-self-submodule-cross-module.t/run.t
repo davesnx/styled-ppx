@@ -14,21 +14,24 @@ as an external path unless another enclosing `Css` module exists.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-marker{color:red;}"];
-  [@css ".css-59bkuc-wrapper.\000Css.marker\000{color:blue;}"];
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css ".css-1pnl8b5.\000Css.marker\000{color:blue;}"];
+  [@css.classes
+    [("css-1qxdqvx", 0, "input.re:2"), ("css-1pnl8b5", 1, "input.re:4")]
+  ];
   [@css.bindings
     [
-      ("Input.Css.marker", "css-tokvmb-marker"),
-      ("Input.Css.wrapper", "css-59bkuc-wrapper"),
+      ("Input.Css.marker", "css-1qxdqvx"),
+      ("Input.Css.wrapper", "css-1pnl8b5"),
     ]
   ];
   [@css.refs [("Css.marker", "input.re", 5, 8, 18)]];
   
-  let _ = Css.marker;
+  let _: CSS.styles = Css.marker;
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
   
-    let wrapper = CSS.make("css-59bkuc-wrapper", []);
+    let wrapper = CSS.make("css-1pnl8b5", []);
   };
   
   let _ = (Css.marker, Css.wrapper);

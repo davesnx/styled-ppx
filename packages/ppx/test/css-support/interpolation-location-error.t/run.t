@@ -61,12 +61,13 @@ If this test fail means that the module is not in sync with the ppx
   [1]
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --grid-1sb4gse{syntax:\"*\";inherits:false;}"];
-  [@css ".css-48ak65-a{display:var(--grid-1sb4gse);}"];
-  [@css.bindings [("Input.a", "css-48ak65-a")]];
+  [@css "@property --15bvvvv{syntax:\"*\";inherits:false;}"];
+  [@css ".css-11lv04y{display:var(--15bvvvv);}"];
+  [@css.classes [("css-11lv04y", 1, "input.re:2")]];
+  [@css.bindings [("Input.a", "css-11lv04y")]];
   let grid = `gri;
   let a =
     CSS.make(
-      "css-48ak65-a",
-      [("--grid-1sb4gse", CSS.Types.Display.toString(grid))],
+      "css-11lv04y",
+      [("--15bvvvv", CSS.Types.Display.toString(grid))],
     );

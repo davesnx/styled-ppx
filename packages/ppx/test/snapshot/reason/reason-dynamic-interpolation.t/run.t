@@ -1,17 +1,10 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --var-17zksex{syntax:\"*\";inherits:false;}"];
-  [@css ".css-u97bjx-DynamicComponent{color:var(--var-17zksex);}"];
-  [@css ".css-13o7eu2-DynamicComponent{display:block;}"];
-  [@css.bindings
-    [
-      (
-        "Output.DynamicComponent",
-        "css-u97bjx-DynamicComponent css-13o7eu2-DynamicComponent",
-      ),
-    ]
-  ];
+  [@css "@property --1q27b8s{syntax:\"*\";inherits:false;}"];
+  [@css ".css-17ty00q{color:var(--1q27b8s);display:block;}"];
+  [@css.classes [("css-17ty00q", 1, "output.ml:2")]];
+  [@css.bindings [("Output.DynamicComponent", "css-17ty00q")]];
   module DynamicComponent = {
     [@deriving abstract]
     [@warning "-69"]
@@ -1001,8 +994,8 @@
       "Object.assign";
     let styles = (~var, _) =>
       CSS.make(
-        "css-u97bjx-DynamicComponent css-13o7eu2-DynamicComponent",
-        [("--var-17zksex", CSS.Types.Color.toString(var))],
+        "css-17ty00q",
+        [("--1q27b8s", CSS.Types.Color.toString(var))],
       );
     let make = (props: makeProps('var)) => {
       let className =

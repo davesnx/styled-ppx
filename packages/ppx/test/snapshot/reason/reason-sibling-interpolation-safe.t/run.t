@@ -4,43 +4,47 @@ interpolation as a custom property (subject is `&` or a descendant of `&`).
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --color-17hzlne{syntax:\"*\";inherits:false;}"];
-  [@css "@property --color-4fgdvo{syntax:\"*\";inherits:false;}"];
-  [@css
-    ".css-3pj70v-selfSibling + .css-3pj70v-selfSibling{color:var(--color-17hzlne);}"
+  [@css "@property --w08nna{syntax:\"*\";inherits:false;}"];
+  [@css "@property --17dofxk{syntax:\"*\";inherits:false;}"];
+  [@css ".css-bxxevz + .css-bxxevz{color:var(--w08nna);}"];
+  [@css ".x + .css-14l7xek{color:var(--17dofxk);}"];
+  [@css ".css-1r86n9q > * + *{color:var(--10ys39j);}"];
+  [@css ".css-1qxevym .child{border-color:var(--1l5tiuv);}"];
+  [@css ".css-1qw9vuj + .x{color:red;}"];
+  [@css.classes
+    [
+      ("css-bxxevz", 2, "output.ml:2"),
+      ("css-14l7xek", 3, "output.ml:7"),
+      ("css-1r86n9q", 4, "output.ml:12"),
+      ("css-1qxevym", 5, "output.ml:17"),
+      ("css-1qw9vuj", 6, "output.ml:22"),
+    ]
   ];
-  [@css ".x + .css-c001uz-siblingBeforeAmpersand{color:var(--color-4fgdvo);}"];
-  [@css ".css-zcel0e-childThenSibling > * + *{color:var(--color-tqid89);}"];
-  [@css ".css-v0ydxg-descendant .child{border-color:var(--color-133cflr);}"];
-  [@css ".css-1w5oqj4-literalSibling + .x{color:red;}"];
   [@css.bindings
     [
-      ("Output.selfSibling", "css-3pj70v-selfSibling"),
-      ("Output.siblingBeforeAmpersand", "css-c001uz-siblingBeforeAmpersand"),
-      ("Output.childThenSibling", "css-zcel0e-childThenSibling"),
-      ("Output.descendant", "css-v0ydxg-descendant"),
-      ("Output.literalSibling", "css-1w5oqj4-literalSibling"),
+      ("Output.selfSibling", "css-bxxevz"),
+      ("Output.siblingBeforeAmpersand", "css-14l7xek"),
+      ("Output.childThenSibling", "css-1r86n9q"),
+      ("Output.descendant", "css-1qxevym"),
+      ("Output.literalSibling", "css-1qw9vuj"),
     ]
   ];
   let color = CSS.Types.Color.toString(`hex("3A57FC"));
   let selfSibling =
-    CSS.make(
-      "css-3pj70v-selfSibling",
-      [("--color-17hzlne", CSS.Types.Color.toString(color))],
-    );
+    CSS.make("css-bxxevz", [("--w08nna", CSS.Types.Color.toString(color))]);
   let siblingBeforeAmpersand =
     CSS.make(
-      "css-c001uz-siblingBeforeAmpersand",
-      [("--color-4fgdvo", CSS.Types.Color.toString(color))],
+      "css-14l7xek",
+      [("--17dofxk", CSS.Types.Color.toString(color))],
     );
   let childThenSibling =
     CSS.make(
-      "css-zcel0e-childThenSibling",
-      [("--color-tqid89", CSS.Types.Color.toString(color))],
+      "css-1r86n9q",
+      [("--10ys39j", CSS.Types.Color.toString(color))],
     );
   let descendant =
     CSS.make(
-      "css-v0ydxg-descendant",
-      [("--color-133cflr", CSS.Types.Color.toString(color))],
+      "css-1qxevym",
+      [("--1l5tiuv", CSS.Types.Color.toString(color))],
     );
-  let literalSibling = CSS.make("css-1w5oqj4-literalSibling", []);
+  let literalSibling = CSS.make("css-1qw9vuj", []);

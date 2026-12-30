@@ -13,21 +13,18 @@ A multi-declaration source binding fans out into a compound chain
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-k008qs-composed{display:flex;}"];
-  [@css ".css-1p7q77g-composed{gap:1rem;}"];
-  [@css
-    ".css-1ez0qm9-user.css-k008qs-composed.css-1p7q77g-composed{color:red;}"
+  [@css ".css-1gqictc{display:flex;gap:1rem;}"];
+  [@css ".css-1yqkso1.css-1gqictc{color:red;}"];
+  [@css.classes
+    [("css-1gqictc", 0, "input.re:8"), ("css-1yqkso1", 1, "input.re:13")]
   ];
   [@css.bindings
-    [
-      ("Input.composed", "css-k008qs-composed css-1p7q77g-composed"),
-      ("Input.user", "css-1ez0qm9-user"),
-    ]
+    [("Input.composed", "css-1gqictc"), ("Input.user", "css-1yqkso1")]
   ];
   
-  let composed = CSS.make("css-k008qs-composed css-1p7q77g-composed", []);
+  let composed = CSS.make("css-1gqictc", []);
   
-  let user = CSS.make("css-1ez0qm9-user", []);
+  let user = CSS.make("css-1yqkso1", []);
   
   let _ = (composed, user);
 

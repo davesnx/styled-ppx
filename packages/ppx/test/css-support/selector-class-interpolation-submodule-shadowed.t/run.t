@@ -14,23 +14,27 @@ Same-file submodule binding shadowing follows structure order: a later
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-marker{color:red;}"];
-  [@css ".css-bjcoli-marker{color:green;}"];
-  [@css ".css-59bkuc-wrapper.css-bjcoli-marker{color:blue;}"];
-  [@css.bindings
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css ".css-ci4t7n{color:green;}"];
+  [@css ".css-1h2p2kp.css-ci4t7n{color:blue;}"];
+  [@css.classes
     [
-      ("Input.Css.marker", "css-bjcoli-marker"),
-      ("Input.wrapper", "css-59bkuc-wrapper"),
+      ("css-1qxdqvx", 0, "input.re:2"),
+      ("css-ci4t7n", 1, "input.re:5"),
+      ("css-1h2p2kp", 2, "input.re:8"),
     ]
   ];
+  [@css.bindings
+    [("Input.Css.marker", "css-ci4t7n"), ("Input.wrapper", "css-1h2p2kp")]
+  ];
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
     let _ = marker;
   
-    let marker = CSS.make("css-bjcoli-marker", []);
+    let marker = CSS.make("css-ci4t7n", []);
   };
   
-  let wrapper = CSS.make("css-59bkuc-wrapper", []);
+  let wrapper = CSS.make("css-1h2p2kp", []);
   
   let _ = (Css.marker, wrapper);
 

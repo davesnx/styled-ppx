@@ -1,113 +1,80 @@
   $ ../../../standalone.exe --impl input.ml -o output.ml
   $ cat output.ml
-  [@@@css "@property --color-1a279q8{syntax:\"*\";inherits:false;}"]
-  [@@@css "@property --spacing-y96o3b{syntax:\"*\";inherits:false;}"]
-  [@@@css "@property --spacing-vh5lkd{syntax:\"*\";inherits:false;}"]
-  [@@@css "@property --spacing-f3qjr{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --4wnzxl{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --vzv7my{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --82yie6{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --1mzleux{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --z1axlf{syntax:\"*\";inherits:false;}"]
   [@@@css ":root{--primary-color:blue;}"]
   [@@@css "body{margin:0;font-family:system-ui, sans-serif;}"]
-  [@@@css "@property --primary-19vrfgr{syntax:\"*\";inherits:false;}"]
-  [@@@css "@property --secondary-1dc81fi{syntax:\"*\";inherits:false;}"]
-  [@@@css "@property --size-3mc4ty{syntax:\"*\";inherits:false;}"]
-  [@@@css ".css-k008qs-staticCss{display:flex;}"]
-  [@@@css ".css-1tyndxa-staticCss{justify-content:center;}"]
-  [@@@css ".css-kusjgz-dynamicCss{color:var(--color-1a279q8);}"]
-  [@@@css ".css-k008qs-dynamicCss{display:flex;}"]
-  [@@@css ".css-15a4g54-logicalProps{margin-block:var(--spacing-y96o3b);}"]
-  [@@@css ".css-15a4g54-logicalProps{margin-inline:var(--spacing-vh5lkd);}"]
+  [@@@css "@property --1k73p85{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --1ifnujs{syntax:\"*\";inherits:false;}"]
+  [@@@css "@property --ziihij{syntax:\"*\";inherits:false;}"]
+  [@@@css ".css-894133{display:flex;justify-content:center;}"]
+  [@@@css ".css-5lzl82{color:var(--4wnzxl);display:flex;}"]
   [@@@css
-    ".css-15a4g54-logicalProps{padding-block-start:var(--spacing-f3qjr);}"]
+    ".css-zjhz9{margin-block:var(--vzv7my);margin-inline:var(--82yie6);padding-block-start:var(--1mzleux);-webkit-padding-inline-end:var(--1mzleux);padding-inline-end:var(--1mzleux);inset-block-start:var(--1mzleux);}"]
   [@@@css
-    ".css-15a4g54-logicalProps{-webkit-padding-inline-end:var(--spacing-f3qjr);padding-inline-end:var(--spacing-f3qjr);}"]
-  [@@@css ".css-15a4g54-logicalProps{inset-block-start:var(--spacing-f3qjr);}"]
-  [@@@css ".css-k008qs-nestedCss{display:flex;}"]
-  [@@@css ".css-zqnfaz-nestedCss:hover{opacity:0.8;}"]
-  [@@@css ".css-osffsa-nestedCss .child{-webkit-flex:1;-ms-flex:1;flex:1;}"]
-  [@@@css ".css-k008qs-responsiveCss{display:flex;}"]
+    ".css-1yw7tms{display:flex;}.css-1yw7tms:hover{opacity:0.8;}.css-1yw7tms .child{-webkit-flex:1;-ms-flex:1;flex:1;}"]
   [@@@css
-    "@media (max-width: 768px) {.css-1ruz0a1-responsiveCss{display:block;}}"]
-  [@@@css ".css-6xix1i-multipleMediaQueries{font-size:16px;}"]
+    ".css-ionolw{display:flex;}@media (max-width: 768px) {.css-ionolw{display:block;}}"]
   [@@@css
-    "@media (max-width: 768px) {.css-1l3vtdj-multipleMediaQueries{font-size:14px;}}"]
+    ".css-oymhg0{font-size:16px;}@media (max-width: 768px) {.css-oymhg0{font-size:14px;}}@media (max-width: 480px) {.css-oymhg0{font-size:12px;}}"]
   [@@@css
-    "@media (max-width: 480px) {.css-2b7vub-multipleMediaQueries{font-size:12px;}}"]
-  [@@@css ".css-k008qs-mediaWithSelector{display:flex;}"]
+    ".css-3upk1y{display:flex;}.css-3upk1y .item{-webkit-flex:1;-ms-flex:1;flex:1;}@media (max-width: 768px) {.css-3upk1y{-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}.css-3upk1y .item{-webkit-flex:none;-ms-flex:none;flex:none;}}"]
   [@@@css
-    ".css-5ivle1-mediaWithSelector .item{-webkit-flex:1;-ms-flex:1;flex:1;}"]
+    ".css-hq87vp{display:grid;}@media screen and (min-width: 768px) and (max-width: 1024px) {.css-hq87vp{display:flex;}}@media (prefers-color-scheme: dark) {.css-hq87vp{background-color:#1a1a1a;}}"]
   [@@@css
-    "@media (max-width: 768px) {.css-1cemfq6-mediaWithSelector{-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}}"]
-  [@@@css
-    "@media (max-width: 768px) {.css-1l7frkw-mediaWithSelector .item{-webkit-flex:none;-ms-flex:none;flex:none;}}"]
-  [@@@css ".css-lgj0h8-complexMedia{display:grid;}"]
-  [@@@css
-    "@media screen and (min-width: 768px) and (max-width: 1024px) {.css-mhiow9-complexMedia{display:flex;}}"]
-  [@@@css
-    "@media (prefers-color-scheme: dark) {.css-1nm9mde-complexMedia{background-color:#1a1a1a;}}"]
-  [@@@css ".css-kusjgz-mediaWithInterpolation{color:var(--color-1a279q8);}"]
-  [@@@css
-    "@media (max-width: 768px) {.css-11qknlj-mediaWithInterpolation{opacity:0.8;}}"]
+    ".css-z2jlgq{color:var(--z1axlf);}@media (max-width: 768px) {.css-z2jlgq{opacity:0.8;}}"]
   [@@@css "@keyframes keyframe-jw9oix{from{opacity:0;}to{opacity:1;}}"]
   [@@@css
     "@keyframes keyframe-waibjx{0%{-webkit-transform:translateY(100%);-moz-transform:translateY(100%);-ms-transform:translateY(100%);transform:translateY(100%);}100%{-webkit-transform:translateY(0);-moz-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0);}}"]
-  [@@@css ".css-1sq1nk7-multiVar{color:var(--primary-19vrfgr);}"]
-  [@@@css ".css-1sq1nk7-multiVar{background-color:var(--secondary-1dc81fi);}"]
-  [@@@css ".css-1sq1nk7-multiVar{font-size:var(--size-3mc4ty);}"]
-  [@@@css ".css-nk32ej-multiVar{padding:10px;}"]
-  [@@@css ".css-lgj0h8-gridCss{display:grid;}"]
-  [@@@css ".css-bghlac-gridCss{grid-template-columns:1fr 2fr 1fr;}"]
-  [@@@css ".css-16610y9-gridCss{gap:20px;}"]
-  [@@@css ".css-pdjuhq-scrollCss{scroll-behavior:smooth;}"]
-  [@@@css ".css-13v3rg8-scrollCss{overflow-y:auto;}"]
+  [@@@css
+    ".css-ttvvfp{color:var(--1k73p85);background-color:var(--1ifnujs);font-size:var(--ziihij);padding:10px;}"]
+  [@@@css
+    ".css-1qbg5m7{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;}"]
+  [@@@css ".css-1ynfb9g{scroll-behavior:smooth;overflow-y:auto;}"]
+  [@@@css.classes
+    [("css-894133", 10, "input.ml:4");
+    ("css-5lzl82", 11, "input.ml:7");
+    ("css-zjhz9", 12, "input.ml:15");
+    ("css-1yw7tms", 13, "input.ml:26");
+    ("css-ionolw", 14, "input.ml:39");
+    ("css-oymhg0", 15, "input.ml:49");
+    ("css-3upk1y", 16, "input.ml:62");
+    ("css-hq87vp", 17, "input.ml:78");
+    ("css-z2jlgq", 18, "input.ml:91");
+    ("css-ttvvfp", 21, "input.ml:128");
+    ("css-1qbg5m7", 22, "input.ml:138");
+    ("css-1ynfb9g", 23, "input.ml:145")]]
   [@@@css.bindings
-    [("Input.staticCss", "css-k008qs-staticCss css-1tyndxa-staticCss");
-    ("Input.dynamicCss", "css-kusjgz-dynamicCss css-k008qs-dynamicCss");
-    ("Input.logicalProps", "css-15a4g54-logicalProps");
-    ("Input.nestedCss",
-      "css-k008qs-nestedCss css-zqnfaz-nestedCss css-osffsa-nestedCss");
-    ("Input.responsiveCss",
-      "css-k008qs-responsiveCss css-1ruz0a1-responsiveCss");
-    ("Input.multipleMediaQueries",
-      "css-6xix1i-multipleMediaQueries css-1l3vtdj-multipleMediaQueries css-2b7vub-multipleMediaQueries");
-    ("Input.mediaWithSelector",
-      "css-k008qs-mediaWithSelector css-5ivle1-mediaWithSelector css-1cemfq6-mediaWithSelector css-1l7frkw-mediaWithSelector");
-    ("Input.complexMedia",
-      "css-lgj0h8-complexMedia css-mhiow9-complexMedia css-1nm9mde-complexMedia");
-    ("Input.mediaWithInterpolation",
-      "css-kusjgz-mediaWithInterpolation css-11qknlj-mediaWithInterpolation");
-    ("Input.multiVar", "css-1sq1nk7-multiVar css-nk32ej-multiVar");
-    ("Input.gridCss",
-      "css-lgj0h8-gridCss css-bghlac-gridCss css-16610y9-gridCss");
-    ("Input.scrollCss", "css-pdjuhq-scrollCss css-13v3rg8-scrollCss")]]
-  let staticCss = CSS.make "css-k008qs-staticCss css-1tyndxa-staticCss" []
+    [("Input.staticCss", "css-894133");
+    ("Input.dynamicCss", "css-5lzl82");
+    ("Input.logicalProps", "css-zjhz9");
+    ("Input.nestedCss", "css-1yw7tms");
+    ("Input.responsiveCss", "css-ionolw");
+    ("Input.multipleMediaQueries", "css-oymhg0");
+    ("Input.mediaWithSelector", "css-3upk1y");
+    ("Input.complexMedia", "css-hq87vp");
+    ("Input.mediaWithInterpolation", "css-z2jlgq");
+    ("Input.multiVar", "css-ttvvfp");
+    ("Input.gridCss", "css-1qbg5m7");
+    ("Input.scrollCss", "css-1ynfb9g")]]
+  let staticCss = CSS.make "css-894133" []
   let dynamicCss color =
-    CSS.make "css-kusjgz-dynamicCss css-k008qs-dynamicCss"
-      [("--color-1a279q8", (CSS.Types.Color.toString color))]
+    CSS.make "css-5lzl82" [("--4wnzxl", (CSS.Types.Color.toString color))]
   let logicalProps spacing =
-    CSS.make "css-15a4g54-logicalProps"
-      [("--spacing-y96o3b", (CSS.Types.MarginBlock.toString spacing));
-      ("--spacing-vh5lkd", (CSS.Types.MarginInline.toString spacing));
-      ("--spacing-f3qjr", (CSS.Types.Length.toString spacing))]
-  let nestedCss =
-    CSS.make "css-k008qs-nestedCss css-zqnfaz-nestedCss css-osffsa-nestedCss"
-      []
-  let responsiveCss =
-    CSS.make "css-k008qs-responsiveCss css-1ruz0a1-responsiveCss" []
-  let multipleMediaQueries =
-    CSS.make
-      "css-6xix1i-multipleMediaQueries css-1l3vtdj-multipleMediaQueries css-2b7vub-multipleMediaQueries"
-      []
-  let mediaWithSelector =
-    CSS.make
-      "css-k008qs-mediaWithSelector css-5ivle1-mediaWithSelector css-1cemfq6-mediaWithSelector css-1l7frkw-mediaWithSelector"
-      []
-  let complexMedia =
-    CSS.make
-      "css-lgj0h8-complexMedia css-mhiow9-complexMedia css-1nm9mde-complexMedia"
-      []
+    CSS.make "css-zjhz9"
+      [("--vzv7my", (CSS.Types.MarginBlock.toString spacing));
+      ("--82yie6", (CSS.Types.MarginInline.toString spacing));
+      ("--1mzleux", (CSS.Types.Length.toString spacing))]
+  let nestedCss = CSS.make "css-1yw7tms" []
+  let responsiveCss = CSS.make "css-ionolw" []
+  let multipleMediaQueries = CSS.make "css-oymhg0" []
+  let mediaWithSelector = CSS.make "css-3upk1y" []
+  let complexMedia = CSS.make "css-hq87vp" []
   let mediaWithInterpolation color =
-    CSS.make
-      "css-kusjgz-mediaWithInterpolation css-11qknlj-mediaWithInterpolation"
-      [("--color-1a279q8", (CSS.Types.Color.toString color))]
+    CSS.make "css-z2jlgq" [("--z1axlf", (CSS.Types.Color.toString color))]
   let fadeIn = CSS.Types.AnimationName.make "keyframe-jw9oix"
   let slideUp = CSS.Types.AnimationName.make "keyframe-waibjx"
   module GlobalReset =
@@ -117,13 +84,12 @@
       let make _props = CSS.global_style_tag (to_string ())
     end
   let multiVar primary secondary size =
-    CSS.make "css-1sq1nk7-multiVar css-nk32ej-multiVar"
-      [("--primary-19vrfgr", (CSS.Types.Color.toString primary));
-      ("--secondary-1dc81fi", (CSS.Types.Color.toString secondary));
-      ("--size-3mc4ty", (CSS.Types.FontSize.toString size))]
-  let gridCss =
-    CSS.make "css-lgj0h8-gridCss css-bghlac-gridCss css-16610y9-gridCss" []
-  let scrollCss = CSS.make "css-pdjuhq-scrollCss css-13v3rg8-scrollCss" []
+    CSS.make "css-ttvvfp"
+      [("--1k73p85", (CSS.Types.Color.toString primary));
+      ("--1ifnujs", (CSS.Types.Color.toString secondary));
+      ("--ziihij", (CSS.Types.FontSize.toString size))]
+  let gridCss = CSS.make "css-1qbg5m7" []
+  let scrollCss = CSS.make "css-1ynfb9g" []
   let _ = ReactDOM.jsx "div" (ReactDOM.domProps ~className:(fst staticCss) ())
   let _ =
     ReactDOM.jsx "div"
@@ -151,49 +117,27 @@
   $ styled-ppx.generate output.ml > styles.css
   $ cat styles.css
   /* This file is generated by styled-ppx, do not edit manually */
-  @property --color-1a279q8{syntax:"*";inherits:false;}
-  @property --spacing-y96o3b{syntax:"*";inherits:false;}
-  @property --spacing-vh5lkd{syntax:"*";inherits:false;}
-  @property --spacing-f3qjr{syntax:"*";inherits:false;}
+  @property --4wnzxl{syntax:"*";inherits:false;}
+  @property --vzv7my{syntax:"*";inherits:false;}
+  @property --82yie6{syntax:"*";inherits:false;}
+  @property --1mzleux{syntax:"*";inherits:false;}
+  @property --z1axlf{syntax:"*";inherits:false;}
   :root{--primary-color:blue;}
   body{margin:0;font-family:system-ui, sans-serif;}
-  @property --primary-19vrfgr{syntax:"*";inherits:false;}
-  @property --secondary-1dc81fi{syntax:"*";inherits:false;}
-  @property --size-3mc4ty{syntax:"*";inherits:false;}
-  .css-k008qs-staticCss{display:flex;}
-  .css-1tyndxa-staticCss{justify-content:center;}
-  .css-kusjgz-dynamicCss{color:var(--color-1a279q8);}
-  .css-k008qs-dynamicCss{display:flex;}
-  .css-15a4g54-logicalProps{margin-block:var(--spacing-y96o3b);}
-  .css-15a4g54-logicalProps{margin-inline:var(--spacing-vh5lkd);}
-  .css-15a4g54-logicalProps{padding-block-start:var(--spacing-f3qjr);}
-  .css-15a4g54-logicalProps{-webkit-padding-inline-end:var(--spacing-f3qjr);padding-inline-end:var(--spacing-f3qjr);}
-  .css-15a4g54-logicalProps{inset-block-start:var(--spacing-f3qjr);}
-  .css-k008qs-nestedCss{display:flex;}
-  .css-zqnfaz-nestedCss:hover{opacity:0.8;}
-  .css-osffsa-nestedCss .child{-webkit-flex:1;-ms-flex:1;flex:1;}
-  .css-k008qs-responsiveCss{display:flex;}
-  @media (max-width: 768px) {.css-1ruz0a1-responsiveCss{display:block;}}
-  .css-6xix1i-multipleMediaQueries{font-size:16px;}
-  @media (max-width: 768px) {.css-1l3vtdj-multipleMediaQueries{font-size:14px;}}
-  @media (max-width: 480px) {.css-2b7vub-multipleMediaQueries{font-size:12px;}}
-  .css-k008qs-mediaWithSelector{display:flex;}
-  .css-5ivle1-mediaWithSelector .item{-webkit-flex:1;-ms-flex:1;flex:1;}
-  @media (max-width: 768px) {.css-1cemfq6-mediaWithSelector{-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}}
-  @media (max-width: 768px) {.css-1l7frkw-mediaWithSelector .item{-webkit-flex:none;-ms-flex:none;flex:none;}}
-  .css-lgj0h8-complexMedia{display:grid;}
-  @media screen and (min-width: 768px) and (max-width: 1024px) {.css-mhiow9-complexMedia{display:flex;}}
-  @media (prefers-color-scheme: dark) {.css-1nm9mde-complexMedia{background-color:#1a1a1a;}}
-  .css-kusjgz-mediaWithInterpolation{color:var(--color-1a279q8);}
-  @media (max-width: 768px) {.css-11qknlj-mediaWithInterpolation{opacity:0.8;}}
+  @property --1k73p85{syntax:"*";inherits:false;}
+  @property --1ifnujs{syntax:"*";inherits:false;}
+  @property --ziihij{syntax:"*";inherits:false;}
+  .css-894133{display:flex;justify-content:center;}
+  .css-5lzl82{color:var(--4wnzxl);display:flex;}
+  .css-zjhz9{margin-block:var(--vzv7my);margin-inline:var(--82yie6);padding-block-start:var(--1mzleux);-webkit-padding-inline-end:var(--1mzleux);padding-inline-end:var(--1mzleux);inset-block-start:var(--1mzleux);}
+  .css-1yw7tms{display:flex;}.css-1yw7tms:hover{opacity:0.8;}.css-1yw7tms .child{-webkit-flex:1;-ms-flex:1;flex:1;}
+  .css-ionolw{display:flex;}@media (max-width: 768px) {.css-ionolw{display:block;}}
+  .css-oymhg0{font-size:16px;}@media (max-width: 768px) {.css-oymhg0{font-size:14px;}}@media (max-width: 480px) {.css-oymhg0{font-size:12px;}}
+  .css-3upk1y{display:flex;}.css-3upk1y .item{-webkit-flex:1;-ms-flex:1;flex:1;}@media (max-width: 768px) {.css-3upk1y{-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}.css-3upk1y .item{-webkit-flex:none;-ms-flex:none;flex:none;}}
+  .css-hq87vp{display:grid;}@media screen and (min-width: 768px) and (max-width: 1024px) {.css-hq87vp{display:flex;}}@media (prefers-color-scheme: dark) {.css-hq87vp{background-color:#1a1a1a;}}
+  .css-z2jlgq{color:var(--z1axlf);}@media (max-width: 768px) {.css-z2jlgq{opacity:0.8;}}
   @keyframes keyframe-jw9oix{from{opacity:0;}to{opacity:1;}}
   @keyframes keyframe-waibjx{0%{-webkit-transform:translateY(100%);-moz-transform:translateY(100%);-ms-transform:translateY(100%);transform:translateY(100%);}100%{-webkit-transform:translateY(0);-moz-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0);}}
-  .css-1sq1nk7-multiVar{color:var(--primary-19vrfgr);}
-  .css-1sq1nk7-multiVar{background-color:var(--secondary-1dc81fi);}
-  .css-1sq1nk7-multiVar{font-size:var(--size-3mc4ty);}
-  .css-nk32ej-multiVar{padding:10px;}
-  .css-lgj0h8-gridCss{display:grid;}
-  .css-bghlac-gridCss{grid-template-columns:1fr 2fr 1fr;}
-  .css-16610y9-gridCss{gap:20px;}
-  .css-pdjuhq-scrollCss{scroll-behavior:smooth;}
-  .css-13v3rg8-scrollCss{overflow-y:auto;}
+  .css-ttvvfp{color:var(--1k73p85);background-color:var(--1ifnujs);font-size:var(--ziihij);padding:10px;}
+  .css-1qbg5m7{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;}
+  .css-1ynfb9g{scroll-behavior:smooth;overflow-y:auto;}

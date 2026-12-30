@@ -26,75 +26,52 @@ deep nesting, and mixed compound/descendant inner chains.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css
-    ".css-1i2mold-_amp_pseudo_with_class_descendant:hover .child{color:red;}"
+  [@css ".css-jidbfi:hover .child{color:red;}"];
+  [@css ".css-lqmbg6:hover span{color:blue;}"];
+  [@css ".css-tmvfq9:hover .child{color:green;}"];
+  [@css ".css-11y3ss5:hover:focus{color:yellow;}"];
+  [@css ".css-10jpw4j:hover::after{color:orange;}"];
+  [@css ".css-17m9kvi:hover .child .grandchild{color:purple;}"];
+  [@css ".css-1sej7gh:hover .a .b .c .d{color:pink;}"];
+  [@css ".css-2lei4n:hover .a:focus .b{color:brown;}"];
+  [@css.classes
+    [
+      ("css-jidbfi", 0, "input.re:14"),
+      ("css-lqmbg6", 1, "input.re:22"),
+      ("css-tmvfq9", 2, "input.re:30"),
+      ("css-11y3ss5", 3, "input.re:38"),
+      ("css-10jpw4j", 4, "input.re:46"),
+      ("css-17m9kvi", 5, "input.re:59"),
+      ("css-1sej7gh", 6, "input.re:69"),
+      ("css-2lei4n", 7, "input.re:84"),
+    ]
   ];
-  [@css ".css-1pw74wv-_amp_pseudo_with_type_descendant:hover span{color:blue;}"];
-  [@css
-    ".css-5tdg3s-_amp_pseudo_with_explicit_ampersand_descendant:hover .child{color:green;}"
-  ];
-  [@css
-    ".css-1pzj0cc-_amp_pseudo_with_compound_inner:hover:focus{color:yellow;}"
-  ];
-  [@css
-    ".css-1cghiyt-_amp_pseudo_with_pseudo_element_inner:hover::after{color:orange;}"
-  ];
-  [@css
-    ".css-15g1xle-_amp_pseudo_three_levels:hover .child .grandchild{color:purple;}"
-  ];
-  [@css ".css-v719o0-_amp_pseudo_five_levels:hover .a .b .c .d{color:pink;}"];
-  [@css ".css-1d0scwj-_amp_pseudo_mixed_inner:hover .a:focus .b{color:brown;}"];
   [@css.bindings
     [
-      (
-        "Input._amp_pseudo_with_class_descendant",
-        "css-1i2mold-_amp_pseudo_with_class_descendant",
-      ),
-      (
-        "Input._amp_pseudo_with_type_descendant",
-        "css-1pw74wv-_amp_pseudo_with_type_descendant",
-      ),
-      (
-        "Input._amp_pseudo_with_explicit_ampersand_descendant",
-        "css-5tdg3s-_amp_pseudo_with_explicit_ampersand_descendant",
-      ),
-      (
-        "Input._amp_pseudo_with_compound_inner",
-        "css-1pzj0cc-_amp_pseudo_with_compound_inner",
-      ),
-      (
-        "Input._amp_pseudo_with_pseudo_element_inner",
-        "css-1cghiyt-_amp_pseudo_with_pseudo_element_inner",
-      ),
-      (
-        "Input._amp_pseudo_three_levels",
-        "css-15g1xle-_amp_pseudo_three_levels",
-      ),
-      ("Input._amp_pseudo_five_levels", "css-v719o0-_amp_pseudo_five_levels"),
-      ("Input._amp_pseudo_mixed_inner", "css-1d0scwj-_amp_pseudo_mixed_inner"),
+      ("Input._amp_pseudo_with_class_descendant", "css-jidbfi"),
+      ("Input._amp_pseudo_with_type_descendant", "css-lqmbg6"),
+      ("Input._amp_pseudo_with_explicit_ampersand_descendant", "css-tmvfq9"),
+      ("Input._amp_pseudo_with_compound_inner", "css-11y3ss5"),
+      ("Input._amp_pseudo_with_pseudo_element_inner", "css-10jpw4j"),
+      ("Input._amp_pseudo_three_levels", "css-17m9kvi"),
+      ("Input._amp_pseudo_five_levels", "css-1sej7gh"),
+      ("Input._amp_pseudo_mixed_inner", "css-2lei4n"),
     ]
   ];
   
-  let _amp_pseudo_with_class_descendant =
-    CSS.make("css-1i2mold-_amp_pseudo_with_class_descendant", []);
+  let _amp_pseudo_with_class_descendant = CSS.make("css-jidbfi", []);
   
-  let _amp_pseudo_with_type_descendant =
-    CSS.make("css-1pw74wv-_amp_pseudo_with_type_descendant", []);
+  let _amp_pseudo_with_type_descendant = CSS.make("css-lqmbg6", []);
   
   let _amp_pseudo_with_explicit_ampersand_descendant =
-    CSS.make("css-5tdg3s-_amp_pseudo_with_explicit_ampersand_descendant", []);
+    CSS.make("css-tmvfq9", []);
   
-  let _amp_pseudo_with_compound_inner =
-    CSS.make("css-1pzj0cc-_amp_pseudo_with_compound_inner", []);
+  let _amp_pseudo_with_compound_inner = CSS.make("css-11y3ss5", []);
   
-  let _amp_pseudo_with_pseudo_element_inner =
-    CSS.make("css-1cghiyt-_amp_pseudo_with_pseudo_element_inner", []);
+  let _amp_pseudo_with_pseudo_element_inner = CSS.make("css-10jpw4j", []);
   
-  let _amp_pseudo_three_levels =
-    CSS.make("css-15g1xle-_amp_pseudo_three_levels", []);
+  let _amp_pseudo_three_levels = CSS.make("css-17m9kvi", []);
   
-  let _amp_pseudo_five_levels =
-    CSS.make("css-v719o0-_amp_pseudo_five_levels", []);
+  let _amp_pseudo_five_levels = CSS.make("css-1sej7gh", []);
   
-  let _amp_pseudo_mixed_inner =
-    CSS.make("css-1d0scwj-_amp_pseudo_mixed_inner", []);
+  let _amp_pseudo_mixed_inner = CSS.make("css-2lei4n", []);

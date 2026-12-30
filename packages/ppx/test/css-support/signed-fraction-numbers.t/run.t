@@ -26,13 +26,21 @@ it does not change how numbers render.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1dmpxco{margin:-0.5px;}"];
-  [@css ".css-15u1kc6{margin:0.5px;}"];
-  [@css ".css-1edr2ev{transition:opacity 0.3s ease -0.1s;}"];
-  [@css ".css-bvktvb{top:-5px;}"];
-  CSS.make("css-1dmpxco", []);
-  CSS.make("css-15u1kc6", []);
-  CSS.make("css-1edr2ev", []);
-  CSS.make("css-bvktvb", []);
+  [@css ".css-xdo6p0{margin:-0.5px;}"];
+  [@css ".css-u7o1zf{margin:0.5px;}"];
+  [@css ".css-8c29a7{transition:opacity 0.3s ease -0.1s;}"];
+  [@css ".css-r649nl{top:-5px;}"];
+  [@css.classes
+    [
+      ("css-xdo6p0", 0, "input.re:1"),
+      ("css-u7o1zf", 1, "input.re:2"),
+      ("css-8c29a7", 2, "input.re:3"),
+      ("css-r649nl", 3, "input.re:4"),
+    ]
+  ];
+  CSS.make("css-xdo6p0", []);
+  CSS.make("css-u7o1zf", []);
+  CSS.make("css-8c29a7", []);
+  CSS.make("css-r649nl", []);
 
   $ dune build

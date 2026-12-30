@@ -13,15 +13,24 @@ If this test fail means that the module is not in sync with the ppx
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-hxo6vg{width:calc(50% + 4px);}"];
-  [@css ".css-1bjj19s{width:calc(20px - 10px);}"];
-  [@css ".css-12qo4ty{width:calc(100vh - calc(2rem + 120px));}"];
-  [@css ".css-1g5uhfp{width:calc(100vh * 2);}"];
-  [@css ".css-6t8hw4{width:calc(2 * 120px);}"];
-  CSS.make("css-hxo6vg", []);
-  CSS.make("css-1bjj19s", []);
-  CSS.make("css-12qo4ty", []);
-  CSS.make("css-1g5uhfp", []);
-  CSS.make("css-6t8hw4", []);
+  [@css ".css-kd4g7q{width:calc(50% + 4px);}"];
+  [@css ".css-192zqs4{width:calc(20px - 10px);}"];
+  [@css ".css-875ir9{width:calc(100vh - calc(2rem + 120px));}"];
+  [@css ".css-10lehzj{width:calc(100vh * 2);}"];
+  [@css ".css-jgyxtk{width:calc(2 * 120px);}"];
+  [@css.classes
+    [
+      ("css-kd4g7q", 0, "input.re:1"),
+      ("css-192zqs4", 1, "input.re:2"),
+      ("css-875ir9", 2, "input.re:3"),
+      ("css-10lehzj", 3, "input.re:4"),
+      ("css-jgyxtk", 4, "input.re:5"),
+    ]
+  ];
+  CSS.make("css-kd4g7q", []);
+  CSS.make("css-192zqs4", []);
+  CSS.make("css-875ir9", []);
+  CSS.make("css-10lehzj", []);
+  CSS.make("css-jgyxtk", []);
 
   $ dune build

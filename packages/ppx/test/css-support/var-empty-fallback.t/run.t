@@ -17,14 +17,23 @@ rejecting nothing where a comma isn't present at all.
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-9e8w5r{color:var(--x);}"];
-  [@css ".css-dy0bz1{color:var(--x,);}"];
-  [@css ".css-13rxf5k{color:var(--x, );}"];
-  [@css ".css-1lvcyrh{margin:var(--m, 1px 2px);}"];
-  [@css ".css-fjens4{color:var(--x, var(--y,));}"];
+  [@css ".css-qj2nks{color:var(--x);}"];
+  [@css ".css-izc3m3{color:var(--x,);}"];
+  [@css ".css-4ou08c{color:var(--x, );}"];
+  [@css ".css-wnikk5{margin:var(--m, 1px 2px);}"];
+  [@css ".css-i43kz9{color:var(--x, var(--y,));}"];
+  [@css.classes
+    [
+      ("css-qj2nks", 0, "input.re:3"),
+      ("css-izc3m3", 1, "input.re:4"),
+      ("css-4ou08c", 2, "input.re:5"),
+      ("css-wnikk5", 3, "input.re:6"),
+      ("css-i43kz9", 4, "input.re:7"),
+    ]
+  ];
   
-  CSS.make("css-9e8w5r", []);
-  CSS.make("css-dy0bz1", []);
-  CSS.make("css-13rxf5k", []);
-  CSS.make("css-1lvcyrh", []);
-  CSS.make("css-fjens4", []);
+  CSS.make("css-qj2nks", []);
+  CSS.make("css-izc3m3", []);
+  CSS.make("css-4ou08c", []);
+  CSS.make("css-wnikk5", []);
+  CSS.make("css-i43kz9", []);

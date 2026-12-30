@@ -15,6 +15,7 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1oy4rvw{position:sticky;}"];
+  [@css ".css-l243bu{position:sticky;}"];
+  [@css.classes [("css-l243bu", 0, "input.re:2")]];
   
-  CSS.make("css-1oy4rvw", []);
+  CSS.make("css-l243bu", []);

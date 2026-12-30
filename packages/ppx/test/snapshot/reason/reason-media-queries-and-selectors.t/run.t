@@ -2,19 +2,10 @@
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
   [@css
-    "@media (min-width: 600px) {.css-99qt2j-SelectorsMediaQueries{background:blue;}}"
+    "@media (min-width: 600px) {.css-7mkb50{background:blue;}}.css-7mkb50:hover{background:green;}.css-7mkb50 > p{color:pink;font-size:24px;}"
   ];
-  [@css ".css-hxxfxf-SelectorsMediaQueries:hover{background:green;}"];
-  [@css ".css-qzw9gh-SelectorsMediaQueries > p{color:pink;}"];
-  [@css ".css-z0beaj-SelectorsMediaQueries > p{font-size:24px;}"];
-  [@css.bindings
-    [
-      (
-        "Output.SelectorsMediaQueries",
-        "css-99qt2j-SelectorsMediaQueries css-hxxfxf-SelectorsMediaQueries css-qzw9gh-SelectorsMediaQueries css-z0beaj-SelectorsMediaQueries",
-      ),
-    ]
-  ];
+  [@css.classes [("css-7mkb50", 0, "output.ml:3")]];
+  [@css.bindings [("Output.SelectorsMediaQueries", "css-7mkb50")]];
   module SelectorsMediaQueries = {
     [@deriving abstract]
     [@warning "-69"]
@@ -998,11 +989,7 @@
       "Reflect.deleteProperty";
     external assign2: (Js.t({..}), makeProps, Js.t({..})) => Js.t({..}) =
       "Object.assign";
-    let styles =
-      CSS.make(
-        "css-99qt2j-SelectorsMediaQueries css-hxxfxf-SelectorsMediaQueries css-qzw9gh-SelectorsMediaQueries css-z0beaj-SelectorsMediaQueries",
-        [],
-      );
+    let styles = CSS.make("css-7mkb50", []);
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))
       and style = snd(styles);

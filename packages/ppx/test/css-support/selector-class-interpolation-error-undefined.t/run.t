@@ -12,12 +12,13 @@ A selector ref can resolve to an earlier string literal binding.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1wbqrk2-bad.css-foo{color:red;}"];
-  [@css.bindings [("Input.bad", "css-1wbqrk2-bad")]];
+  [@css ".css-1nrlyj1.css-foo{color:red;}"];
+  [@css.classes [("css-1nrlyj1", 0, "input.re:5")]];
+  [@css.bindings [("Input.bad", "css-1nrlyj1")]];
   
   let undefined = "css-foo";
   
-  let bad = CSS.make("css-1wbqrk2-bad", []);
+  let bad = CSS.make("css-1nrlyj1", []);
   
   let _ = (undefined, bad);
 

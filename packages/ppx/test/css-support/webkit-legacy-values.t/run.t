@@ -21,20 +21,28 @@ and "Rule not found in registry: webkit-mask-box-repeat".
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
   [@css
-    ".css-oh9l4c{background:-webkit-gradient(linear, left top, left bottom, from(red), to(blue));}"
+    ".css-1sq82i6{background:-webkit-gradient(linear, left top, left bottom, from(red), to(blue));}"
   ];
   [@css
-    ".css-1kr95w2{background:-webkit-gradient(radial, center center, 0px, center center, 100px, from(blue), to(red));}"
+    ".css-1xnrixy{background:-webkit-gradient(radial, center center, 0px, center center, 100px, from(blue), to(red));}"
   ];
   [@css
-    ".css-vnsa3w{-webkit-mask-box-image:url(\"mask.png\") 10px 10px 10px 10px stretch stretch;}"
+    ".css-1oyqg56{-webkit-mask-box-image:url(\"mask.png\") 10px 10px 10px 10px stretch stretch;}"
   ];
   [@css
-    ".css-1dg3brk{-webkit-mask-box-image:url(\"mask.png\") 5% 5% 5% 5% round repeat;}"
+    ".css-1mzem8w{-webkit-mask-box-image:url(\"mask.png\") 5% 5% 5% 5% round repeat;}"
+  ];
+  [@css.classes
+    [
+      ("css-1sq82i6", 0, "input.re:5"),
+      ("css-1xnrixy", 1, "input.re:8"),
+      ("css-1oyqg56", 2, "input.re:12"),
+      ("css-1mzem8w", 3, "input.re:13"),
+    ]
   ];
   
-  CSS.make("css-oh9l4c", []);
-  CSS.make("css-1kr95w2", []);
+  CSS.make("css-1sq82i6", []);
+  CSS.make("css-1xnrixy", []);
   
-  CSS.make("css-vnsa3w", []);
-  CSS.make("css-1dg3brk", []);
+  CSS.make("css-1oyqg56", []);
+  CSS.make("css-1mzem8w", []);

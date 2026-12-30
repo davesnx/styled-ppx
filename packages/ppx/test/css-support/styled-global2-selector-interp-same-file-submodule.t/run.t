@@ -13,11 +13,12 @@ Same-file submodule selector interpolation resolves locally in
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "body .css-tokvmb-marker{font-weight:bold;}"];
-  [@css ".css-tokvmb-marker{color:red;}"];
-  [@css.bindings [("Input.Css.marker", "css-tokvmb-marker")]];
+  [@css "body .css-1qxdqvx{font-weight:bold;}"];
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css.classes [("css-1qxdqvx", 1, "input.re:2")]];
+  [@css.bindings [("Input.Css.marker", "css-1qxdqvx")]];
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
   };
   
   module Globals = {

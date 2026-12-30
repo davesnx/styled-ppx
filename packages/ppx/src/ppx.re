@@ -144,6 +144,15 @@ let make_bindings_attribute = (entries: list(Css_bindings.entry)) =>
      )
   |> Css_extraction.bindings_attribute;
 
+let rec is_function = (expr: Ppxlib.expression) =>
+  switch (expr.pexp_desc) {
+  | Pexp_function(_) => true
+  | Pexp_constraint(inner, _)
+  | Pexp_coerce(inner, _, _)
+  | Pexp_newtype(_, inner) => is_function(inner)
+  | _ => false
+  };
+
 let make_synthetic_dep = ((longident_str: string, loc: Ppxlib.Location.t)) => {
   let lid = Ppxlib.Longident.parse(longident_str);
   let ident_expr =
@@ -158,16 +167,28 @@ let make_synthetic_dep = ((longident_str: string, loc: Ppxlib.Location.t)) => {
      Carrying the original [%css] location through here means
      "Unbound module" / "Unbound value" errors point at the user's
      selector ref rather than at [_none_]. */
+  let pat =
+    switch (Ppxlib.Longident.last_exn(lid).[0]) {
+    | 'a' .. 'z'
+    | '_' =>
+      Builder.ppat_constraint(
+        ~loc,
+        Builder.ppat_any(~loc),
+        Builder.ptyp_constr(
+          ~loc,
+          {
+            Ppxlib.Location.txt: Ppxlib.Longident.parse("CSS.styles"),
+            loc,
+          },
+          [],
+        ),
+      )
+    | _ => Builder.ppat_any(~loc)
+    };
   Builder.pstr_value(
     ~loc,
     Nonrecursive,
-    [
-      Builder.value_binding(
-        ~loc,
-        ~pat=Builder.ppat_any(~loc),
-        ~expr=ident_expr,
-      ),
-    ],
+    [Builder.value_binding(~loc, ~pat, ~expr=ident_expr)],
   );
 };
 
@@ -208,11 +229,23 @@ let css_error_expr = (~payload_loc) => {
   );
 };
 
+let binding_blocks: Hashtbl.t(string, list(string)) = Hashtbl.create(16);
+
+let binding_longident = (~main_module, ~scope, ~name) =>
+  String.concat(".", [main_module, ...scope] @ [name]);
+
 let record_css_binding = (~file, ~main_module, ~scope, ~name, ~classNames) => {
+  let longident = binding_longident(~main_module, ~scope, ~name);
+  let previous =
+    Option.value(Hashtbl.find_opt(binding_blocks, longident), ~default=[]);
+  let classNames =
+    previous @ List.filter(c => !List.mem(c, previous), classNames);
+  Hashtbl.replace(binding_blocks, longident, classNames);
   Local_selector_environment.register(~file, ~scope, ~name, ~classNames);
-  let longident = String.concat(".", [main_module, ...scope] @ [name]);
-  let class_string = String.concat(" ", classNames);
-  Css_bindings.record(~longident, ~class_string);
+  Css_bindings.record(
+    ~longident,
+    ~class_string=String.concat(" ", classNames),
+  );
 };
 
 let expand_css_expression =
@@ -227,7 +260,6 @@ let expand_css_expression =
     ) => {
   open Ppxlib;
   File.set(file);
-  let label = Settings.Get.minify() ? None : label_name;
   switch (payload.pexp_desc) {
   | Pexp_constant(Pconst_string(txt, stringLoc, delimiter)) =>
     let source_position_start =
@@ -254,7 +286,6 @@ let expand_css_expression =
             ~opens,
             ~source_position_start,
             ~binding_name=?label_name,
-            ~label?,
             rule_list,
           );
         switch (registry_name) {
@@ -529,7 +560,6 @@ let expand_styled_module =
             ~opens,
             ~source_position_start,
             ~binding_name=name,
-            ~label=name,
             rule_list,
           );
         record_component_binding(classNames);
@@ -754,6 +784,21 @@ and map_ordered_structure = (~file, ~main_module, ~scope, items) => {
         List.map(
           (binding: Ppxlib.value_binding) => {
             let name = binding_name_from_pat(binding.pvb_pat);
+            Option.iter(
+              name => {
+                Hashtbl.remove(
+                  binding_blocks,
+                  binding_longident(~main_module, ~scope, ~name),
+                );
+                Local_selector_environment.mark_function(
+                  ~file,
+                  ~scope,
+                  ~name,
+                  is_function(binding.pvb_expr),
+                );
+              },
+              name,
+            );
             let expr =
               map_css_expressions(
                 ~file,
@@ -973,9 +1018,15 @@ let () = {
       | [] => ""
       };
     let main_module = module_name_of_file(file);
+    Hashtbl.reset(binding_blocks);
     let str = map_ordered_structure(~file, ~main_module, ~scope=[], str);
-    let rules = Css_file.get();
+    let (rules, classes) = Css_file.get();
     let rule_items = List.map(Css_extraction.css_attribute, rules);
+    let classes_items =
+      switch (classes) {
+      | [] => []
+      | _ => [Css_extraction.classes_attribute(classes)]
+      };
     let binding_entries = Css_bindings.drain();
     let bindings_items =
       switch (binding_entries) {
@@ -1007,7 +1058,13 @@ let () = {
        - cross-module refs descriptor
        - dep-tracking synthetic lets
        - user's source. */
-    config_items @ rule_items @ bindings_items @ refs_items @ dep_items @ str;
+    config_items
+    @ rule_items
+    @ classes_items
+    @ bindings_items
+    @ refs_items
+    @ dep_items
+    @ str;
   };
 
   Ppxlib.Driver.V2.register_transformation(

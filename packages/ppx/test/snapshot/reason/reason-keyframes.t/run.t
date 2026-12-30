@@ -3,9 +3,10 @@
   $ refmt --parse ml --print re output.ml
   [@css "@keyframes keyframe-m6pt8e{0%{opacity:0;}100%{opacity:1;}}"];
   [@css
-    ".css-dy0iev-FadeIn{-webkit-animation-name:var(--animation-1sd4kiq);animation-name:var(--animation-1sd4kiq);}"
+    ".css-k90hku{-webkit-animation-name:var(--x27f3r);animation-name:var(--x27f3r);}"
   ];
-  [@css.bindings [("Output.FadeIn", "css-dy0iev-FadeIn")]];
+  [@css.classes [("css-k90hku", 1, "output.ml:5")]];
+  [@css.bindings [("Output.FadeIn", "css-k90hku")]];
   let animation = CSS.Types.AnimationName.make("keyframe-m6pt8e");
   module FadeIn = {
     [@deriving abstract]
@@ -992,8 +993,8 @@
       "Object.assign";
     let styles =
       CSS.make(
-        "css-dy0iev-FadeIn",
-        CSS.Types.AnimationName.toStyleVars("--animation-1sd4kiq", animation),
+        "css-k90hku",
+        CSS.Types.AnimationName.toStyleVars("--x27f3r", animation),
       );
     let make = (props: makeProps) => {
       let className = fst(styles) ++ getOrEmpty(classNameGet(props))

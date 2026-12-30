@@ -15,40 +15,38 @@ and the runtime `CSS.make` call must carry an empty list (no phantom
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-foo{color:red;}"];
-  [@css ".css-11o9qin-bar.css-tokvmb-foo{color:blue;}"];
-  [@css ".css-1vf0mg9-buttonLoadingAnimation{background-size:1rem 1rem;}"];
+  [@css ".css-14bkack{color:red;}"];
+  [@css ".css-ksc9gf.css-14bkack{color:blue;}"];
   [@css
-    ".css-rj3gnv-buttonLoadingAnimation{-webkit-animation-duration:1000ms;animation-duration:1000ms;}"
+    ".css-ud8x78{background-size:1rem 1rem;-webkit-animation-duration:1000ms;animation-duration:1000ms;}"
   ];
-  [@css ".css-f9xk9e-colorAccent{background-color:blue;}"];
   [@css
-    ".css-1eo9rnb-colorAccent:disabled:not(.css-1eo9rnb-colorAccent.css-1vf0mg9-buttonLoadingAnimation.css-rj3gnv-buttonLoadingAnimation){background-color:gray;}"
+    ".css-v82mn1{background-color:blue;}.css-v82mn1:disabled:not(.css-v82mn1.css-ud8x78){background-color:gray;}"
+  ];
+  [@css.classes
+    [
+      ("css-14bkack", 0, "input.re:7"),
+      ("css-ksc9gf", 1, "input.re:9"),
+      ("css-ud8x78", 2, "input.re:15"),
+      ("css-v82mn1", 3, "input.re:22"),
+    ]
   ];
   [@css.bindings
     [
-      ("Input.foo", "css-tokvmb-foo"),
-      ("Input.bar", "css-11o9qin-bar"),
-      (
-        "Input.buttonLoadingAnimation",
-        "css-1vf0mg9-buttonLoadingAnimation css-rj3gnv-buttonLoadingAnimation",
-      ),
-      ("Input.colorAccent", "css-f9xk9e-colorAccent css-1eo9rnb-colorAccent"),
+      ("Input.foo", "css-14bkack"),
+      ("Input.bar", "css-ksc9gf"),
+      ("Input.buttonLoadingAnimation", "css-ud8x78"),
+      ("Input.colorAccent", "css-v82mn1"),
     ]
   ];
   
-  let foo = CSS.make("css-tokvmb-foo", []);
+  let foo = CSS.make("css-14bkack", []);
   
-  let bar = CSS.make("css-11o9qin-bar", []);
+  let bar = CSS.make("css-ksc9gf", []);
   
-  let buttonLoadingAnimation =
-    CSS.make(
-      "css-1vf0mg9-buttonLoadingAnimation css-rj3gnv-buttonLoadingAnimation",
-      [],
-    );
+  let buttonLoadingAnimation = CSS.make("css-ud8x78", []);
   
-  let colorAccent =
-    CSS.make("css-f9xk9e-colorAccent css-1eo9rnb-colorAccent", []);
+  let colorAccent = CSS.make("css-v82mn1", []);
   
   let _ = (foo, bar, buttonLoadingAnimation, colorAccent);
 

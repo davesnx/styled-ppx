@@ -18,6 +18,7 @@ let css_attribute_name = "css"
 let bindings_attribute_name = "css.bindings"
 let refs_attribute_name = "css.refs"
 let config_attribute_name = "css.config"
+let classes_attribute_name = "css.classes"
 let config_env_key = "env"
 let config_env_production = "production"
 let sentinel_byte = '\x00'
@@ -77,6 +78,19 @@ let config_attribute entries =
       [ Builder.estring ~loc key; Builder.estring ~loc value ]
   in
   make_list_attribute ~name:config_attribute_name
+    (Builder.elist ~loc (List.map entry_to_expr entries))
+
+let classes_attribute entries =
+  let loc = Ppxlib.Location.none in
+  let entry_to_expr (class_name, index, source) =
+    Builder.pexp_tuple ~loc
+      [
+        Builder.estring ~loc class_name;
+        Builder.eint ~loc index;
+        Builder.estring ~loc source;
+      ]
+  in
+  make_list_attribute ~name:classes_attribute_name
     (Builder.elist ~loc (List.map entry_to_expr entries))
 
 let refs_attribute entries =
@@ -160,6 +174,21 @@ let decode_config_entry (e : Ppxlib.expression) =
     | Some key, Some value -> Ok (key, value)
     | _ -> Error "expected (key, value) string tuple")
   | _ -> Error "expected (key, value) tuple"
+
+let decode_class_entry (e : Ppxlib.expression) =
+  match e.pexp_desc with
+  | Pexp_tuple [ class_e; index_e; source_e ] ->
+    (match
+       ( string_of_const_expr class_e,
+         int_of_const_expr index_e,
+         string_of_const_expr source_e )
+     with
+    | Some class_name, Some index, Some source -> Ok (class_name, index, source)
+    | _ -> Error "expected (class, rule_index, source) tuple")
+  | _ -> Error "expected (class, rule_index, source) tuple"
+
+let decode_classes_payload =
+  decode_list ~attribute:classes_attribute_name ~decode:decode_class_entry
 
 let decode_bindings_payload =
   decode_list ~attribute:bindings_attribute_name ~decode:decode_binding

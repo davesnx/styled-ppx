@@ -15,16 +15,23 @@ behavior; this keeps the two debug affordances symmetric.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb{color:red;}"];
-  [@css ".css-14ksm7b{color:blue;}"];
-  [@css ".css-bjcoli-named{color:green;}"];
-  [@css.bindings [("Input.named", "css-bjcoli-named")]];
+  [@css ".css-1rlhc49{color:red;}"];
+  [@css ".css-10dcfy7{color:blue;}"];
+  [@css ".css-wzcrfv{color:green;}"];
+  [@css.classes
+    [
+      ("css-1rlhc49", 0, "input.re:9"),
+      ("css-10dcfy7", 1, "input.re:11"),
+      ("css-wzcrfv", 2, "input.re:14"),
+    ]
+  ];
+  [@css.bindings [("Input.named", "css-wzcrfv")]];
   
-  let _ = CSS.make("css-tokvmb", []);
+  let _ = CSS.make("css-1rlhc49", []);
   
-  CSS.make("css-14ksm7b", []);
+  CSS.make("css-10dcfy7", []);
   
-  let named = CSS.make("cx-named css-bjcoli-named", []);
+  let named = CSS.make("cx-named css-wzcrfv", []);
   
   let _ = named;
 

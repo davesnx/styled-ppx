@@ -15,14 +15,23 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-1uqp1bd{scrollbar-color:auto;}"];
-  [@css ".css-1xd6oa{scrollbar-color:red blue;}"];
-  [@css ".css-1tn07g6{scrollbar-width:auto;}"];
-  [@css ".css-osrmx3{scrollbar-width:thin;}"];
-  [@css ".css-1y6rjsx{scrollbar-width:none;}"];
+  [@css ".css-g9wth4{scrollbar-color:auto;}"];
+  [@css ".css-1rtoqbd{scrollbar-color:red blue;}"];
+  [@css ".css-2aqtfz{scrollbar-width:auto;}"];
+  [@css ".css-88sb9b{scrollbar-width:thin;}"];
+  [@css ".css-thm18g{scrollbar-width:none;}"];
+  [@css.classes
+    [
+      ("css-g9wth4", 0, "input.re:2"),
+      ("css-1rtoqbd", 1, "input.re:3"),
+      ("css-2aqtfz", 2, "input.re:4"),
+      ("css-88sb9b", 3, "input.re:5"),
+      ("css-thm18g", 4, "input.re:6"),
+    ]
+  ];
   
-  CSS.make("css-1uqp1bd", []);
-  CSS.make("css-1xd6oa", []);
-  CSS.make("css-1tn07g6", []);
-  CSS.make("css-osrmx3", []);
-  CSS.make("css-1y6rjsx", []);
+  CSS.make("css-g9wth4", []);
+  CSS.make("css-1rtoqbd", []);
+  CSS.make("css-2aqtfz", []);
+  CSS.make("css-88sb9b", []);
+  CSS.make("css-thm18g", []);

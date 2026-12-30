@@ -13,21 +13,21 @@ bare `$(marker)` resolves to the included `Css.marker` binding.
   > EOF
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css ".css-tokvmb-marker{color:red;}"];
-  [@css ".css-ik1kdg-wrapper.css-tokvmb-marker{color:blue;}"];
+  [@css ".css-1qxdqvx{color:red;}"];
+  [@css ".css-7yeyjg.css-1qxdqvx{color:blue;}"];
+  [@css.classes
+    [("css-1qxdqvx", 0, "input.re:2"), ("css-7yeyjg", 1, "input.re:7")]
+  ];
   [@css.bindings
-    [
-      ("Input.Css.marker", "css-tokvmb-marker"),
-      ("Input.wrapper", "css-ik1kdg-wrapper"),
-    ]
+    [("Input.Css.marker", "css-1qxdqvx"), ("Input.wrapper", "css-7yeyjg")]
   ];
   module Css = {
-    let marker = CSS.make("css-tokvmb-marker", []);
+    let marker = CSS.make("css-1qxdqvx", []);
   };
   
   include Css;
   
-  let wrapper = CSS.make("css-ik1kdg-wrapper", []);
+  let wrapper = CSS.make("css-7yeyjg", []);
   
   let _ = (Css.marker, wrapper);
 

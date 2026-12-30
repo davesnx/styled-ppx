@@ -25,8 +25,8 @@ subject is outside `&`'s subtree — slipped through and shipped a dead
   [1]
   $ ../../../standalone.exe --impl input_is_ok.ml -o output.ml
   $ cat output.ml
-  [@@@css ":is(.css-1ptjfl7-ok div){color:var(--c-qdrabr);}"]
-  [@@@css.bindings [("Input_is_ok.ok", "css-1ptjfl7-ok")]]
+  [@@@css ":is(.css-19ag5kb div){color:var(--12tnioi);}"]
+  [@@@css.classes [("css-19ag5kb", 0, "input_is_ok.ml:4")]]
+  [@@@css.bindings [("Input_is_ok.ok", "css-19ag5kb")]]
   let c = "red"
-  let ok =
-    CSS.make "css-1ptjfl7-ok" [("--c-qdrabr", (CSS.Types.Color.toString c))]
+  let ok = CSS.make "css-19ag5kb" [("--12tnioi", (CSS.Types.Color.toString c))]

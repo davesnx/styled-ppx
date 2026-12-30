@@ -4,17 +4,17 @@ CSS runtime types. See input.re for the full rationale.
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --lengthVar-12br693{syntax:\"*\";inherits:false;}"];
-  [@css "@property --lengthVar-8edltm{syntax:\"*\";inherits:false;}"];
-  [@css ".css-1mfmiq8-layout{margin-left:var(--lengthVar-12br693);}"];
-  [@css ".css-1mfmiq8-layout{padding-left:var(--lengthVar-8edltm);}"];
-  [@css.bindings [("Output.layout", "css-1mfmiq8-layout")]];
+  [@css "@property --1tn8yoz{syntax:\"*\";inherits:false;}"];
+  [@css "@property --q9lg5m{syntax:\"*\";inherits:false;}"];
+  [@css ".css-13fjt8q{margin-left:var(--1tn8yoz);padding-left:var(--q9lg5m);}"];
+  [@css.classes [("css-13fjt8q", 2, "output.ml:3")]];
+  [@css.bindings [("Output.layout", "css-13fjt8q")]];
   let lengthVar = CSS.px(10);
   let layout =
     CSS.make(
-      "css-1mfmiq8-layout",
+      "css-13fjt8q",
       [
-        ("--lengthVar-12br693", CSS.Types.Margin.toString(lengthVar)),
-        ("--lengthVar-8edltm", CSS.Types.Length.toString(lengthVar)),
+        ("--1tn8yoz", CSS.Types.Margin.toString(lengthVar)),
+        ("--q9lg5m", CSS.Types.Length.toString(lengthVar)),
       ],
     );

@@ -1,19 +1,13 @@
   $ refmt --parse re --print ml input.re > output.ml
   $ ../../../standalone.exe --native --impl output.ml -o output.ml
   $ refmt --parse ml --print re output.ml
-  [@css "@property --var-1uix7by{syntax:\"*\";inherits:false;}"];
-  [@css "@property --id-1ks2xuv{syntax:\"*\";inherits:false;}"];
-  [@css ".css-fhnx1u-DynamicComponent{color:var(--var-1uix7by);}"];
-  [@css ".css-k008qs-DynamicComponent{display:flex;}"];
-  [@css ".css-fhnx1u-DynamicComponent{background-color:var(--id-1ks2xuv);}"];
-  [@css.bindings
-    [
-      (
-        "Output.DynamicComponent",
-        "css-fhnx1u-DynamicComponent css-k008qs-DynamicComponent",
-      ),
-    ]
+  [@css "@property --mzxih{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1g885ba{syntax:\"*\";inherits:false;}"];
+  [@css
+    ".css-wrg76x{color:var(--mzxih);display:flex;background-color:var(--1g885ba);}"
   ];
+  [@css.classes [("css-wrg76x", 2, "output.ml:5")]];
+  [@css.bindings [("Output.DynamicComponent", "css-wrg76x")]];
   module DynamicComponent: {
     type makeProps('id, 'var);
     let make: makeProps(_, _) => React.element;
@@ -973,10 +967,10 @@
       };
     let styles = (~var, ~id, _) =>
       CSS.make(
-        "css-fhnx1u-DynamicComponent css-k008qs-DynamicComponent",
+        "css-wrg76x",
         [
-          ("--var-1uix7by", CSS.Types.Color.toString(var)),
-          ("--id-1ks2xuv", CSS.Types.Color.toString(id)),
+          ("--mzxih", CSS.Types.Color.toString(var)),
+          ("--1g885ba", CSS.Types.Color.toString(id)),
         ],
       );
     let make = (props: makeProps('id, 'var)) => {

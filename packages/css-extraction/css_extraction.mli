@@ -24,6 +24,7 @@ val refs_attribute_name : string
     compatibility). *)
 val config_attribute_name : string
 
+val classes_attribute_name : string
 val config_env_key : string
 val config_env_production : string
 val sentinel_byte : char
@@ -44,9 +45,13 @@ val css_attribute : string -> Ppxlib.structure_item
 val bindings_attribute : binding list -> Ppxlib.structure_item
 val refs_attribute : ref_loc list -> Ppxlib.structure_item
 val config_attribute : (string * string) list -> Ppxlib.structure_item
+val classes_attribute : (string * int * string) list -> Ppxlib.structure_item
 val decode_css_payload : Ppxlib.expression -> (string, string) result
 val decode_bindings_payload : Ppxlib.expression -> (binding list, string) result
 val decode_refs_payload : Ppxlib.expression -> (ref_loc list, string) result
+
+val decode_classes_payload :
+  Ppxlib.expression -> ((string * int * string) list, string) result
 
 val decode_config_payload :
   Ppxlib.expression -> ((string * string) list, string) result

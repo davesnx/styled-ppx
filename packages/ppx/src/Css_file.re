@@ -48,6 +48,7 @@ module Buffer = {
       target.rules = [(className, cssText), ...target.rules];
     };
 
+  let block_classes: ref(list((string, string, string))) = ref([]);
   let add_rule = add_to(accumulated_rules);
   let add_global_rule = add_to(global_rules);
 
@@ -62,6 +63,7 @@ module Buffer = {
     global_rules.rules = [];
     Hashtbl.reset(accumulated_rules.seen);
     Hashtbl.reset(global_rules.seen);
+    block_classes := [];
   };
 };
 
@@ -167,38 +169,6 @@ module Css_transform = {
   let declaration_has_value_interpolation = (decl: declaration) =>
     component_value_list_has_interpolation(fst(decl.value));
 
-  /* The single declaration an atom carries: bare (top-level), nested under a
-     selector (`Style_rule`), or under an at-rule. None for an atom with no
-     declaration body (e.g. an empty at-rule). */
-  let rec atom_declaration = (rule: rule): option(declaration) =>
-    switch (rule) {
-    | Declaration(decl) => Some(decl)
-    | Style_rule({ block: (rules, _), _ }) =>
-      switch (rules) {
-      | [inner] => atom_declaration(inner)
-      | _ => None
-      }
-    | At_rule({ block, _ }) =>
-      switch (block) {
-      | Rule_list((rules, _))
-      | Stylesheet((rules, _)) =>
-        switch (rules) {
-        | [inner] => atom_declaration(inner)
-        | _ => None
-        }
-      | Empty => None
-      }
-    };
-
-  /* True when the atom's declaration interpolates a runtime value. Such atoms
-     are bundled (one shared class + var namespace) rather than atomized, so the
-     same value across base/`:hover`/`@media` collapses to one custom property. */
-  let atom_has_value_interpolation = (rule: rule): bool =>
-    switch (atom_declaration(rule)) {
-    | Some(decl) => declaration_has_value_interpolation(decl)
-    | None => false
-    };
-
   /* @property{inherits:false} support for `&`-local interpolation vars. A
      non-inheriting custom property does not reach descendants, so changing it
      invalidates only the element, not its subtree. Safe only when the var is
@@ -232,11 +202,12 @@ module Css_transform = {
   let rec atom_is_ampersand_local = (rule: rule): bool =>
     switch (rule) {
     | Declaration(_) => true
-    | Style_rule({ prelude: (selectors, _), _ }) =>
+    | Style_rule({ prelude: (selectors, _), block: (rules, _), _ }) =>
       List.for_all(
         ((sel, _loc)) => selector_subject_is_ampersand(sel),
         selectors,
       )
+      && List.for_all(atom_is_ampersand_local, rules)
     | At_rule({ block, _ }) =>
       switch (block) {
       | Rule_list((rules, _))
@@ -291,6 +262,18 @@ module Css_transform = {
     | CustomProperty => true
     | Selector
     | MediaQuery => false
+    };
+
+  let single_class = (~loc, path_str, classNames) =>
+    switch (classNames) {
+    | [single] => single
+    | _ =>
+      Ppxlib.Location.raise_errorf(
+        ~loc,
+        "`$(%s)` names a binding with %d [%%css] blocks. A selector can only reference a binding with one block; bind the block you mean to its own name, or use an empty marker binding.",
+        path_str,
+        List.length(classNames),
+      )
     };
 
   let rec transform_component_value =
@@ -452,17 +435,7 @@ module Css_transform = {
           ~loc=var_loc,
           path_str,
         );
-      switch (resolved) {
-      | [single] => Subclass(Class(single))
-      | _ =>
-        Ppxlib.Location.raise_errorf(
-          ~loc=var_loc,
-          "Bare `$(%s)` selector interpolation expanded to %d class names; this position only accepts a single class. Prefix with `.` to use a class chain instead: `.$(%s)`.",
-          path_str,
-          List.length(resolved),
-          path_str,
-        )
-      };
+      Subclass(Class(single_class(~loc=var_loc, path_str, resolved)));
     | _ => simple
     };
   }
@@ -486,15 +459,22 @@ module Css_transform = {
       (ctx, subclass: subclass_selector): list(subclass_selector) => {
     switch (subclass) {
     | ClassVariable(path_str, var_loc) =>
-      let classNames =
-        Local_selector_environment.resolve_selector_class_ref(
-          ~file=ctx.file,
-          ~scope=ctx.scope,
-          ~opens=ctx.opens,
-          ~loc=to_file_loc(ctx, var_loc),
-          path_str,
-        );
-      List.map(c => Class(c), classNames);
+      let loc = to_file_loc(ctx, var_loc);
+      [
+        Class(
+          single_class(
+            ~loc,
+            path_str,
+            Local_selector_environment.resolve_selector_class_ref(
+              ~file=ctx.file,
+              ~scope=ctx.scope,
+              ~opens=ctx.opens,
+              ~loc,
+              path_str,
+            ),
+          ),
+        ),
+      ];
     | Pseudo_class(pseudo) => [
         Pseudo_class(transform_pseudo_selector(ctx, pseudo)),
       ]
@@ -774,371 +754,121 @@ module Css_transform = {
     );
   };
 
-  /* Same-property declarations of a block group into ONE atom so the
-     winner is decided by intra-atom source order (emotion parity) —
-     fallback pairs like `display: -webkit-box; display: flex` stay
-     together; splitting them would let stylesheet position pick the
-     winner. Groups anchor at the LAST occurrence (a group cascades like
-     its last member; first-anchoring would hoist duplicates past
-     intervening rules). Singletons keep the historical atom shape and
-     hash. */
-  type block_item =
-    | Declaration_group(list(declaration))
-    | Nested_rule(rule);
-
-  /* Property names are case-insensitive; custom properties (`--*`) are
-     case-sensitive. */
-  let declaration_group_key = ({ name: (name, _), _ }: declaration) =>
-    if (String.length(name) >= 2 && String.sub(name, 0, 2) == "--") {
-      name;
-    } else {
-      String.lowercase_ascii(name);
-    };
-
-  let group_declarations_by_property = (rules: list(rule)): list(block_item) => {
-    /* Pass 1: collect declarations per key + each key's last index. */
-    let decls_by_key: Hashtbl.t(string, ref(list(declaration))) =
-      Hashtbl.create(8);
-    let last_index_by_key: Hashtbl.t(string, int) = Hashtbl.create(8);
-    List.iteri(
-      (index, rule) =>
-        switch (rule) {
-        | Declaration(decl) =>
-          let key = declaration_group_key(decl);
-          switch (Hashtbl.find_opt(decls_by_key, key)) {
-          | Some(group) => group := [decl, ...group^]
-          | None => Hashtbl.add(decls_by_key, key, ref([decl]))
-          };
-          Hashtbl.replace(last_index_by_key, key, index);
-        | _ => ()
-        },
-      rules,
-    );
-    /* Pass 2: emit each group at its last occurrence. */
-    List.mapi(
-      (index, rule) =>
-        switch (rule) {
-        | Declaration(decl) =>
-          let key = declaration_group_key(decl);
-          if (Hashtbl.find(last_index_by_key, key) == index) {
-            let group = Hashtbl.find(decls_by_key, key);
-            [Declaration_group(List.rev(group^))];
-          } else {
-            [];
-          };
-        | rule => [Nested_rule(rule)]
-        },
-      rules,
-    )
-    |> List.concat;
-  };
-
-  let atomize_rules =
-      (~source_position_start, ~label=?, rules: list(rule))
-      : list((string, string, rule)) => {
-    /* Merge a child selector-list prelude under a parent selector-list prelude.
-       For each (parent, child) pair, run `compute_new_prefix` so `&`,
-       `::pseudo`, and descendant combinators all resolve correctly. The
-       Cartesian product matches CSS-nesting semantics:
-       `a, b { c, d { ... } }` desugars to `a c, a d, b c, b d`.
-
-       Folded with prepend then reversed once at the end — equivalent
-       output to the prior `concat_map`/`map` combination but avoids the
-       per-parent intermediate list and the final concat pass. */
-    let merge_preludes =
-        (
-          ~parent: list((selector, Ppxlib.Location.t)),
-          ~child: list((selector, Ppxlib.Location.t)),
-        ) => {
-      List.fold_left(
-        (acc, (parent_sel, _parent_loc)) =>
-          List.fold_left(
-            (acc, (child_sel, child_loc)) => {
-              let merged =
-                Styled_ppx_css_parser.Selector_nesting.compute_new_prefix(
-                  ~prefix=Some(parent_sel),
-                  child_sel,
-                );
-              [(merged, child_loc), ...acc];
-            },
-            acc,
-            child,
-          ),
-        [],
-        parent,
-      )
-      |> List.rev;
-    };
-
-    /* Wrap a same-property `Declaration` group (see
-       `group_declarations_by_property`) as one atom. No parent:
-       singleton keeps the historical bare `Declaration` atom (hash
-       stability); a group becomes `& { ... }` (`&` resolves to the
-       className). With a parent: one `Style_rule(parent){group}` atom
-       per parent selector. */
-    let wrap_declaration_group_under_parent = (~parent_prelude=?, decls) => {
-      switch (parent_prelude) {
-      | None =>
-        switch (decls) {
-        | [decl] =>
-          let decl_string = render_declaration(decl);
-          let (className, namespace) =
-            Hash_class.class_and_namespace(~label?, decl_string);
-          [(className, namespace, Declaration(decl))];
-        | decls =>
-          let group_string =
-            decls |> List.map(render_declaration) |> String.concat("");
-          let (className, namespace) =
-            Hash_class.class_and_namespace(~label?, group_string);
-          let style_rule =
-            Style_rule({
-              prelude: (
-                [(SimpleSelector(Ampersand), Ppxlib.Location.none)],
-                Ppxlib.Location.none,
-              ),
-              block: (
-                List.map(decl => Declaration(decl), decls),
-                Ppxlib.Location.none,
-              ),
-              loc: Ppxlib.Location.none,
-            });
-          [(className, namespace, style_rule)];
-        }
-      | Some(parent_selectors) =>
-        /* Computed once: depends on the declarations, not on which parent
-           selector they pair with. */
-        let interpolated_property =
-          decls
-          |> List.find_opt(declaration_has_value_interpolation)
-          |> Option.map((decl: declaration) => fst(decl.name));
+  let merge_preludes = (~parent, ~child) =>
+    List.concat_map(
+      ((parent_sel, _)) =>
         List.map(
-          ((parent_sel, parent_loc)) => {
-            switch (interpolated_property) {
-            | Some(property)
-                when
-                  Styled_ppx_css_parser.Selector_nesting.subject_escapes_ampersand_subtree(
-                    parent_sel,
-                  ) =>
-              raise_subtree_escaping_interpolation_error(
-                ~loc=parent_loc,
-                ~source_position_start,
-                ~property,
-                parent_sel,
-              )
-            | _ => ()
-            };
-            let style_rule =
-              Style_rule({
-                prelude: ([(parent_sel, parent_loc)], parent_loc),
-                block: (
-                  List.map(decl => Declaration(decl), decls),
-                  Ppxlib.Location.none,
-                ),
-                loc: Ppxlib.Location.none,
-              });
-            let rule_string = render_rule(style_rule);
-            let (className, namespace) =
-              Hash_class.class_and_namespace(~label?, rule_string);
-            (className, namespace, style_rule);
-          },
-          parent_selectors,
-        );
-      };
-    };
+          ((child_sel, child_loc)) =>
+            (
+              Styled_ppx_css_parser.Selector_nesting.compute_new_prefix(
+                ~prefix=Some(parent_sel),
+                child_sel,
+              ),
+              child_loc,
+            ),
+          child,
+        ),
+      parent,
+    );
 
-    /* Atomize one block's rules: same-property declarations group into a
-       single atom (see `group_declarations_by_property`); everything
-       else atomizes rule by rule. */
-    let rec extract_atomic_rules_from_block =
-            (~parent_prelude=?, rules: list(rule))
-            : list((string, string, rule)) =>
-      rules
-      |> group_declarations_by_property
-      |> List.concat_map(
-           fun
-           | Declaration_group(decls) =>
-             wrap_declaration_group_under_parent(~parent_prelude?, decls)
-           | Nested_rule(rule) =>
-             extract_atomic_rules(~parent_prelude?, rule),
-         )
-    and extract_atomic_rules =
-        (~parent_prelude=?, rule: rule): list((string, string, rule)) => {
-      switch (rule) {
-      | Declaration(decl) =>
-        wrap_declaration_group_under_parent(~parent_prelude?, [decl])
-
-      | Style_rule({
-          prelude: (child_selectors, _),
-          block: (rules, _),
-          loc: _,
-        }) =>
-        /* CSS Nesting Level 1 §3.1 desugars a bare leading pseudo
-           selector via descendant combinator, so `:hover { ... }` and
-           `::after { ... }` produce `<parent> :hover` / `<parent>
-           ::after`. That's almost never what authors want; the typical
-           intent is the compound form (`<parent>:hover` / `<parent>::after`).
-           Reject these with a precise location and steer authors toward
-           `&:hover` (compound) or `& :hover` (explicit descendant).
-
-           The check runs at every nesting level (with or without a
-           parent prelude) because the same footgun applies whether the
-           parent is the implicit className or another selector. */
+  let rec validate_rule = (~source_position_start, ~parent_prelude=?, rule) =>
+    switch (rule) {
+    | Declaration(decl) =>
+      switch (parent_prelude) {
+      | Some(parents) when declaration_has_value_interpolation(decl) =>
         List.iter(
-          ((sel, sel_loc)) =>
-            if (is_bare_leading_pseudo(sel)) {
-              raise_bare_leading_pseudo_error(
-                ~loc=sel_loc,
+          ((sel, loc)) =>
+            if (Styled_ppx_css_parser.Selector_nesting.subject_escapes_ampersand_subtree(
+                  sel,
+                )) {
+              raise_subtree_escaping_interpolation_error(
+                ~loc,
                 ~source_position_start,
+                ~property=fst(decl.name),
                 sel,
               );
             },
-          child_selectors,
-        );
-        /* Merge any accumulated parent prelude into this Style_rule's
-           selector list. At the top level (no parent) this preserves the
-           original prelude verbatim, including multi-selector lists. */
-        let effective_selectors =
-          switch (parent_prelude) {
-          | None => child_selectors
-          | Some(parent) => merge_preludes(~parent, ~child=child_selectors)
-          };
-        extract_atomic_rules_from_block(
-          ~parent_prelude=effective_selectors,
-          rules,
-        );
-
-      | At_rule({ name: (name, name_loc), prelude, block, loc }) =>
-        /* Only conditional group rules can be atomized (the condition
-           distributes over the block). Everything else errors like the
-           runtime path — splitting @font-face/@keyframes/@property or
-           @layer produces broken CSS. Accepted set is a deliberate
-           superset of the runtime's (@supports/@starting-style are
-           extraction-only). */
-        let raise_at_rule_error = message =>
-          Ppxlib.Location.raise_errorf(
-            ~loc=
-              Styled_ppx_css_parser.Parser_location.to_file_location(
-                ~source_position_start,
-                name_loc,
-              ),
-            "%s",
-            message,
-          );
-        let is_conditional_group_rule =
-          switch (String.lowercase_ascii(name)) {
-          | "media"
-          | "supports"
-          | "container"
-          | "starting-style" => true
-          | _ => false
-          };
-        switch (block) {
-        | _ when String.lowercase_ascii(name) == "keyframes" =>
-          raise_at_rule_error(
-            "@keyframes should be defined with %keyframe(...)",
-          )
-        | _ when !is_conditional_group_rule =>
-          raise_at_rule_error(
-            Printf.sprintf(
-              "At-rule @%s is not supported in styled-ppx",
-              name,
-            ),
-          )
-        | Empty =>
-          raise_at_rule_error(
-            Printf.sprintf(
-              "At-rule @%s requires a block (`@%s ... { ... }`)",
-              name,
-              name,
-            ),
-          )
-
-        /* Both Rule_list and Stylesheet payloads are atomized the same way:
-           recurse into the inner rules, then re-wrap each atom in a fresh
-           `At_rule(... Rule_list ...)`. We normalize Stylesheet → Rule_list
-           on output because each atom carries exactly one inner rule.
-
-           The accumulated parent prelude is threaded through so that any
-           Style_rule (or bare Declaration) nested inside an at-rule still
-           carries the full selector chain. The Declaration arm above turns
-           a bare Declaration with a parent into a Style_rule, which is what
-           lets `.a .b { @media (...) { color: red } }` render correctly as
-           `@media (...) { .css-X .a .b { color:red } }`. */
-        | Rule_list((rules, rule_loc))
-        | Stylesheet((rules, rule_loc)) =>
-          extract_atomic_rules_from_block(~parent_prelude?, rules)
-          |> List.map(((_className, _namespace, inner_rule)) => {
-               let wrapped =
-                 At_rule({
-                   name: (name, name_loc),
-                   prelude,
-                   block: Rule_list(([inner_rule], rule_loc)),
-                   loc,
-                 });
-               let wrapped_string = render_rule(wrapped);
-               let (new_className, new_namespace) =
-                 Hash_class.class_and_namespace(~label?, wrapped_string);
-               (new_className, new_namespace, wrapped);
-             })
+          parents,
+        )
+      | _ => ()
+      }
+    | Style_rule({ prelude: (child, _), block: (rules, _), _ }) =>
+      List.iter(
+        ((sel, loc)) =>
+          if (is_bare_leading_pseudo(sel)) {
+            raise_bare_leading_pseudo_error(
+              ~loc,
+              ~source_position_start,
+              sel,
+            );
+          },
+        child,
+      );
+      let parent_prelude =
+        switch (parent_prelude) {
+        | None => child
+        | Some(parent) => merge_preludes(~parent, ~child)
         };
+      List.iter(
+        validate_rule(~source_position_start, ~parent_prelude),
+        rules,
+      );
+    | At_rule({ name: (name, name_loc), block, _ }) =>
+      let raise_at_rule_error = message =>
+        Ppxlib.Location.raise_errorf(
+          ~loc=
+            Styled_ppx_css_parser.Parser_location.to_file_location(
+              ~source_position_start,
+              name_loc,
+            ),
+          "%s",
+          message,
+        );
+      switch (String.lowercase_ascii(name), block) {
+      | ("keyframes", _) =>
+        raise_at_rule_error(
+          "@keyframes should be defined with %keyframe(...)",
+        )
+      | ("media" | "supports" | "container" | "starting-style", Empty) =>
+        raise_at_rule_error(
+          Printf.sprintf(
+            "At-rule @%s requires a block (`@%s ... { ... }`)",
+            name,
+            name,
+          ),
+        )
+      | (
+          "media" | "supports" | "container" | "starting-style",
+          Rule_list((rules, _)) | Stylesheet((rules, _)),
+        ) =>
+        List.iter(
+          validate_rule(~source_position_start, ~parent_prelude?),
+          rules,
+        )
+      | _ =>
+        raise_at_rule_error(
+          Printf.sprintf("At-rule @%s is not supported in styled-ppx", name),
+        )
       };
     };
 
-    extract_atomic_rules_from_block(~parent_prelude=?None, rules);
-  };
-
-  /* Lower a single atom into its concrete CSS rules, resolving `&` /
-     descendant nesting against [effective_class] and substituting
-     interpolations under [effective_namespace]. A bare `Declaration` atom is
-     wrapped under `.effective_class`; nested / at-rule atoms run through
-     `Transform.run`. */
-  let lower_atom = (ctx, ~effective_class, ~effective_namespace, ~loc, rule) => {
-    let single_rule_list = ([rule], loc);
-    let transformed =
-      switch (rule) {
-      | Declaration(decl) =>
-        let wrapped =
-          Style_rule({
-            prelude: (
-              [
-                (
-                  CompoundSelector({
-                    type_selector: None,
-                    subclass_selectors: [Class(effective_class)],
-                    pseudo_selectors: [],
-                  }),
-                  Ppxlib.Location.none,
-                ),
-              ],
-              Ppxlib.Location.none,
-            ),
-            block: ([Declaration(decl)], Ppxlib.Location.none),
-            loc: Ppxlib.Location.none,
-          });
-        [wrapped];
-
-      | Style_rule(_)
-      | At_rule(_) =>
-        Styled_ppx_css_parser.Transform.run(
-          ~className=effective_class,
-          single_rule_list,
-        )
-      };
-
-    transformed
-    |> List.map(r =>
-         transform_rule(ctx, ~var_namespace=effective_namespace, r)
-       );
-  };
+  let rec declarations = rule =>
+    switch (rule) {
+    | Declaration(decl) => [decl]
+    | At_rule({ block: Empty, _ }) => []
+    | Style_rule({ block: (rules, _), _ })
+    | At_rule({ block: Rule_list((rules, _)) | Stylesheet((rules, _)), _ }) =>
+      List.concat_map(declarations, rules)
+    };
 
   let transform_rule_list =
       (
         ~file,
-        ~scope: list(string),
-        ~opens: list(list(string)),
+        ~scope,
+        ~opens,
         ~source_position_start,
-        ~label=?,
-        rule_list: rule_list,
+        ~class_name,
+        (rules, _) as rule_list: rule_list,
       ) => {
     let ctx = {
       file,
@@ -1147,133 +877,46 @@ module Css_transform = {
       source_position_start,
       dynamic_vars: ref([]),
     };
-    let (rules, loc) = rule_list;
-
-    let atomic_rules = atomize_rules(~source_position_start, ~label?, rules);
-
-    /* Selective atomization: the block's interpolating declarations become one
-       content-addressed bundle, with class `css-<B>-<label>` and var namespace
-       `css-<B>` (label-free) shared across base/`:hover`/`@media`. Both derive
-       from the same bundle content, so identical bundles dedup to identical
-       rules + vars and different bundles never collide, preserving the
-       cross-module atomic invariant (see Hash_class.ml) and `CSS.merge`.
-
-       Static declarations keep their own per-content atom class (still shared
-       across blocks). A block with no interpolation produces no bundle and is
-       byte-for-byte identical to the pre-bundle output. */
-    let bundle =
-      switch (
-        atomic_rules
-        |> List.filter_map(((_cn, _ns, rule)) =>
-             atom_has_value_interpolation(rule)
-               ? Some(render_rule(rule)) : None
-           )
-      ) {
-      | [] => None
-      | seeds =>
-        Some(
-          Hash_class.class_and_namespace(~label?, String.concat("", seeds)),
-        )
-      };
-
-    let (shipped_rev, classes_rev, atom_infos_rev) =
-      List.fold_left(
-        (
-          (shipped_acc, classes_acc, atom_infos_acc),
-          (className, var_namespace, rule),
-        ) => {
-          let (effective_class, effective_namespace, dedup_key) =
-            switch (bundle) {
-            | Some((bundle_class, bundle_namespace))
-                when atom_has_value_interpolation(rule) => (
-                bundle_class,
-                bundle_namespace,
-                None /* content-keyed: many bundle rules share one class */,
-              )
-            | _ => (className, var_namespace, Some(className))
-            };
-
-          let processed =
-            lower_atom(
-              ctx,
-              ~effective_class,
-              ~effective_namespace,
-              ~loc,
-              rule,
-            )
-            |> List.map(r => (dedup_key, r));
-
-          let classes_acc =
-            List.mem(effective_class, classes_acc)
-              ? classes_acc : [effective_class, ...classes_acc];
-
-          /* Record the atom's `&`-locality and the vars it references (scanned
-             from rendered text so cross-atom dedup can't hide a reference), for
-             the inherits:false decision below. */
-          let atom_local = atom_is_ampersand_local(rule);
-          let referenced =
-            processed
-            |> List.concat_map(((_key, r)) =>
-                 custom_property_names_in_text(render_rule(r))
-               );
-
+    List.iter(validate_rule(~source_position_start), rules);
+    let var_namespace = class_name;
+    let shipped =
+      Styled_ppx_css_parser.Transform.run(~className=class_name, rule_list)
+      |> List.map(transform_rule(ctx, ~var_namespace));
+    let dynamic_vars = List.rev(ctx.dynamic_vars^);
+    let scratch = {
+      ...ctx,
+      dynamic_vars: ref([]),
+    };
+    let rule_infos =
+      List.map(
+        rule =>
           (
-            List.rev_append(processed, shipped_acc),
-            classes_acc,
-            [(atom_local, referenced), ...atom_infos_acc],
-          );
-        },
-        ([], [], []),
-        atomic_rules,
+            atom_is_ampersand_local(rule),
+            declarations(rule)
+            |> List.concat_map(decl =>
+                 custom_property_names_in_text(
+                   render_declaration(
+                     transform_declaration(scratch, ~var_namespace, decl),
+                   ),
+                 )
+               ),
+          ),
+        rules,
       );
-
-    let atom_infos = atom_infos_rev;
-    let dynamic_vars_final = List.rev(ctx.dynamic_vars^);
-
-    /* A var registers @property{inherits:false} iff its type supports it and
-       every atom that reads it is `&`-local. */
     let safe_inherits_false_vars =
-      dynamic_vars_final
+      dynamic_vars
       |> List.filter_map(({ name, var_type, _ }) =>
-           if (var_type_supports_inherits_false(var_type)
-               && List.for_all(
-                    ((atom_local, referenced)) =>
-                      atom_local || !List.mem(name, referenced),
-                    atom_infos,
-                  )) {
-             Some(name);
-           } else {
-             None;
-           }
+           var_type_supports_inherits_false(var_type)
+           && List.for_all(
+                ((local, referenced)) =>
+                  local || !List.mem(name, referenced),
+                rule_infos,
+              )
+             ? Some(name) : None
          );
-
-    (
-      List.rev(shipped_rev),
-      List.rev(classes_rev),
-      dynamic_vars_final,
-      safe_inherits_false_vars,
-    );
+    (shipped, dynamic_vars, safe_inherits_false_vars);
   };
 };
-
-/* Empty `[%css {||}]` bound to a named `let` mints a class handle
-   (`Hash_class.marker_class`) so consumers can resolve `&.$(name)` against
-   it.
-   No `[@@@css ...]` is emitted — there's no rule to write. Anonymous (`_`)
-   and statement-position bindings return `[]`, preserving the historical
-   `CSS.make("", [])` shape. */
-let mint_empty_class = (~main_module, ~scope, ~binding_name, ~label) =>
-  switch (binding_name) {
-  | Some(name) when name != "_" => [
-      Hash_class.marker_class(
-        ~label?,
-        ~module_name=main_module,
-        ~scope,
-        name,
-      ),
-    ]
-  | _ => []
-  };
 
 let push =
     (
@@ -1283,41 +926,42 @@ let push =
       ~opens: list(list(string)),
       ~source_position_start,
       ~binding_name=?,
-      ~label=?,
-      declarations: Styled_ppx_css_parser.Ast.rule_list,
+      (rules, _) as declarations: Styled_ppx_css_parser.Ast.rule_list,
     ) => {
-  let (shipped_rules, binding_classes, dynamic_vars, safe_inherits_false_vars) =
+  let class_name =
+    Hash_class.block_class(
+      ~module_name=main_module,
+      ~scope,
+      ~binding=Option.value(binding_name, ~default=""),
+      String.concat("", List.map(render_rule, rules)),
+    );
+  let (shipped_rules, dynamic_vars, safe_inherits_false_vars) =
     Css_transform.transform_rule_list(
       ~file,
       ~scope,
       ~opens,
       ~source_position_start,
-      ~label?,
+      ~class_name,
       declarations,
     );
-
-  /* Ship every rule, deduped by its key. Static atoms key by class name (class
-     and content are 1:1). Bundle rules carry `None` and key by rendered content,
-     since many share one bundle class and class-name keying would drop all but
-     the first. */
-  List.iter(
-    ((dedup_key, rule)) => {
-      let rendered_css = render_prefixed_rule(rule);
-      let key =
-        switch (dedup_key) {
-        | Some(className) => className
-        | None => rendered_css
-        };
-      Buffer.add_rule(key, rendered_css);
-    },
-    shipped_rules,
-  );
-
-  /* Register each `&`-local var with @property{inherits:false} so a value change
-     invalidates only the element, not its subtree. `syntax:"*"` accepts any
-     value and needs no `initial-value`; the var is always set inline by
-     `CSS.make`, so it is never unset. Deduped by content here and across units
-     by `generate`, so a name reused N times ships one registration. */
+  let block_css =
+    String.concat("", List.map(render_prefixed_rule, shipped_rules));
+  if (block_css != "") {
+    Buffer.add_rule(block_css, block_css);
+    Buffer.block_classes :=
+      [
+        (
+          class_name,
+          block_css,
+          Printf.sprintf(
+            "%s:%d",
+            Filename.basename(source_position_start.Lexing.pos_fname),
+            source_position_start.Lexing.pos_lnum,
+          ),
+        ),
+        ...Buffer.block_classes^,
+      ];
+  };
   List.iter(
     var_name =>
       Buffer.add_global_rule(
@@ -1326,13 +970,14 @@ let push =
       ),
     safe_inherits_false_vars,
   );
-
   let classNames =
-    switch (binding_classes) {
-    | [] => mint_empty_class(~main_module, ~scope, ~binding_name, ~label)
-    | _ => binding_classes
+    switch (block_css, binding_name) {
+    | ("", Some(name)) when name != "_" => [
+        Hash_class.marker_class(~module_name=main_module, ~scope, name),
+      ]
+    | ("", _) => []
+    | _ => [class_name]
     };
-
   (classNames, dynamic_vars);
 };
 
@@ -1494,7 +1139,23 @@ let push_global =
 
 let get = () => {
   let rules = Buffer.get_rules();
+  let classes =
+    List.rev(Buffer.block_classes^)
+    |> List.filter_map(((class_name, text, source)) => {
+         let rec index = i =>
+           fun
+           | [] => None
+           | [rule, ..._] when rule == text => Some(i)
+           | [_, ...rest] => index(i + 1, rest);
+         Option.map(i => (class_name, i, source), index(0, rules));
+       })
+    |> List.fold_left(
+         (acc, (_, i, _) as entry) =>
+           List.exists(((_, j, _)) => i == j, acc) ? acc : [entry, ...acc],
+         [],
+       )
+    |> List.rev;
   Buffer.clear();
   Local_selector_environment.clear();
-  rules;
+  (rules, classes);
 };

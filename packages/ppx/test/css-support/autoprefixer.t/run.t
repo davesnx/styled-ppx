@@ -23,20 +23,29 @@ This test ensures autoprefixing happens in the PPX extraction path.
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
   [@css
-    ".css-6tr4kf{-webkit-text-size-adjust:none;-moz-text-size-adjust:none;-ms-text-size-adjust:none;text-size-adjust:none;}"
+    ".css-1krod0s{-webkit-text-size-adjust:none;-moz-text-size-adjust:none;-ms-text-size-adjust:none;text-size-adjust:none;}"
   ];
   [@css
-    ".css-4jky3p{-webkit-text-decoration:line-through;text-decoration:line-through;}"
+    ".css-zun5x8{-webkit-text-decoration:line-through;text-decoration:line-through;}"
   ];
-  [@css ".css-lgj0h8{display:grid;}"];
+  [@css ".css-8xmkv6{display:grid;}"];
   [@css
-    ".css-17p8nyb{-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;}"
+    ".css-h1tdvu{-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;}"
   ];
   [@css
-    ".css-11ib09{-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);}"
+    ".css-1sgllfd{-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);}"
   ];
-  CSS.make("css-6tr4kf", []);
-  CSS.make("css-4jky3p", []);
-  CSS.make("css-lgj0h8", []);
-  CSS.make("css-17p8nyb", []);
-  CSS.make("css-11ib09", []);
+  [@css.classes
+    [
+      ("css-1krod0s", 0, "input.re:1"),
+      ("css-zun5x8", 1, "input.re:2"),
+      ("css-8xmkv6", 2, "input.re:3"),
+      ("css-h1tdvu", 3, "input.re:4"),
+      ("css-1sgllfd", 4, "input.re:5"),
+    ]
+  ];
+  CSS.make("css-1krod0s", []);
+  CSS.make("css-zun5x8", []);
+  CSS.make("css-8xmkv6", []);
+  CSS.make("css-h1tdvu", []);
+  CSS.make("css-1sgllfd", []);

@@ -15,64 +15,57 @@ If this test fail means that the module is not in sync with the ppx
   $ dune build
 
   $ dune describe pp ./input.re | sed '1,/^];$/d'
-  [@css "@property --tertiary-1cttnp6{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-9kmuhm_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-9kmuhm_2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1rsudnc_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-1rsudnc_2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --secondary-16kletf{syntax:\"*\";inherits:false;}"];
-  [@css "@property --box_-vdb5xj{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-e0dy15_1{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-e0dy15_2{syntax:\"*\";inherits:false;}"];
-  [@css "@property --line-e0dy15_3{syntax:\"*\";inherits:false;}"];
-  [@css ".css-34k09d-_spaceBeforeColon{width:30px;}"];
-  [@css ".css-1cx090v-_spaceBeforeColon{color:var(--tertiary-1cttnp6);}"];
+  [@css "@property --8miik2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1wanbru_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1wanbru_2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --yhxoda_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --yhxoda_2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --q80uim{syntax:\"*\";inherits:false;}"];
+  [@css "@property --1uqdnl3{syntax:\"*\";inherits:false;}"];
+  [@css "@property --pp1cqp_1{syntax:\"*\";inherits:false;}"];
+  [@css "@property --pp1cqp_2{syntax:\"*\";inherits:false;}"];
+  [@css "@property --pp1cqp_3{syntax:\"*\";inherits:false;}"];
+  [@css ".css-14dml0{width:30px;color:var(--8miik2);}"];
+  [@css ".css-14saorm{box-shadow:inset 1px 0 0 0 transparent !important;}"];
   [@css
-    ".css-t2slgw-_tabInnerFirst{box-shadow:inset 1px 0 0 0 transparent !important;}"
+    ".css-tmq1c{box-shadow:1px 0 0 0 var(--1wanbru_1), inset 0 -1px 0 0 var(--1wanbru_2) !important;}"
   ];
   [@css
-    ".css-1rh80o9-_multiShadowImportant{box-shadow:1px 0 0 0 var(--line-9kmuhm_1), inset 0 -1px 0 0 var(--line-9kmuhm_2) !important;}"
+    ".css-18a9pf0{box-shadow:inset 0 0 0 0 transparent;}.css-18a9pf0:hover{box-shadow:1px 0 0 0 var(--yhxoda_1), inset 0 -1px 0 0 var(--yhxoda_2) !important;}"
   ];
-  [@css ".css-1mx0ppg-_tabTextFirst{box-shadow:inset 0 0 0 0 transparent;}"];
   [@css
-    ".css-1bp0v5z-_tabTextFirst:hover{box-shadow:1px 0 0 0 var(--line-1rsudnc_1), inset 0 -1px 0 0 var(--line-1rsudnc_2) !important;}"
+    ".css-18100fr{color:var(--q80uim);}.css-18100fr:hover{background-color:var(--1uqdnl3);box-shadow:1px 0 0 0 var(--pp1cqp_1), inset 1px 0 0 0 var(--pp1cqp_2), inset 0 -1px 0 0 var(--pp1cqp_3);}"
   ];
-  [@css ".css-1nzxk4v-_tabText{color:var(--secondary-16kletf);}"];
-  [@css ".css-1nzxk4v-_tabText:hover{background-color:var(--box_-vdb5xj);}"];
   [@css
-    ".css-1nzxk4v-_tabText:hover{box-shadow:1px 0 0 0 var(--line-e0dy15_1), inset 1px 0 0 0 var(--line-e0dy15_2), inset 0 -1px 0 0 var(--line-e0dy15_3);}"
+    ".css-1m19hlc{flex-grow:1;z-index:1;transition:all 200ms ease 0ms;}.css-1m19hlc.css-1q3icse{min-width:0;max-width:0;opacity:0;overflow:hidden;}"
   ];
-  [@css ".css-i9gxme-_sidebar{flex-grow:1;}"];
-  [@css ".css-r6z5ec-_sidebar{z-index:1;}"];
-  [@css ".css-tjsoaq-_sidebar{transition:all 200ms ease 0ms;}"];
-  [@css ".css-145l4ca-_sidebar.css-148lz04-_sidebarClosed{min-width:0;}"];
-  [@css ".css-1oluo0q-_sidebar.css-148lz04-_sidebarClosed{max-width:0;}"];
-  [@css ".css-2io1ml-_sidebar.css-148lz04-_sidebarClosed{opacity:0;}"];
-  [@css ".css-1k938xr-_sidebar.css-148lz04-_sidebarClosed{overflow:hidden;}"];
-  [@css ".css-keq5th-_checkbox{transition:transform 0.3s !important;}"];
+  [@css ".css-1ub3o12{transition:transform 0.3s !important;}"];
   [@css
-    ".css-1hwm8mm-_transitions{transition:opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;}"
+    ".css-anr508{transition:opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;}"
+  ];
+  [@css.classes
+    [
+      ("css-14dml0", 10, "input.re:16"),
+      ("css-14saorm", 11, "input.re:23"),
+      ("css-tmq1c", 12, "input.re:28"),
+      ("css-18a9pf0", 13, "input.re:34"),
+      ("css-18100fr", 14, "input.re:47"),
+      ("css-1m19hlc", 15, "input.re:64"),
+      ("css-1ub3o12", 16, "input.re:79"),
+      ("css-anr508", 17, "input.re:83"),
+    ]
   ];
   [@css.bindings
     [
-      (
-        "Input._spaceBeforeColon",
-        "css-34k09d-_spaceBeforeColon css-1cx090v-_spaceBeforeColon",
-      ),
-      ("Input._tabInnerFirst", "css-t2slgw-_tabInnerFirst"),
-      ("Input._multiShadowImportant", "css-1rh80o9-_multiShadowImportant"),
-      (
-        "Input._tabTextFirst",
-        "css-1mx0ppg-_tabTextFirst css-1bp0v5z-_tabTextFirst",
-      ),
-      ("Input._tabText", "css-1nzxk4v-_tabText"),
-      ("Input._sidebarClosed", "css-148lz04-_sidebarClosed"),
-      (
-        "Input._sidebar",
-        "css-i9gxme-_sidebar css-r6z5ec-_sidebar css-tjsoaq-_sidebar css-145l4ca-_sidebar css-1oluo0q-_sidebar css-2io1ml-_sidebar css-1k938xr-_sidebar",
-      ),
-      ("Input._checkbox", "css-keq5th-_checkbox"),
-      ("Input._transitions", "css-1hwm8mm-_transitions"),
+      ("Input._spaceBeforeColon", "css-14dml0"),
+      ("Input._tabInnerFirst", "css-14saorm"),
+      ("Input._multiShadowImportant", "css-tmq1c"),
+      ("Input._tabTextFirst", "css-18a9pf0"),
+      ("Input._tabText", "css-18100fr"),
+      ("Input._sidebarClosed", "css-1q3icse"),
+      ("Input._sidebar", "css-1m19hlc"),
+      ("Input._checkbox", "css-1ub3o12"),
+      ("Input._transitions", "css-anr508"),
     ]
   ];
   module Color = {
@@ -90,53 +83,49 @@ If this test fail means that the module is not in sync with the ppx
   
   let _spaceBeforeColon =
     CSS.make(
-      "css-34k09d-_spaceBeforeColon css-1cx090v-_spaceBeforeColon",
-      [("--tertiary-1cttnp6", CSS.Types.Color.toString(Color.Text.tertiary))],
+      "css-14dml0",
+      [("--8miik2", CSS.Types.Color.toString(Color.Text.tertiary))],
     );
   
-  let _tabInnerFirst = CSS.make("css-t2slgw-_tabInnerFirst", []);
+  let _tabInnerFirst = CSS.make("css-14saorm", []);
   
   let _multiShadowImportant =
     CSS.make(
-      "css-1rh80o9-_multiShadowImportant",
+      "css-tmq1c",
       [
-        ("--line-9kmuhm_1", CSS.Types.Color.toString(Color.Border.line)),
-        ("--line-9kmuhm_2", CSS.Types.Color.toString(Color.Border.line)),
+        ("--1wanbru_1", CSS.Types.Color.toString(Color.Border.line)),
+        ("--1wanbru_2", CSS.Types.Color.toString(Color.Border.line)),
       ],
     );
   
   let _tabTextFirst =
     CSS.make(
-      "css-1mx0ppg-_tabTextFirst css-1bp0v5z-_tabTextFirst",
+      "css-18a9pf0",
       [
-        ("--line-1rsudnc_1", CSS.Types.Color.toString(Color.Border.line)),
-        ("--line-1rsudnc_2", CSS.Types.Color.toString(Color.Border.line)),
+        ("--yhxoda_1", CSS.Types.Color.toString(Color.Border.line)),
+        ("--yhxoda_2", CSS.Types.Color.toString(Color.Border.line)),
       ],
     );
   
   let _tabText =
     CSS.make(
-      "css-1nzxk4v-_tabText",
+      "css-18100fr",
       [
-        ("--secondary-16kletf", CSS.Types.Color.toString(Color.Text.secondary)),
-        ("--box_-vdb5xj", CSS.Types.Color.toString(Color.Background.box_)),
-        ("--line-e0dy15_1", CSS.Types.Color.toString(Color.Border.line)),
-        ("--line-e0dy15_2", CSS.Types.Color.toString(Color.Border.line)),
-        ("--line-e0dy15_3", CSS.Types.Color.toString(Color.Border.line)),
+        ("--q80uim", CSS.Types.Color.toString(Color.Text.secondary)),
+        ("--1uqdnl3", CSS.Types.Color.toString(Color.Background.box_)),
+        ("--pp1cqp_1", CSS.Types.Color.toString(Color.Border.line)),
+        ("--pp1cqp_2", CSS.Types.Color.toString(Color.Border.line)),
+        ("--pp1cqp_3", CSS.Types.Color.toString(Color.Border.line)),
       ],
     );
   
-  let _sidebarClosed = CSS.make("css-148lz04-_sidebarClosed", []);
+  let _sidebarClosed = CSS.make("css-1q3icse", []);
   
-  let _sidebar =
-    CSS.make(
-      "css-i9gxme-_sidebar css-r6z5ec-_sidebar css-tjsoaq-_sidebar css-145l4ca-_sidebar css-1oluo0q-_sidebar css-2io1ml-_sidebar css-1k938xr-_sidebar",
-      [],
-    );
+  let _sidebar = CSS.make("css-1m19hlc", []);
   
-  let _checkbox = CSS.make("css-keq5th-_checkbox", []);
+  let _checkbox = CSS.make("css-1ub3o12", []);
   
-  let _transitions = CSS.make("css-1hwm8mm-_transitions", []);
+  let _transitions = CSS.make("css-anr508", []);
   
   let _shadow1: CSS.Shadow.t =
     CSS.Shadow.box(~blur=`px(100), `hex("000000"), ~inset=true);
