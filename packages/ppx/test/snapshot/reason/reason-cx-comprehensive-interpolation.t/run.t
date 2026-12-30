@@ -24,24 +24,24 @@ Comprehensive test for cx2 interpolation with various property types
   [@css "._a_6l0uxe{height:var(--lengthVar-5g6bk9);}"];
   [@css "._a_8c71xq{min-width:var(--lengthVar-1qqvx43);}"];
   [@css "._a_881fz4{max-width:var(--lengthVar-11faw47);}"];
-  [@css "._a_7p0082cnj{margin-top:var(--lengthVar-oy21bt);}"];
-  [@css "._a_7p001svkk{margin-bottom:var(--lengthVar-oy21bt);}"];
-  [@css "._a_94002wnd4{padding-left:var(--lengthVar-1lpa833);}"];
-  [@css "._a_94004e60a{padding-right:var(--lengthVar-1lpa833);}"];
+  [@css "._a_7p00082cnj{margin-top:var(--lengthVar-oy21bt);}"];
+  [@css "._a_7p0001svkk{margin-bottom:var(--lengthVar-oy21bt);}"];
+  [@css "._a_940002wnd4{padding-left:var(--lengthVar-1lpa833);}"];
+  [@css "._a_940004e60a{padding-right:var(--lengthVar-1lpa833);}"];
   [@css
     "._a_6fvyy6{gap:var(--lengthVar-vh1osb);row-gap:var(--lengthVar-vh1osb);-webkit-column-gap:var(--lengthVar-vh1osb);column-gap:var(--lengthVar-vh1osb);}"
   ];
   [@css "._a_4elu6g{color:var(--colorVar-14sye4i);}"];
-  [@css "._a_39004b4vw{background-color:var(--colorVar-14sye4i);}"];
-  [@css "._a_3hcn4pmfs{border-top-color:var(--colorVar-14sye4i);}"];
-  [@css "._a_60001pa9s{flex-basis:var(--flexBasisVar-16vl5bp);}"];
-  [@css "._a_6j008pajf{grid-row-start:var(--gridLineVar-1qxvc00);}"];
-  [@css "._a_6j001zfv9{grid-column-end:var(--gridLineVar-175omdk);}"];
-  [@css "._a_71008nazj{top:var(--topVar-1iqysbe);}"];
-  [@css "._a_710011us7{bottom:var(--topVar-10dkp5m);}"];
+  [@css "._a_390004b4vw{background-color:var(--colorVar-14sye4i);}"];
+  [@css "._a_3h0cn4pmfs{border-top-color:var(--colorVar-14sye4i);}"];
+  [@css "._a_600001pa9s{flex-basis:var(--flexBasisVar-16vl5bp);}"];
+  [@css "._a_6j0008pajf{grid-row-start:var(--gridLineVar-1qxvc00);}"];
+  [@css "._a_6j0001zfv9{grid-column-end:var(--gridLineVar-175omdk);}"];
+  [@css "._a_710008nazj{top:var(--topVar-1iqysbe);}"];
+  [@css "._a_7100011us7{bottom:var(--topVar-10dkp5m);}"];
   [@css "._a_ekxgpr{z-index:var(--zIndexVar-osv02l);}"];
   [@css
-    "._a_3hlokzkxi{border-top-width:var(--borderWidthVar-1nwhzbd);border-width:var(--borderWidthVar-1nwhzbd);}"
+    "._a_3h1lokzkxi{border-top-width:var(--borderWidthVar-1nwhzbd);border-width:var(--borderWidthVar-1nwhzbd);}"
   ];
   [@css "._a_7id9x9{letter-spacing:var(--spacingVar-15s0ecx);}"];
   [@css "._a_egi5r7{word-spacing:var(--spacingVar-1m50b62);}"];
@@ -54,15 +54,15 @@ Comprehensive test for cx2 interpolation with various property types
       (
         "Output.test2",
         "_id_zesghj",
-        "_a_7p0082cnj _a_7p001svkk _a_94002wnd4 _a_94004e60a",
+        "_a_7p00082cnj _a_7p0001svkk _a_940002wnd4 _a_940004e60a",
       ),
       ("Output.test3", "_id_12rsoz0", "_a_6fvyy6"),
-      ("Output.test4", "_id_puktrw", "_a_4elu6g _a_39004b4vw _a_3hcn4pmfs"),
-      ("Output.test5", "_id_1nw36ql", "_a_60001pa9s"),
-      ("Output.test6", "_id_7ivz4", "_a_6j008pajf _a_6j001zfv9"),
-      ("Output.test7", "_id_iq7p3", "_a_71008nazj _a_710011us7"),
+      ("Output.test4", "_id_puktrw", "_a_4elu6g _a_390004b4vw _a_3h0cn4pmfs"),
+      ("Output.test5", "_id_1nw36ql", "_a_600001pa9s"),
+      ("Output.test6", "_id_7ivz4", "_a_6j0008pajf _a_6j0001zfv9"),
+      ("Output.test7", "_id_iq7p3", "_a_710008nazj _a_7100011us7"),
       ("Output.test8", "_id_yq2qob", "_a_ekxgpr"),
-      ("Output.test9", "_id_1u4o5z6", "_a_3hlokzkxi"),
+      ("Output.test9", "_id_1u4o5z6", "_a_3h1lokzkxi"),
       ("Output.test10", "_id_1egwgp0", "_a_7id9x9 _a_egi5r7"),
       ("Output.test11", "_id_16lxxsk", "_a_eckyy8 _a_6lnay0 _a_4ekvmb"),
     ]
@@ -83,7 +83,7 @@ Comprehensive test for cx2 interpolation with various property types
     );
   let test2 =
     CSS.make(
-      "label:test2 _id_zesghj _a_7p0082cnj _a_7p001svkk _a_94002wnd4 _a_94004e60a",
+      "label:test2 _id_zesghj _a_7p00082cnj _a_7p0001svkk _a_940002wnd4 _a_940004e60a",
       [
         ("--lengthVar-oy21bt", CSS.Types.Margin.toString(lengthVar)),
         ("--lengthVar-1lpa833", CSS.Types.Length.toString(lengthVar)),
@@ -96,13 +96,13 @@ Comprehensive test for cx2 interpolation with various property types
     );
   let test4 =
     CSS.make(
-      "label:test4 _id_puktrw _a_4elu6g _a_39004b4vw _a_3hcn4pmfs",
+      "label:test4 _id_puktrw _a_4elu6g _a_390004b4vw _a_3h0cn4pmfs",
       [("--colorVar-14sye4i", CSS.Types.Color.toString(colorVar))],
     );
   let flexBasisVar = CSS.px(100);
   let test5 =
     CSS.make(
-      "label:test5 _id_1nw36ql _a_60001pa9s",
+      "label:test5 _id_1nw36ql _a_600001pa9s",
       [
         ("--flexBasisVar-16vl5bp", CSS.Types.FlexBasis.toString(flexBasisVar)),
       ],
@@ -110,7 +110,7 @@ Comprehensive test for cx2 interpolation with various property types
   let gridLineVar = `auto;
   let test6 =
     CSS.make(
-      "label:test6 _id_7ivz4 _a_6j008pajf _a_6j001zfv9",
+      "label:test6 _id_7ivz4 _a_6j0008pajf _a_6j0001zfv9",
       [
         ("--gridLineVar-1qxvc00", CSS.Types.GridRowStart.toString(gridLineVar)),
         (
@@ -122,7 +122,7 @@ Comprehensive test for cx2 interpolation with various property types
   let topVar = CSS.px(20);
   let test7 =
     CSS.make(
-      "label:test7 _id_iq7p3 _a_71008nazj _a_710011us7",
+      "label:test7 _id_iq7p3 _a_710008nazj _a_7100011us7",
       [
         ("--topVar-1iqysbe", CSS.Types.Top.toString(topVar)),
         ("--topVar-10dkp5m", CSS.Types.Bottom.toString(topVar)),
@@ -137,7 +137,7 @@ Comprehensive test for cx2 interpolation with various property types
   let borderWidthVar = `medium;
   let test9 =
     CSS.make(
-      "label:test9 _id_1u4o5z6 _a_3hlokzkxi",
+      "label:test9 _id_1u4o5z6 _a_3h1lokzkxi",
       [
         (
           "--borderWidthVar-1nwhzbd",

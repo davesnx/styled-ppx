@@ -23,7 +23,7 @@ let hashed_field ~width s =
    comment for why the dependency runs that direction). *)
 let context_width = 5
 let family_width = 2
-let mask_width = 3
+let mask_width = 4
 let value_width = 4
 let extended_width = Slot_key.extended_hash_width
 

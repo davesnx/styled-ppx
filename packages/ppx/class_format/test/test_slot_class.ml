@@ -152,6 +152,19 @@ let format_tests =
       let c = class_of "color: $(theme);" in
       check_bool "_a_ prefix" true (starts_with Class_format.atom_prefix c));
     Alcotest_extra.test
+      "the mask field holds the full mask of every family (a wider mask would \
+       wrap and read as the bits of other longhands)" (fun () ->
+      let limit = int_of_float (36. ** float_of_int Class_format.mask_width) in
+      let too_wide =
+        Array.to_list Slot_key.seed
+        |> List.filter (fun property ->
+          Slot_key.Family.full_mask_of property >= limit)
+        |> List.sort_uniq compare
+      in
+      Alcotest.check
+        (Alcotest.list Alcotest.string)
+        "properties whose family mask does not fit" [] too_wide);
+    Alcotest_extra.test
       "the six possible extra-length values are pairwise distinct (the \
        property that makes runtime parsing unambiguous)" (fun () ->
       let lengths = Class_format.possible_extra_lengths in

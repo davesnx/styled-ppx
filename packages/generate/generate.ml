@@ -1266,25 +1266,6 @@ let class_compounds ~atom_class branch =
        branch);
   List.rev !found
 
-(** The compound selector of [branch] that holds position [i], counted as in
-    {!replace_class}. *)
-let compound_at branch i =
-  let rec go k ~depth ~compound ~separated =
-    let c = branch.[k] in
-    let sep = depth = 0 && is_combinator_char c in
-    let compound = if (not sep) && separated then compound + 1 else compound in
-    if k = i then compound
-    else (
-      let depth =
-        match c with
-        | '(' | '[' -> depth + 1
-        | ')' | ']' -> depth - 1
-        | _ -> depth
-      in
-      go (k + 1) ~depth ~compound ~separated:sep)
-  in
-  go 0 ~depth:0 ~compound:0 ~separated:false
-
 (** The index of the [)] that closes a group whose arguments start at [i]. *)
 let close_paren text i =
   let n = String.length text in
@@ -1312,91 +1293,36 @@ let not_spans text =
   in
   go 0 []
 
-(** Whether [.<atom_class>] occurs in [text] under an even ([even]) or odd
-    number of [:not(...)]. A double negation is the class itself. *)
-let rec occurs_under_nots ~atom_class ~even text =
-  let spans = not_spans text in
-  let outside =
-    let buffer = Buffer.create (String.length text) in
-    let pos = ref 0 in
-    List.iter
-      (fun (i, j) ->
-        Buffer.add_string buffer (String.sub text !pos (i - !pos));
-        pos := j + 1)
-      spans;
-    Buffer.add_string buffer (String.sub text !pos (String.length text - !pos));
-    Buffer.contents buffer
-  in
-  (even && class_compounds ~atom_class outside <> [])
-  || List.exists
-       (fun (i, j) ->
-         occurs_under_nots ~atom_class ~even:(not even)
-           (String.sub text (i + 5) (j - i - 5)))
-       spans
-
 let atom_body cls = String.sub cls 3 (String.length cls - 3)
 let placeholder_open = '\001'
 let placeholder_close = '\002'
 let placeholder i = Printf.sprintf "%c%d%c" placeholder_open i placeholder_close
 
-(** [branch] with every [:not(...)] that holds [.<atom_class>] and sits in a
-    compound for which [expand] is true replaced by a placeholder [\001<i>\002],
-    and the chains [i] stands for. A twin cannot swap a negated class:
-    [:not(._t1_X:not(x-))] is true on every element without the twin, so an atom
-    never merged would apply under its own root. The element carries one of the
-    atom class and its twin classes, so the chain excludes all of them:
-    [:not(._a_X)] becomes [:not(._a_X):not(._t1_X):not(._t2_X)]. Where the
-    compound also holds a positive [.<atom_class>] the twin swaps the same class
-    inside the [:not], which is right and shorter, so [expand] is false. *)
-let protect_negations ~atom_class ~expand branch =
-  let names =
-    atom_class
-    :: List.init Merge_key.max_level (fun i ->
-      Merge_key.twin_prefix (i + 1) ^ atom_body atom_class)
+(** [branch] with every outermost [:not(...)] that holds [.<atom_class>]
+    replaced by a placeholder [\001<i>\002], and the negations [i] stands for. A
+    twin never swaps a negated class: the element keeps its [_a_] class next to
+    the twin, so [:not(._a_X)] stays right as it is. *)
+let protect_negations ~atom_class branch =
+  let buffer = Buffer.create (String.length branch) in
+  let saved = ref [] in
+  let pos =
+    List.fold_left
+      (fun pos (i, j) ->
+        let negation = String.sub branch i (j + 1 - i) in
+        Buffer.add_string buffer (String.sub branch pos (i - pos));
+        if class_compounds ~atom_class negation <> [] then (
+          Buffer.add_string buffer (placeholder (List.length !saved));
+          saved := negation :: !saved)
+        else Buffer.add_string buffer negation;
+        j + 1)
+      0 (not_spans branch)
   in
-  let n = String.length branch in
-  let buffer = Buffer.create n in
-  let chains = ref [] in
-  let rec go i =
-    if i < n then (
-      let start = i + 5 in
-      let arg_end =
-        if i + 5 <= n && String.sub branch i 5 = ":not(" then
-          close_paren branch start
-        else None
-      in
-      match arg_end with
-      | Some j ->
-        let arg = String.sub branch start (j - start) in
-        if
-          occurs_under_nots ~atom_class ~even:true arg
-          && expand (compound_at branch i)
-        then (
-          let chain =
-            List.map
-              (fun name ->
-                ":not("
-                ^ replace_class ~atom_class
-                    ~replacement:(fun ~compound:_ -> "." ^ name)
-                    arg
-                ^ ")")
-              names
-            |> String.concat ""
-          in
-          Buffer.add_string buffer (placeholder (List.length !chains));
-          chains := chain :: !chains)
-        else Buffer.add_string buffer (String.sub branch i (j + 1 - i));
-        go (j + 1)
-      | None ->
-        Buffer.add_char buffer branch.[i];
-        go (i + 1))
-  in
-  go 0;
-  Buffer.contents buffer, Array.of_list (List.rev !chains)
+  Buffer.add_string buffer (String.sub branch pos (String.length branch - pos));
+  Buffer.contents buffer, Array.of_list (List.rev !saved)
 
-(** [text] with each placeholder of {!protect_negations} replaced by its chain.
-*)
-let restore_negations chains text =
+(** [text] with each placeholder of {!protect_negations} replaced by its
+    negation. *)
+let restore_negations saved text =
   let n = String.length text in
   let buffer = Buffer.create n in
   let rec go i =
@@ -1404,7 +1330,7 @@ let restore_negations chains text =
       if text.[i] = placeholder_open then (
         let j = String.index_from text i placeholder_close in
         let idx = int_of_string (String.sub text (i + 1) (j - i - 1)) in
-        Buffer.add_string buffer chains.(idx);
+        Buffer.add_string buffer saved.(idx);
         go (j + 1))
       else (
         Buffer.add_char buffer text.[i];
@@ -1413,104 +1339,361 @@ let restore_negations chains text =
   go 0;
   Buffer.contents buffer
 
-(** Specificity twins: [CSS.merge] may swap an atom class [_a_X] for [_t<k>_X]
-    (see [Merge_key]) to win by source order, whatever the sheet order. Every
-    [_a_] rule therefore also answers to the twin classes of every level up to
-    [Merge_key.max_level]. The twin selector is the whole selector, from its
-    start (after any at-rule [{]) to the [{] that opens the declarations, with
-    every [._a_X] replaced by [._t<k>_X], and [k] times [:not(x-)] after one of
-    them: [._id_a:hover ._a_X] becomes [._id_a:hover ._t1_X:not(x-)], so the
-    twin keeps the conditions of the atom. When the class occurs in two compound
-    selectors ([._a_X + ._a_X]) either element may be the merged one, so there
-    is one twin selector per compound, the others matching [:is(._a_X,._t1_X)]:
-    [._t1_X:not(x-) + :is(._a_X,._t1_X)] and
-    [:is(._a_X,._t1_X) + ._t1_X:not(x-)]. [:not(x-)] weighs as its argument, one
-    type selector (0,0,1), and [x-] matches no element. A twin therefore beats
-    an atom with the same number of classes and pseudo-classes, as a later rule
-    would, but never a rule with one more class-like part, such as [.a.b] or
-    [:hover]. Rules of other classes are left alone. *)
-let add_twins rule_text =
+(** The atom class of [rule_text], and the bounds of its selector: from the
+    start (after any at-rule [{]) to the [{] that opens the declarations. *)
+let atom_selector rule_text =
   match atom_class_and_end rule_text with
+  | None -> None
   | Some (cls, after) ->
-    (match String.index_from_opt rule_text after '{' with
-    | None -> rule_text
-    | Some brace ->
-      let class_start = after - String.length cls - 1 in
-      let selector_start =
-        match String.rindex_from_opt rule_text class_start '{' with
-        | Some i -> i + 1
-        | None -> 0
-      in
-      let selector =
-        String.sub rule_text selector_start (brace - selector_start)
-      in
-      let body = atom_body cls in
-      (* [protected] hides the negations that get a chain from the twin swap;
-         the others stay in the text and are swapped with their compound. *)
-      let classified =
-        split_top_level_commas selector
-        |> List.map (fun branch ->
-          (* Hiding every negation that holds the class leaves only its
-             positive occurrences to count. *)
-          let without_negated, _ =
-            protect_negations ~atom_class:cls ~expand:(fun _ -> true) branch
-          in
-          let positive = class_compounds ~atom_class:cls without_negated in
-          let protected, chains =
-            protect_negations ~atom_class:cls
-              ~expand:(fun compound -> not (List.mem compound positive))
-              branch
-          in
-          restore_negations chains protected, protected, chains, positive <> [])
-      in
-      let selector =
-        List.map (fun (expanded, _, _, _) -> expanded) classified
-        |> String.concat ","
-      in
-      let branches =
-        List.filter_map
-          (fun (_, protected, chains, has_class) ->
-            if has_class then Some (protected, chains) else None)
-          classified
-      in
-      let twins =
-        List.init Merge_key.max_level (fun i ->
-          let k = i + 1 in
-          let twin = "." ^ Merge_key.twin_prefix k ^ body in
-          let boosted =
-            twin ^ String.concat "" (List.init k (fun _ -> ":not(x-)"))
-          in
-          let either = ":is(." ^ cls ^ "," ^ twin ^ ")" in
-          (* In one compound the copies are one element, which carries the
-             twin. With the class in several compounds (`& + &`) either
-             element may be the merged one and the others may not: one
-             twin selector per compound. *)
-          List.concat_map
-            (fun (branch, chains) ->
-              List.map
-                (fun merged ->
-                  let boosted_pending = ref true in
-                  restore_negations chains
-                  @@ replace_class ~atom_class:cls
-                       ~replacement:(fun ~compound ->
-                         if compound <> merged then either
-                         else if !boosted_pending then (
-                           boosted_pending := false;
-                           boosted)
-                         else twin)
-                       branch)
-                (class_compounds ~atom_class:cls branch))
-            branches
-          |> String.concat ",")
-        |> List.filter (fun twin -> twin <> "")
+    Option.map
+      (fun brace ->
+        let class_start = after - String.length cls - 1 in
+        let selector_start =
+          match String.rindex_from_opt rule_text class_start '{' with
+          | Some i -> i + 1
+          | None -> 0
+        in
+        cls, selector_start, brace)
+      (String.index_from_opt rule_text after '{')
+
+(** The (ids, class-like parts) in [text]: the specificity a [:not(...)],
+    [:is(...)] or [:has(...)] argument adds. Class-like parts are classes,
+    attributes and pseudo-classes. *)
+let selector_weight text =
+  let n = String.length text in
+  let ids = ref 0
+  and classes = ref 0 in
+  String.iteri
+    (fun i c ->
+      match c with
+      | '#' -> incr ids
+      | '.' | '[' -> incr classes
+      | ':' ->
+        let after_colon = i > 0 && text.[i - 1] = ':' in
+        let before_colon = i + 1 < n && text.[i + 1] = ':' in
+        if (not after_colon) && not before_colon then incr classes
+      | _ -> ())
+    text;
+  !ids, !classes
+
+(** [compound] without its class-like simple selectors (classes, attributes,
+    ids, pseudo-classes; the part before a pseudo-element), and their
+    specificity as (ids, classes). [:where] weighs nothing, a functional
+    [:not]/[:is]/[:has] the weight of its argument (at least one class), any
+    other pseudo-class one class. *)
+let strip_class_like compound =
+  let n = String.length compound in
+  let buffer = Buffer.create n in
+  let ids = ref 0
+  and classes = ref 0 in
+  let name_end i =
+    let j = ref i in
+    while !j < n && is_class_char compound.[!j] do
+      incr j
+    done;
+    !j
+  in
+  let rec go i =
+    if i < n then (
+      match compound.[i] with
+      | ':' when i + 1 < n && compound.[i + 1] = ':' ->
+        Buffer.add_string buffer (String.sub compound i (n - i))
+      | ':' ->
+        let j = name_end (i + 1) in
+        let name = String.sub compound (i + 1) (j - i - 1) in
+        if j < n && compound.[j] = '(' then (
+          match close_paren compound (j + 1) with
+          | Some close ->
+            let argument = String.sub compound (j + 1) (close - j - 1) in
+            let argument_ids, argument_classes = selector_weight argument in
+            if name <> "where" then (
+              ids := !ids + argument_ids;
+              classes :=
+                !classes
+                + max (if argument_ids > 0 then 0 else 1) argument_classes);
+            go (close + 1)
+          | None -> Buffer.add_string buffer (String.sub compound i (n - i)))
+        else (
+          incr classes;
+          go j)
+      | '.' ->
+        incr classes;
+        go (name_end (i + 1))
+      | '#' ->
+        incr ids;
+        go (name_end (i + 1))
+      | '[' ->
+        incr classes;
+        (match String.index_from_opt compound i ']' with
+        | Some close -> go (close + 1)
+        | None -> Buffer.add_string buffer (String.sub compound i (n - i)))
+      | c ->
+        Buffer.add_char buffer c;
+        go (i + 1))
+  in
+  go 0;
+  Buffer.contents buffer, (!ids, !classes)
+
+(** [branch] with the class-like parts of its compounds that hold [&] removed,
+    and their specificity. *)
+let strip_branch branch =
+  let n = String.length branch in
+  let buffer = Buffer.create n in
+  let ids = ref 0
+  and classes = ref 0 in
+  let flush compound =
+    if String.contains compound '&' then (
+      let stripped, (i, c) = strip_class_like compound in
+      Buffer.add_string buffer stripped;
+      ids := !ids + i;
+      classes := !classes + c)
+    else Buffer.add_string buffer compound
+  in
+  let rec go i start depth =
+    if i >= n then flush (String.sub branch start (n - start))
+    else (
+      let c = branch.[i] in
+      if depth = 0 && is_combinator_char c then (
+        flush (String.sub branch start (i - start));
+        Buffer.add_char buffer c;
+        go (i + 1) (i + 1) depth)
+      else (
+        let depth =
+          match c with
+          | '(' | '[' -> depth + 1
+          | ')' | ']' -> depth - 1
+          | _ -> depth
+        in
+        go (i + 1) start depth))
+  in
+  go 0 0 0;
+  Buffer.contents buffer, (!ids, !classes)
+
+(** The element an atom rule styles and what weighs on it: the selector with its
+    class replaced by [&] and the class-like parts of the [&] compound removed
+    (classes, attributes, ids, pseudo-classes: the states of one element), and
+    the specificity of those. Two atoms of one target and one weight can be on
+    one element at once and tie, which a twin breaks, whatever their at-rules. A
+    different target is another element, a different weight is decided by
+    specificity, and a twin cannot change it. *)
+let atom_target rule_text =
+  match atom_selector rule_text with
+  | None -> None
+  | Some (cls, selector_start, brace) ->
+    let selector =
+      String.sub rule_text selector_start (brace - selector_start)
+    in
+    let marked =
+      replace_class ~atom_class:cls
+        ~replacement:(fun ~compound:_ -> "&")
+        selector
+    in
+    let branches = List.map strip_branch (split_top_level_commas marked) in
+    let body =
+      match String.index_from_opt rule_text brace '}' with
+      | Some close -> String.sub rule_text brace (close + 1 - brace)
+      | None -> ""
+    in
+    Some
+      ( cls,
+        ( (String.concat "," (List.map fst branches), List.map snd branches),
+          body ) )
+
+(** Specificity twins: [CSS.merge] puts a twin class [_t<k>_X] next to the atom
+    class [_a_X] (see [Merge_key]) so the atom wins by source order, whatever
+    the sheet order. The rule of an atom with a competitor therefore also
+    answers to the twin classes of every level it may reach ([levels], at most
+    [Merge_key.max_level]). The twin selector is the whole selector, from its
+    start (after any at-rule [{]) to the [{] that opens the declarations, with
+    one [._a_X] replaced by [._t<k>_X] followed by [k] times [:not(x-)]:
+    [._id_a:hover ._a_X] becomes [._id_a:hover ._t1_X:not(x-)], so the twin
+    keeps the conditions of the atom. The element has the [_a_] class too, so
+    the other copies of the class stay as they are. When the class occurs in two
+    compound selectors ([._a_X + ._a_X]) either element may be the merged one:
+    one twin selector per compound. [:not(x-)] weighs as its argument, one type
+    selector (0,0,1), and [x-] matches no element. A twin therefore beats an
+    atom with the same number of classes and pseudo-classes, as a later rule
+    would, but never a rule with one more class-like part, such as [.a.b] or
+    [:hover]. A negation that holds the class is left alone and takes no twin.
+    Rules of other classes are left alone. *)
+let add_twins ~levels rule_text =
+  match atom_selector rule_text with
+  | Some (cls, selector_start, brace) ->
+    let selector =
+      String.sub rule_text selector_start (brace - selector_start)
+    in
+    let body = atom_body cls in
+    let branches =
+      split_top_level_commas selector
+      |> List.map (fun branch -> protect_negations ~atom_class:cls branch)
+      |> List.filter (fun (protected, _) ->
+        class_compounds ~atom_class:cls protected <> [])
+    in
+    let twins =
+      List.init levels (fun i ->
+        let k = i + 1 in
+        let boosted =
+          "."
+          ^ Merge_key.twin_prefix k
+          ^ body
+          ^ String.concat "" (List.init k (fun _ -> ":not(x-)"))
+        in
+        List.concat_map
+          (fun (protected, saved) ->
+            List.map
+              (fun merged ->
+                let boosted_pending = ref true in
+                restore_negations saved
+                @@ replace_class ~atom_class:cls
+                     ~replacement:(fun ~compound ->
+                       if compound = merged && !boosted_pending then (
+                         boosted_pending := false;
+                         boosted)
+                       else "." ^ cls)
+                     protected)
+              (class_compounds ~atom_class:cls protected))
+          branches
         |> List.map (fun twin -> "," ^ twin)
-        |> String.concat ""
-      in
-      String.sub rule_text 0 selector_start
-      ^ selector
-      ^ twins
-      ^ String.sub rule_text brace (String.length rule_text - brace))
-  | _ -> rule_text
+        |> String.concat "")
+      |> String.concat ""
+    in
+    String.sub rule_text 0 selector_start
+    ^ selector
+    ^ twins
+    ^ String.sub rule_text brace (String.length rule_text - brace)
+  | None -> rule_text
+
+(** Could [CSS.merge] raise [latter] over [former]? The two must style one
+    element with one specificity (the same target and weight, see
+    {!atom_target}; only their at-rules may differ), overlap, and [latter] must
+    not remove [former]. Two atoms with the same declarations (a width of [100%]
+    under two different at-rules) give the element one value whichever wins, so
+    they never meet. The step is 0 when the sheet order surely puts [latter]
+    after [former] and 1 when it does not, as {!Merge_key.twin_level} decides.
+    Atoms of different targets or weights never meet: they style different
+    elements, or specificity decides and a twin cannot change it. *)
+let raise_step (former, (target_former, body_former))
+  (latter, (target_latter, body_latter)) =
+  if
+    target_former = target_latter
+    && body_former <> body_latter
+    && Merge_key.(
+         may_interact former latter
+         && is_plain former = is_plain latter
+         && overlaps ~former ~latter
+         && not (removes ~former ~latter))
+  then Some (if Merge_key.surely_after ~former ~latter then 0 else 1)
+  else None
+
+(** The [_id_] classes written in a selector of [rule_text]. *)
+let identity_classes rule_text =
+  let n = String.length rule_text in
+  let rec scan i acc =
+    if i + 5 > n then acc
+    else if rule_text.[i] = '.' && String.sub rule_text (i + 1) 4 = "_id_" then (
+      let j = ref (i + 5) in
+      while !j < n && is_class_char rule_text.[!j] do
+        incr j
+      done;
+      scan !j (String.sub rule_text (i + 1) (!j - i - 1) :: acc))
+    else scan (i + 1) acc
+  in
+  scan 0 []
+
+(** Union-find over input file names: the scope in which atoms compete. *)
+module Scope = struct
+  type t = (string, string) Hashtbl.t
+
+  let create () : t = Hashtbl.create 16
+
+  let rec find (t : t) file =
+    match Hashtbl.find_opt t file with
+    | Some parent when parent <> file ->
+      let root = find t parent in
+      Hashtbl.replace t file root;
+      root
+    | _ -> file
+
+  let union (t : t) a b =
+    let ra = find t a
+    and rb = find t b in
+    if ra <> rb then Hashtbl.replace t ra rb
+end
+
+(** For the atoms of one scope, the twin level each may reach in a merge, as
+    {!Merge_key.twin_level} computes it with every atom of the scope merged: one
+    above the level of an earlier atom it must beat (none when the sheet order
+    surely puts it after), capped at [Merge_key.max_level]. An atom that removes
+    what it overlaps, or that the sheet puts last, needs no twin; the level of
+    the atoms it must beat carries over to it. The levels above 0 are set in
+    [levels], the highest over scopes. *)
+let add_twin_levels levels atom_classes =
+  let atoms =
+    List.sort_uniq compare atom_classes
+    |> List.filter_map (fun (cls, target) ->
+      Option.map (fun atom -> cls, (atom, target)) (Merge_key.parse_atom cls))
+    |> Array.of_list
+  in
+  let n = Array.length atoms in
+  let steps =
+    Array.init n (fun latter ->
+      List.filter_map
+        (fun former ->
+          if former = latter then None
+          else
+            Option.map
+              (fun step -> former, step)
+              (raise_step (snd atoms.(former)) (snd atoms.(latter))))
+        (List.init n Fun.id))
+  in
+  (* A merge lists an atom once, so the level of an atom must not come back
+     through a path that holds it. Keeping the best level and the best one from
+     another predecessor drops the paths that go back and forth between two
+     atoms (a base [padding-top] and an [@media] [padding]): a safe bound that
+     can only add levels. *)
+  let best = Array.make n 0 in
+  let best_via = Array.make n (-1) in
+  let second = Array.make n 0 in
+  let update latter via value =
+    if via = best_via.(latter) then
+      value > best.(latter)
+      &&
+      (best.(latter) <- value;
+       true)
+    else if value > best.(latter) then (
+      second.(latter) <- best.(latter);
+      best.(latter) <- value;
+      best_via.(latter) <- via;
+      true)
+    else
+      value > second.(latter)
+      &&
+      (second.(latter) <- value;
+       true)
+  in
+  let rec settle () =
+    let changed = ref false in
+    Array.iteri
+      (fun latter edges ->
+        List.iter
+          (fun (former, step) ->
+            let seen =
+              if best_via.(former) = latter then second.(former)
+              else best.(former)
+            in
+            let needed = min Merge_key.max_level (seen + step) in
+            if needed > 0 && update latter former needed then changed := true)
+          edges)
+      steps;
+    if !changed then settle ()
+  in
+  settle ();
+  let level = best in
+  Array.iteri
+    (fun i (cls, _) ->
+      if level.(i) > Option.value (Hashtbl.find_opt levels cls) ~default:0 then
+        Hashtbl.replace levels cls level.(i))
+    atoms
 
 (** Collect, index, resolve, dedup, output. *)
 let run ~output_file ~order input_files =
@@ -1539,8 +1722,12 @@ let run ~output_file ~order input_files =
     ref (List.concat_map (fun input -> input.protocol_errors) inputs)
   in
   let resolved_rules = ref [] in
+  let twin_levels = Hashtbl.create 64 in
+  let scope = Scope.create () in
+  let scope_atoms = Hashtbl.create 16 in
   List.iter
     (fun input ->
+      let input_atoms = ref [] in
       List.iter
         (fun rule ->
           let on_error longident =
@@ -1576,9 +1763,33 @@ let run ~output_file ~order input_files =
                comment, so @charset could never be the first bytes of the \
                stylesheet; output is UTF-8 regardless."
               input.filename
-          else resolved_rules := resolved :: !resolved_rules)
-        input.rules)
+          else (
+            resolved_rules := resolved :: !resolved_rules;
+            (* A class of file A in a selector of file B shows B means to
+               override A: they compete as one file. *)
+            List.iter
+              (fun identity ->
+                match Hashtbl.find_opt idx.Index.by_identity identity with
+                | Some (_, _, defining_file) ->
+                  Scope.union scope input.filename defining_file
+                | None -> ())
+              (identity_classes resolved);
+            Option.iter
+              (fun atom -> input_atoms := atom :: !input_atoms)
+              (atom_target resolved)))
+        input.rules;
+      Hashtbl.replace scope_atoms input.filename !input_atoms)
     inputs;
+  let atoms_by_scope = Hashtbl.create 16 in
+  Hashtbl.iter
+    (fun file atoms ->
+      let root = Scope.find scope file in
+      let known =
+        Option.value (Hashtbl.find_opt atoms_by_scope root) ~default:[]
+      in
+      Hashtbl.replace atoms_by_scope root (atoms @ known))
+    scope_atoms;
+  Hashtbl.iter (fun _ atoms -> add_twin_levels twin_levels atoms) atoms_by_scope;
 
   (match !errors with
   | [] -> ()
@@ -1673,7 +1884,12 @@ let run ~output_file ~order input_files =
     List.iter emit statement_rules;
     List.iter emit registrations;
     List.iter emit (sort_by_shorthand_first global_rules);
-    let emit_atom rule = emit (add_twins rule) in
+    let emit_atom rule =
+      match atom_class_name rule with
+      | Some cls when Hashtbl.mem twin_levels cls ->
+        emit (add_twins ~levels:(Hashtbl.find twin_levels cls) rule)
+      | _ -> emit rule
+    in
     List.iter emit_atom (sort_by_shorthand_first base_rules);
     List.iter emit_atom (sort_conditional_rules conditional_rules);
     Buffer.contents buffer

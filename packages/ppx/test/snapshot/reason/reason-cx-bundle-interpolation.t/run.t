@@ -31,7 +31,7 @@ real, slot-keyed `_a_` class instead.
   [@css "._a_ecen3r{width:var(--width-1v9ua);}"];
   [@css "._a_qyw7u6l9ojn:hover{height:var(--width-c62vcf);}"];
   [@css "._a_4esjgz{color:var(--color-1a279q8);}"];
-  [@css "._a_3900412gx{background-color:var(--accent-1gxhmqu);}"];
+  [@css "._a_39000412gx{background-color:var(--accent-1gxhmqu);}"];
   [@css "._a_4ekvmb{color:red;}"];
   [@css "._a_qyw7u4ebwy0:hover{color:var(--color-4uzv5u);}"];
   [@css.bindings
@@ -43,11 +43,11 @@ real, slot-keyed `_a_` class instead.
       ),
       ("Output.mixed", "_id_11av61d", "_a_5r08qs _a_4e38rk _a_qyw7u4eiex6"),
       ("Output.twoTypes", "_id_1ybygzf", "_a_ecen3r _a_qyw7u6l9ojn"),
-      ("Output.separateValues", "_id_1y219dc", "_a_4esjgz _a_3900412gx"),
+      ("Output.separateValues", "_id_1y219dc", "_a_4esjgz _a_39000412gx"),
       (
         "Output.partialShare",
         "_id_r0r4jt",
-        "_a_4e38rk _a_qyw7u4eiex6 _a_3900412gx",
+        "_a_4e38rk _a_qyw7u4eiex6 _a_39000412gx",
       ),
     ]
   ];
@@ -74,7 +74,7 @@ real, slot-keyed `_a_` class instead.
     );
   let separateValues =
     CSS.make(
-      "label:separateValues _id_1y219dc _a_4esjgz _a_3900412gx",
+      "label:separateValues _id_1y219dc _a_4esjgz _a_39000412gx",
       [
         ("--color-1a279q8", CSS.Types.Color.toString(color)),
         ("--accent-1gxhmqu", CSS.Types.Color.toString(accent)),
@@ -82,7 +82,7 @@ real, slot-keyed `_a_` class instead.
     );
   let partialShare =
     CSS.make(
-      "label:partialShare _id_r0r4jt _a_4e38rk _a_qyw7u4eiex6 _a_3900412gx",
+      "label:partialShare _id_r0r4jt _a_4e38rk _a_qyw7u4eiex6 _a_39000412gx",
       [
         ("--color-13vjntp", CSS.Types.Color.toString(color)),
         ("--accent-1gxhmqu", CSS.Types.Color.toString(accent)),

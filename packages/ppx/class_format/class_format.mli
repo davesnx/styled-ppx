@@ -31,10 +31,10 @@
       real hash lives here instead). Never present together with [mask] - a mask
       only ever applies to a [Registered] family (see {!Slot_key.t.mask}), and a
       marker family never has one.
-    - [mask] is 3 base36 chars, present only when {!Slot_key.t}'s [mask] is
-      [Some _] (a lone longhand or a non-full family atom) - omitted for a plain
-      shorthand or any non-family property, which is what keeps the common case
-      short.
+    - [mask] is 4 base36 chars (the 20-leaf [font] family needs 20 bits),
+      present only when {!Slot_key.t}'s [mask] is [Some _] (a lone longhand or a
+      non-full family atom) - omitted for a plain shorthand or any non-family
+      property, which is what keeps the common case short.
     - [value] is always exactly 4 base36 chars, a hash of the atom's own
       rendered content - unique only within one (context, family[, mask])
       bucket, not globally, which is what lets it be short. [generate] checks
@@ -42,8 +42,8 @@
 
     **The length table**: the floor, {!atom_floor}, is the prefix plus family
     and value, 3+2+4 = 9. {!possible_extra_lengths} are the six "extra" values
-    the floor can be added to (mask, context, extended), so an atom is 9, 12,
-    14, 15, 17 or 20 characters long.
+    the floor can be added to (mask, context, extended), so an atom is 9, 13,
+    14, 15, 18 or 20 characters long.
 
     An [!important] atom in an otherwise-base context has the [+context_width]
     extra applied (14 or 15, depending on whether it also needs a mask/extended
